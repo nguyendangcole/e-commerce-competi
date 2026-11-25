@@ -1,0 +1,31 @@
+# FastAPI foundation
+fastapi>=0.100.0,<1.0.0
+uvicorn[standard]>=0.22.0,<1.0.0
+pydantic>=2.0.0,<3.0.0
+pydantic-settings>=2.0.0,<3.0.0
+python-multipart>=0.0.9
+
+# AI & Multimodal Embeddings (AI-01 / AI-05 / AI-06 / AI-07)
+# Linux/WSL without a GPU: install the CPU build FIRST, otherwise pip pulls the CUDA build
+# plus several GB of nvidia-* packages (same versions as backend/Dockerfile):
+#   pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+# 4.51 adds Qwen3 (the answer LLM); 4.56 adds the `dtype=` argument used to load it.
+transformers>=4.56.0
+Pillow>=9.0.0,<12.0.0
+accelerate>=0.28.0
+open_clip_torch>=2.20.0
+ftfy>=6.0.0
+
+# Knowledge base / RAG over documents (AI-14 ... AI-21)
+# transformers + torch above already cover the text embedding model
+# (intfloat/multilingual-e5-base). pypdf is only needed to ingest .pdf sources.
+pypdf>=4.0.0
+
+# Qdrant integration (AI-03 / AI-04 / AI-14 / AI-15)
+qdrant-client>=1.10.0,<2.0.0
+redis>=5.0.0,<7.0.0
+
+# Development / tests
+httpx>=0.24.0,<1.0.0
+pytest>=7.0.0,<9.0.0

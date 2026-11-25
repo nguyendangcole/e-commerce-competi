@@ -1,0 +1,6 @@
+# Model Registry Configuration
+models:
+  clip:
+    version: "v1"
+  llm:
+    version: "v1"

@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="policy-retrieval-pipeline" name="8. Policy Retrieval Pipeline">
+        <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="460" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="pr_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="0" width="1440" height="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_title" value="Policy Text Retrieval Pipeline (RAG)" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="30" width="800" height="45" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 1: Policy Query -->
+                <mxCell id="pr_in" value="Policy Query" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="195" width="160" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_in_sub" value="Store policy / FAQ" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="275" width="180" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 2: Hybrid Search (Semantic + Keyword) -->
+                <mxCell id="pr_sem" value="Semantic Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="125" width="185" height="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_sem_sub" value="Meaning-based match" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="199" width="205" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="pr_kw" value="Keyword Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="268" width="185" height="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_kw_sub" value="Exact term &amp; code match" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="342" width="205" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 3: Rank Fusion & Reranking -->
+                <mxCell id="pr_fuse" value="Rank Fusion&#10;&amp; Reranking" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="195" width="185" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_fuse_sub" value="Merge &amp; refine chunks" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="275" width="205" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 4: Context Builder -->
+                <mxCell id="pr_ctx" value="Context Builder" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="765" y="195" width="185" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_ctx_sub" value="Expand, dedup &amp; cite [n]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="755" y="275" width="205" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 5: LLM Generation -->
+                <mxCell id="pr_llm" value="LLM Generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1010" y="195" width="175" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_llm_sub" value="Grounded answer" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1000" y="275" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 6: Cited Response -->
+                <mxCell id="pr_out" value="Cited Response" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1235" y="195" width="155" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="pr_out_sub" value="Answer + sources" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1225" y="275" width="175" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Arrows -->
+                <mxCell id="pre1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" parent="1" source="pr_in" target="pr_sem" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" parent="1" source="pr_in" target="pr_kw" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.35;" parent="1" source="pr_sem" target="pr_fuse" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" parent="1" source="pr_kw" target="pr_fuse" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre5" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="pr_fuse" target="pr_ctx" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre6" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="pr_ctx" target="pr_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="pre7" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="pr_llm" target="pr_out" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
+

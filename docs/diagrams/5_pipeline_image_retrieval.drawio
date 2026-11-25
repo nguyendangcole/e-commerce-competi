@@ -1,0 +1,73 @@
+<mxfile host="65bd71144e">
+    <diagram id="image-retrieval-pipeline" name="5. Image Retrieval Pipeline">
+        <mxGraphModel dx="782" dy="767" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="420" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="ir_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry width="1440" height="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_title" value="Image Retrieval Pipeline (Product)" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="35" width="800" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_in" value="Image Input" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_in_sub" value="User product photo" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_val" value="Validation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="246" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_val_sub" value="Format &amp; size check" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="236" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_crop" value="Garment Detection&#10;&amp; Crop" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="442" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_enc" value="Image Encoding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="638" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_enc_sub" value="Visual features" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="628" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_search" value="Catalog Similarity&#10;Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="834" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_search_sub" value="Multi-variant matching" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_rank" value="Ranked Products" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_rank_sub" value="Top-K results" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_llm" value="LLM Generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1226" y="160" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="ir_llm_sub" value="Chat mode" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1216" y="242" width="180" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="ir_in" target="ir_val" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="ir_val" target="ir_crop" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="ir_crop" target="ir_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire4" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="ir_enc" target="ir_search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire5" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="ir_search" target="ir_rank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ire6" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;" parent="1" source="ir_rank" target="ir_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

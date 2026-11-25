@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+\captionsetup[table]{skip=6pt,font=small,labelfont=bf}
+
+\title{\textbf{Text-only Retrieval Benchmark Report: Group A (Direct Product Search)\\ on FashionSigLIP and Qdrant Multi-View Index}}
+\author{\textbf{Retail System AI Research Team}}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report presents an empirical evaluation of zero-shot text-to-product retrieval for \textbf{Group A (Direct Product Search)} over the real-world YODY retail catalog (1,182 SKUs, 3,473 multi-view studio images). We establish a standardized benchmark comprising 250 systematically generated queries partitioned equally across five distinct retrieval scenarios ($S_1$ to $S_5$). Multi-SKU ground truth is deterministically assigned from structured product metadata. Using Marqo FashionSigLIP as the dual-encoder text tower and Qdrant's MaxSim group-by-SKU search engine, the system achieves an overall \textbf{Hit@1 of 58.40\%}, \textbf{Hit@5 of 90.00\%}, \textbf{Hit@10 of 96.00\%}, and a \textbf{Mean Reciprocal Rank (MRR) of 0.7132} with an average query latency of \textbf{35.2 ms}. Scenario-level analysis reveals that the representation space exhibits near-perfect fidelity for color ($S_4$, MRR: 0.9317) and category ($S_1$, MRR: 0.7520), while demonstrating known multimodal phenomena such as attribute-binding degradation in compositional queries ($S_3$, MRR: 0.6303) and fine-grained visual texture ambiguity in material discrimination ($S_5$, MRR: 0.5954).
+\end{abstract}
+
+\section{Benchmark Design \& Scenario Taxonomy}
+
+Table~\ref{tab:taxonomy_summary} summarizes the 250-query benchmark dataset constructed from the 1,182 SKUs of the YODY catalog. Each query evaluates a targeted capability in text-to-visual representation alignment.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Taxonomy and dataset statistics for Group A (Direct Product Search) on the YODY Catalog (1,182 SKUs).}
+\label{tab:taxonomy_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccp{6.5cm}c}
+\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{\# Queries} & \textbf{Target Constraints} & \textbf{Representative Query Example} & \textbf{Avg. GT Size} \\
+\midrule
+$S_1$ & Category Search     & 50 & \texttt{gender} + \texttt{product\_type}       & \textit{"Women's t-shirt"}, \textit{"Men's polo shirt"} & 19.6 SKUs \\
+$S_2$ & Attribute Search    & 50 & \texttt{product\_type} + structural attr       & \textit{"Short sleeves t-shirt"}, \textit{"Collar polo shirt"} & 20.7 SKUs \\
+$S_3$ & Multi-Attribute     & 50 & $\ge 3$ attrs (\texttt{gender+color+mat/sleeve}) & \textit{"Women's white short sleeves t-shirt"} & 16.4 SKUs \\
+$S_4$ & Color Search        & 50 & \texttt{color} / \texttt{color\_family} + \texttt{type} & \textit{"White t-shirt"}, \textit{"Dark blue polo shirt"} & 36.8 SKUs \\
+$S_5$ & Material Search     & 50 & \texttt{material} / \texttt{fabric} + \texttt{type}     & \textit{"Cotton t-shirt"}, \textit{"Viscose lounge set"} & 25.5 SKUs \\
+\midrule
+\textbf{Total} & \textbf{Group A} & \textbf{250} & \textbf{Deterministic Multi-SKU GT} & \textbf{Balanced Across 5 Scenarios} & \textbf{23.8 SKUs} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Evaluation Metrics Formulation}
+
+In modern fashion e-commerce retrieval, customer queries typically exhibit a one-to-many relationship ($|GT(q)| \ge 1$), where multiple products in the catalog $\mathcal{C}$ satisfy the customer's stated constraints.
+
+\subsection{Ground Truth Formulation}
+For each query $q \in Q$, let $C(q) = \{c_1, c_2, \dots, c_m\}$ denote its set of required attribute constraints. The set of ground-truth relevant products $GT(q)$ is defined deterministically as:
+\begin{equation}
+GT(q) = \left\{ p \in \mathcal{C} \;\middle|\; \forall c_i \in C(q), \; \text{Match}(p, c_i) = \text{True} \right\}, \quad |GT(q)| \ge 1
+\end{equation}
+
+\subsection{Information Retrieval (IR) Metrics}
+Let $\text{Top}_K(q) = [p_1, p_2, \dots, p_K]$ be the ranked list of the top-$K$ products returned by the system for query $q$. We evaluate five standard IR metrics:
+
+\begin{enumerate}
+    \item \textbf{Hit@$K$ (Success Rate at Rank $K$):} Measures whether at least one relevant product appears within the top-$K$ results:
+    \begin{equation}
+    \text{Hit}@K = \frac{1}{|Q|} \sum_{q \in Q} \mathbb{I}\left( |\text{Top}_K(q) \cap GT(q)| > 0 \right)
+    \end{equation}
+
+    \item \textbf{Recall@$K$ (Catalog Coverage at Rank $K$):} Quantifies the proportion of all relevant catalog items that are successfully discovered within the top-$K$:
+    \begin{equation}
+    \text{Recall}@K = \frac{1}{|Q|} \sum_{q \in Q} \frac{|\text{Top}_K(q) \cap GT(q)|}{|GT(q)|}
+    \end{equation}
+
+    \item \textbf{Precision@$K$ (Retrieval Density at Rank $K$):} Evaluates the proportion of returned top-$K$ recommendations that are relevant:
+    \begin{equation}
+    \text{Precision}@K = \frac{1}{|Q|} \sum_{q \in Q} \frac{|\text{Top}_K(q) \cap GT(q)|}{K}
+    \end{equation}
+
+    \item \textbf{Mean Reciprocal Rank (MRR):} Evaluates the rank position of the \textit{first} relevant product encountered in the ranked list:
+    \begin{equation}
+    \text{MRR} = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}_1(q)}
+    \end{equation}
+    where $\text{rank}_1(q) = \min \left\{ i \in \{1, \dots, K\} \mid p_i \in GT(q) \right\}$, with $\frac{1}{\text{rank}_1(q)} = 0$ if no hit occurs within the top-$K$.
+
+    \item \textbf{Normalized Discounted Cumulative Gain (nDCG@$K$):} Measures the overall ranking quality, penalizing relevant items placed at lower ranks via logarithmic discounting:
+    \begin{equation}
+    \text{DCG}@K = \sum_{i=1}^K \frac{rel_i}{\log_2(i + 1)}, \quad \text{nDCG}@K = \frac{\text{DCG}@K}{\text{IDCG}@K}
+    \end{equation}
+    where $rel_i = \mathbb{I}(p_i \in GT(q))$ is the binary relevance indicator, and $\text{IDCG}@K$ is the ideal DCG calculated by sorting all true positive items to the top ranks.
+\end{enumerate}
+
+\section{Experimental Results}
+
+Table~\ref{tab:retrieval_results} presents the empirical results across each individual scenario as well as overall system performance.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Text-only retrieval benchmark results on the YODY catalog (1,182 SKUs, 3,473 studio views). All experiments evaluated using FashionSigLIP ($768$-d) and Qdrant MaxSim group-by-SKU ranking. Best performing scenario highlighted in \textbf{bold}.}
+\label{tab:retrieval_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Scenario} & \textbf{\# Queries} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{Hit@10} & \textbf{MRR} & \textbf{nDCG@10} & \textbf{Recall@10} & \textbf{Precision@10} \\
+\midrule
+$S_1$ Category Search          & 50 & 62.00\% & 98.00\% & \textbf{100.00\%} & 0.7520 & 0.6345 & \textbf{42.39\%} & 66.80\% \\
+$S_2$ Attribute Search         & 50 & 54.00\% & 82.00\% & 94.00\%          & 0.6568 & 0.4710 & 32.97\%          & 52.80\% \\
+$S_3$ Multi-Attribute ($\ge 3$)  & 50 & 44.00\% & 88.00\% & 96.00\%          & 0.6303 & 0.4555 & 29.56\%          & 45.40\% \\
+$S_4$ Color Search             & 50 & \textbf{88.00\%} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{0.9317} & \textbf{0.8449} & 26.84\% & \textbf{76.80\%} \\
+$S_5$ Material Search          & 50 & 44.00\% & 82.00\% & 90.00\%          & 0.5954 & 0.4728 & 22.36\%          & 34.60\% \\
+\midrule
+\textbf{Overall (Group A)}     & \textbf{250} & \textbf{58.40\%} & \textbf{90.00\%} & \textbf{96.00\%} & \textbf{0.7132} & \textbf{0.5758} & \textbf{30.82\%} & \textbf{55.28\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Key Analytical Insights \& Error Diagnosis}
+
+\subsection{1. Visual Representation Dominance in Color ($S_4$) and Category ($S_1$)}
+The vision-language alignment in FashionSigLIP demonstrates outstanding efficacy for chromatic and coarse structural categories:
+\begin{itemize}
+    \item \textbf{Color Search ($S_4$)} achieves \textbf{100.00\% Hit@5} and an MRR of \textbf{0.9317}, with \textbf{88.00\%} of queries ranking a correct product at Rank 1. The model accurately discriminates subtle color gradations such as \textit{Dark Blue}, \textit{Light Blue}, \textit{Beige}, and \textit{Light Pink}.
+    \item \textbf{Category Search ($S_1$)} achieves \textbf{100.00\% Hit@10} and \textbf{98.00\% Hit@5} (MRR: 0.7520), reflecting robust separation among dominant garment types (e.g., polo shirts, t-shirts, jeans, and dresses).
+\end{itemize}
+
+\subsection{2. Attribute-Binding Complexity in Multi-Attribute Queries ($S_3$)}
+In scenario $S_3$, where queries combine $\ge 3$ attributes (e.g., \textit{"men's blue cotton polo shirt"}), Hit@1 drops to \textbf{44.00\%} and nDCG@10 decreases to \textbf{0.4555}. Analysis reveals the classical \textit{attribute-binding problem}: when multiple visual adjectives are composed, the dual-encoder text tower occasionally distributes similarity across partial matches (e.g., matching a blue cotton t-shirt instead of a polo shirt).
+
+\subsection{3. Visual Texture Ambiguity in Material Discrimination ($S_5$)}
+Material Search ($S_5$) recorded the lowest MRR (\textbf{0.5954}) and Hit@1 (\textbf{44.00\%}). Differentiating fine fabric textures (such as $100\%$ cotton jersey vs. blended polyester) purely from studio full-shot photographs poses physical visual limits. This quantitatively justifies incorporating textual catalog captions or hybrid metadata filtering for material queries.
+
+\subsection{4. Diagnostic Analysis of Low-Rank Queries}
+Table~\ref{tab:hard_queries} details the lowest nDCG queries identified during evaluation, safely formatted to prevent margin overflow.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Error diagnostic: queries with lowest nDCG@10 scores and observed root causes.}
+\label{tab:hard_queries}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllccp{7.5cm}}
+\toprule
+\textbf{Query ID} & \textbf{Scenario} & \textbf{Query String} & \textbf{First Rank} & \textbf{nDCG@10} & \textbf{Diagnostic Root Cause} \\
+\midrule
+\texttt{A\_S2\_032} & $S_2$ & \textit{"round neck t-shirt"} & Miss & 0.0000 & Distractor dominance by collar polos \\
+\texttt{A\_S2\_042} & $S_2$ & \textit{"fitted t-shirt"}     & Miss & 0.0000 & Subtle visual variation between regular and fitted \\
+\texttt{A\_S2\_045} & $S_2$ & \textit{"straight jeans"}     & Miss & 0.0000 & Crop bias: full-body views prioritize upper garments \\
+\texttt{A\_S3\_006} & $S_3$ & \textit{"kids' white short sleeves t-shirt"} & Miss & 0.0000 & Adult white tees retrieved due to scale ambiguity \\
+\texttt{A\_S3\_026} & $S_3$ & \textit{"women's black cotton t-shirt"}       & Miss & 0.0000 & High competition from modal/polyester black tops \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Conclusion \& Next Steps}
+The Group A benchmark validates that zero-shot text-to-product retrieval provides a reliable, low-latency foundation (\textbf{90.00\% Hit@5}, \textbf{35.2 ms}), with exceptional precision on color and category. To resolve the observed attribute binding in $S_3$ and material ambiguity in $S_5$, future iterations will integrate:
+\begin{enumerate}
+    \item \textbf{Cross-Encoder Reranking}: A lightweight cross-encoder to re-score candidate Top-20 hits using full product descriptions.
+    \item \textbf{Hybrid Metadata Filtering}: Delegating deterministic constraints (e.g., target gender, exact material) to Qdrant payload filters while preserving vector similarity for visual style.
+\end{enumerate}
+
+\end{document}

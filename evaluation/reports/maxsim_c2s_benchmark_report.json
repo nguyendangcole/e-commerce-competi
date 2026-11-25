@@ -1,0 +1,122 @@
+{
+  "total_queries": 527,
+  "total_skus": 210,
+  "single_view": {
+    "micro_hit_1": 30.93,
+    "micro_hit_3": 48.58,
+    "micro_hit_5": 55.6,
+    "macro_hit_1": 46.19,
+    "macro_hit_5": 74.76,
+    "mrr_5": 0.4048,
+    "ndcg_5": 0.4427,
+    "avg_latency_ms": 14.26,
+    "p95_latency_ms": 17.64
+  },
+  "multiview_maxsim": {
+    "micro_hit_1": 34.91,
+    "micro_hit_3": 48.58,
+    "micro_hit_5": 53.51,
+    "macro_hit_1": 55.24,
+    "macro_hit_5": 75.71,
+    "mrr_5": 0.4191,
+    "ndcg_5": 0.4481,
+    "avg_latency_ms": 10.15,
+    "p95_latency_ms": 13.09
+  },
+  "winning_views_distribution": {
+    "s01": 91,
+    "s03": 64,
+    "s04": 61,
+    "s02": 60,
+    "s05": 57,
+    "s06": 53,
+    "s07": 53,
+    "s08": 27,
+    "s09": 21,
+    "s18": 11
+  },
+  "improvements_count": 22,
+  "regressions_count": 12,
+  "sample_improvements": [
+    {
+      "target_sku": "ALICE",
+      "query_image": "ALICE_f001.jpg",
+      "single_rank": 8,
+      "maxsim_rank": 1,
+      "matched_view": "s02",
+      "maxsim_score": 0.7308
+    },
+    {
+      "target_sku": "GGL",
+      "query_image": "GGL_f012.jpg",
+      "single_rank": 4,
+      "maxsim_rank": 1,
+      "matched_view": "s07",
+      "maxsim_score": 0.7618
+    },
+    {
+      "target_sku": "GGN",
+      "query_image": "GGN_f011.jpg",
+      "single_rank": 4,
+      "maxsim_rank": 1,
+      "matched_view": "s02",
+      "maxsim_score": 0.6791
+    },
+    {
+      "target_sku": "GGS03",
+      "query_image": "GGS03_f001.jpg",
+      "single_rank": 4,
+      "maxsim_rank": 1,
+      "matched_view": "s07",
+      "maxsim_score": 0.8678
+    },
+    {
+      "target_sku": "KTM07",
+      "query_image": "KTM07_f002.jpg",
+      "single_rank": null,
+      "maxsim_rank": 1,
+      "matched_view": "s04",
+      "maxsim_score": 0.6956
+    },
+    {
+      "target_sku": "MPN",
+      "query_image": "MPN_f005.jpg",
+      "single_rank": 6,
+      "maxsim_rank": 1,
+      "matched_view": "s02",
+      "maxsim_score": 0.8203
+    },
+    {
+      "target_sku": "MPN",
+      "query_image": "MPN_f008.jpg",
+      "single_rank": 6,
+      "maxsim_rank": 1,
+      "matched_view": "s02",
+      "maxsim_score": 0.7878
+    },
+    {
+      "target_sku": "P02",
+      "query_image": "P02_f026.jpg",
+      "single_rank": 4,
+      "maxsim_rank": 1,
+      "matched_view": "s05",
+      "maxsim_score": 0.712
+    },
+    {
+      "target_sku": "S14",
+      "query_image": "S14_f004.jpg",
+      "single_rank": null,
+      "maxsim_rank": 1,
+      "matched_view": "s03",
+      "maxsim_score": 0.7199
+    },
+    {
+      "target_sku": "SBBCE",
+      "query_image": "SBBCE_f019.jpg",
+      "single_rank": null,
+      "maxsim_rank": 1,
+      "matched_view": "s09",
+      "maxsim_score": 0.7474
+    }
+  ]
+}

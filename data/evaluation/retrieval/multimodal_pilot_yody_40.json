@@ -1,0 +1,669 @@
+{
+  "benchmark": "YODY Multimodal Retrieval Pilot Benchmark (40 Queries)",
+  "total_queries": 40,
+  "scenarios": {
+    "M1_target_grounding": 10,
+    "M2_attribute_modification": 10,
+    "M3_attribute_preservation": 10,
+    "M4_multi_constraint_composition": 10
+  },
+  "leakage_guarantees": "Zero lexical leakage; disjoint reference and target SKUs; isolated evaluator",
+  "queries": [
+    {
+      "query_id": "M1_001",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "AKM7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_001_ref.jpg",
+      "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+      "target_skus": [
+        "AKM7011"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_002",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ACN6002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_002_ref.jpg",
+      "text_query": "Find the lightweight sun protection jacket in this photo.",
+      "target_skus": [
+        "ACN6002"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_003",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "APM7440",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_003_ref.jpg",
+      "text_query": "Find the black short-sleeve polo shirt.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_004",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ATM7004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_004_ref.jpg",
+      "text_query": "Find the brown casual cotton t-shirt.",
+      "target_skus": [
+        "ATM7004"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_005",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ATN7020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_005_ref.jpg",
+      "text_query": "Find the red casual t-shirt worn in the picture.",
+      "target_skus": [
+        "ATN7020"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_006",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BCJE25S029",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_006_ref.jpg",
+      "text_query": "Find the blue denim jeans trousers.",
+      "target_skus": [
+        "BCJE25S029"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_007",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BCSP25F020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_007_ref.jpg",
+      "text_query": "Find the casual shorts bottoms in this image.",
+      "target_skus": [
+        "BCSP25F020"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_008",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BKCS25S049",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_008_ref.jpg",
+      "text_query": "Find the black dress trousers pants the person is wearing.",
+      "target_skus": [
+        "BKCS25S049"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_009",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BKTS25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_009_ref.jpg",
+      "text_query": "Find the white short-sleeve top.",
+      "target_skus": [
+        "BKTS25S091"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M1_010",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "APK7060",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M1_010_ref.jpg",
+      "text_query": "Find the green polo shirt worn in the photo.",
+      "target_skus": [
+        "APK7060"
+      ],
+      "required_changes": {},
+      "preserved_attributes": []
+    },
+    {
+      "query_id": "M2_001",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "APM7440",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_001_ref.jpg",
+      "text_query": "Find a similar men's polo shirt but in blue color.",
+      "target_skus": [
+        "APM7441"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_002",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "ATM7004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_002_ref.jpg",
+      "text_query": "Same style crewneck t-shirt but in white.",
+      "target_skus": [
+        "ATM7001"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_003",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "AKM7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_003_ref.jpg",
+      "text_query": "A similar hooded windbreaker jacket but in navy blue.",
+      "target_skus": [
+        "AKM7012"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_004",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "ATN7020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_004_ref.jpg",
+      "text_query": "Find this women's cotton t-shirt but in black color.",
+      "target_skus": [
+        "ATN7021"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_005",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "BCJE25S029",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_005_ref.jpg",
+      "text_query": "Same straight-leg denim jeans but in black.",
+      "target_skus": [
+        "BCJE25S030"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_006",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "BKCS25S049",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_006_ref.jpg",
+      "text_query": "Same elegant trousers but in beige brown color.",
+      "target_skus": [
+        "BKCS25S050"
+      ],
+      "required_changes": {
+        "color_family": "Brown"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_007",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "ACN6002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_007_ref.jpg",
+      "text_query": "Same sun protection jacket but in light pink color.",
+      "target_skus": [
+        "ACN6001"
+      ],
+      "required_changes": {
+        "color_family": "Pink"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_008",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "APK7060",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_008_ref.jpg",
+      "text_query": "Same kids polo shirt but in white color.",
+      "target_skus": [
+        "APK7061"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_009",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "BKTS25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_009_ref.jpg",
+      "text_query": "A similar basic t-shirt but in dark navy blue.",
+      "target_skus": [
+        "BKTS25S092"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_010",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "BCSP25F020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M2_010_ref.jpg",
+      "text_query": "Find these casual summer shorts in black color.",
+      "target_skus": [
+        "BCSP25F021"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_001",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "APM7440",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_001_ref.jpg",
+      "text_query": "Keep the comfortable cotton fabric and casual style, but show me a crewneck t-shirt instead of a collar polo.",
+      "target_skus": [
+        "ATM7001"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "material"
+      ]
+    },
+    {
+      "query_id": "M3_002",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "BKCS25S049",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_002_ref.jpg",
+      "text_query": "Keep the clean minimal look and comfortable waist, but looking for summer shorts instead of long trousers.",
+      "target_skus": [
+        "BCSP25F020"
+      ],
+      "required_changes": {
+        "product_type": "Shorts"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_003",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "AKM7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_003_ref.jpg",
+      "text_query": "Keep the all-black sporty aesthetic for men, but looking for everyday casual polo top rather than a heavy jacket.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_004",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "ATM7004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_004_ref.jpg",
+      "text_query": "Keep the masculine everyday styling, but with a collar polo shirt for smart casual office wear.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M3_005",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "BCJE25S029",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_005_ref.jpg",
+      "text_query": "Keep the flattering long straight leg cut, but in refined dress trousers fabric instead of casual denim.",
+      "target_skus": [
+        "BKCS25S049"
+      ],
+      "required_changes": {
+        "material": "Trousers fabric"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M3_006",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "ACN6002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_006_ref.jpg",
+      "text_query": "Keep the lightweight windproof outdoor jacket design, but for men in dark black tone.",
+      "target_skus": [
+        "AKM7011"
+      ],
+      "required_changes": {
+        "gender": "Men",
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_007",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "ATN7020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_007_ref.jpg",
+      "text_query": "Keep the comfortable cotton crewneck fit for women, but in clean crisp white color.",
+      "target_skus": [
+        "BKTS25S091"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type",
+        "material"
+      ]
+    },
+    {
+      "query_id": "M3_008",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "APK7060",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_008_ref.jpg",
+      "text_query": "Keep this classic pique collar polo design, but for adult men.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {
+        "gender": "Men"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_009",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "BKTS25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_009_ref.jpg",
+      "text_query": "Keep the same relaxed summer cotton t-shirt silhouette, but in vibrant red color.",
+      "target_skus": [
+        "ATN7020"
+      ],
+      "required_changes": {
+        "color_family": "Red"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_010",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "BCSP25F020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M3_010_ref.jpg",
+      "text_query": "Keep the casual weekend bottoms vibe, but in long denim jeans pants for cooler weather.",
+      "target_skus": [
+        "BCJE25S029"
+      ],
+      "required_changes": {
+        "product_type": "Jeans"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_001",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "APM7440",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_001_ref.jpg",
+      "text_query": "Make it in white color, collarless crewneck, and lightweight summer cotton.",
+      "target_skus": [
+        "ATM7001"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_002",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "AKM7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_002_ref.jpg",
+      "text_query": "Make it navy blue, short sleeve breathable top, without outer zipper or hood.",
+      "target_skus": [
+        "APM7441"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_003",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "BCJE25S029",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_003_ref.jpg",
+      "text_query": "Make it solid black color, elegant dressy fabric, and suitable for office wear.",
+      "target_skus": [
+        "BKCS25S049"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Trousers"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_004",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "ATM7004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_004_ref.jpg",
+      "text_query": "Make it deep black color with a button-down collar for smart casual styling.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_005",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "ATN7020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_005_ref.jpg",
+      "text_query": "Make it solid white color, minimal neutral tone, and loose comfortable fit.",
+      "target_skus": [
+        "BKTS25S091"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M4_006",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "BKCS25S049",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_006_ref.jpg",
+      "text_query": "Make it light summer color, above-the-knee length, and relaxed casual holiday wear.",
+      "target_skus": [
+        "BCSP25F020"
+      ],
+      "required_changes": {
+        "product_type": "Shorts"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    },
+    {
+      "query_id": "M4_007",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "ACN6002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_007_ref.jpg",
+      "text_query": "Make it dark black color, masculine fit for men, with a sporty all-weather hood.",
+      "target_skus": [
+        "AKM7011"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "gender": "Men"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M4_008",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "APK7060",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_008_ref.jpg",
+      "text_query": "Make it solid black color, adult men sizing, suitable for business casual office.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "gender": "Men"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M4_009",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "BKTS25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_009_ref.jpg",
+      "text_query": "Make it bold red color, warm vibrant shade, without any chest pocket.",
+      "target_skus": [
+        "ATN7020"
+      ],
+      "required_changes": {
+        "color_family": "Red"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M4_010",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "BCSP25F020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_pilot_images/M4_010_ref.jpg",
+      "text_query": "Make it classic blue denim fabric, full length long pants, with front and back pockets.",
+      "target_skus": [
+        "BCJE25S029"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Jeans"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender"
+      ]
+    }
+  ]
+}

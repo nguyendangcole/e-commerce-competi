@@ -1,0 +1,412 @@
+{
+  "benchmark": "YODY Multimodal Retrieval Full Scale Benchmark (160 Queries)",
+  "total_queries": 160,
+  "scenarios": {
+    "M1_target_grounding": 40,
+    "M2_attribute_modification": 40,
+    "M3_attribute_preservation": 40,
+    "M4_multi_constraint_composition": 40
+  },
+  "experiments": {
+    "E1_weighted_fusion": {
+      "label": "E1: Weighted Fusion",
+      "hit_at_1": 9.38,
+      "hit_at_5": 27.5,
+      "hit_at_10": 45.0,
+      "mrr_at_10": 0.1762,
+      "msr_at_5": 83.0,
+      "psr_at_5": 59.88,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 47.5,
+          "count": 40
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 20.0,
+          "count": 40
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 20.0,
+          "count": 40
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 22.5,
+          "count": 40
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the grey sun protection jacket the model is wearing.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "MCWC25F044",
+            "MATJ25F015",
+            "PVM7011",
+            "SWM7004"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the beige bomber jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "WCJA26F099",
+            "AKM7011",
+            "AKN7034",
+            "MCJA25F076",
+            "SWM7004"
+          ],
+          "hit_at_5": true,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the brown sweater top worn by the model.",
+          "target_skus": [
+            "ALK7018"
+          ],
+          "retrieved_skus": [
+            "MCLT26F004",
+            "WCKN25F017",
+            "ALK7018",
+            "ALN7023",
+            "KCKN26F004"
+          ],
+          "hit_at_5": true,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E2_rrf_fusion": {
+      "label": "E2: RRF Fusion",
+      "hit_at_1": 7.5,
+      "hit_at_5": 22.5,
+      "hit_at_10": 35.0,
+      "mrr_at_10": 0.134,
+      "msr_at_5": 82.62,
+      "psr_at_5": 56.88,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 35.0,
+          "count": 40
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 25.0,
+          "count": 40
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 12.5,
+          "count": 40
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 17.5,
+          "count": 40
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the grey sun protection jacket the model is wearing.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "KCSJ26A002",
+            "SWM7004",
+            "MEJA25S007",
+            "PVM7011",
+            "MCWC25F044"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the beige bomber jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "WCJA26F099",
+            "AKN7034",
+            "AKM7011",
+            "MCJA25F063",
+            "MCJA25F076"
+          ],
+          "hit_at_5": true,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the brown sweater top worn by the model.",
+          "target_skus": [
+            "ALK7018"
+          ],
+          "retrieved_skus": [
+            "MCLT26F004",
+            "WCKN25F017",
+            "ATK7029",
+            "BCKN25F061",
+            "GCSW25F036"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E3_blend_alpha_0.5": {
+      "label": "E3: Blend (α=0.5)",
+      "hit_at_1": 8.75,
+      "hit_at_5": 20.0,
+      "hit_at_10": 26.88,
+      "mrr_at_10": 0.1412,
+      "msr_at_5": 46.5,
+      "psr_at_5": 75.37,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 52.5,
+          "count": 40
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 27.5,
+          "count": 40
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 40
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 40
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the grey sun protection jacket the model is wearing.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "MATJ25F015",
+            "SWM7004",
+            "MCWC26F012",
+            "KCSJ26A001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.5
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the beige bomber jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "AKM7011",
+            "AKM7018",
+            "AKM7021",
+            "SWM7004",
+            "MCJA25F076"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.5
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the brown sweater top worn by the model.",
+          "target_skus": [
+            "ALK7018"
+          ],
+          "retrieved_skus": [
+            "KCKN26F004",
+            "GCSW25F036",
+            "ALK7018",
+            "WCKN25F017",
+            "ATK7029"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.5
+        }
+      ]
+    },
+    "E4_blend_alpha_0.7": {
+      "label": "E4: Blend (α=0.7)",
+      "hit_at_1": 8.75,
+      "hit_at_5": 21.25,
+      "hit_at_10": 25.62,
+      "mrr_at_10": 0.1337,
+      "msr_at_5": 42.12,
+      "psr_at_5": 74.38,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 55.0,
+          "count": 40
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 30.0,
+          "count": 40
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 40
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 40
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the grey sun protection jacket the model is wearing.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "MATJ25F015",
+            "SWM7004",
+            "WCWC25F045",
+            "KCSJ26A001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the beige bomber jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "AKM7011",
+            "SWM7004",
+            "AKM7018",
+            "AKM7021",
+            "MCWC25F044"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the brown sweater top worn by the model.",
+          "target_skus": [
+            "ALK7018"
+          ],
+          "retrieved_skus": [
+            "ALK7018",
+            "KCKN26F004",
+            "GCSW25F036",
+            "WCKN25F017",
+            "ATK7029"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        }
+      ]
+    },
+    "E5_blend_dynamic_llm": {
+      "label": "E5: Blend (Dynamic α - LLM)",
+      "hit_at_1": 8.75,
+      "hit_at_5": 21.25,
+      "hit_at_10": 25.62,
+      "mrr_at_10": 0.1337,
+      "msr_at_5": 42.88,
+      "psr_at_5": 74.38,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 55.0,
+          "count": 40
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 30.0,
+          "count": 40
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 40
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 40
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the grey sun protection jacket the model is wearing.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "MATJ25F015",
+            "SWM7004",
+            "WCWC25F045",
+            "KCSJ26A001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the beige bomber jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "AKM7011",
+            "SWM7004",
+            "AKM7018",
+            "AKM7021",
+            "MCWC25F044"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the brown sweater top worn by the model.",
+          "target_skus": [
+            "ALK7018"
+          ],
+          "retrieved_skus": [
+            "ALK7018",
+            "KCKN26F004",
+            "GCSW25F036",
+            "WCKN25F017",
+            "ATK7029"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "benchmark": "Group D: Ambiguous & Subjective Search (Clarification Gate + Step-Back)",
+  "catalog_size": 1182,
+  "total_queries": 90,
+  "confusion_matrix": {
+    "true_positive_tp": 29,
+    "true_negative_tn": 39,
+    "false_positive_fp": 21,
+    "false_negative_fn": 1
+  },
+  "gate_classification": {
+    "accuracy": 75.56,
+    "precision": 58.0,
+    "recall": 96.67,
+    "f1_score": 72.5
+  },
+  "d1_slot_extraction": {
+    "total_d1": 30,
+    "correct_slot_identifications": 30,
+    "slot_accuracy": 100.0
+  },
+  "d2_step_back": {
+    "total_d2": 30,
+    "generated_count": 10,
+    "generation_rate": 33.33,
+    "preserved_constraints_count": 10,
+    "preservation_rate": 100.0
+  },
+  "scenario_breakdown": {
+    "D1_underspecified": {
+      "total_queries": 30,
+      "correct_decisions": 29,
+      "accuracy": 96.66666666666667,
+      "tp": 29,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    "D2_subjective": {
+      "total_queries": 30,
+      "correct_decisions": 10,
+      "accuracy": 33.33333333333333,
+      "tp": 0,
+      "tn": 10,
+      "fp": 20,
+      "fn": 0
+    },
+    "D3_well_specified": {
+      "total_queries": 30,
+      "correct_decisions": 29,
+      "accuracy": 96.66666666666667,
+      "tp": 0,
+      "tn": 29,
+      "fp": 1,
+      "fn": 0
+    }
+  },
+  "latency_ms": {
+    "e0_baseline_p50": 39.66,
+    "e0_baseline_p95": 72.63,
+    "e1_proposed_p50": 994.19,
+    "e1_proposed_p95": 1338.71
+  },
+  "qualitative_samples": [
+    {
+      "query_id": "D_001",
+      "scenario": "D1_underspecified",
+      "query": "I want to find something nice to wear today.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "today"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 996.5372919978108,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_002",
+      "scenario": "D1_underspecified",
+      "query": "Can you help me choose an attractive outfit?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 1025.208915991243,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_003",
+      "scenario": "D1_underspecified",
+      "query": "What are the best-selling clothes at your store right now?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 970.6365419842768,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_004",
+      "scenario": "D1_underspecified",
+      "query": "Suggest some trendy clothes for me to check out.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "trendy"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 996.9334579946008,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_005",
+      "scenario": "D1_underspecified",
+      "query": "I need an outfit that makes me look handsome and attractive.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "casual"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 983.3608329936396,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_006",
+      "scenario": "D1_underspecified",
+      "query": "What should I buy from your shop this season?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "season"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 959.9862079776358,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_007",
+      "scenario": "D1_underspecified",
+      "query": "Recommend me some nice fashion items available in stock.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 1004.210916988086,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_008",
+      "scenario": "D1_underspecified",
+      "query": "I have some budget and want to buy fresh new clothes.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "fresh new clothes"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 1047.0647079928312,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_009",
+      "scenario": "D1_underspecified",
+      "query": "Can you recommend popular clothes for me to wear?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 958.2910409953911,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_010",
+      "scenario": "D1_underspecified",
+      "query": "I need fashion advice on what looks good on me.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 991.005916002905,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_011",
+      "scenario": "D1_underspecified",
+      "query": "Show me top trending fashion picks from your catalog.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "trending"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 981.8246669892687,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_012",
+      "scenario": "D1_underspecified",
+      "query": "I want a complete wardrobe upgrade, what do you have?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "complete wardrobe upgrade"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 1050.0883329950739,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_013",
+      "scenario": "D1_underspecified",
+      "query": "Give me some good fashion ideas for modern daily life.",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "modern daily life"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 1019.2312080180272,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_014",
+      "scenario": "D1_underspecified",
+      "query": "What are your most fashionable clothing items right now?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "fashion"
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 965.7690419990104,
+      "retrieved_skus": []
+    },
+    {
+      "query_id": "D_015",
+      "scenario": "D1_underspecified",
+      "query": "Can you consult and help me pick out suitable clothing?",
+      "matrix_label": "TP",
+      "gate_needs_clarification": true,
+      "expected_needs_clarification": true,
+      "known_slots": {
+        "occasion": "..."
+      },
+      "missing_slots": [
+        "target_customer",
+        "product_type"
+      ],
+      "question": "Are you shopping for men or women, and what kind of garment are you looking for?",
+      "step_back_query": "",
+      "step_back_preserved": null,
+      "action": "clarification_stop",
+      "latency_ms": 935.1032499980647,
+      "retrieved_skus": []
+    }
+  ]
+}

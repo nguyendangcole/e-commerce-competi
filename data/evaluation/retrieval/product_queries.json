@@ -1,0 +1,173 @@
+{
+  "dataset": "moda-product-retrieval-v1",
+  "description": "Bo truy van danh gia chat luong tim kiem san pham (text / image / hybrid). Moi truy van xac dinh tap san pham dung theo mot trong hai cach: 'relevant_skus' (gan tay, chinh xac) hoac 'relevant_attributes' (nhan yeu suy ra tu thuoc tinh catalog - tu dong mo rong khi index catalog day du). Neu co ca hai thi hop nhat.",
+  "notes": [
+    "Truy van text viet bang tieng Anh vi text tower cua FashionSigLIP la tieng Anh; cac truy van VI-* co chu dich de do muc do suy giam khi nguoi dung go tieng Viet.",
+    "Truy van anh dung anh cua chinh catalog; SKU cua anh truy van bi loai khoi ket qua (exclude_self) de khong tinh diem cho viec tim lai chinh no.",
+    "relevant_attributes khop theo payload da luu trong Qdrant: product_type, color_family, gender, material, pattern."
+  ],
+  "queries": [
+    {
+      "id": "T01",
+      "type": "text",
+      "query": "black leggings",
+      "relevant_attributes": { "product_type": "Leggings/Tights", "color_family": "Black" },
+      "note": "Truy van pho bien nhat: loai san pham + mau."
+    },
+    {
+      "id": "T02",
+      "type": "text",
+      "query": "faux leather leggings with a shiny finish",
+      "relevant_skus": ["SP00005"],
+      "relevant_attributes": { "product_type": "Leggings/Tights", "material": "Faux leather" },
+      "note": "Chat lieu la tin hieu chinh - kiem tra kha nang phan biet trong cung mot loai."
+    },
+    {
+      "id": "T03",
+      "type": "text",
+      "query": "pink shorts with an all over pattern",
+      "relevant_skus": ["SP00009"],
+      "relevant_attributes": { "product_type": "Shorts", "color_family": "Pink" }
+    },
+    {
+      "id": "T04",
+      "type": "text",
+      "query": "black padded jacket for winter",
+      "relevant_skus": ["SP00006"],
+      "relevant_attributes": { "product_type": "Jacket", "color_family": "Black" }
+    },
+    {
+      "id": "T05",
+      "type": "text",
+      "query": "grey knitted dress",
+      "relevant_skus": ["SP00002"],
+      "relevant_attributes": { "product_type": "Dress", "color_family": "Grey" }
+    },
+    {
+      "id": "T06",
+      "type": "text",
+      "query": "sleeveless cotton vest top",
+      "relevant_skus": ["SP00007"],
+      "relevant_attributes": { "product_type": "Vest top" }
+    },
+    {
+      "id": "T07",
+      "type": "text",
+      "query": "black twill shorts",
+      "relevant_skus": ["SP00004"],
+      "relevant_attributes": { "product_type": "Shorts", "color_family": "Black" }
+    },
+    {
+      "id": "T08",
+      "type": "text",
+      "query": "black woven trousers for women",
+      "relevant_skus": ["SP00008"],
+      "relevant_attributes": { "product_type": "Trousers", "color_family": "Black" }
+    },
+    {
+      "id": "T09",
+      "type": "text",
+      "query": "thick opaque tights 200 den",
+      "relevant_skus": ["SP00010"],
+      "relevant_attributes": { "product_type": "Leggings/Tights" }
+    },
+    {
+      "id": "T10",
+      "type": "text",
+      "query": "elasticated waist jersey leggings",
+      "relevant_skus": ["SP00001", "SP00003", "SP00010"],
+      "relevant_attributes": { "product_type": "Leggings/Tights", "material": "Jersey" }
+    },
+    {
+      "id": "VI01",
+      "type": "text",
+      "query": "quần legging màu đen",
+      "relevant_attributes": { "product_type": "Leggings/Tights", "color_family": "Black" },
+      "note": "Doi chung tieng Viet cho T01 - do muc suy giam khi khong dich query."
+    },
+    {
+      "id": "VI02",
+      "type": "text",
+      "query": "áo khoác phao màu đen",
+      "relevant_skus": ["SP00006"],
+      "relevant_attributes": { "product_type": "Jacket", "color_family": "Black" },
+      "note": "Doi chung tieng Viet cho T04."
+    },
+    {
+      "id": "I01",
+      "type": "image",
+      "image": "anh_san_pham/SP00001.jpg",
+      "exclude_self": true,
+      "relevant_attributes": { "product_type": "Leggings/Tights" },
+      "note": "Anh legging den -> phai ra cac legging con lai."
+    },
+    {
+      "id": "I02",
+      "type": "image",
+      "image": "anh_san_pham/SP00009.jpg",
+      "exclude_self": true,
+      "relevant_attributes": { "product_type": "Shorts" },
+      "note": "Anh quan short -> phai ra quan short khac, khong phai legging."
+    },
+    {
+      "id": "I03",
+      "type": "image",
+      "image": "anh_san_pham/SP00006.jpg",
+      "exclude_self": true,
+      "relevant_attributes": { "product_type": "Jacket" }
+    },
+    {
+      "id": "H01",
+      "type": "hybrid",
+      "image": "anh_san_pham/SP00009.jpg",
+      "query": "but in black",
+      "exclude_self": true,
+      "relevant_skus": ["SP00004"],
+      "relevant_attributes": { "product_type": "Shorts", "color_family": "Black" },
+      "note": "Composed retrieval: giu dang quan short, doi mau sang den."
+    },
+    {
+      "id": "H02",
+      "type": "hybrid",
+      "image": "anh_san_pham/SP00005.jpg",
+      "query": "but in jersey instead of leather",
+      "exclude_self": true,
+      "relevant_attributes": { "product_type": "Leggings/Tights", "material": "Jersey" },
+      "note": "Giu dang legging, doi chat lieu."
+    },
+    {
+      "id": "H03",
+      "type": "hybrid",
+      "image": "anh_san_pham/SP00002.jpg",
+      "query": "same dress but sleeveless top instead",
+      "relevant_attributes": { "product_type": "Vest top" },
+      "note": "Text la y dinh chinh, anh chi giu phong cach - alpha nen thap."
+    },
+    {
+      "id": "H04",
+      "type": "hybrid",
+      "image": "anh_san_pham/SP00001.jpg",
+      "query": "patterned",
+      "exclude_self": true,
+      "relevant_attributes": { "pattern": "All over pattern" },
+      "note": "Rang buoc hoa tiet - kiem tra text co thuc su anh huong den ket qua khong."
+    },
+    {
+      "id": "F01",
+      "type": "text",
+      "query": "shorts",
+      "filter": { "color": "Black" },
+      "relevant_skus": ["SP00004"],
+      "relevant_attributes": { "product_type": "Shorts", "color_family": "Black" },
+      "note": "Do loi ich cua payload filter so voi de vector tu xu ly mau."
+    },
+    {
+      "id": "F02",
+      "type": "text",
+      "query": "leggings",
+      "filter": { "product_type": "Leggings/Tights" },
+      "relevant_attributes": { "product_type": "Leggings/Tights" },
+      "note": "Filter cung theo loai san pham."
+    }
+  ]
+}

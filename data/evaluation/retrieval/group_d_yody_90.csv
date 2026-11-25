@@ -1,0 +1,91 @@
+﻿query_id,scenario,sub_scenario,query,target_gender,target_category,expected_needs_clarification,expected_step_back_active,expected_missing_slots
+D_001,D1_underspecified,D1a_level0_zero_grounding,I want to find something nice to wear today.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_002,D1_underspecified,D1a_level0_zero_grounding,Can you help me choose an attractive outfit?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_003,D1_underspecified,D1a_level0_zero_grounding,What are the best-selling clothes at your store right now?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_004,D1_underspecified,D1a_level0_zero_grounding,Suggest some trendy clothes for me to check out.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_005,D1_underspecified,D1a_level0_zero_grounding,I need an outfit that makes me look handsome and attractive.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_006,D1_underspecified,D1a_level0_zero_grounding,What should I buy from your shop this season?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_007,D1_underspecified,D1a_level0_zero_grounding,Recommend me some nice fashion items available in stock.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_008,D1_underspecified,D1a_level0_zero_grounding,I have some budget and want to buy fresh new clothes.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_009,D1_underspecified,D1a_level0_zero_grounding,Can you recommend popular clothes for me to wear?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_010,D1_underspecified,D1a_level0_zero_grounding,I need fashion advice on what looks good on me.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_011,D1_underspecified,D1a_level0_zero_grounding,Show me top trending fashion picks from your catalog.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_012,D1_underspecified,D1a_level0_zero_grounding,"I want a complete wardrobe upgrade, what do you have?",Unspecified,Unspecified,True,False,target_customer|product_type
+D_013,D1_underspecified,D1a_level0_zero_grounding,Give me some good fashion ideas for modern daily life.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_014,D1_underspecified,D1a_level0_zero_grounding,What are your most fashionable clothing items right now?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_015,D1_underspecified,D1a_level0_zero_grounding,Can you consult and help me pick out suitable clothing?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_016,D1_underspecified,D1b_level1_single_abstract_slot,I need an appropriate outfit for an upcoming party.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_017,D1_underspecified,D1b_level1_single_abstract_slot,Comfortable clothes for traveling this weekend.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_018,D1_underspecified,D1b_level1_single_abstract_slot,What should I wear to look really stylish and impressive?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_019,D1_underspecified,D1b_level1_single_abstract_slot,Clothing suitable for cold winter weather.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_020,D1_underspecified,D1b_level1_single_abstract_slot,Clothes that help keep me cool in extremely hot weather.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_021,D1_underspecified,D1b_level1_single_abstract_slot,I am looking for an outfit for an informal reunion.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_022,D1_underspecified,D1b_level1_single_abstract_slot,What to wear for an outdoor weekend outing with friends?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_023,D1_underspecified,D1b_level1_single_abstract_slot,Fashionable clothes that make my body look slim and fit.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_024,D1_underspecified,D1b_level1_single_abstract_slot,I need something respectable to wear for an important event.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_025,D1_underspecified,D1b_level1_single_abstract_slot,Attire for going out on a romantic evening dinner date.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_026,D1_underspecified,D1b_level1_single_abstract_slot,What clothes are ideal for relaxing at home on weekends?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_027,D1_underspecified,D1b_level1_single_abstract_slot,I need proper clothing for morning physical exercise.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_028,D1_underspecified,D1b_level1_single_abstract_slot,Clothes to wear on a sunny summer beach vacation.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_029,D1_underspecified,D1b_level1_single_abstract_slot,What is a good outfit for meeting new colleagues?,Unspecified,Unspecified,True,False,target_customer|product_type
+D_030,D1_underspecified,D1b_level1_single_abstract_slot,I want to dress smartly for a creative workshop session.,Unspecified,Unspecified,True,False,target_customer|product_type
+D_031,D2_subjective,D2_subjective_step_back,An elegant and flattering shirt for everyday office work.,Women,Tops,False,True,
+D_032,D2_subjective,D2_subjective_step_back,Tasteful polo shirt for a smart casual office look.,Men,Tops,False,True,
+D_033,D2_subjective,D2_subjective_step_back,Sophisticated trousers that look professional yet modern.,Men,Bottoms,False,True,
+D_034,D2_subjective,D2_subjective_step_back,A chic skirt suitable for business casual meetings.,Women,Bottoms,False,True,
+D_035,D2_subjective,D2_subjective_step_back,Neat dress shirt for professional presentation days.,Men,Tops,False,True,
+D_036,D2_subjective,D2_subjective_step_back,Polite trousers that match well with work shirts.,Women,Bottoms,False,True,
+D_037,D2_subjective,D2_subjective_step_back,Smart casual polo shirt that gives a neat impression.,Men,Tops,False,True,
+D_038,D2_subjective,D2_subjective_step_back,Modest office dress for semi-formal workplace environments.,Women,Dresses,False,True,
+D_039,D2_subjective,D2_subjective_step_back,Stylish blazer to elevate a simple work outfit.,Women,Tops,False,True,
+D_040,D2_subjective,D2_subjective_step_back,Tailored trousers that feel comfortable for long desk hours.,Men,Bottoms,False,True,
+D_041,D2_subjective,D2_subjective_step_back,Comfortable and trendy shorts for a weekend getaway.,Men,Bottoms,False,True,
+D_042,D2_subjective,D2_subjective_step_back,Cozy warm jacket for a chilly evening street walk.,Women,Tops,False,True,
+D_043,D2_subjective,D2_subjective_step_back,Breezy summer dress for relaxed weekend coffee dates.,Women,Dresses,False,True,
+D_044,D2_subjective,D2_subjective_step_back,Youthful sporty t-shirt for outdoor park activities.,Men,Tops,False,True,
+D_045,D2_subjective,D2_subjective_step_back,Easygoing denim jeans that offer great freedom of movement.,Men,Bottoms,False,True,
+D_046,D2_subjective,D2_subjective_step_back,Lightweight windbreaker jacket for breezy morning jogs.,Women,Tops,False,True,
+D_047,D2_subjective,D2_subjective_step_back,Casual shorts for lounging around and quick neighborhood errands.,Women,Bottoms,False,True,
+D_048,D2_subjective,D2_subjective_step_back,Relaxed fit sweatshirt for comfortable travel days.,Men,Tops,False,True,
+D_049,D2_subjective,D2_subjective_step_back,Flattering feminine skirt for romantic outdoor photography.,Women,Bottoms,False,True,
+D_050,D2_subjective,D2_subjective_step_back,Pleasant and soft lounge set for cozy resting at home.,Women,Homewear,False,True,
+D_051,D2_subjective,D2_subjective_step_back,Minimalist plain t-shirt with a premium aesthetic feel.,Men,Tops,False,True,
+D_052,D2_subjective,D2_subjective_step_back,Flowy gentle dress that gives a delicate graceful vibe.,Women,Dresses,False,True,
+D_053,D2_subjective,D2_subjective_step_back,Versatile dark jeans that can be easily dressed up or down.,Men,Bottoms,False,True,
+D_054,D2_subjective,D2_subjective_step_back,Crisp clean polo shirt that stays fresh all day long.,Men,Tops,False,True,
+D_055,D2_subjective,D2_subjective_step_back,Subtle textured trousers for an understated fashionable style.,Women,Bottoms,False,True,
+D_056,D2_subjective,D2_subjective_step_back,Modern cropped jacket to create an edgy youthful silhouette.,Women,Tops,False,True,
+D_057,D2_subjective,D2_subjective_step_back,Supple stretch pants for people on the move constantly.,Men,Bottoms,False,True,
+D_058,D2_subjective,D2_subjective_step_back,Comfortable breathable top for hot humid weather conditions.,Women,Tops,False,True,
+D_059,D2_subjective,D2_subjective_step_back,Warm snug fleece jacket that feels very soft on the skin.,Men,Tops,False,True,
+D_060,D2_subjective,D2_subjective_step_back,Charming floral dress for garden parties and sunny days.,Women,Dresses,False,True,
+D_061,D3_well_specified,D3_well_specified_control,Men's black cotton polo shirt.,Men,Tops,False,False,
+D_062,D3_well_specified,D3_well_specified_control,Men's long sleeve white button-up dress shirt.,Men,Tops,False,False,
+D_063,D3_well_specified,D3_well_specified_control,Men's dark navy slim-fit tailored dress trousers.,Men,Bottoms,False,False,
+D_064,D3_well_specified,D3_well_specified_control,Men's straight-leg blue denim jeans.,Men,Bottoms,False,False,
+D_065,D3_well_specified,D3_well_specified_control,Men's black athletic shorts with elastic waistband.,Men,Bottoms,False,False,
+D_066,D3_well_specified,D3_well_specified_control,Men's lightweight hooded windbreaker jacket in grey.,Men,Tops,False,False,
+D_067,D3_well_specified,D3_well_specified_control,Men's warm down-filled puffer jacket for winter.,Men,Tops,False,False,
+D_068,D3_well_specified,D3_well_specified_control,Men's crewneck white cotton t-shirt.,Men,Tops,False,False,
+D_069,D3_well_specified,D3_well_specified_control,Men's zip-up fleece sweatshirt jacket.,Men,Tops,False,False,
+D_070,D3_well_specified,D3_well_specified_control,Men's khaki casual flat-front shorts.,Men,Bottoms,False,False,
+D_071,D3_well_specified,D3_well_specified_control,Men's short sleeve linen button-down shirt.,Men,Tops,False,False,
+D_072,D3_well_specified,D3_well_specified_control,Men's dark grey stretch dress trousers.,Men,Bottoms,False,False,
+D_073,D3_well_specified,D3_well_specified_control,Women's yellow floral print A-line summer dress.,Women,Dresses,False,False,
+D_074,D3_well_specified,D3_well_specified_control,Women's high-waisted blue wide-leg jeans.,Women,Bottoms,False,False,
+D_075,D3_well_specified,D3_well_specified_control,Women's black pleated knee-length skirt.,Women,Bottoms,False,False,
+D_076,D3_well_specified,D3_well_specified_control,Women's white short-sleeve collared polo shirt.,Women,Tops,False,False,
+D_077,D3_well_specified,D3_well_specified_control,Women's formal tailored blazer in beige.,Women,Tops,False,False,
+D_078,D3_well_specified,D3_well_specified_control,Women's long-sleeve sun protection jacket in pastel pink.,Women,Tops,False,False,
+D_079,D3_well_specified,D3_well_specified_control,Women's soft cotton short-sleeve loungewear set.,Women,Homewear,False,False,
+D_080,D3_well_specified,D3_well_specified_control,Women's slim-fit black formal trousers.,Women,Bottoms,False,False,
+D_081,D3_well_specified,D3_well_specified_control,Women's sleeveless tiered maxi dress.,Women,Dresses,False,False,
+D_082,D3_well_specified,D3_well_specified_control,Women's knitted crewneck sweater in cream.,Women,Tops,False,False,
+D_083,D3_well_specified,D3_well_specified_control,Women's lightweight breathable athletic t-shirt.,Women,Tops,False,False,
+D_084,D3_well_specified,D3_well_specified_control,Women's denim A-line button-front skirt.,Women,Bottoms,False,False,
+D_085,D3_well_specified,D3_well_specified_control,Unisex oversized graphic printed black t-shirt.,Unisex,Tops,False,False,
+D_086,D3_well_specified,D3_well_specified_control,Boys short sleeve polo shirt in bright red.,Kids,Tops,False,False,
+D_087,D3_well_specified,D3_well_specified_control,Girls casual floral skirt with elastic waist.,Kids,Bottoms,False,False,
+D_088,D3_well_specified,D3_well_specified_control,Thermal long-sleeve base layer top in charcoal.,Unisex,Tops,False,False,
+D_089,D3_well_specified,D3_well_specified_control,Water-resistant outdoor sports windbreaker in navy.,Unisex,Tops,False,False,
+D_090,D3_well_specified,D3_well_specified_control,Solid black straight cut cotton casual pants.,Unisex,Bottoms,False,False,

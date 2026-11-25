@@ -1,0 +1,465 @@
+% ==============================================================================
+% FILE: yody_image_model_tables_snippets.tex
+% MỤC ĐÍCH: TỔNG HỢP TOÀN BỘ BẢNG BIỂU & CÔNG THỨC TOÁN LATEX CHO IMAGE RETRIEVAL
+% GỒM 2 PHẦN CHÍNH (Dùng để copy thẳng vào Paper / Khóa luận tốt nghiệp):
+%
+% PHẦN A. 4 BẢNG KẾT QUẢ THÍ NGHIỆM:
+%   - BẢNG 1 (tab:overall_benchmark): So sánh tổng thể E0 vs E1a vs E1b vs E2b (7.295 ảnh)
+%   - BẢNG 2 (tab:category_breakdown): Phân rã Hit@1 và Hit@5 theo 4 Category (Tops, Bottoms, Fullbody, Accessories)
+%   - BẢNG 3 (tab:transition_matrix): Ma trận chuyển đổi trạng thái truy vấn & Oracle Ensemble
+%   - BẢNG 4 (tab:dino_sanity_check): Đánh giá Grounding DINO Detection Sanity Check (Chấm tay N=50)
+%
+% PHẦN B. 9 CÔNG THỨC TOÁN HỌC CHUẨN CỦA CÁC CHỈ SỐ (METRICS FORMULATIONS):
+%   1. Multi-Vector MaxSim Similarity Aggregation: S(q, p) = max cos(e_q, v)
+%   2. Micro Hit@K (Instance-level Accuracy / Recall@K)
+%   3. Macro Hit@K (SKU-balanced Accuracy)
+%   4. Mean Reciprocal Rank (MRR@K)
+%   5. Normalized Discounted Cumulative Gain (nDCG@K)
+%   6. Cross-Type Confusion Error Rate
+%   7. Retained Garment Area Ratio (Geometric Filtering)
+%   8. Object Detection Crop Accuracy (Sanity Check)
+%   9. Transition Dynamics (Rescued/Preserved/Regressed) & Oracle Pipeline Union
+% ==============================================================================
+
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\captionsetup[table]{
+    font=small,
+    labelfont=bf,
+    skip=8pt
+}
+
+\begin{document}
+
+% ==============================================================================
+% TABLE 1: OVERALL BENCHMARK
+% ==============================================================================
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\caption{
+Multi-view retrieval benchmark on 7,295 query images (815 SKUs)
+against the YODY catalog gallery (1,182 SKUs, 3,473 vectors).
+$E_0$: Baseline (full image);
+$E_{1a}$: DINO Blind (largest center box);
+$E_{1b}$: DINO Category-Guided box;
+$E_{2b}$: SAM 2.1 Tiny Category-Guided mask crop with studio
+gray background (\#D9D9D9).
+Best retrieval results and lowest latency are highlighted in \textbf{bold}.
+}
+\label{tab:overall_benchmark}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccrr}
+\toprule
+\textbf{Evaluation Metric}
+& \makecell{\textbf{$E_0$}\\\textbf{Baseline}}
+& \makecell{\textbf{$E_{1a}$}\\\textbf{Blind}}
+& \makecell{\textbf{$E_{1b}$}\\\textbf{Guided}}
+& \makecell{\textbf{$E_{2b}$}\\\textbf{SAM 2}}
+& \makecell{\textbf{$\Delta$}\\\textbf{$E_{2b}-E_0$}}
+& \makecell{\textbf{$\Delta$}\\\textbf{$E_{1b}-E_0$}} \\
+\midrule
+
+\multicolumn{7}{l}{
+    \textbf{\textit{Retrieval Accuracy \& Recall}}
+} \\
+
+Micro Hit@1 (Top-1 Accuracy)
+& 29.20\% & 31.46\% & \textbf{38.48\%} & 33.15\%
+& +3.95 pp & \textbf{+9.28 pp} \\
+
+Micro Hit@3 (Recall@3)
+& 45.21\% & 47.13\% & \textbf{56.56\%} & 50.09\%
+& +4.88 pp & \textbf{+11.35 pp} \\
+
+Micro Hit@5 (Recall@5)
+& 53.02\% & 54.61\% & \textbf{64.13\%} & 57.46\%
+& +4.44 pp & \textbf{+11.11 pp} \\
+
+Macro Hit@1 (Balanced / SKU)
+& 29.77\% & 32.48\% & \textbf{40.18\%} & 33.88\%
+& +4.11 pp & \textbf{+10.41 pp} \\
+
+Macro Hit@5 (Balanced / SKU)
+& 53.65\% & 55.34\% & \textbf{65.13\%} & 57.76\%
+& +4.11 pp & \textbf{+11.48 pp} \\
+
+\midrule
+\multicolumn{7}{l}{
+    \textbf{\textit{Ranking Quality}}
+} \\
+
+MRR@5 (Mean Reciprocal Rank)
+& 0.3797 & 0.4000 & \textbf{0.4812} & 0.4228
+& +0.0431 & \textbf{+0.1015} \\
+
+nDCG@5
+& 0.4171 & 0.4364 & \textbf{0.5212} & 0.4607
+& +0.0436 & \textbf{+0.1041} \\
+
+\midrule
+\multicolumn{7}{l}{
+    \textbf{\textit{Query Success Counts \& Confusion Analysis}}
+} \\
+
+Successful Top-1 Queries
+& 2,130 & 2,295 & \textbf{2,807} & 2,418
+& +288 & \textbf{+677} \\
+
+Successful Top-5 Queries
+& 3,868 & 3,984 & \textbf{4,678} & 4,192
+& +324 & \textbf{+810} \\
+
+Cross-Type Confusion Errors
+& 2,002 & 2,003 & \textbf{1,142} & 1,401
+& \makecell[r]{-601\\(-30.0\%)}
+& \makecell[r]{\textbf{-860}\\\textbf{(-43.0\%)}} \\
+
+\midrule
+\multicolumn{7}{l}{
+    \textbf{\textit{Geometric Filtering \& Computational Overhead}}
+} \\
+
+Retained Garment Area Ratio
+& 100.0\% & 61.44\% & 38.31\% & 27.11\%
+& -72.89 pp & -61.69 pp \\
+
+Mean End-to-End Latency
+& \textbf{48.70 ms} & 285.94 ms & 284.16 ms & 589.50 ms
+& +540.80 ms & +235.46 ms \\
+
+Detection / Mask Coverage
+& 100.0\% & 100.0\% & 100.0\% & 100.0\%
+& 0\% fallback & 0\% fallback \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\par\smallskip
+{\footnotesize
+\textit{Note:} pp denotes percentage points.
+}
+
+\end{table}
+
+% ==============================================================================
+% TABLE 2: CATEGORY BREAKDOWN
+% ==============================================================================
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\caption{
+Retrieval performance breakdown by product category on
+7,295 test queries. Comparison of Hit@1 and Hit@5 across all
+experimental pipelines ($E_0$, $E_{1a}$, $E_{1b}$, $E_{2b}$).
+}
+\label{tab:category_breakdown}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr*{8}{r}}
+\toprule
+
+\multirow{2}{*}{\textbf{Category}}
+& \multirow{2}{*}{\textbf{Queries}}
+& \multicolumn{4}{c}{\textbf{Hit@1 (\%)}}
+& \multicolumn{4}{c}{\textbf{Hit@5 (\%)}} \\
+
+\cmidrule(lr){3-6}
+\cmidrule(lr){7-10}
+
+& & \textbf{$E_0$}
+& \textbf{$E_{1a}$}
+& \textbf{$E_{1b}$}
+& \textbf{$E_{2b}$}
+& \textbf{$E_0$}
+& \textbf{$E_{1a}$}
+& \textbf{$E_{1b}$}
+& \textbf{$E_{2b}$} \\
+
+\midrule
+
+\textbf{Tops}
+& 4,868
+& 28.84 & 31.74 & \textbf{39.73} & 34.10
+& 52.44 & 54.40 & \textbf{65.84} & 58.85 \\
+
+\textbf{Bottoms}
+& 1,788
+& 26.12 & 26.12 & \textbf{32.66} & 27.46
+& 50.11 & 50.95 & \textbf{58.45} & 50.73 \\
+
+\textbf{Full body}
+& 581
+& 39.93 & 44.41 & \textbf{44.92} & 40.96
+& 63.17 & 64.37 & \textbf{64.89} & 63.51 \\
+
+\textbf{Accessories}
+& 58
+& 46.55 & 43.10 & 48.28 & \textbf{50.00}
+& \textbf{89.66} & 87.93 & 87.93 & 87.93 \\
+
+\midrule
+
+\textbf{Overall Testset}
+& \textbf{7,295}
+& 29.20 & 31.46 & \textbf{38.48} & 33.15
+& 53.02 & 54.61 & \textbf{64.13} & 57.46 \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\end{table}
+
+% ==============================================================================
+% TABLE 3: TRANSITION MATRIX & COMPLEMENTARITY
+% ==============================================================================
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\caption{
+Top-1 query state transitions and oracle ensemble
+complementarity on 7,295 query images.
+}
+\label{tab:transition_matrix}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+
+\makecell[l]{\textbf{Pipeline}\\\textbf{Comparison}}
+& \makecell{\textbf{Fail $\rightarrow$ Correct}\\\textit{Rescued}}
+& \makecell{\textbf{Correct $\rightarrow$ Correct}\\\textit{Preserved}}
+& \makecell{\textbf{Correct $\rightarrow$ Fail}\\\textit{Regressed}}
+& \makecell{\textbf{Fail $\rightarrow$ Fail}\\\textit{Both Failed}}
+& \makecell{\textbf{Net Gain}\\\textbf{Top-1}} \\
+
+\midrule
+
+$E_0 \rightarrow E_{1a}$ (Blind)
+& 409 & 1,886 & 244 & 4,756
+& \makecell[r]{+165\\(+7.7\%)} \\
+
+$E_0 \rightarrow E_{1b}$ (Guided)
+& \textbf{946} & 1,861 & 269 & 4,219
+& \makecell[r]{\textbf{+677}\\\textbf{(+31.8\%)}} \\
+
+$E_0 \rightarrow E_{2b}$ (SAM 2)
+& 853 & 1,565 & 565 & 4,312
+& \makecell[r]{+288\\(+13.5\%)} \\
+
+$E_{1b} \rightarrow E_{2b}$ (Mask vs Box)
+& 305$^\dagger$ & 2,113 & 694 & 4,183 & -389 \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+% Put explanatory text outside tabular so that it wraps naturally.
+\par\medskip
+\begin{minipage}{\linewidth}
+\footnotesize
+
+\textbf{Oracle Pipeline Union ($E_{1b} \cup E_{2b}$):}
+
+\smallskip
+\textbullet\ Correct Top-1:
+\textbf{3,112 queries}
+(\textbf{42.66\%} Hit@1, absolute gain of
+\textbf{+13.46 pp} over Baseline $E_0$).
+
+\smallskip
+\textbullet\ Correct Top-5:
+\textbf{4,896 queries}
+(\textbf{67.11\%} Hit@5, absolute gain of
+\textbf{+14.09 pp} over Baseline $E_0$).
+
+\smallskip
+$^\dagger$Among 305 queries rescued by $E_{2b}$ from $E_{1b}$,
+exactly \textbf{255 queries} failed under both $E_0$ and $E_{1b}$.
+
+\smallskip
+\textit{Note:}
+Parenthesized net gains are relative increases in successful
+Top-1 query counts compared with the source pipeline.
+pp denotes percentage points.
+
+\end{minipage}
+
+\end{table}
+
+% ==============================================================================
+% TABLE 4: GROUNDING DINO SANITY CHECK
+% ==============================================================================
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\caption{
+Human evaluation of Grounding DINO bounding box crop accuracy
+on 50 representative outerwear query images.
+$E_{1a}$: Generic open-vocabulary prompt;
+$E_{1b}$: Category-guided prompt lexicon.
+}
+\label{tab:dino_sanity_check}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccc}
+\toprule
+
+\makecell[l]{\textbf{Target}\\\textbf{Garment Type}}
+& \makecell{\textbf{Evaluated}\\\textbf{Samples}}
+& \makecell{\textbf{$E_{1a}$}\\\textbf{Generic DINO}}
+& \makecell{\textbf{$E_{1b}$}\\\textbf{Guided DINO}}
+& \makecell{\textbf{$\Delta$}\\\textbf{$E_{1b}-E_{1a}$}}
+& \makecell{\textbf{Oracle Union}\\\textbf{$E_{1a}\cup E_{1b}$}} \\
+
+\midrule
+
+\makecell[l]{Jacket\\(Bomber / Windbreaker)}
+& 25
+& \makecell{52.0\%\\(13/25)}
+& \makecell{\textbf{100.0\%}\\(25/25)}
+& \textbf{+48.0 pp}
+& \makecell{100.0\%\\(25/25)} \\
+
+Sun Protection Jacket
+& 25
+& \makecell{\textbf{96.0\%}\\(24/25)}
+& \makecell{48.0\%\\(12/25)}
+& -48.0 pp
+& \makecell{96.0\%\\(24/25)} \\
+
+\midrule
+
+\makecell[l]{\textbf{Overall}\\\textbf{Tops Benchmark}}
+& \textbf{50}
+& \makecell{74.0\%\\(37/50)}
+& \makecell{74.0\%\\(37/50)}
+& 0.0 pp
+& \makecell{\textbf{98.0\%}\\\textbf{(49/50)}} \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\par\smallskip
+{\footnotesize
+\textit{Note:} pp denotes percentage points.
+}
+
+\end{table}
+
+% ==============================================================================
+% SECTION: MATHEMATICAL FORMULATIONS OF EVALUATION METRICS
+% (Công thức toán học chuẩn chỉnh dùng để trích dẫn vào luận văn / paper)
+% ==============================================================================
+\newpage
+\section*{Mathematical Formulations of Evaluation Metrics}
+
+\subsection*{1. Multi-Vector MaxSim Similarity Aggregation}
+For a query image embedding $\mathbf{e}_q \in \mathbb{R}^d$ and a candidate catalog product $p$ represented by a set of $M_p$ multi-view studio vectors $\mathcal{V}_p = \{\mathbf{v}_{p,1}, \mathbf{v}_{p,2}, \dots, \mathbf{v}_{p,M_p}\}$ where each $\mathbf{v}_{p,m} \in \mathbb{R}^d$, the multi-view similarity score is computed via the MaxSim operator:
+\begin{equation}
+\label{eq:maxsim}
+S(q, p) = \max_{\mathbf{v} \in \mathcal{V}_p} \cos(\mathbf{e}_q, \mathbf{v}) = \max_{\mathbf{v} \in \mathcal{V}_p} \frac{\mathbf{e}_q \cdot \mathbf{v}}{\|\mathbf{e}_q\|_2 \|\mathbf{v}\|_2}
+\end{equation}
+Candidate products are subsequently ranked in descending order of $S(q, p)$.
+
+\subsection*{2. Micro Hit@K (Instance-Level Top-K Recall / Accuracy)}
+Let $Q$ denote the complete set of query images ($|Q| = 7{,}295$), and let $\text{rank}(q, s^*_q)$ be the 1-based rank position of the ground-truth product SKU $s^*_q$ in the retrieved list for query $q$. The Micro Hit@$K$ metric measures the proportion of queries where the correct SKU is retrieved within the top-$K$ candidates:
+\begin{equation}
+\label{eq:micro_hit}
+\text{Micro Hit@}K = \frac{1}{|Q|} \sum_{q \in Q} \mathbb{I}\Big(\text{rank}(q, s^*_q) \le K\Big)
+\end{equation}
+where $\mathbb{I}(\cdot)$ is the indicator function ($\mathbb{I}(\text{True}) = 1, \mathbb{I}(\text{False}) = 0$). Specifically, $\text{Hit@}1$ denotes Top-1 Accuracy.
+
+\subsection*{3. Macro Hit@K (SKU-Balanced Accuracy)}
+To prevent frequently photographed SKUs from dominating the metric, Macro Hit@$K$ computes the average retrieval recall across all unique SKUs $S$ ($|S| = 815$):
+\begin{equation}
+\label{eq:macro_hit}
+\text{Macro Hit@}K = \frac{1}{|S|} \sum_{s \in S} \left( \frac{1}{|Q_s|} \sum_{q \in Q_s} \mathbb{I}\Big(\text{rank}(q, s) \le K\Big) \right)
+\end{equation}
+where $Q_s \subset Q$ is the subset of query images associated with product SKU $s$.
+
+\subsection*{4. Mean Reciprocal Rank (MRR@K)}
+MRR evaluates the reciprocal rank of the ground-truth product among the top-$K$ retrieved items, assigning higher credit to items returned closer to the first rank:
+\begin{equation}
+\label{eq:mrr}
+\text{MRR@}K = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}(q, s^*_q)} \cdot \mathbb{I}\Big(\text{rank}(q, s^*_q) \le K\Big)
+\end{equation}
+If the ground-truth SKU is outside the top-$K$, its reciprocal rank contribution is $0$.
+
+\subsection*{5. Normalized Discounted Cumulative Gain (nDCG@K)}
+For graded relevance or binary retrieval with rank decay, Discounted Cumulative Gain at rank $K$ is defined as:
+\begin{equation}
+\label{eq:dcg}
+\text{DCG@}K = \sum_{i=1}^K \frac{2^{r_i} - 1}{\log_2(i + 1)}
+\end{equation}
+where $r_i \in \{0, 1\}$ represents binary relevance of the candidate at rank $i$ ($r_i = 1$ if candidate SKU matches $s^*_q$, else $0$). The normalized metric is given by:
+\begin{equation}
+\label{eq:ndcg}
+\text{nDCG@}K = \frac{\text{DCG@}K}{\text{IDCG@}K}
+\end{equation}
+where $\text{IDCG@}K$ is the Ideal DCG obtained by an optimal ranking where the relevant item is at rank 1 ($\text{IDCG@}K = \frac{2^1 - 1}{\log_2(1 + 1)} = 1.0$).
+
+\subsection*{6. Cross-Type Confusion Error Rate}
+Cross-type confusion quantifies catastrophic category misalignment (e.g., retrieving a Pair of Trousers when searching for a Shirt):
+\begin{equation}
+\label{eq:cross_type}
+\text{Cross-Type Confusion Rate} = \frac{1}{|Q|} \sum_{q \in Q} \mathbb{I}\Big(\text{Category}(\hat{s}_1) \neq \text{Category}(s^*_q)\Big)
+\end{equation}
+where $\hat{s}_1$ is the predicted Top-1 retrieved product SKU, and $\text{Category}(\cdot) \in \{\text{Tops}, \text{Bottoms}, \text{Full body}, \text{Accessories}\}$.
+
+\subsection*{7. Retained Garment Area Ratio (Geometric Filtering)}
+The geometric filtering efficiency of Grounding DINO bounding boxes and SAM 2 segmentation masks is defined as the retained surface area relative to the original image canvas:
+\begin{equation}
+\label{eq:area_ratio}
+\text{Retained Garment Area Ratio} = \frac{\text{Area}(\mathcal{M}_{\text{garment}})}{W \times H} \times 100\%
+\end{equation}
+where $W \times H$ is the total pixel resolution of the input query image, and $\text{Area}(\mathcal{M}_{\text{garment}})$ denotes the bounding box area $w_{\text{box}} \cdot h_{\text{box}}$ or the non-zero pixel count of the binary segmentation mask.
+
+\subsection*{8. Grounding DINO Detection Crop Accuracy (Sanity Check)}
+The manual crop accuracy verified by human annotators across $N$ sample queries is calculated as:
+\begin{equation}
+\label{eq:crop_acc}
+\text{Crop Accuracy} = \frac{1}{N} \sum_{i=1}^N c_i \times 100\%, \quad c_i \in \{0, 1\}
+\end{equation}
+where $c_i = 1$ indicates that the predicted bounding box correctly and fully encapsulates the target garment without severe truncation or cross-garment intrusion.
+
+\subsection*{9. Query State Transition Dynamics \& Oracle Ensemble Union}
+For two pipelines $E_A$ and $E_B$, queries are categorized into transition states:
+\begin{align}
+\text{Rescued Queries} &= \Big| \{q \in Q \mid \text{rank}_{E_A}(q, s^*_q) > K \;\land\; \text{rank}_{E_B}(q, s^*_q) \le K \} \Big| \\
+\text{Preserved Queries} &= \Big| \{q \in Q \mid \text{rank}_{E_A}(q, s^*_q) \le K \;\land\; \text{rank}_{E_B}(q, s^*_q) \le K \} \Big| \\
+\text{Regressed Queries} &= \Big| \{q \in Q \mid \text{rank}_{E_A}(q, s^*_q) \le K \;\land\; \text{rank}_{E_B}(q, s^*_q) > K \} \Big|
+\end{align}
+The Oracle Pipeline Union ($E_{1b} \cup E_{2b}$) represents the theoretical ceiling of an ideal router that selects the better retrieval output for each query:
+\begin{equation}
+\label{eq:oracle_union}
+\text{Hit@}K(E_{1b} \cup E_{2b}) = \frac{1}{|Q|} \sum_{q \in Q} \mathbb{I}\Big(\text{rank}_{E_{1b}}(q, s^*_q) \le K \;\lor\; \text{rank}_{E_{2b}}(q, s^*_q) \le K\Big)
+\end{equation}
+
+\end{document}

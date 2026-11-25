@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{amsmath}
+\usepackage{caption}
+
+% Cấu hình caption chuẩn phong cách Paper
+\captionsetup[table]{skip=6pt,font=small,labelfont=bf}
+
+\title{\textbf{Evaluation on In-The-Wild Customer Feedback Queries (Worst-Case Benchmark)}}
+\author{Computer Vision \& Deep Retrieval Team}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Overall Retrieval Performance on Feedback Images}
+Table~\ref{tab:feedback_overall} reports the multi-view retrieval performance on the challenging in-the-wild customer review dataset (1,987 images across 79 SKUs) comparing $E_0$ (Baseline Full Image), $E_{1a}$ (DINO Blind Box Crop), and $E_{1b}$ (DINO Category-Guided Box Crop).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Retrieval benchmark on 1,987 customer feedback queries (79 SKUs) against the 1,182 SKU studio gallery. Queries feature unstructured backgrounds, plastic packaging, fabric close-ups, and extreme illumination variations. Best results are in \textbf{bold}.}
+\label{tab:feedback_overall}
+\begin{tabular}{lcccrr}
+\toprule
+\textbf{Evaluation Metric} & \textbf{$E_0$ (Baseline)} & \textbf{$E_{1a}$ (Blind)} & \textbf{$E_{1b}$ (Guided)} & \textbf{$\Delta (E_{1a} - E_0)$} & \textbf{$\Delta (E_{1b} - E_0)$} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Retrieval Accuracy \& Recall}}} \\
+Micro Hit@1 (Top-1 Accuracy) & 6.29\% & 6.24\% & \textbf{6.44\%} & -0.05\% & \textbf{+0.15\%} \\
+Micro Hit@3 (Recall@3)       & 18.82\% & \textbf{20.08\%} & 19.48\% & \textbf{+1.26\%} & +0.66\% \\
+Micro Hit@5 (Recall@5)       & 26.93\% & \textbf{27.63\%} & 27.53\% & \textbf{+0.70\%} & +0.60\% \\
+Macro Hit@1 (Balanced / SKU) & 18.02\% & \textbf{18.79\%} & 18.29\% & \textbf{+0.77\%} & +0.27\% \\
+Macro Hit@5 (Balanced / SKU) & 39.90\% & \textbf{40.42\%} & 38.11\% & \textbf{+0.52\%} & -1.79\% \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Ranking Quality}}} \\
+MRR@5 (Mean Reciprocal Rank) & 0.1333  & \textbf{0.1371}  & 0.1369  & \textbf{+0.0038} & +0.0036 \\
+nDCG@5                       & 0.1668  & \textbf{0.1716}  & 0.1711  & \textbf{+0.0048} & +0.0043 \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Query Success Counts \& Confusion Errors}}} \\
+Successful Top-1 Queries     & 125     & 124     & \textbf{128}     & -1 query & \textbf{+3 queries} \\
+Successful Top-5 Queries     & 535     & \textbf{549}     & 547     & \textbf{+14 queries} & +12 queries \\
+Cross-Type Confusion Errors  & 313     & \textbf{282}     & 298     & \textbf{-31 (-9.9\%)} & -15 (-4.8\%) \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Geometric Filtering \& Computation}}} \\
+Retained Box Area Ratio      & 100.0\% & 76.25\% & \textbf{63.63\%} & -23.75\% & -36.37\% \\
+Mean End-to-End Latency      & \textbf{42.85 ms} & 359.80 ms & 358.48 ms & +316.95 ms & +315.63 ms \\
+Detection Coverage Rate      & 100.0\% & 100.0\% & 100.0\%          & 0\% fallback & 0\% fallback \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Category Breakdown Analysis}
+Table~\ref{tab:feedback_category} provides category-level breakdowns for Tops (1,466 queries), Bottoms (518 queries), and Full body (3 queries).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Retrieval performance breakdown by product category on 1,987 customer feedback queries. $E_{1b}$ achieves top accuracy for Tops, while both crop strategies substantially improve Bottoms and Full body retrieval.}
+\label{tab:feedback_category}
+\begin{tabular}{lcr rrr rrr}
+\toprule
+\multirow{2}{*}{\textbf{Category}} & \multirow{2}{*}{\textbf{Queries}} & \multicolumn{3}{c}{\textbf{Hit@1 (\%)}} & \multicolumn{3}{c}{\textbf{Hit@5 (\%)}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+ & & \textbf{$E_0$} & \textbf{$E_{1a}$} & \textbf{$E_{1b}$} & \textbf{$E_0$} & \textbf{$E_{1a}$} & \textbf{$E_{1b}$} \\
+\midrule
+\textbf{Tops} (Shirts/Jackets) & 1,466 & 7.84\% & 7.57\% & \textbf{7.91\%} & 22.65\% & \textbf{23.06\%} & 22.58\% \\
+\textbf{Bottoms} (Pants/Jeans) &   518 & 1.93\% & \textbf{2.32\%} & \textbf{2.32\%} & 39.00\% & 40.35\% & \textbf{41.31\%} \\
+\textbf{Full body} (Dresses)   &     3 & 0.00\% & \textbf{33.33\%} & 0.00\% & 33.33\% & \textbf{66.67\%} & \textbf{66.67\%} \\
+\midrule
+\textbf{Overall Testset}       & 1,987 & 6.29\% & 6.24\% & \textbf{6.44\%} & 26.93\% & \textbf{27.63\%} & 27.53\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Query State Transitions}
+Table~\ref{tab:feedback_transition} outlines the transition dynamics at Top-1 and Top-5, illustrating how DINO detection rescues poorly framed in-the-wild customer queries.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Query outcome state transitions between baseline $E_0$ and cropped pipelines ($E_{1a}, E_{1b}$) across 1,987 feedback images.}
+\label{tab:feedback_transition}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Transition Setting} & \makecell{\textbf{Fail $\rightarrow$ Correct}\\\textit{(Rescued)}} & \makecell{\textbf{Correct $\rightarrow$ Correct}\\\textit{(Preserved)}} & \makecell{\textbf{Correct $\rightarrow$ Fail}\\\textit{(Regressed)}} & \makecell{\textbf{Fail $\rightarrow$ Fail}\\\textit{(Both Failed)}} & \makecell{\textbf{Net Gain}\\\textit{(Net Change)}} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Top-1 Retrieval Transitions}}} \\
+$E_0 \rightarrow E_{1a}$ (Blind Box)  & 26 & 98 & 27 & 1,836 & -1 query \\
+$E_0 \rightarrow E_{1b}$ (Guided Box) & \textbf{35} & 93 & 32 & 1,827 & \textbf{+3 queries} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Top-5 Retrieval Transitions}}} \\
+$E_0 \rightarrow E_{1a}$ (Blind Box)  & 66 & 483 & 52 & 1,386 & \textbf{+14 queries} \\
+$E_0 \rightarrow E_{1b}$ (Guided Box) & \textbf{87} & 460 & 75 & 1,365 & +12 queries \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
+

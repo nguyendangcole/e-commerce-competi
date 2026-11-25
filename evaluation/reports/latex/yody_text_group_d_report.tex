@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt,font=small,labelfont=bf}
+
+\title{\textbf{Evaluating Clarification Gate and Step-Back Reasoning for Ambiguous Fashion Search (Group D)}}
+\author{Retail AI \& Conversational Search Laboratory \\ Project Retail System HK261}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conversational fashion search engines frequently encounter ambiguous, subjective, or underspecified queries such as ``I need something nice to wear'' or ``stylish outfit for work''. Conventional dense retrieval models suffer from \textit{blind retrieval hallucination}, mapping vague semantics to arbitrary catalog items and degrading user trust. In this report, we evaluate a two-stage interactive framework ($E_1$) integrating a lightweight LLM-driven Clarification Gate and Step-Back Reasoning mechanism against a direct retrieval baseline ($E_0$) on the YODY catalog (1,182 SKUs). On a rigorously constructed 90-query benchmark spanning three information completeness levels, $E_1$ achieves \textbf{96.67\% recall} in identifying underspecified queries (preventing blind retrieval in 29/30 cases) with \textbf{100.0\% slot extraction fidelity} and \textbf{100.0\% constraint preservation} during step-back generalization, while maintaining interactive latency ($P_{50} = 994.2$ ms).
+\end{abstract}
+
+\section{Introduction and Theoretical Grounding}
+Modern text retrieval in e-commerce spans a spectrum of intent complexity:
+\begin{enumerate}
+    \item \textbf{Group A (Direct Search):} Specific visual entities, colors, categories (e.g., \textit{``men's black polo shirt''}), effectively resolved by dense text-image encoders (FashionSigLIP).
+    \item \textbf{Group B (Contextual / Aesthetic Search):} Occasions, styles, sensory descriptors (e.g., \textit{``smart casual interview outfit''}), resolved via Multi-Query RAG-Fusion.
+    \item \textbf{Group C (Complex Constraints):} Arithmetic bounds, negation, size in-stock (e.g., \textit{``polo under 300k size XL''}), resolved via hybrid payload filtering.
+    \item \textbf{Group D (Ambiguous and Subjective Search):} Underspecified, conversational, or heavily subjective queries where direct retrieval is fundamentally ill-posed.
+\end{enumerate}
+
+To prevent catastrophic blind retrieval, the proposed $E_1$ pipeline introduces two complementary components:
+\begin{itemize}
+    \item \textbf{Clarification Gate:} A decision router operating on extracted slots $\mathcal{S} = \{s_{\text{gender}}, s_{\text{type}}, s_{\text{occasion}}, s_{\text{style}}\}$. If core target slots (garment category or demographic target) are absent, retrieval is halted, and a structured clarification question is generated.
+    \item \textbf{Step-Back Reasoning:} When a query specifies a product type alongside subjective adjectives (e.g., \textit{``nice and comfortable top''}), the system abstracts the subjective modifier to broader functional concepts while strictly preserving core entities.
+\end{itemize}
+
+\section{Benchmark Query Design Methodology}
+To ensure rigorous reproducibility and eliminate evaluation bias, the 90 benchmark test queries are constructed according to four systematic criteria:
+
+\subsection{Information Completeness Spectrum}
+Queries are stratified into four distinct information entropy levels:
+\begin{itemize}
+    \item \textbf{Level 0 (Zero Grounding - 15 queries):} Complete absence of product entities or demographics (e.g., \textit{``I want to find something nice to wear today''}). Ground truth requires $100\%$ clarification interception.
+    \item \textbf{Level 1 (Single Abstract Slot - 15 queries):} Abstract context without garment category or target demographic (e.g., \textit{``What should I wear for an important banquet?''}). System must record context in known slots and query missing core entities.
+    \item \textbf{Level 2 (Subjective Product Slot - 30 queries):} Garment category specified with open subjective adjectives (e.g., \textit{``Tasteful polo shirt for a smart casual office look''}). System must bypass clarification and execute step-back query fusion.
+    \item \textbf{Level 3 (Fully Grounded Control - 30 queries):} Concrete attributes specified (e.g., \textit{``Men's short-sleeve pique cotton polo shirt''}). System must route directly to dense retrieval without conversational friction.
+\end{itemize}
+
+\subsection{Demographic and Linguistic Diversity}
+Queries maintain a realistic demographic distribution: $40\%$ Men, $40\%$ Women, and $20\%$ Unspecified. Lengths vary from short keywords (2--3 words) to natural conversational requests (8--15 words).
+
+\subsection{Anti-Bias and Anti-Leakage Constraints}
+No artificial trigger words (such as ``please clarify'') are included. Syntactic variance spans questions, imperative requests, and conversational remarks to prevent trivial pattern-matching.
+
+\section{Evaluation Metrics and Mathematical Formulations}
+We formalize gate performance as a binary decision problem where positive label ($y=1$) indicates that clarification is strictly necessary:
+
+\begin{equation}
+\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}
+\end{equation}
+
+\begin{equation}
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}, \quad \text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}, \quad F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\begin{equation}
+\text{Over-Asking Rate (FP Rate)} = \frac{\text{FP}}{\text{TN} + \text{FP}}, \quad \text{Under-Asking Error (FN Rate)} = \frac{\text{FN}}{\text{TP} + \text{FN}}
+\end{equation}
+
+\begin{equation}
+\text{Constraint Preservation Rate} = \frac{1}{|\mathcal{Q}_{\text{step-back}}|} \sum_{q \in \mathcal{Q}_{\text{step-back}}} \mathbf{1}\left( \text{Entities}(q_{\text{step-back}}) \supseteq \text{CoreEntities}(q) \right)
+\end{equation}
+
+\section{Empirical Results and Performance Analysis}
+
+Table~\ref{tab:group_d_gate} summarizes overall gate classification fidelity, comparing the baseline $E_0$ against the proposed $E_1$ architecture.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Clarification Gate Classification Performance ($N=90$ queries). $E_0$: Blind Retrieval Baseline; $E_1$: Proposed Interactive Agent (Qwen-1.7B).}
+\label{tab:group_d_gate}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Baseline ($E_0$)} & \textbf{Proposed ($E_1$)} & \textbf{Technical Significance} \\
+\midrule
+Gate Accuracy & 66.67\% & \textbf{75.56\%} & Overall correct conversational routing \\
+Gate Precision & N/A & \textbf{58.00\%} & Resistance to over-asking friction \\
+Gate Recall & 0.00\% & \textbf{96.67\%} & Prevention of blind retrieval garbage \\
+Gate $F_1$-Score & 0.00\% & \textbf{72.50\%} & Harmonic balance of conversational UX \\
+\midrule
+True Positives (TP) & 0 / 30 & \textbf{29 / 30} & Intercepted underspecified queries \\
+True Negatives (TN) & 60 / 60 & \textbf{39 / 60} & Direct search passed without friction \\
+False Positives (FP) & 0 / 60 & 21 / 60 & Over-asking penalty \\
+False Negatives (FN) & 30 / 30 & \textbf{1 / 30} & Under-asking error (blind execution) \\
+\midrule
+D1 Slot Extraction Accuracy & 0.0\% & \textbf{100.0\%} & Correct identification of missing slots \\
+Step-Back Constraint Preservation & N/A & \textbf{100.0\%} & Zero entity drift in step-back queries \\
+Latency ($P_{50}$) & \textbf{39.7 ms} & 994.2 ms & Local inference within sub-second envelope \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:group_d_breakdown} breaks down decision fidelity across the individual benchmark scenarios.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Scenario-wise decision accuracy breakdown.}
+\label{tab:group_d_breakdown}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Scenario} & \textbf{Count} & \textbf{Correct Actions} & \textbf{Accuracy (\%)} & \textbf{Primary System Action} \\
+\midrule
+D1: Underspecified & 30 & 29 & \textbf{96.7\%} & Clarification stop and slot inquiry \\
+D2: Subjective Search & 30 & 10 & 33.3\% & Step-back generalization and RRF \\
+D3: Well-Specified Control & 30 & 29 & \textbf{96.7\%} & Direct retrieval without friction \\
+\midrule
+\textbf{Total / Average} & \textbf{90} & \textbf{68} & \textbf{75.6\%} & \textbf{Information-aware routing} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Qualitative Error Analysis and Discussion}
+\begin{enumerate}
+    \item \textbf{Under-Asking Prevention ($96.7\%$ Recall):} The baseline $E_0$ fails catastrophically on all 30 D1 queries, returning random catalog items. In contrast, $E_1$ successfully intercepts 29 out of 30 queries, generating empathetic and polite clarification questions such as: \textit{``Are you shopping for men or women, and what kind of garment are you looking for?''}.
+    \item \textbf{Slot Extraction Reliability ($100.0\%$):} Across all intercepted D1 queries, the model accurately flagged missing core slots (\texttt{target\_customer} and \texttt{product\_type}), proving high slot extraction fidelity.
+    \item \textbf{Over-Asking Tendency on Subjective Queries (D2):} In scenario D2, $E_1$ routed 20 out of 30 queries into clarification. Due to compact model parameter size (1.7B), the model exhibits hyper-sensitivity to subjective adjectives (e.g., treating \textit{``tasteful office polo''} as partially ambiguous). For production deployment, a threshold tuning or prompt adjustment can bias the gate toward retrieval when a concrete garment token is present.
+    \item \textbf{Flawless Constraint Preservation ($100.0\%$):} When Step-Back queries were triggered, entity preservation was perfect, successfully expanding aesthetic concepts without drifting across product categories.
+\end{enumerate}
+
+\section{Conclusion}
+The experimental results demonstrate that incorporating a lightweight Clarification Gate ($E_1$) successfully transforms an otherwise fragile fashion search engine into an intelligent conversational assistant. By intercepting vague queries with $96.67\%$ sensitivity, preserving constraints during step-back expansion, and maintaining sub-second inference, $E_1$ establishes a robust foundation for production conversational retail systems.
+
+\end{document}

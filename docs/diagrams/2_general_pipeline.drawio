@@ -1,0 +1,74 @@
+<mxfile host="65bd71144e"><diagram id="general-query-pipeline" name="2. General Query Pipeline">
+        <mxGraphModel dx="1053" dy="815" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="600" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="t2" value="General Query Processing Pipeline" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="35" width="800" height="45" as="geometry" />
+                </mxCell>
+                <mxCell id="q_in" value="App query" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="190" width="160" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="q_in_sub" value="Text, image, or both" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="270" width="160" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="q_router" value="Request router" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="190" width="170" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="q_prod" value="Product retrieval&#10;Text / Image / Multimodal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="125" width="220" height="76" as="geometry" />
+                </mxCell>
+                <mxCell id="q_policy" value="Store policy&#10;retrieval" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="255" width="220" height="76" as="geometry" />
+                </mxCell>
+                <mxCell id="q_llm" value="Response&#10;generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="190" width="170" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="q_llm_sub" value="LLM" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="270" width="170" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="q_out" value="User-facing&#10;result" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1045" y="190" width="170" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="r_scan" value="RFID scan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="405" width="170" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="r_ret" value="RFID retrieval" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="405" width="220" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="r_note" value="App integration to be confirmed" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="485" width="220" height="24" as="geometry" />
+                </mxCell>
+                <mxCell id="qe1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_in" target="q_router" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_router" target="q_prod" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_router" target="q_policy" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_prod" target="q_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_policy" target="q_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="q_llm" target="q_out" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="r_scan" target="r_ret" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="qe8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="r_ret" target="q_llm">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="790" y="441" />
+                            <mxPoint x="790" y="244" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    </mxfile>

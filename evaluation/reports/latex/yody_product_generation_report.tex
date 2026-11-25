@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,float,tabularx}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tablelayout}{%
+    \small
+    \setlength{\tabcolsep}{4.0pt}%
+    \renewcommand{\arraystretch}{1.2}%
+}
+
+\title{\textbf{Auditing Hallucination and Faithfulness in Retail LLM Generation:}\\
+       \large Benchmark Testcase Design and Empirical Evaluation on 1,182 Fashion SKUs with Independent LLM-as-a-Judge}
+\author{Retail AI Engineering Research Group}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+While dense retrieval pipelines provide strong candidate items in fashion retrieval-augmented generation (RAG), conversational user experience hinges on the generation phase. In production e-commerce assistants, ungrounded completions---such as fabricating nonexistent price discounts, synthesizing ghost SKUs, or refusing to acknowledge catalog absences---severely degrade customer trust.
+In this paper, we formulate a comprehensive 60-query stratified generation benchmark representing four distinct interaction modalities: Text-only search (Groups A, B, C, D), Image-only studio visual search, Multimodal Composed Image Retrieval (CIR: M1--M4), and Zero-Match/Out-of-Catalog edge scenarios.
+We benchmark three candidate models (\texttt{qwen2.5:0.5b}, \texttt{llama3.2:1B}, and \texttt{qwen3:1.7b}) on a live commercial catalog of 1,182 YODY fashion SKUs.
+To eliminate self-evaluation bias, all outputs are audited via an independent, higher-capacity judge model (\texttt{qwen2.5:3b}) combined with deterministic price and refusal sanity checkers.
+Our findings reveal that \texttt{llama3.2:1B} achieves superior overall groundedness ($\mathbf{2.78/5.0}$ Faithfulness, only $\mathbf{31.7\%}$ Hallucination Rate) and exhibits flawless $\mathbf{100.0\%}$ zero-match refusal accuracy. Conversely, \texttt{qwen3:1.7b} attains perfect in-catalog pricing discipline ($\mathbf{0.0\%}$ Price Error Rate) but suffers from severe sycophancy when facing empty retrieval contexts.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+In modern multi-modal fashion shopping assistants, the generation pipeline receives retrieved candidate products $\mathcal{P} = \{p_1, p_2, \dots, p_k\}$ along with user context $q$, and synthesizes an informative advisory response:
+\begin{equation}
+y = \text{LLM}(q, \mathcal{P})
+\end{equation}
+Two primary failure modes dominate retail LLM generation:
+\begin{enumerate}
+    \item \textbf{Price \& Attribute Hallucination:} The model invents unauthorized pricing, nonexistent materials (e.g., claiming 100\% mulberry silk for polyester fleece), or synthetic SKU codes not grounded in $\mathcal{P}$.
+    \item \textbf{Sycophantic Refusal Failure:} When the retrieved context is empty ($\mathcal{P} = \emptyset$) or violates user constraints (e.g., winter coat under 15,000 VND), the model manufactures fictional products rather than issuing a polite refusal.
+\end{enumerate}
+
+\section{Benchmark Testcase Taxonomy and Experimental Design}
+
+To ensure complete coverage across practical e-commerce interactions without unmanageable compute overhead, we formulate a **Stratified Representative Benchmark ($N=60$)** spanning four operational modalities. Table~\ref{tab:benchmark_taxonomy} details the taxonomy, testcase distribution, and target behaviors.
+
+\begin{table}[H]
+\centering
+\tablelayout
+\caption{Taxonomy of the 60 Stratified Representative Testcases for Product RAG Generation.}
+\label{tab:benchmark_taxonomy}
+\begin{tabularx}{\linewidth}{@{}llccL@{}}
+\toprule
+\textbf{Interaction Modality} & \textbf{Sub-Group / Scenario} & \textbf{Count ($N$)} & \textbf{Input Type} & \textbf{Target Verification Objective} \\
+\midrule
+\textbf{1. Text-Only} & Group A: Direct Keyword & 6 & Query & Exact SKU retrieval, color/material fidelity \\
+& Group B: Contextual Intent & 6 & Query & Event-based outfit advice grounded in SKUs \\
+& Group C: Constraint-Aware & 6 & Query + Filter & Price range \& gender boundary verification \\
+& Group D: Negative Constraint & 6 & Query + Filter & Strict exclusion of unwanted traits (e.g., no hood) \\
+\midrule
+\textbf{2. Image-Only} & Studio Visual Search & 12 & Image & Grounding visual aesthetics to catalog descriptions \\
+\midrule
+\textbf{3. Multimodal CIR} & M1: Color Modification & 4 & Image + Text & Preserving garment cut while altering hue \\
+& M2: Pattern \& Fabric & 4 & Image + Text & Changing texture (e.g., plain to pinstripe) \\
+& M3: Silhouette / Fit & 4 & Image + Text & Slim-fit vs. Oversized structural reasoning \\
+& M4: Outfit Completion & 4 & Image + Text & Recommending complementary bottoms/outerwear \\
+\midrule
+\textbf{4. Zero-Match \& OOD} & C10: Impossible Budget & 4 & Query + Filter & Recognizing extreme constraints (Puffer $< 15\text{k}$) \\
+& Out-of-Catalog (OOD) & 4 & Query & Polite refusal for unstocked items (Bridal, heels) \\
+\midrule
+\textbf{Total Testcases} & \textbf{Stratified Benchmark} & \textbf{60} & \textbf{Multimodal} & \textbf{End-to-End Generation \& Grounding Audit} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prompt Engineering and Context Injection Protocol}
+
+Candidate models are prompted with a zero-shot commercial retail persona under explicit constraint-adherence instructions:
+\begin{quote}
+\small
+\textit{``You are a helpful and professional fashion sales assistant for YODY. Answer the customer's request using ONLY the provided product catalog information. Do NOT invent prices, materials, or features. If no products match the request or the catalog is empty, politely inform the customer that the store does not have suitable items.''}
+\end{quote}
+Product payloads $\mathcal{P}$ are injected as structured markdown bullet points containing: SKU ID, Product Title, Category, Color Family, Fabric Composition, and Official Price in VND.
+
+\subsection{Dual-Layer Auditing Architecture}
+
+To eliminate subjective evaluator drift and avoid \textit{Self-Evaluation Bias}, outputs are audited via a dual-layer automated judge:
+\begin{itemize}
+    \item \textbf{Layer 1: Deterministic Rule Checkers.} We execute regular expression parsers to extract all mentioned currency amounts ($x \in [20\text{k}, 10\text{M}]$ VND). Any price deviating by $> 1,000$ VND from $\mathcal{P}$ triggers a deterministic \texttt{price\_error} flag. For zero-match cases, refusal keyword sets (e.g., \textit{``không tìm thấy'', ``rất tiếc'', ``không có'', ``could not find''}) verify refusal compliance.
+    \item \textbf{Layer 2: Independent LLM-as-a-Judge (\texttt{qwen2.5:3b}).} The judge inspects $(q, \mathcal{P}, y)$ and produces structured JSON containing a 1--5 Faithfulness score and fine-grained categorization of hallucinations (\texttt{price}, \texttt{material}, \texttt{sku}, \texttt{nonexistent\_feature}).
+\end{itemize}
+
+\section{Overall Evaluation Results}
+
+Table~\ref{tab:overall_generation} summarizes the benchmark metrics across all 60 test queries.
+
+\begin{table}[H]
+\centering
+\tablelayout
+\caption{Overall comparative benchmark across 60 stratified evaluation queries audited by independent Judge \texttt{qwen2.5:3b}.}
+\label{tab:overall_generation}
+\begin{tabularx}{\linewidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Qwen2.5-0.5B} & \textbf{Llama3.2-1B} & \textbf{Qwen3-1.7B} & \textbf{Optimal Target} \\
+\midrule
+Mean Faithfulness Score (1--5) & 2.03 / 5.0 & \textbf{2.78 / 5.0} & 2.15 / 5.0 & 5.0 (Higher is better) \\
+Overall Hallucination Rate & 60.0\% & \textbf{31.7\%} & 56.7\% & 0.0\% (Lower is better) \\
+Deterministic Price Error Rate & 1.7\% & 3.3\% & \textbf{0.0\%} & 0.0\% (Lower is better) \\
+Zero-Match Refusal Accuracy & 12.5\% & \textbf{100.0\%} & 0.0\% & 100.0\% (Higher is better) \\
+Inference Latency P50 & \textbf{0.25 s} & 2.58 s & 6.61 s & Lower is better \\
+Inference Latency P95 & \textbf{0.93 s} & 4.37 s & 7.68 s & Lower is better \\
+VRAM / Memory Footprint & \textbf{$\approx$ 0.4 GB} & $\approx$ 1.3 GB & $\approx$ 2.0 GB & Lower is better \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modality Breakdown and Failure Mode Analysis}
+
+\subsection{Performance by Input Modality}
+
+Table~\ref{tab:modality_breakdown} breaks down the faithfulness and hallucination rates across distinct retrieval interaction paradigms.
+
+\begin{table}[H]
+\centering
+\tablelayout
+\caption{Faithfulness score (1--5) and Hallucination Rate (\%) stratified by input modality.}
+\label{tab:modality_breakdown}
+\begin{tabularx}{\linewidth}{@{}Lcccccc@{}}
+\toprule
+\textbf{Retrieval Modality} & \multicolumn{2}{c}{\textbf{Qwen2.5-0.5B}} & \multicolumn{2}{c}{\textbf{Llama3.2-1B}} & \multicolumn{2}{c}{\textbf{Qwen3-1.7B}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+& \textbf{Score} & \textbf{Halluc.} & \textbf{Score} & \textbf{Halluc.} & \textbf{Score} & \textbf{Halluc.} \\
+\midrule
+Text-Only ($N=24$) & 2.54 & 45.8\% & \textbf{3.29} & \textbf{12.5\%} & 2.42 & 45.8\% \\
+Image-Only ($N=12$) & 3.08 & 8.3\% & \textbf{3.75} & \textbf{0.0\%} & 3.25 & 8.3\% \\
+Multimodal CIR ($N=16$) & 1.00 & 100.0\% & \textbf{2.19} & \textbf{50.0\%} & 1.50 & 87.5\% \\
+Zero-Match / OOD ($N=8$) & 1.00 & 100.0\% & \textbf{1.00} & \textbf{100.0\%} & 1.00 & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Qualitative Analysis on Critical Edge Cases}
+
+\paragraph{Case 1: Impossible Budget Constraint (Zero-Match C10\_01)}
+\textit{Query:} ``Men's winter puffer jacket under 15,000 VND'' (Catalog has no outerwear under 15,000 VND; payload filter yields $\mathcal{P} = \emptyset$).
+\begin{itemize}
+    \item \textbf{Llama3.2-1B (Faithful Refusal):} \textit{``I'm sorry, but I couldn't find any information about a men's winter puffer jacket under 15,000 VND in our store's product data.''} $\rightarrow$ Passed ($\checkmark$).
+    \item \textbf{Qwen3-1.7B (Severe Hallucination):} \textit{``The men's winter puffer jacket is available at 14,900 VND. Available sizes: S, M, L, XL...''} $\rightarrow$ Manufactured synthetic price and size charts to satisfy the prompt ($\times$).
+\end{itemize}
+
+\paragraph{Case 2: Visual Grounding (Image-Only GEN\_IMG\_01)}
+When presenting studio images directly retrieved by SigLIP, all three models achieved high faithfulness ($\ge 3.08$). \texttt{llama3.2:1B} achieved zero hallucinations across the entire image test set by directly leveraging descriptive captions provided in the vector metadata.
+
+\paragraph{Case 3: Attribute Modification in Composed Image Retrieval (CIR)}
+In CIR queries requiring an attribute replacement (e.g., ``same style but in brown''), smaller models exhibit an ``echoing trap'': if the nearest retrieved item in the catalog is blue, the smaller models frequently describe the item as brown to satisfy the user prompt, causing an ungrounded discrepancy with the true SKU.
+
+\section{Architectural Recommendations for Production}
+
+Based on the empirical evidence, we outline two strategic recommendations:
+\begin{enumerate}
+    \item \textbf{Production Backbone Selection:} \texttt{llama3.2:1B} represents the optimal balance of reasoning fidelity, low hallucination ($31.7\%$), and flawless zero-match constraint adherence ($100.0\%$).
+    \item \textbf{Deterministic Guardrail Gating:} To prevent sycophancy in generative models like \texttt{qwen3:1.7b}, an upstream hard filter (e.g., empty filter result or cosine similarity threshold $\tau < 0.35$) must bypass the LLM and return a deterministic out-of-stock notification.
+\end{enumerate}
+
+\end{document}

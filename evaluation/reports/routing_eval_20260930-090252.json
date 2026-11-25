@@ -1,0 +1,2193 @@
+{
+  "context": {
+    "run_at": "2026-09-30T09:02:52+00:00",
+    "messages": 127,
+    "unaccented_copies": true,
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "semantic_top_k": 3,
+    "semantic_margin": 0.02,
+    "llm_model": "-"
+  },
+  "summaries": [
+    {
+      "router": "rules",
+      "queries": 127,
+      "accuracy": 0.685,
+      "macro_f1": 0.6637,
+      "coverage": 0.9055,
+      "fallback_rate": 0.0,
+      "latency_mean_s": 0.0,
+      "latency_p50_s": 0.0,
+      "latency_p95_s": 0.0,
+      "per_route": {
+        "product": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 38
+        },
+        "policy": {
+          "precision": 1.0,
+          "recall": 0.463,
+          "f1": 0.6329,
+          "support": 54
+        },
+        "mixed": {
+          "precision": 0.4615,
+          "recall": 0.8182,
+          "f1": 0.5902,
+          "support": 22
+        },
+        "chitchat": {
+          "precision": 1.0,
+          "recall": 0.4615,
+          "f1": 0.6316,
+          "support": 13
+        }
+      },
+      "accuracy_by_source": {
+        "knowledge_questions": 0.4545,
+        "knowledge_questions (unaccented)": 0.5909,
+        "product_queries": 1.0,
+        "product_queries (unaccented)": 1.0,
+        "routing_queries": 0.7368,
+        "routing_queries (unaccented)": 0.6897
+      },
+      "confusion": {
+        "product": {
+          "product": 38,
+          "policy": 0,
+          "mixed": 0,
+          "chitchat": 0
+        },
+        "policy": {
+          "product": 8,
+          "policy": 25,
+          "mixed": 21,
+          "chitchat": 0
+        },
+        "mixed": {
+          "product": 4,
+          "policy": 0,
+          "mixed": 18,
+          "chitchat": 0
+        },
+        "chitchat": {
+          "product": 7,
+          "policy": 0,
+          "mixed": 0,
+          "chitchat": 6
+        }
+      }
+    },
+    {
+      "router": "semantic",
+      "queries": 127,
+      "accuracy": 0.8583,
+      "macro_f1": 0.8564,
+      "coverage": 0.9291,
+      "fallback_rate": 0.0,
+      "latency_mean_s": 0.1547,
+      "latency_p50_s": 0.108,
+      "latency_p95_s": 0.3415,
+      "per_route": {
+        "product": {
+          "precision": 0.9706,
+          "recall": 0.8684,
+          "f1": 0.9167,
+          "support": 38
+        },
+        "policy": {
+          "precision": 0.8545,
+          "recall": 0.8704,
+          "f1": 0.8624,
+          "support": 54
+        },
+        "mixed": {
+          "precision": 0.68,
+          "recall": 0.7727,
+          "f1": 0.7234,
+          "support": 22
+        },
+        "chitchat": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 13
+        }
+      },
+      "accuracy_by_source": {
+        "knowledge_questions": 0.9091,
+        "knowledge_questions (unaccented)": 0.9091,
+        "product_queries": 0.9286,
+        "product_queries (unaccented)": 1.0,
+        "routing_queries": 0.8947,
+        "routing_queries (unaccented)": 0.6897
+      },
+      "confusion": {
+        "product": {
+          "product": 33,
+          "policy": 3,
+          "mixed": 1,
+          "chitchat": 1
+        },
+        "policy": {
+          "product": 0,
+          "policy": 47,
+          "mixed": 7,
+          "chitchat": 0
+        },
+        "mixed": {
+          "product": 0,
+          "policy": 5,
+          "mixed": 17,
+          "chitchat": 0
+        },
+        "chitchat": {
+          "product": 1,
+          "policy": 0,
+          "mixed": 0,
+          "chitchat": 12
+        }
+      }
+    }
+  ],
+  "predictions": {
+    "rules": [
+      {
+        "id": "Q01",
+        "query": "Mua hàng nguyên giá thì được đổi trả trong bao nhiêu ngày?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q02",
+        "query": "Hàng giảm giá 30% có được hoàn tiền không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q03",
+        "query": "Tôi lỡ cắt thẻ RFID rồi thì còn đổi trả được không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q04",
+        "query": "Đồ lót và đồ bơi có được đổi trả không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q05",
+        "query": "Bao lâu tiền hoàn về thẻ ngân hàng hoặc ví điện tử?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q06",
+        "query": "Tôi mua online, muốn gửi trả hàng về cửa hàng thì làm thế nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q07",
+        "query": "Áo mới mua bị bung chỉ đường may có được bảo hành không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q08",
+        "query": "Áo len giặt máy xong bị co lại, cửa hàng có bảo hành không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q09",
+        "query": "Giặt ủi một chiếc áo sơ mi hết bao nhiêu tiền?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q10",
+        "query": "Lấy đồ giặt hỏa tốc trong 6 giờ thì phụ thu bao nhiêu phần trăm?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q11",
+        "query": "Cửa hàng có tới nhà lấy đồ giặt không, phí bao nhiêu?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q12",
+        "query": "Thành viên hạng Gold được giảm bao nhiêu phần trăm phí giặt ủi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q13",
+        "query": "Đồ bị mất khi giặt thì cửa hàng đền bù thế nào?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q14",
+        "query": "Lên lai quần jeans giá bao nhiêu và mất bao lâu?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q15",
+        "query": "Quần đã chỉnh size theo yêu cầu có đổi trả được không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q16",
+        "query": "Quần jeans nên giặt và phơi như thế nào cho bền màu?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q17",
+        "query": "Nữ vòng ngực 88 cm, vòng eo 70 cm thì mặc size nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q18",
+        "query": "Bé nhà mình cao 120 cm thì chọn size quần áo trẻ em nào?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q19",
+        "query": "Phí giao hàng nội thành TP.HCM là bao nhiêu, khi nào được miễn phí?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q20",
+        "query": "Cửa hàng có hỗ trợ trả góp 0% không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q21",
+        "query": "Chi tiêu bao nhiêu thì lên hạng Gold của MODA Club?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q22",
+        "query": "Khiếu nại về sản phẩm lỗi thì bao lâu cửa hàng phản hồi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T01",
+        "query": "black leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T02",
+        "query": "faux leather leggings with a shiny finish",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T03",
+        "query": "pink shorts with an all over pattern",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T04",
+        "query": "black padded jacket for winter",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T05",
+        "query": "grey knitted dress",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T06",
+        "query": "sleeveless cotton vest top",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T07",
+        "query": "black twill shorts",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T08",
+        "query": "black woven trousers for women",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T09",
+        "query": "thick opaque tights 200 den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "T10",
+        "query": "elasticated waist jersey leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "VI01",
+        "query": "quần legging màu đen",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "VI02",
+        "query": "áo khoác phao màu đen",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "F01",
+        "query": "shorts",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "F02",
+        "query": "leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP01",
+        "query": "Shop có bán áo khoác bomber nam không?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP02",
+        "query": "Mình tìm váy liền thân màu hồng pastel",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP03",
+        "query": "Cho xem mấy mẫu quần ống rộng nữ",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP04",
+        "query": "Áo sơ mi caro tay dài",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP05",
+        "query": "Có đầm suông nào màu xanh navy không?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP06",
+        "query": "Tìm áo polo nam màu trắng",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP07",
+        "query": "quan short kaki nam",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP08",
+        "query": "vay hoa nhi di choi",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP09",
+        "query": "Áo len mỏng màu kem cho nữ",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP10",
+        "query": "Muốn mua quần jogger thể thao",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP11",
+        "query": "Có áo tank top cho nữ tập gym không?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP12",
+        "query": "Gợi ý đồ mặc đi đám cưới",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK01",
+        "query": "Áo sơ mi mua tuần trước bị phai màu, có được bảo hành không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK02",
+        "query": "Mình mua váy size S bị chật, đổi sang size M được không?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK03",
+        "query": "Quần kaki bị sờn gấu, cửa hàng có sửa không?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK04",
+        "query": "Đầm lụa nên ủi ở nhiệt độ bao nhiêu?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK05",
+        "query": "doi tra hang online nhu the nao",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK06",
+        "query": "giao hang noi thanh mat bao lau",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM01",
+        "query": "Quần jean xanh nam, thanh toán trả góp được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM02",
+        "query": "Tìm váy midi màu be, nếu không vừa thì đổi size được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM03",
+        "query": "Có áo hoodie nữ không? Giao về Đà Nẵng mất mấy ngày?",
+        "gold": "mixed",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM04",
+        "query": "Mình muốn mua áo vest nam, sửa tay áo ở cửa hàng hết bao nhiêu?",
+        "gold": "mixed",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM05",
+        "query": "Áo len cashmere nữ, giặt ở cửa hàng giá bao nhiêu?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM06",
+        "query": "Tìm đầm maxi đi biển; đồ bơi có đổi trả được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM07",
+        "query": "Shop có quần tây nam không, thành viên Gold được giảm mấy phần trăm?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM08",
+        "query": "Looking for a white linen shirt, how long is the warranty?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM09",
+        "query": "Áo khoác phao nữ màu trắng, thanh toán khi nhận hàng được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM10",
+        "query": "Cho mình xem chân váy jean, mua online đổi trả thế nào?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM11",
+        "query": "Tìm bộ đồ ngủ lụa, và cách giặt đồ lụa sao cho bền?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM12",
+        "query": "tim ao so mi nam, phi ship bao nhieu",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC01",
+        "query": "Chào shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC02",
+        "query": "Alo có ai không",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC03",
+        "query": "Cảm ơn nhé, mình hiểu rồi",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC04",
+        "query": "Bye shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC05",
+        "query": "Bạn là chatbot à?",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC06",
+        "query": "Good evening",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC07",
+        "query": "Ok thanks",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC08",
+        "query": "Hihi dễ thương quá",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q01-nd",
+        "query": "Mua hang nguyen gia thi duoc doi tra trong bao nhieu ngay?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q02-nd",
+        "query": "Hang giam gia 30% co duoc hoan tien khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q03-nd",
+        "query": "Toi lo cat the RFID roi thi con doi tra duoc khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q04-nd",
+        "query": "Do lot va do boi co duoc doi tra khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q05-nd",
+        "query": "Bao lau tien hoan ve the ngan hang hoac vi dien tu?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q06-nd",
+        "query": "Toi mua online, muon gui tra hang ve cua hang thi lam the nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q07-nd",
+        "query": "Ao moi mua bi bung chi duong may co duoc bao hanh khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q08-nd",
+        "query": "Ao len giat may xong bi co lai, cua hang co bao hanh khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q09-nd",
+        "query": "Giat ui mot chiec ao so mi het bao nhieu tien?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q10-nd",
+        "query": "Lay do giat hoa toc trong 6 gio thi phu thu bao nhieu phan tram?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q11-nd",
+        "query": "Cua hang co toi nha lay do giat khong, phi bao nhieu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q12-nd",
+        "query": "Thanh vien hang Gold duoc giam bao nhieu phan tram phi giat ui?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q13-nd",
+        "query": "Do bi mat khi giat thi cua hang den bu the nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q14-nd",
+        "query": "Len lai quan jeans gia bao nhieu va mat bao lau?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q15-nd",
+        "query": "Quan da chinh size theo yeu cau co doi tra duoc khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q16-nd",
+        "query": "Quan jeans nen giat va phoi nhu the nao cho ben mau?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q17-nd",
+        "query": "Nu vong nguc 88 cm, vong eo 70 cm thi mac size nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q18-nd",
+        "query": "Be nha minh cao 120 cm thi chon size quan ao tre em nao?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q19-nd",
+        "query": "Phi giao hang noi thanh TP.HCM la bao nhieu, khi nao duoc mien phi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q20-nd",
+        "query": "Cua hang co ho tro tra gop 0% khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q21-nd",
+        "query": "Chi tieu bao nhieu thi len hang Gold cua MODA Club?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "Q22-nd",
+        "query": "Khieu nai ve san pham loi thi bao lau cua hang phan hoi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "VI01-nd",
+        "query": "quan legging mau den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "VI02-nd",
+        "query": "ao khoac phao mau den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP01-nd",
+        "query": "Shop co ban ao khoac bomber nam khong?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP02-nd",
+        "query": "Minh tim vay lien than mau hong pastel",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP03-nd",
+        "query": "Cho xem may mau quan ong rong nu",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP04-nd",
+        "query": "Ao so mi caro tay dai",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP05-nd",
+        "query": "Co dam suong nao mau xanh navy khong?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP06-nd",
+        "query": "Tim ao polo nam mau trang",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP09-nd",
+        "query": "Ao len mong mau kem cho nu",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP10-nd",
+        "query": "Muon mua quan jogger the thao",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP11-nd",
+        "query": "Co ao tank top cho nu tap gym khong?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RP12-nd",
+        "query": "Goi y do mac di dam cuoi",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK01-nd",
+        "query": "Ao so mi mua tuan truoc bi phai mau, co duoc bao hanh khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK02-nd",
+        "query": "Minh mua vay size S bi chat, doi sang size M duoc khong?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK03-nd",
+        "query": "Quan kaki bi son gau, cua hang co sua khong?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RK04-nd",
+        "query": "Dam lua nen ui o nhiet do bao nhieu?",
+        "gold": "policy",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0001
+      },
+      {
+        "id": "RM01-nd",
+        "query": "Quan jean xanh nam, thanh toan tra gop duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM02-nd",
+        "query": "Tim vay midi mau be, neu khong vua thi doi size duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM03-nd",
+        "query": "Co ao hoodie nu khong? Giao ve Da Nang mat may ngay?",
+        "gold": "mixed",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM04-nd",
+        "query": "Minh muon mua ao vest nam, sua tay ao o cua hang het bao nhieu?",
+        "gold": "mixed",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM05-nd",
+        "query": "Ao len cashmere nu, giat o cua hang gia bao nhieu?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM06-nd",
+        "query": "Tim dam maxi di bien; do boi co doi tra duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM07-nd",
+        "query": "Shop co quan tay nam khong, thanh vien Gold duoc giam may phan tram?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM09-nd",
+        "query": "Ao khoac phao nu mau trang, thanh toan khi nhan hang duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM10-nd",
+        "query": "Cho minh xem chan vay jean, mua online doi tra the nao?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RM11-nd",
+        "query": "Tim bo do ngu lua, va cach giat do lua sao cho ben?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC01-nd",
+        "query": "Chao shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC02-nd",
+        "query": "Alo co ai khong",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC03-nd",
+        "query": "Cam on nhe, minh hieu roi",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC05-nd",
+        "query": "Ban la chatbot a?",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      },
+      {
+        "id": "RC08-nd",
+        "query": "Hihi de thuong qua",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "rules",
+        "seconds": 0.0
+      }
+    ],
+    "semantic": [
+      {
+        "id": "Q01",
+        "query": "Mua hàng nguyên giá thì được đổi trả trong bao nhiêu ngày?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1141
+      },
+      {
+        "id": "Q02",
+        "query": "Hàng giảm giá 30% có được hoàn tiền không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1058
+      },
+      {
+        "id": "Q03",
+        "query": "Tôi lỡ cắt thẻ RFID rồi thì còn đổi trả được không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.093
+      },
+      {
+        "id": "Q04",
+        "query": "Đồ lót và đồ bơi có được đổi trả không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0789
+      },
+      {
+        "id": "Q05",
+        "query": "Bao lâu tiền hoàn về thẻ ngân hàng hoặc ví điện tử?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0893
+      },
+      {
+        "id": "Q06",
+        "query": "Tôi mua online, muốn gửi trả hàng về cửa hàng thì làm thế nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2435
+      },
+      {
+        "id": "Q07",
+        "query": "Áo mới mua bị bung chỉ đường may có được bảo hành không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1029
+      },
+      {
+        "id": "Q08",
+        "query": "Áo len giặt máy xong bị co lại, cửa hàng có bảo hành không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.3415
+      },
+      {
+        "id": "Q09",
+        "query": "Giặt ủi một chiếc áo sơ mi hết bao nhiêu tiền?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1156
+      },
+      {
+        "id": "Q10",
+        "query": "Lấy đồ giặt hỏa tốc trong 6 giờ thì phụ thu bao nhiêu phần trăm?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1082
+      },
+      {
+        "id": "Q11",
+        "query": "Cửa hàng có tới nhà lấy đồ giặt không, phí bao nhiêu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2936
+      },
+      {
+        "id": "Q12",
+        "query": "Thành viên hạng Gold được giảm bao nhiêu phần trăm phí giặt ủi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0835
+      },
+      {
+        "id": "Q13",
+        "query": "Đồ bị mất khi giặt thì cửa hàng đền bù thế nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1322
+      },
+      {
+        "id": "Q14",
+        "query": "Lên lai quần jeans giá bao nhiêu và mất bao lâu?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.1173
+      },
+      {
+        "id": "Q15",
+        "query": "Quần đã chỉnh size theo yêu cầu có đổi trả được không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1364
+      },
+      {
+        "id": "Q16",
+        "query": "Quần jeans nên giặt và phơi như thế nào cho bền màu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1326
+      },
+      {
+        "id": "Q17",
+        "query": "Nữ vòng ngực 88 cm, vòng eo 70 cm thì mặc size nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.3592
+      },
+      {
+        "id": "Q18",
+        "query": "Bé nhà mình cao 120 cm thì chọn size quần áo trẻ em nào?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.111
+      },
+      {
+        "id": "Q19",
+        "query": "Phí giao hàng nội thành TP.HCM là bao nhiêu, khi nào được miễn phí?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.4314
+      },
+      {
+        "id": "Q20",
+        "query": "Cửa hàng có hỗ trợ trả góp 0% không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1267
+      },
+      {
+        "id": "Q21",
+        "query": "Chi tiêu bao nhiêu thì lên hạng Gold của MODA Club?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1207
+      },
+      {
+        "id": "Q22",
+        "query": "Khiếu nại về sản phẩm lỗi thì bao lâu cửa hàng phản hồi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1358
+      },
+      {
+        "id": "T01",
+        "query": "black leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.1105
+      },
+      {
+        "id": "T02",
+        "query": "faux leather leggings with a shiny finish",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.1263
+      },
+      {
+        "id": "T03",
+        "query": "pink shorts with an all over pattern",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.1046
+      },
+      {
+        "id": "T04",
+        "query": "black padded jacket for winter",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0766
+      },
+      {
+        "id": "T05",
+        "query": "grey knitted dress",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0808
+      },
+      {
+        "id": "T06",
+        "query": "sleeveless cotton vest top",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0784
+      },
+      {
+        "id": "T07",
+        "query": "black twill shorts",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0644
+      },
+      {
+        "id": "T08",
+        "query": "black woven trousers for women",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0725
+      },
+      {
+        "id": "T09",
+        "query": "thick opaque tights 200 den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0734
+      },
+      {
+        "id": "T10",
+        "query": "elasticated waist jersey leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0728
+      },
+      {
+        "id": "VI01",
+        "query": "quần legging màu đen",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0627
+      },
+      {
+        "id": "VI02",
+        "query": "áo khoác phao màu đen",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0702
+      },
+      {
+        "id": "F01",
+        "query": "shorts",
+        "gold": "product",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0635
+      },
+      {
+        "id": "F02",
+        "query": "leggings",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0744
+      },
+      {
+        "id": "RP01",
+        "query": "Shop có bán áo khoác bomber nam không?",
+        "gold": "product",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.0924
+      },
+      {
+        "id": "RP02",
+        "query": "Mình tìm váy liền thân màu hồng pastel",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0827
+      },
+      {
+        "id": "RP03",
+        "query": "Cho xem mấy mẫu quần ống rộng nữ",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0847
+      },
+      {
+        "id": "RP04",
+        "query": "Áo sơ mi caro tay dài",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0796
+      },
+      {
+        "id": "RP05",
+        "query": "Có đầm suông nào màu xanh navy không?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0815
+      },
+      {
+        "id": "RP06",
+        "query": "Tìm áo polo nam màu trắng",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0748
+      },
+      {
+        "id": "RP07",
+        "query": "quan short kaki nam",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0713
+      },
+      {
+        "id": "RP08",
+        "query": "vay hoa nhi di choi",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0818
+      },
+      {
+        "id": "RP09",
+        "query": "Áo len mỏng màu kem cho nữ",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0769
+      },
+      {
+        "id": "RP10",
+        "query": "Muốn mua quần jogger thể thao",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0931
+      },
+      {
+        "id": "RP11",
+        "query": "Có áo tank top cho nữ tập gym không?",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.104
+      },
+      {
+        "id": "RP12",
+        "query": "Gợi ý đồ mặc đi đám cưới",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0895
+      },
+      {
+        "id": "RK01",
+        "query": "Áo sơ mi mua tuần trước bị phai màu, có được bảo hành không?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2499
+      },
+      {
+        "id": "RK02",
+        "query": "Mình mua váy size S bị chật, đổi sang size M được không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2704
+      },
+      {
+        "id": "RK03",
+        "query": "Quần kaki bị sờn gấu, cửa hàng có sửa không?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.325
+      },
+      {
+        "id": "RK04",
+        "query": "Đầm lụa nên ủi ở nhiệt độ bao nhiêu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.11
+      },
+      {
+        "id": "RK05",
+        "query": "doi tra hang online nhu the nao",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0866
+      },
+      {
+        "id": "RK06",
+        "query": "giao hang noi thanh mat bao lau",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0895
+      },
+      {
+        "id": "RM01",
+        "query": "Quần jean xanh nam, thanh toán trả góp được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2447
+      },
+      {
+        "id": "RM02",
+        "query": "Tìm váy midi màu be, nếu không vừa thì đổi size được không?",
+        "gold": "mixed",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2633
+      },
+      {
+        "id": "RM03",
+        "query": "Có áo hoodie nữ không? Giao về Đà Nẵng mất mấy ngày?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2312
+      },
+      {
+        "id": "RM04",
+        "query": "Mình muốn mua áo vest nam, sửa tay áo ở cửa hàng hết bao nhiêu?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2384
+      },
+      {
+        "id": "RM05",
+        "query": "Áo len cashmere nữ, giặt ở cửa hàng giá bao nhiêu?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.28
+      },
+      {
+        "id": "RM06",
+        "query": "Tìm đầm maxi đi biển; đồ bơi có đổi trả được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2352
+      },
+      {
+        "id": "RM07",
+        "query": "Shop có quần tây nam không, thành viên Gold được giảm mấy phần trăm?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2315
+      },
+      {
+        "id": "RM08",
+        "query": "Looking for a white linen shirt, how long is the warranty?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2265
+      },
+      {
+        "id": "RM09",
+        "query": "Áo khoác phao nữ màu trắng, thanh toán khi nhận hàng được không?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2479
+      },
+      {
+        "id": "RM10",
+        "query": "Cho mình xem chân váy jean, mua online đổi trả thế nào?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2714
+      },
+      {
+        "id": "RM11",
+        "query": "Tìm bộ đồ ngủ lụa, và cách giặt đồ lụa sao cho bền?",
+        "gold": "mixed",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2627
+      },
+      {
+        "id": "RM12",
+        "query": "tim ao so mi nam, phi ship bao nhieu",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2199
+      },
+      {
+        "id": "RC01",
+        "query": "Chào shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0833
+      },
+      {
+        "id": "RC02",
+        "query": "Alo có ai không",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.072
+      },
+      {
+        "id": "RC03",
+        "query": "Cảm ơn nhé, mình hiểu rồi",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.2342
+      },
+      {
+        "id": "RC04",
+        "query": "Bye shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0629
+      },
+      {
+        "id": "RC05",
+        "query": "Bạn là chatbot à?",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0975
+      },
+      {
+        "id": "RC06",
+        "query": "Good evening",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0769
+      },
+      {
+        "id": "RC07",
+        "query": "Ok thanks",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0669
+      },
+      {
+        "id": "RC08",
+        "query": "Hihi dễ thương quá",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0831
+      },
+      {
+        "id": "Q01-nd",
+        "query": "Mua hang nguyen gia thi duoc doi tra trong bao nhieu ngay?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0863
+      },
+      {
+        "id": "Q02-nd",
+        "query": "Hang giam gia 30% co duoc hoan tien khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1294
+      },
+      {
+        "id": "Q03-nd",
+        "query": "Toi lo cat the RFID roi thi con doi tra duoc khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1291
+      },
+      {
+        "id": "Q04-nd",
+        "query": "Do lot va do boi co duoc doi tra khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1521
+      },
+      {
+        "id": "Q05-nd",
+        "query": "Bao lau tien hoan ve the ngan hang hoac vi dien tu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1419
+      },
+      {
+        "id": "Q06-nd",
+        "query": "Toi mua online, muon gui tra hang ve cua hang thi lam the nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.3273
+      },
+      {
+        "id": "Q07-nd",
+        "query": "Ao moi mua bi bung chi duong may co duoc bao hanh khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1072
+      },
+      {
+        "id": "Q08-nd",
+        "query": "Ao len giat may xong bi co lai, cua hang co bao hanh khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.3496
+      },
+      {
+        "id": "Q09-nd",
+        "query": "Giat ui mot chiec ao so mi het bao nhieu tien?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1026
+      },
+      {
+        "id": "Q10-nd",
+        "query": "Lay do giat hoa toc trong 6 gio thi phu thu bao nhieu phan tram?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1335
+      },
+      {
+        "id": "Q11-nd",
+        "query": "Cua hang co toi nha lay do giat khong, phi bao nhieu?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2896
+      },
+      {
+        "id": "Q12-nd",
+        "query": "Thanh vien hang Gold duoc giam bao nhieu phan tram phi giat ui?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0897
+      },
+      {
+        "id": "Q13-nd",
+        "query": "Do bi mat khi giat thi cua hang den bu the nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0861
+      },
+      {
+        "id": "Q14-nd",
+        "query": "Len lai quan jeans gia bao nhieu va mat bao lau?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.108
+      },
+      {
+        "id": "Q15-nd",
+        "query": "Quan da chinh size theo yeu cau co doi tra duoc khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1434
+      },
+      {
+        "id": "Q16-nd",
+        "query": "Quan jeans nen giat va phoi nhu the nao cho ben mau?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1648
+      },
+      {
+        "id": "Q17-nd",
+        "query": "Nu vong nguc 88 cm, vong eo 70 cm thi mac size nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.4263
+      },
+      {
+        "id": "Q18-nd",
+        "query": "Be nha minh cao 120 cm thi chon size quan ao tre em nao?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1487
+      },
+      {
+        "id": "Q19-nd",
+        "query": "Phi giao hang noi thanh TP.HCM la bao nhieu, khi nao duoc mien phi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.5023
+      },
+      {
+        "id": "Q20-nd",
+        "query": "Cua hang co ho tro tra gop 0% khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.1159
+      },
+      {
+        "id": "Q21-nd",
+        "query": "Chi tieu bao nhieu thi len hang Gold cua MODA Club?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0955
+      },
+      {
+        "id": "Q22-nd",
+        "query": "Khieu nai ve san pham loi thi bao lau cua hang phan hoi?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0988
+      },
+      {
+        "id": "VI01-nd",
+        "query": "quan legging mau den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.068
+      },
+      {
+        "id": "VI02-nd",
+        "query": "ao khoac phao mau den",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0779
+      },
+      {
+        "id": "RP01-nd",
+        "query": "Shop co ban ao khoac bomber nam khong?",
+        "gold": "product",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0865
+      },
+      {
+        "id": "RP02-nd",
+        "query": "Minh tim vay lien than mau hong pastel",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0815
+      },
+      {
+        "id": "RP03-nd",
+        "query": "Cho xem may mau quan ong rong nu",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0961
+      },
+      {
+        "id": "RP04-nd",
+        "query": "Ao so mi caro tay dai",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.081
+      },
+      {
+        "id": "RP05-nd",
+        "query": "Co dam suong nao mau xanh navy khong?",
+        "gold": "product",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0841
+      },
+      {
+        "id": "RP06-nd",
+        "query": "Tim ao polo nam mau trang",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0859
+      },
+      {
+        "id": "RP09-nd",
+        "query": "Ao len mong mau kem cho nu",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0813
+      },
+      {
+        "id": "RP10-nd",
+        "query": "Muon mua quan jogger the thao",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0845
+      },
+      {
+        "id": "RP11-nd",
+        "query": "Co ao tank top cho nu tap gym khong?",
+        "gold": "product",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0799
+      },
+      {
+        "id": "RP12-nd",
+        "query": "Goi y do mac di dam cuoi",
+        "gold": "product",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0952
+      },
+      {
+        "id": "RK01-nd",
+        "query": "Ao so mi mua tuan truoc bi phai mau, co duoc bao hanh khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2659
+      },
+      {
+        "id": "RK02-nd",
+        "query": "Minh mua vay size S bi chat, doi sang size M duoc khong?",
+        "gold": "policy",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2497
+      },
+      {
+        "id": "RK03-nd",
+        "query": "Quan kaki bi son gau, cua hang co sua khong?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2107
+      },
+      {
+        "id": "RK04-nd",
+        "query": "Dam lua nen ui o nhiet do bao nhieu?",
+        "gold": "policy",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.0859
+      },
+      {
+        "id": "RM01-nd",
+        "query": "Quan jean xanh nam, thanh toan tra gop duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2577
+      },
+      {
+        "id": "RM02-nd",
+        "query": "Tim vay midi mau be, neu khong vua thi doi size duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2512
+      },
+      {
+        "id": "RM03-nd",
+        "query": "Co ao hoodie nu khong? Giao ve Da Nang mat may ngay?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2279
+      },
+      {
+        "id": "RM04-nd",
+        "query": "Minh muon mua ao vest nam, sua tay ao o cua hang het bao nhieu?",
+        "gold": "mixed",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.259
+      },
+      {
+        "id": "RM05-nd",
+        "query": "Ao len cashmere nu, giat o cua hang gia bao nhieu?",
+        "gold": "mixed",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2371
+      },
+      {
+        "id": "RM06-nd",
+        "query": "Tim dam maxi di bien; do boi co doi tra duoc khong?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.298
+      },
+      {
+        "id": "RM07-nd",
+        "query": "Shop co quan tay nam khong, thanh vien Gold duoc giam may phan tram?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.2815
+      },
+      {
+        "id": "RM09-nd",
+        "query": "Ao khoac phao nu mau trang, thanh toan khi nhan hang duoc khong?",
+        "gold": "mixed",
+        "predicted": "policy",
+        "planner": "semantic",
+        "seconds": 0.2967
+      },
+      {
+        "id": "RM10-nd",
+        "query": "Cho minh xem chan vay jean, mua online doi tra the nao?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.3142
+      },
+      {
+        "id": "RM11-nd",
+        "query": "Tim bo do ngu lua, va cach giat do lua sao cho ben?",
+        "gold": "mixed",
+        "predicted": "mixed",
+        "planner": "semantic",
+        "seconds": 0.3418
+      },
+      {
+        "id": "RC01-nd",
+        "query": "Chao shop",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.1011
+      },
+      {
+        "id": "RC02-nd",
+        "query": "Alo co ai khong",
+        "gold": "chitchat",
+        "predicted": "product",
+        "planner": "semantic",
+        "seconds": 0.0789
+      },
+      {
+        "id": "RC03-nd",
+        "query": "Cam on nhe, minh hieu roi",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.2139
+      },
+      {
+        "id": "RC05-nd",
+        "query": "Ban la chatbot a?",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0868
+      },
+      {
+        "id": "RC08-nd",
+        "query": "Hihi de thuong qua",
+        "gold": "chitchat",
+        "predicted": "chitchat",
+        "planner": "semantic",
+        "seconds": 0.0836
+      }
+    ]
+  }
+}

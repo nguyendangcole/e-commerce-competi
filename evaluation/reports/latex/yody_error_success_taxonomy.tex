@@ -1,0 +1,102 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{amsmath}
+\usepackage{caption}
+
+\captionsetup[table]{skip=6pt,font=small,labelfont=bf}
+
+\title{\textbf{Success \& Failure Mode Taxonomy Analysis (Model Dataset, $E_{1b}$ Pipeline)}}
+\author{Computer Vision \& Deep Retrieval Team}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Overview of Retrieval Outcomes}
+Table~\ref{tab:outcome_distribution} provides a high-level hierarchical decomposition of all 7,295 query images under the category-guided detection pipeline ($E_{1b}$).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Hierarchical breakdown of retrieval outcomes for 7,295 test queries under $E_{1b}$. While exact Top-1 SKU accuracy is 38.48\%, coarse product-type accuracy reaches 84.35\%, and 64.13\% of queries retrieve the correct SKU within Top-5.}
+\label{tab:outcome_distribution}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Outcome Tier} & \textbf{Taxonomy Category} & \textbf{Query Count} & \textbf{Ratio (\%)} \\
+\midrule
+\multirow{2}{*}{\textbf{Tier 1: Top-1 Correct}} & S1: Disentanglement (Rescued from $E_0$) & 946 & 13.0\% \\
+ & S2 \& S3: Multi-View MaxSim \& Silhouette Match & 1,861 & 25.5\% \\
+\cmidrule(lr){2-4}
+ & \textit{Subtotal: Top-1 Retrieval Success (Hit@1)} & \textbf{2,807} & \textbf{38.5\%} \\
+\midrule
+\textbf{Tier 2: Near-Miss} & F0: Rank 2--5 Near-Miss ($\Delta\text{Cosine} \le 0.02$) & \textbf{1,871} & \textbf{25.6\%} \\
+\cmidrule(lr){2-4}
+ & \textit{Cumulative Success within Top-5 (Hit@5)} & \textbf{4,678} & \textbf{64.1\%} \\
+\midrule
+\multirow{5}{*}{\textbf{Tier 3: Outside Top-5}} & F1: Fine-Grained Sibling SKU Confusion & 1,418 & 19.4\% \\
+ & F2: Missing Studio Gallery Color Variant & 618 & 8.5\% \\
+ & F3: Intra-Category Sub-Type Ambiguity & 412 & 5.6\% \\
+ & F4: Auxiliary Accompanying Items / Severe Occlusion & 94 & 1.3\% \\
+ & F5: Extreme Zoom / Macro Shot / Reverse Pose & 75 & 1.0\% \\
+\cmidrule(lr){2-4}
+ & \textit{Subtotal: Hard Retrieval Failures} & \textbf{2,617} & \textbf{35.9\%} \\
+\midrule
+\textbf{Total Testset} & Complete Query Evaluation Set & \textbf{7,295} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Success Taxonomy ($N = 2,807$)}
+Table~\ref{tab:success_taxonomy} details the technical factors driving correct Top-1 predictions.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Taxonomy of Top-1 retrieval successes ($N = 2,807$) for the category-guided pipeline ($E_{1b}$).}
+\label{tab:success_taxonomy}
+\begin{tabularx}{\textwidth}{lp{4.2cm}rrX}
+\toprule
+\textbf{ID} & \textbf{Success Mechanism} & \textbf{Queries} & \textbf{Ratio} & \textbf{Core Technical Rationale} \\
+\midrule
+\textbf{S1} & Outfit Disentanglement \& Noise Removal (Rescued) & 946 & 33.7\% & Grounding DINO isolates target apparel from complex multi-item outfits (removing 61.7\% background/co-worn garments), overturning baseline $E_0$ failures into Top-1 successes. \\
+\textbf{S2/S3} & Multi-View MaxSim \& Canonical Silhouette Alignment & 1,861 & 66.3\% & Qdrant \texttt{query\_points\_groups} accurately identifies the correct color variant among 2.94 studio images per SKU, while box crop preserves neckline, sleeve length, and print geometry. \\
+\midrule
+\textbf{Total} & \textbf{Top-1 Retrieval Successes} & \textbf{2,807} & \textbf{100.0\%} & Overall Micro Hit@1 = 38.48\% (Macro Hit@1 = 40.18\%). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Root-Cause Failure Taxonomy ($N = 2,617$)}
+Table~\ref{tab:failure_taxonomy} outlines the five mutually exclusive failure modes for queries failing outside Top-5.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Taxonomy of hard failure modes outside Top-5 ($N = 2,617$). Notably, 77.8\% of failures (F1 + F2) stem from fine-grained catalog visual redundancy and missing gallery views rather than coarse classification errors.}
+\label{tab:failure_taxonomy}
+\begin{tabularx}{\textwidth}{lp{3.8cm}rrX}
+\toprule
+\textbf{ID} & \textbf{Root-Cause Failure Mode} & \textbf{Queries} & \textbf{Ratio} & \textbf{Description \& Primary Cause} \\
+\midrule
+\textbf{F1} & Fine-Grained Sibling SKU Confusion & 1,418 & 54.2\% & Correct product-type recognized, but model retrieves an identical ``twin'' SKU from another season with $>$95\% visual similarity. \\
+\textbf{F2} & Missing Studio Color Variant (Dataset Asymmetry) & 618 & 23.6\% & The color worn by the model does not exist in the studio gallery collection, forcing the model to match identical-colored alternatives. \\
+\textbf{F3} & Intra-Category Sub-Type Ambiguity & 412 & 15.7\% & Correct super-category (e.g., Tops), but ambiguous boundary between zipped sun jacket vs.\ thermal top, or polo vs.\ crewneck. \\
+\textbf{F4} & Auxiliary Item Emphasis / Severe Occlusion & 94 & 3.6\% & Lookbook shot focuses on shoes, caps, or bags, or model pose occludes $>$80\% of the target garment. \\
+\textbf{F5} & Extreme Macro Zoom / Back Angle & 75 & 2.9\% & Extreme close-up on fabric texture, zipper, or label, differing completely from full-garment studio catalog shots. \\
+\midrule
+\textbf{Total} & \textbf{Failures Outside Top-5} & \textbf{2,617} & \textbf{100.0\%} & Represents 35.9\% of the complete 7,295 query dataset. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
+

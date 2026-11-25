@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="usecase-overall" name="4. Use Case Diagram (Overall)">
+        <mxGraphModel dx="1209" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="uc_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry width="1240" height="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_title" value="Overall Use Case Diagram" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="25" width="800" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_sys" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="95" width="720" height="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_sys_lbl" value="Fashion Retail AI System" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="105" width="300" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="act_cust" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCE8F5;strokeColor=#0F2544;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="210" width="45" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="act_staff" value="Store Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#CDE8E4;strokeColor=#0F2544;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="490" width="45" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="act_admin" value="Store Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCE8F5;strokeColor=#0F2544;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1090" y="340" width="45" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_text" value="Search Products by Text" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="155" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_img" value="Search Products by Image" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="230" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_mm" value="Multimodal Search (Text + Image)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="305" width="250" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_chat" value="Chat with AI Shopping Assistant" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="380" width="250" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_policy" value="Ask Store Policy &amp; FAQ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="455" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_rfid" value="Scan RFID Tag&#10;(Product &amp; Return Lookup)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="555" width="250" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_adm_prod" value="Manage Product Catalog" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="255" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_adm_kb" value="Manage Policy Knowledge Base" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="355" width="245" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uc_adm_ana" value="View Search &amp; Store Analytics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="455" width="240" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce1" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_cust" target="uc_text" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce2" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_cust" target="uc_img" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce3" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_cust" target="uc_mm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce4" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_cust" target="uc_chat" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce5" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_cust" target="uc_policy" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce11" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" edge="1" parent="1" source="act_cust" target="uc_rfid">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="289" y="451"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="uce6" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_staff" target="uc_rfid" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce7" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_staff" target="uc_policy" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce8" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_admin" target="uc_adm_prod" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce9" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_admin" target="uc_adm_kb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uce10" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="act_admin" target="uc_adm_ana" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

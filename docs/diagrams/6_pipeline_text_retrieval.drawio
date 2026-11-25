@@ -1,0 +1,82 @@
+<mxfile host="65bd71144e">
+    <diagram id="text-retrieval-pipeline" name="6. Text Retrieval Pipeline">
+        <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="420" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="tr_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="0" width="1380" height="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_title" value="Text Retrieval Pipeline (Product)" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="35" width="800" height="45" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 1: Text Input -->
+                <mxCell id="tr_in" value="Text Input" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_in_sub" value="User text query" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 2: Query Processing -->
+                <mxCell id="tr_proc" value="Query Processing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="275" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_proc_sub" value="Normalize &amp; rewrite" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="265" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 3: Text Encoding -->
+                <mxCell id="tr_enc" value="Text Encoding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_enc_sub" value="Semantic features" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="480" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 4: Catalog Similarity Search -->
+                <mxCell id="tr_search" value="Catalog Similarity&#10;Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="705" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_search_sub" value="Cross-modal matching" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="695" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 5: Ranked Products -->
+                <mxCell id="tr_rank" value="Ranked Products" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_rank_sub" value="Top-K items" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Step 6: LLM Generation -->
+                <mxCell id="tr_llm" value="LLM Generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1135" y="160" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="tr_llm_sub" value="Optional · chat mode" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1125" y="242" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Arrows -->
+                <mxCell id="tre1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="tr_in" target="tr_proc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tre2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="tr_proc" target="tr_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tre3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="tr_enc" target="tr_search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tre4" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="tr_search" target="tr_rank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="tre5" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;" parent="1" source="tr_rank" target="tr_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
+

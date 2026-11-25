@@ -1,0 +1,161 @@
+<mxfile host="65bd71144e"><diagram id="system-architecture-overview" name="1. System Architecture Overview">
+        <mxGraphModel dx="1684" dy="1304" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title1" value="System Architecture Overview" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="25" width="800" height="45" as="geometry" />
+                </mxCell>
+                <mxCell id="c1_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="95" width="230" height="450" as="geometry" />
+                </mxCell>
+                <mxCell id="c1_lbl" value="LAYER 1 · INPUT" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#64748B;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="105" width="230" height="22" as="geometry" />
+                </mxCell>
+                <mxCell id="c2_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="95" width="250" height="355" as="geometry" />
+                </mxCell>
+                <mxCell id="c2_lbl" value="LAYER 2 · ORCHESTRATION" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#64748B;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="105" width="250" height="22" as="geometry" />
+                </mxCell>
+                <mxCell id="c3_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="95" width="280" height="450" as="geometry" />
+                </mxCell>
+                <mxCell id="c3_lbl" value="LAYER 3 · CORE RETRIEVAL" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#64748B;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="105" width="280" height="22" as="geometry" />
+                </mxCell>
+                <mxCell id="c4_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" parent="1" vertex="1">
+                    <mxGeometry x="980" y="95" width="440" height="450" as="geometry" />
+                </mxCell>
+                <mxCell id="c4_lbl" value="LAYER 4 · GENERATION &amp; RESPONSE" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#64748B;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="105" width="480" height="22" as="geometry" />
+                </mxCell>
+                <mxCell id="l1_sw" value="Software Interface&#10;Text · Image · Multimodal · Chat" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="150" width="190" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l1_rfid" value="RFID Hardware / Reader&lt;br&gt;RFID Tag - Tag ID / EPC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="425" width="190" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l2_gw" value="Input Gateway&#10;Validation &amp; Normalization" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="335" y="150" width="200" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l2_mem" value="Conversation Memory&#10;Session Context" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="335" y="255" width="200" height="68" as="geometry" />
+                </mxCell>
+                <mxCell id="l2_router" value="Intent &amp;amp; Modality Router&lt;br&gt;Query Planner - Clarification Gate" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="335" y="355" width="200" height="68" as="geometry" />
+                </mxCell>
+                <mxCell id="l3_prod" value="Product Retrieval Module&#10;Text · Image · Multimodal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="625" y="150" width="230" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l3_policy" value="Policy Retrieval Module" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="625" y="285" width="230" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l3_rfid" value="RFID Retrieval Module&lt;br&gt;Tag Decoding - SKU &amp;amp; State Lookup" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="625" y="425" width="230" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l3_store" value="Data &amp; Index Store&#10;Product Catalog Index  ·  Policy Knowledge Index  ·  Session Cache  ·  Asset Storage" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="562" width="520" height="70" as="geometry" />
+                </mxCell>
+                <mxCell id="l4_ctx" value="Context Aggregator&#10;Prompt &amp; Citation Assembly" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="987" y="285" width="200" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l4_llm" value="LLM Generation&#10;Grounded Answer Synthesis" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1220" y="195" width="195" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="l4_out" value="Response Output&#10;Answer · Cards · Citations" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1185" y="370" width="195" height="72" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="l1_sw" target="l2_gw" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="l2_gw" target="l2_mem" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="l2_mem" target="l2_router" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" parent="1" source="l2_router" target="l3_prod" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="575" y="375" />
+                            <mxPoint x="575" y="186" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" parent="1" source="l2_router" target="l3_policy" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="585" y="403" />
+                            <mxPoint x="585" y="321" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="l1_rfid" target="l3_rfid" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" parent="1" source="l3_prod" target="l4_ctx" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="900" y="186" />
+                            <mxPoint x="900" y="303" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="l3_policy" target="l4_ctx" edge="1">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" parent="1" source="l3_rfid" target="l4_ctx" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="920" y="461" />
+                            <mxPoint x="920" y="339" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.27;entryY=0;" parent="1" source="l3_rfid" target="l3_store" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="740" y="550" />
+                            <mxPoint x="740" y="550" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;entryX=0.55;entryY=0;" parent="1" target="l3_store" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="830" y="380" />
+                            <mxPoint x="886" y="380" />
+                        </Array>
+                        <mxPoint x="830" y="350" as="sourcePoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;exitX=0.92;exitY=1;" parent="1" source="l3_prod" target="l3_store" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="837" y="245" />
+                            <mxPoint x="940" y="245" />
+                        </Array>
+                        <mxPoint x="990" y="580" as="targetPoint" />
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="l4_ctx" target="l4_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1200" y="321" />
+                            <mxPoint x="1200" y="231" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="l4_llm" target="l4_out" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1318" y="340" />
+                            <mxPoint x="1318" y="340" />
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    </mxfile>

@@ -1,0 +1,85 @@
+<mxfile host="65bd71144e">
+    <diagram id="llm-input-routing-pipeline" name="9. LLM Input &amp; Query Planning Pipeline">
+        <mxGraphModel dx="782" dy="767" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="490" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="li_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry width="1420" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_title" value="LLM Input &amp; Query Planning Pipeline" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="30" width="800" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_in" value="User Message" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="45" y="150" width="155" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_in_sub" value="Raw chat input" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="35" y="232" width="175" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_mem" value="Session Memory" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="150" width="165" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_mem_sub" value="Contextualize query" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="232" width="185" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_plan" value="Query Planner" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="445" y="150" width="185" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_plan_sub" value="Intent route &amp; translation" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="438" y="232" width="205" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_gate" value="Clarification Gate" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="675" y="150" width="180" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_gate_sub" value="Check missing constraints" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="665" y="232" width="200" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_multi" value="Multi-Query&#10;Dispatch" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="905" y="150" width="195" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_multi_sub" value="EN product / VI policy variants" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="895" y="232" width="215" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_ret" value="Retrieval Pipelines" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1150" y="150" width="215" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_ret_sub" value="Product · Policy · Step-back" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1140" y="232" width="235" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_chat" value="Direct Reply" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="445" y="335" width="185" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_chat_sub" value="Chitchat · skip retrieval" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="435" y="415" width="205" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_ask" value="Ask Clarification" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="675" y="335" width="180" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="li_ask_sub" value="Stop retrieval · ask user" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="665" y="415" width="200" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="li_in" target="li_mem" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="li_mem" target="li_plan" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="li_plan" target="li_gate" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie4" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="li_gate" target="li_multi" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie5" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="li_multi" target="li_ret" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie6" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;" parent="1" source="li_plan" target="li_chat" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lie7" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;" parent="1" source="li_gate" target="li_ask" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

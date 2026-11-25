@@ -1,0 +1,139 @@
+{
+  "dataset": "moda-policy-retrieval-v1",
+  "doc_id": "moda-policy-v1",
+  "description": "Cau hoi kiem thu cho knowledge retrieval (AI-21). 'expected_sections' la cac muc trong so tay tra loi dung cau hoi; mot cau co the duoc tra loi boi nhieu muc (vi du muc chinh sach va muc FAQ tuong ung).",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Mua hàng nguyên giá thì được đổi trả trong bao nhiêu ngày?",
+      "expected_sections": ["2.1", "10"],
+      "category": "doi_tra"
+    },
+    {
+      "id": "Q02",
+      "question": "Hàng giảm giá 30% có được hoàn tiền không?",
+      "expected_sections": ["2.1", "10"],
+      "category": "doi_tra"
+    },
+    {
+      "id": "Q03",
+      "question": "Tôi lỡ cắt thẻ RFID rồi thì còn đổi trả được không?",
+      "expected_sections": ["2.2", "10"],
+      "category": "doi_tra"
+    },
+    {
+      "id": "Q04",
+      "question": "Đồ lót và đồ bơi có được đổi trả không?",
+      "expected_sections": ["2.3"],
+      "category": "doi_tra"
+    },
+    {
+      "id": "Q05",
+      "question": "Bao lâu tiền hoàn về thẻ ngân hàng hoặc ví điện tử?",
+      "expected_sections": ["2.4", "10"],
+      "category": "hoan_tien"
+    },
+    {
+      "id": "Q06",
+      "question": "Tôi mua online, muốn gửi trả hàng về cửa hàng thì làm thế nào?",
+      "expected_sections": ["2.6", "10"],
+      "category": "doi_tra"
+    },
+    {
+      "id": "Q07",
+      "question": "Áo mới mua bị bung chỉ đường may có được bảo hành không?",
+      "expected_sections": ["3.1", "3.2"],
+      "category": "bao_hanh"
+    },
+    {
+      "id": "Q08",
+      "question": "Áo len giặt máy xong bị co lại, cửa hàng có bảo hành không?",
+      "expected_sections": ["3.1", "10"],
+      "category": "bao_hanh"
+    },
+    {
+      "id": "Q09",
+      "question": "Giặt ủi một chiếc áo sơ mi hết bao nhiêu tiền?",
+      "expected_sections": ["4.1"],
+      "category": "giat_ui"
+    },
+    {
+      "id": "Q10",
+      "question": "Lấy đồ giặt hỏa tốc trong 6 giờ thì phụ thu bao nhiêu phần trăm?",
+      "expected_sections": ["4.2", "10"],
+      "category": "giat_ui"
+    },
+    {
+      "id": "Q11",
+      "question": "Cửa hàng có tới nhà lấy đồ giặt không, phí bao nhiêu?",
+      "expected_sections": ["4.3"],
+      "category": "giat_ui"
+    },
+    {
+      "id": "Q12",
+      "question": "Thành viên hạng Gold được giảm bao nhiêu phần trăm phí giặt ủi?",
+      "expected_sections": ["4.4", "9"],
+      "category": "thanh_vien"
+    },
+    {
+      "id": "Q13",
+      "question": "Đồ bị mất khi giặt thì cửa hàng đền bù thế nào?",
+      "expected_sections": ["4.5"],
+      "category": "giat_ui"
+    },
+    {
+      "id": "Q14",
+      "question": "Lên lai quần jeans giá bao nhiêu và mất bao lâu?",
+      "expected_sections": ["5.1", "10"],
+      "category": "sua_do"
+    },
+    {
+      "id": "Q15",
+      "question": "Quần đã chỉnh size theo yêu cầu có đổi trả được không?",
+      "expected_sections": ["5.2", "2.3"],
+      "category": "sua_do"
+    },
+    {
+      "id": "Q16",
+      "question": "Quần jeans nên giặt và phơi như thế nào cho bền màu?",
+      "expected_sections": ["6"],
+      "category": "bao_quan"
+    },
+    {
+      "id": "Q17",
+      "question": "Nữ vòng ngực 88 cm, vòng eo 70 cm thì mặc size nào?",
+      "expected_sections": ["7.1"],
+      "category": "chon_size"
+    },
+    {
+      "id": "Q18",
+      "question": "Bé nhà mình cao 120 cm thì chọn size quần áo trẻ em nào?",
+      "expected_sections": ["7.3"],
+      "category": "chon_size"
+    },
+    {
+      "id": "Q19",
+      "question": "Phí giao hàng nội thành TP.HCM là bao nhiêu, khi nào được miễn phí?",
+      "expected_sections": ["8.1"],
+      "category": "giao_hang"
+    },
+    {
+      "id": "Q20",
+      "question": "Cửa hàng có hỗ trợ trả góp 0% không?",
+      "expected_sections": ["8.2"],
+      "category": "thanh_toan"
+    },
+    {
+      "id": "Q21",
+      "question": "Chi tiêu bao nhiêu thì lên hạng Gold của MODA Club?",
+      "expected_sections": ["9"],
+      "category": "thanh_vien"
+    },
+    {
+      "id": "Q22",
+      "question": "Khiếu nại về sản phẩm lỗi thì bao lâu cửa hàng phản hồi?",
+      "expected_sections": ["11"],
+      "category": "khieu_nai"
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "context": {
+    "run_at": "2026-09-22T09:03:39+00:00",
+    "mode": "qdrant:knowledge_chunks",
+    "model": "intfloat/multilingual-e5-base",
+    "max_chars": 900,
+    "min_chars": 200,
+    "overlap": 120,
+    "chunks": 0
+  },
+  "summary": {
+    "questions": 22,
+    "top_k": 5,
+    "hit_rate@5": 0.9545,
+    "recall@5": 0.9545,
+    "precision@5": 0.4091,
+    "mrr@5": 0.9091,
+    "mean_rank_first_hit": 1.1,
+    "misses": 1
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "question": "Mua hàng nguyên giá thì được đổi trả trong bao nhiêu ngày?",
+      "expected_sections": [
+        "2.1",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#2",
+          "section_id": "10",
+          "score": 0.8701
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.6#1",
+          "section_id": "2.6",
+          "score": 0.8612
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.1#0",
+          "section_id": "2.1",
+          "score": 0.8599
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.6#0",
+          "section_id": "2.6",
+          "score": 0.8551
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#12",
+          "section_id": "10",
+          "score": 0.8545
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "Hàng giảm giá 30% có được hoàn tiền không?",
+      "expected_sections": [
+        "2.1",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#2",
+          "section_id": "10",
+          "score": 0.8565
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.4#0",
+          "section_id": "2.4",
+          "score": 0.8339
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.3#0",
+          "section_id": "2.3",
+          "score": 0.8326
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.1#0",
+          "section_id": "2.1",
+          "score": 0.8281
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.2#0",
+          "section_id": "2.2",
+          "score": 0.8247
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Tôi lỡ cắt thẻ RFID rồi thì còn đổi trả được không?",
+      "expected_sections": [
+        "2.2",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#1",
+          "section_id": "10",
+          "score": 0.9082
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.2#0",
+          "section_id": "2.2",
+          "score": 0.8753
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#0",
+          "section_id": "10",
+          "score": 0.869
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#5",
+          "section_id": "10",
+          "score": 0.8556
+        },
+        {
+          "chunk_id": "moda-policy-v1::1.1#0",
+          "section_id": "1.1",
+          "score": 0.8489
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Đồ lót và đồ bơi có được đổi trả không?",
+      "expected_sections": [
+        "2.3"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::2.3#0",
+          "section_id": "2.3",
+          "score": 0.8652
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.2#0",
+          "section_id": "5.2",
+          "score": 0.829
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.2#0",
+          "section_id": "2.2",
+          "score": 0.8281
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.6#0",
+          "section_id": "2.6",
+          "score": 0.8233
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.4#0",
+          "section_id": "2.4",
+          "score": 0.8229
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Bao lâu tiền hoàn về thẻ ngân hàng hoặc ví điện tử?",
+      "expected_sections": [
+        "2.4",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#4",
+          "section_id": "10",
+          "score": 0.8964
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.4#1",
+          "section_id": "2.4",
+          "score": 0.8504
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.4#0",
+          "section_id": "2.4",
+          "score": 0.8466
+        },
+        {
+          "chunk_id": "moda-policy-v1::8.2#0",
+          "section_id": "8.2",
+          "score": 0.8458
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#13",
+          "section_id": "10",
+          "score": 0.8298
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Tôi mua online, muốn gửi trả hàng về cửa hàng thì làm thế nào?",
+      "expected_sections": [
+        "2.6",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::2.6#0",
+          "section_id": "2.6",
+          "score": 0.8648
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.6#1",
+          "section_id": "2.6",
+          "score": 0.85
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#3",
+          "section_id": "10",
+          "score": 0.8407
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#11",
+          "section_id": "10",
+          "score": 0.8381
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.5#0",
+          "section_id": "2.5",
+          "score": 0.8366
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Áo mới mua bị bung chỉ đường may có được bảo hành không?",
+      "expected_sections": [
+        "3.1",
+        "3.2"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.6,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::3.1#1",
+          "section_id": "3.1",
+          "score": 0.8536
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.2#0",
+          "section_id": "3.2",
+          "score": 0.844
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#6",
+          "section_id": "10",
+          "score": 0.8433
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.1#0",
+          "section_id": "5.1",
+          "score": 0.8269
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.1#0",
+          "section_id": "3.1",
+          "score": 0.8205
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Áo len giặt máy xong bị co lại, cửa hàng có bảo hành không?",
+      "expected_sections": [
+        "3.1",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#6",
+          "section_id": "10",
+          "score": 0.8983
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.1#1",
+          "section_id": "3.1",
+          "score": 0.852
+        },
+        {
+          "chunk_id": "moda-policy-v1::6#1",
+          "section_id": "6",
+          "score": 0.8418
+        },
+        {
+          "chunk_id": "moda-policy-v1::11#0",
+          "section_id": "11",
+          "score": 0.8371
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.2#0",
+          "section_id": "3.2",
+          "score": 0.8369
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Giặt ủi một chiếc áo sơ mi hết bao nhiêu tiền?",
+      "expected_sections": [
+        "4.1"
+      ],
+      "first_relevant_rank": 2,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#7",
+          "section_id": "10",
+          "score": 0.8488
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8412
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.5#0",
+          "section_id": "4.5",
+          "score": 0.8327
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.3#0",
+          "section_id": "4.3",
+          "score": 0.8323
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.2#0",
+          "section_id": "4.2",
+          "score": 0.8248
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Lấy đồ giặt hỏa tốc trong 6 giờ thì phụ thu bao nhiêu phần trăm?",
+      "expected_sections": [
+        "4.2",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#7",
+          "section_id": "10",
+          "score": 0.8718
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.2#0",
+          "section_id": "4.2",
+          "score": 0.8452
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.5#0",
+          "section_id": "4.5",
+          "score": 0.8408
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.3#0",
+          "section_id": "4.3",
+          "score": 0.8283
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8265
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "Cửa hàng có tới nhà lấy đồ giặt không, phí bao nhiêu?",
+      "expected_sections": [
+        "4.3"
+      ],
+      "first_relevant_rank": 2,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::4.5#0",
+          "section_id": "4.5",
+          "score": 0.8591
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.3#0",
+          "section_id": "4.3",
+          "score": 0.8559
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8528
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.2#0",
+          "section_id": "4.2",
+          "score": 0.8494
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#8",
+          "section_id": "10",
+          "score": 0.8456
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "Thành viên hạng Gold được giảm bao nhiêu phần trăm phí giặt ủi?",
+      "expected_sections": [
+        "4.4",
+        "9"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::4.4#0",
+          "section_id": "4.4",
+          "score": 0.8833
+        },
+        {
+          "chunk_id": "moda-policy-v1::9#0",
+          "section_id": "9",
+          "score": 0.8371
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#8",
+          "section_id": "10",
+          "score": 0.829
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.2#0",
+          "section_id": "4.2",
+          "score": 0.8289
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8241
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "Đồ bị mất khi giặt thì cửa hàng đền bù thế nào?",
+      "expected_sections": [
+        "4.5"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::4.5#0",
+          "section_id": "4.5",
+          "score": 0.8633
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.3#0",
+          "section_id": "2.3",
+          "score": 0.827
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8261
+        },
+        {
+          "chunk_id": "moda-policy-v1::11#0",
+          "section_id": "11",
+          "score": 0.8203
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#7",
+          "section_id": "10",
+          "score": 0.8178
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Lên lai quần jeans giá bao nhiêu và mất bao lâu?",
+      "expected_sections": [
+        "5.1",
+        "10"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#9",
+          "section_id": "10",
+          "score": 0.8743
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.1#0",
+          "section_id": "5.1",
+          "score": 0.8343
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.1#0",
+          "section_id": "4.1",
+          "score": 0.8237
+        },
+        {
+          "chunk_id": "moda-policy-v1::6#1",
+          "section_id": "6",
+          "score": 0.8189
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.1#1",
+          "section_id": "3.1",
+          "score": 0.8179
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Quần đã chỉnh size theo yêu cầu có đổi trả được không?",
+      "expected_sections": [
+        "5.2",
+        "2.3"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::2.3#0",
+          "section_id": "2.3",
+          "score": 0.8597
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#12",
+          "section_id": "10",
+          "score": 0.8534
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.2#0",
+          "section_id": "5.2",
+          "score": 0.8484
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.6#0",
+          "section_id": "2.6",
+          "score": 0.8433
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.4#0",
+          "section_id": "7.4",
+          "score": 0.8427
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "Quần jeans nên giặt và phơi như thế nào cho bền màu?",
+      "expected_sections": [
+        "6"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.8,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::6#1",
+          "section_id": "6",
+          "score": 0.8493
+        },
+        {
+          "chunk_id": "moda-policy-v1::6#3",
+          "section_id": "6",
+          "score": 0.8311
+        },
+        {
+          "chunk_id": "moda-policy-v1::6#4",
+          "section_id": "6",
+          "score": 0.8309
+        },
+        {
+          "chunk_id": "moda-policy-v1::6#2",
+          "section_id": "6",
+          "score": 0.8295
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.1#1",
+          "section_id": "3.1",
+          "score": 0.8197
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "Nữ vòng ngực 88 cm, vòng eo 70 cm thì mặc size nào?",
+      "expected_sections": [
+        "7.1"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::7.1#0",
+          "section_id": "7.1",
+          "score": 0.8609
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.2#0",
+          "section_id": "7.2",
+          "score": 0.8561
+        },
+        {
+          "chunk_id": "moda-policy-v1::7#0",
+          "section_id": "7",
+          "score": 0.8493
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.3#0",
+          "section_id": "7.3",
+          "score": 0.8365
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.4#0",
+          "section_id": "7.4",
+          "score": 0.8356
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Bé nhà mình cao 120 cm thì chọn size quần áo trẻ em nào?",
+      "expected_sections": [
+        "7.3"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::7.3#0",
+          "section_id": "7.3",
+          "score": 0.8526
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.2#0",
+          "section_id": "7.2",
+          "score": 0.8211
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.1#0",
+          "section_id": "7.1",
+          "score": 0.8171
+        },
+        {
+          "chunk_id": "moda-policy-v1::7.4#0",
+          "section_id": "7.4",
+          "score": 0.8115
+        },
+        {
+          "chunk_id": "moda-policy-v1::7#0",
+          "section_id": "7",
+          "score": 0.8043
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "Phí giao hàng nội thành TP.HCM là bao nhiêu, khi nào được miễn phí?",
+      "expected_sections": [
+        "8.1"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::8.1#1",
+          "section_id": "8.1",
+          "score": 0.8473
+        },
+        {
+          "chunk_id": "moda-policy-v1::8.1#0",
+          "section_id": "8.1",
+          "score": 0.8098
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.3#0",
+          "section_id": "4.3",
+          "score": 0.7964
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#11",
+          "section_id": "10",
+          "score": 0.7942
+        },
+        {
+          "chunk_id": "moda-policy-v1::9#0",
+          "section_id": "9",
+          "score": 0.7933
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "Cửa hàng có hỗ trợ trả góp 0% không?",
+      "expected_sections": [
+        "8.2"
+      ],
+      "first_relevant_rank": null,
+      "recall": 0.0,
+      "precision": 0.0,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::10#2",
+          "section_id": "10",
+          "score": 0.8445
+        },
+        {
+          "chunk_id": "moda-policy-v1::3.2#0",
+          "section_id": "3.2",
+          "score": 0.84
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.3#0",
+          "section_id": "2.3",
+          "score": 0.836
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#8",
+          "section_id": "10",
+          "score": 0.8337
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.2#0",
+          "section_id": "5.2",
+          "score": 0.8335
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "question": "Chi tiêu bao nhiêu thì lên hạng Gold của MODA Club?",
+      "expected_sections": [
+        "9"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.4,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::9#0",
+          "section_id": "9",
+          "score": 0.8777
+        },
+        {
+          "chunk_id": "moda-policy-v1::9#1",
+          "section_id": "9",
+          "score": 0.8756
+        },
+        {
+          "chunk_id": "moda-policy-v1::2.1#0",
+          "section_id": "2.1",
+          "score": 0.8463
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.4#0",
+          "section_id": "4.4",
+          "score": 0.8434
+        },
+        {
+          "chunk_id": "moda-policy-v1::5.2#0",
+          "section_id": "5.2",
+          "score": 0.8395
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "question": "Khiếu nại về sản phẩm lỗi thì bao lâu cửa hàng phản hồi?",
+      "expected_sections": [
+        "11"
+      ],
+      "first_relevant_rank": 1,
+      "recall": 1.0,
+      "precision": 0.2,
+      "retrieved": [
+        {
+          "chunk_id": "moda-policy-v1::11#0",
+          "section_id": "11",
+          "score": 0.8613
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#11",
+          "section_id": "10",
+          "score": 0.8585
+        },
+        {
+          "chunk_id": "moda-policy-v1::4.5#0",
+          "section_id": "4.5",
+          "score": 0.8493
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#2",
+          "section_id": "10",
+          "score": 0.8444
+        },
+        {
+          "chunk_id": "moda-policy-v1::10#10",
+          "section_id": "10",
+          "score": 0.8377
+        }
+      ]
+    }
+  ]
+}

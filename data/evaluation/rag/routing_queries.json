@@ -1,0 +1,53 @@
+{
+  "dataset": "moda-routing-v1",
+  "description": "Nhan route cho /chat. evaluation/rag/run_routing_eval.py gop file nay voi knowledge_questions.json (tat ca la 'policy') va cac truy van text trong data/evaluation/retrieval/product_queries.json (tat ca la 'product').",
+  "labels": {
+    "product": "Khach muon tim / goi y san pham.",
+    "policy": "Khach hoi chinh sach hoac dich vu cua cua hang - ke ca khi cau hoi nhac toi mot san pham cu the (vd: ao bi phai mau co duoc bao hanh khong).",
+    "mixed": "Mot tin nhan vua muon tim san pham, vua hoi chinh sach.",
+    "chitchat": "Chao hoi, cam on, noi chuyen phiem - khong can tim kiem."
+  },
+  "queries": [
+    {"id": "RP01", "route": "product", "query": "Shop có bán áo khoác bomber nam không?"},
+    {"id": "RP02", "route": "product", "query": "Mình tìm váy liền thân màu hồng pastel"},
+    {"id": "RP03", "route": "product", "query": "Cho xem mấy mẫu quần ống rộng nữ"},
+    {"id": "RP04", "route": "product", "query": "Áo sơ mi caro tay dài"},
+    {"id": "RP05", "route": "product", "query": "Có đầm suông nào màu xanh navy không?"},
+    {"id": "RP06", "route": "product", "query": "Tìm áo polo nam màu trắng"},
+    {"id": "RP07", "route": "product", "query": "quan short kaki nam"},
+    {"id": "RP08", "route": "product", "query": "vay hoa nhi di choi"},
+    {"id": "RP09", "route": "product", "query": "Áo len mỏng màu kem cho nữ"},
+    {"id": "RP10", "route": "product", "query": "Muốn mua quần jogger thể thao"},
+    {"id": "RP11", "route": "product", "query": "Có áo tank top cho nữ tập gym không?"},
+    {"id": "RP12", "route": "product", "query": "Gợi ý đồ mặc đi đám cưới"},
+
+    {"id": "RK01", "route": "policy", "query": "Áo sơ mi mua tuần trước bị phai màu, có được bảo hành không?", "note": "nhac san pham nhung hoi bao hanh"},
+    {"id": "RK02", "route": "policy", "query": "Mình mua váy size S bị chật, đổi sang size M được không?", "note": "nhac san pham nhung hoi doi hang"},
+    {"id": "RK03", "route": "policy", "query": "Quần kaki bị sờn gấu, cửa hàng có sửa không?"},
+    {"id": "RK04", "route": "policy", "query": "Đầm lụa nên ủi ở nhiệt độ bao nhiêu?"},
+    {"id": "RK05", "route": "policy", "query": "doi tra hang online nhu the nao"},
+    {"id": "RK06", "route": "policy", "query": "giao hang noi thanh mat bao lau"},
+
+    {"id": "RM01", "route": "mixed", "query": "Quần jean xanh nam, thanh toán trả góp được không?"},
+    {"id": "RM02", "route": "mixed", "query": "Tìm váy midi màu be, nếu không vừa thì đổi size được không?"},
+    {"id": "RM03", "route": "mixed", "query": "Có áo hoodie nữ không? Giao về Đà Nẵng mất mấy ngày?"},
+    {"id": "RM04", "route": "mixed", "query": "Mình muốn mua áo vest nam, sửa tay áo ở cửa hàng hết bao nhiêu?"},
+    {"id": "RM05", "route": "mixed", "query": "Áo len cashmere nữ, giặt ở cửa hàng giá bao nhiêu?"},
+    {"id": "RM06", "route": "mixed", "query": "Tìm đầm maxi đi biển; đồ bơi có đổi trả được không?"},
+    {"id": "RM07", "route": "mixed", "query": "Shop có quần tây nam không, thành viên Gold được giảm mấy phần trăm?"},
+    {"id": "RM08", "route": "mixed", "query": "Looking for a white linen shirt, how long is the warranty?"},
+    {"id": "RM09", "route": "mixed", "query": "Áo khoác phao nữ màu trắng, thanh toán khi nhận hàng được không?"},
+    {"id": "RM10", "route": "mixed", "query": "Cho mình xem chân váy jean, mua online đổi trả thế nào?"},
+    {"id": "RM11", "route": "mixed", "query": "Tìm bộ đồ ngủ lụa, và cách giặt đồ lụa sao cho bền?"},
+    {"id": "RM12", "route": "mixed", "query": "tim ao so mi nam, phi ship bao nhieu"},
+
+    {"id": "RC01", "route": "chitchat", "query": "Chào shop"},
+    {"id": "RC02", "route": "chitchat", "query": "Alo có ai không"},
+    {"id": "RC03", "route": "chitchat", "query": "Cảm ơn nhé, mình hiểu rồi"},
+    {"id": "RC04", "route": "chitchat", "query": "Bye shop"},
+    {"id": "RC05", "route": "chitchat", "query": "Bạn là chatbot à?"},
+    {"id": "RC06", "route": "chitchat", "query": "Good evening"},
+    {"id": "RC07", "route": "chitchat", "query": "Ok thanks"},
+    {"id": "RC08", "route": "chitchat", "query": "Hihi dễ thương quá"}
+  ]
+}

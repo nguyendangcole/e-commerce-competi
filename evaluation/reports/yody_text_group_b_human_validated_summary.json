@@ -1,0 +1,186 @@
+{
+  "weak_labels": {
+    "e0_baseline": {
+      "overall": {
+        "total_queries": 45,
+        "ndcg@10": 27.49,
+        "ndcg@5": 24.37,
+        "hit@1": 22.22,
+        "hit@5": 64.44,
+        "hit@10": 88.89,
+        "mrr@10": 40.74,
+        "precision@10": 29.33,
+        "latency_p50_ms": 35.9
+      },
+      "scenarios": {
+        "B1_occasion": {
+          "count": 15,
+          "ndcg@10": 32.27,
+          "ndcg@5": 30.21,
+          "hit@1": 26.67,
+          "hit@5": 80.0,
+          "hit@10": 100.0,
+          "mrr@10": 49.92,
+          "precision@10": 33.33
+        },
+        "B2_style": {
+          "count": 15,
+          "ndcg@10": 29.9,
+          "ndcg@5": 27.7,
+          "hit@1": 26.67,
+          "hit@5": 60.0,
+          "hit@10": 80.0,
+          "mrr@10": 41.28,
+          "precision@10": 32.0
+        },
+        "B3_sensory": {
+          "count": 15,
+          "ndcg@10": 20.29,
+          "ndcg@5": 15.19,
+          "hit@1": 13.33,
+          "hit@5": 53.33,
+          "hit@10": 86.67,
+          "mrr@10": 31.02,
+          "precision@10": 22.67
+        }
+      }
+    },
+    "e1_multi_query_rrf": {
+      "overall": {
+        "total_queries": 45,
+        "ndcg@10": 29.15,
+        "ndcg@5": 28.0,
+        "hit@1": 24.44,
+        "hit@5": 75.56,
+        "hit@10": 86.67,
+        "mrr@10": 44.73,
+        "precision@10": 30.22,
+        "latency_p50_ms": 928.7
+      },
+      "scenarios": {
+        "B1_occasion": {
+          "count": 15,
+          "ndcg@10": 35.78,
+          "ndcg@5": 37.81,
+          "hit@1": 33.33,
+          "hit@5": 93.33,
+          "hit@10": 100.0,
+          "mrr@10": 57.29,
+          "precision@10": 36.67
+        },
+        "B2_style": {
+          "count": 15,
+          "ndcg@10": 31.09,
+          "ndcg@5": 29.48,
+          "hit@1": 26.67,
+          "hit@5": 60.0,
+          "hit@10": 73.33,
+          "mrr@10": 42.41,
+          "precision@10": 32.0
+        },
+        "B3_sensory": {
+          "count": 15,
+          "ndcg@10": 20.59,
+          "ndcg@5": 16.71,
+          "hit@1": 13.33,
+          "hit@5": 73.33,
+          "hit@10": 86.67,
+          "mrr@10": 34.51,
+          "precision@10": 22.0
+        }
+      }
+    }
+  },
+  "human_ground_truth": {
+    "e0_baseline": {
+      "overall": {
+        "total_queries": 45,
+        "ndcg@10": 81.25,
+        "ndcg@5": 75.33,
+        "hit@1": 91.11,
+        "hit@5": 97.78,
+        "hit@10": 97.78,
+        "mrr@10": 93.7,
+        "precision@10": 88.44,
+        "latency_p50_ms": 35.9
+      },
+      "scenarios": {
+        "B1_occasion": {
+          "count": 15,
+          "ndcg@10": 84.2,
+          "ndcg@5": 81.14,
+          "hit@1": 100.0,
+          "hit@5": 100.0,
+          "hit@10": 100.0,
+          "mrr@10": 100.0,
+          "precision@10": 92.0
+        },
+        "B2_style": {
+          "count": 15,
+          "ndcg@10": 89.58,
+          "ndcg@5": 86.53,
+          "hit@1": 93.33,
+          "hit@5": 100.0,
+          "hit@10": 100.0,
+          "mrr@10": 95.56,
+          "precision@10": 86.0
+        },
+        "B3_sensory": {
+          "count": 15,
+          "ndcg@10": 69.97,
+          "ndcg@5": 58.33,
+          "hit@1": 80.0,
+          "hit@5": 93.33,
+          "hit@10": 93.33,
+          "mrr@10": 85.56,
+          "precision@10": 87.33
+        }
+      }
+    },
+    "e1_multi_query_rrf": {
+      "overall": {
+        "total_queries": 45,
+        "ndcg@10": 84.32,
+        "ndcg@5": 77.55,
+        "hit@1": 93.33,
+        "hit@5": 97.78,
+        "hit@10": 100.0,
+        "mrr@10": 95.43,
+        "precision@10": 90.22,
+        "latency_p50_ms": 928.7
+      },
+      "scenarios": {
+        "B1_occasion": {
+          "count": 15,
+          "ndcg@10": 89.45,
+          "ndcg@5": 84.29,
+          "hit@1": 100.0,
+          "hit@5": 100.0,
+          "hit@10": 100.0,
+          "mrr@10": 100.0,
+          "precision@10": 96.67
+        },
+        "B2_style": {
+          "count": 15,
+          "ndcg@10": 88.94,
+          "ndcg@5": 87.65,
+          "hit@1": 93.33,
+          "hit@5": 100.0,
+          "hit@10": 100.0,
+          "mrr@10": 96.67,
+          "precision@10": 84.0
+        },
+        "B3_sensory": {
+          "count": 15,
+          "ndcg@10": 74.59,
+          "ndcg@5": 60.7,
+          "hit@1": 86.67,
+          "hit@5": 93.33,
+          "hit@10": 100.0,
+          "mrr@10": 89.63,
+          "precision@10": 90.0
+        }
+      }
+    }
+  }
+}

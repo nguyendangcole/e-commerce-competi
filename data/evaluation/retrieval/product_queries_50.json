@@ -1,0 +1,1959 @@
+{
+  "dataset": "moda-product-retrieval-50",
+  "description": "Ground-truth retrieval evaluation benchmark for 50 catalog products.",
+  "queries": [
+    {
+      "id": "T01",
+      "type": "text",
+      "query": "dark grey sleeveless vest top",
+      "relevant_skus": [
+        "SP00800"
+      ],
+      "relevant_attributes": {
+        "product_type": "Vest top",
+        "color_family": "Grey"
+      },
+      "note": "Vest top with asymmetric hem"
+    },
+    {
+      "id": "T02",
+      "type": "text",
+      "query": "off white long-sleeved nursing top in ribbed cotton",
+      "relevant_skus": [
+        "SP02552"
+      ],
+      "relevant_attributes": {
+        "product_type": "Top",
+        "color_family": "White"
+      },
+      "note": "Nursing top in soft ribbed cotton"
+    },
+    {
+      "id": "T03",
+      "type": "text",
+      "query": "yellow fitted tulle top with bow shoulder straps",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Top",
+        "color_family": "Yellow"
+      },
+      "note": "Smocked tulle top"
+    },
+    {
+      "id": "T04",
+      "type": "text",
+      "query": "light green cropped t-shirt with print",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "T-shirt",
+        "color_family": "Green"
+      },
+      "note": "Cotton jersey crop tee"
+    },
+    {
+      "id": "T05",
+      "type": "text",
+      "query": "white cotton short sleeve t-shirt",
+      "relevant_skus": [
+        "SP00687"
+      ],
+      "relevant_attributes": {
+        "product_type": "T-shirt",
+        "color_family": "White"
+      },
+      "note": "Basic white tee"
+    },
+    {
+      "id": "T06",
+      "type": "text",
+      "query": "black loose fit printed t-shirt",
+      "relevant_skus": [
+        "SP01707"
+      ],
+      "relevant_attributes": {
+        "product_type": "T-shirt",
+        "color_family": "Black"
+      },
+      "note": "Black graphic t-shirt"
+    },
+    {
+      "id": "T07",
+      "type": "text",
+      "query": "blue high-waisted wide leg trousers",
+      "relevant_skus": [
+        "SP00250"
+      ],
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Blue"
+      },
+      "note": "Patterned wide leg pants"
+    },
+    {
+      "id": "T08",
+      "type": "text",
+      "query": "black slim fit suit trousers",
+      "relevant_skus": [
+        "SP01070"
+      ],
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Black"
+      },
+      "note": "Formal black trousers"
+    },
+    {
+      "id": "T09",
+      "type": "text",
+      "query": "beige wide linen blend trousers",
+      "relevant_skus": [
+        "SP01232"
+      ],
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Beige"
+      },
+      "note": "Linen blend summer trousers"
+    },
+    {
+      "id": "T10",
+      "type": "text",
+      "query": "dark grey straight leg casual trousers",
+      "relevant_skus": [
+        "SP02538"
+      ],
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Grey"
+      },
+      "note": "Casual dark grey trousers"
+    },
+    {
+      "id": "T11",
+      "type": "text",
+      "query": "light pink calf-length mesh skirt with high waist",
+      "relevant_skus": [
+        "SP02528"
+      ],
+      "relevant_attributes": {
+        "product_type": "Skirt",
+        "color_family": "Pink"
+      },
+      "note": "Calf length pleated mesh skirt"
+    },
+    {
+      "id": "T12",
+      "type": "text",
+      "query": "black high waist A-line skirt",
+      "relevant_skus": [
+        "SP02886"
+      ],
+      "relevant_attributes": {
+        "product_type": "Skirt",
+        "color_family": "Black"
+      },
+      "note": "Black A-line skirt"
+    },
+    {
+      "id": "T13",
+      "type": "text",
+      "query": "orange pleated midi skirt",
+      "relevant_skus": [
+        "SP01459"
+      ],
+      "relevant_attributes": {
+        "product_type": "Skirt",
+        "color_family": "Orange"
+      },
+      "note": "Vibrant pleated skirt"
+    },
+    {
+      "id": "T14",
+      "type": "text",
+      "query": "denim mini skirt with front buttons",
+      "relevant_skus": [
+        "SP00955"
+      ],
+      "relevant_attributes": {
+        "product_type": "Skirt",
+        "material": "Denim"
+      },
+      "note": "Classic denim skirt"
+    },
+    {
+      "id": "T15",
+      "type": "text",
+      "query": "dark turquoise knee-length dress with pleated collar",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Dress",
+        "color_family": "Turquoise"
+      },
+      "note": "Woven elegant dress"
+    },
+    {
+      "id": "T16",
+      "type": "text",
+      "query": "light green wrap dress in patterned mesh",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Dress",
+        "color_family": "Green"
+      },
+      "note": "V-neck wrap dress"
+    },
+    {
+      "id": "T17",
+      "type": "text",
+      "query": "black long sleeve knit bodycon dress",
+      "relevant_skus": [
+        "SP02813"
+      ],
+      "relevant_attributes": {
+        "product_type": "Dress",
+        "color_family": "Black"
+      },
+      "note": "Knit sweater dress"
+    },
+    {
+      "id": "T18",
+      "type": "text",
+      "query": "red floral print summer dress",
+      "relevant_skus": [
+        "SP01492"
+      ],
+      "relevant_attributes": {
+        "product_type": "Dress",
+        "color_family": "Red"
+      },
+      "note": "Floral dress"
+    },
+    {
+      "id": "T19",
+      "type": "text",
+      "query": "chunky knit oversized beige sweater",
+      "relevant_skus": [
+        "SP02987"
+      ],
+      "relevant_attributes": {
+        "product_type": "Sweater",
+        "color_family": "Beige"
+      },
+      "note": "Warm winter sweater"
+    },
+    {
+      "id": "T20",
+      "type": "text",
+      "query": "grey knitted crewneck jumper",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Sweater",
+        "color_family": "Grey"
+      },
+      "note": "Soft wool blend knitwear"
+    },
+    {
+      "id": "T21",
+      "type": "text",
+      "query": "sleeveless double-breasted blazer jacket in check",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Blazer"
+      },
+      "note": "Check patterned sleeveless blazer"
+    },
+    {
+      "id": "T22",
+      "type": "text",
+      "query": "double-breasted cotton trenchcoat in light beige",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Jacket",
+        "color_family": "Beige"
+      },
+      "note": "Classic trenchcoat"
+    },
+    {
+      "id": "T23",
+      "type": "text",
+      "query": "short padded puffer jacket with hood in dark yellow",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Jacket",
+        "color_family": "Yellow"
+      },
+      "note": "Winter hooded puffer"
+    },
+    {
+      "id": "T24",
+      "type": "text",
+      "query": "black sweater",
+      "relevant_attributes": {
+        "product_type": "Sweater",
+        "color_family": "Black"
+      },
+      "note": "Broad query: Black sweater category"
+    },
+    {
+      "id": "T25",
+      "type": "text",
+      "query": "white blouse",
+      "relevant_attributes": {
+        "product_type": "Blouse",
+        "color_family": "White"
+      },
+      "note": "Broad query: White blouse category"
+    },
+    {
+      "id": "T26",
+      "type": "text",
+      "query": "blue trousers",
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Blue"
+      },
+      "note": "Broad query: Blue trousers category"
+    },
+    {
+      "id": "T27",
+      "type": "text",
+      "query": "pink dress or skirt",
+      "relevant_attributes": {
+        "color_family": "Pink"
+      },
+      "note": "Broad query: Pink fashion items"
+    },
+    {
+      "id": "T28",
+      "type": "text",
+      "query": "cotton t-shirt",
+      "relevant_attributes": {
+        "product_type": "T-shirt",
+        "material": "Cotton"
+      },
+      "note": "Broad query: Cotton t-shirts"
+    },
+    {
+      "id": "T29",
+      "type": "text",
+      "query": "knitwear for winter",
+      "relevant_attributes": {
+        "product_type": "Sweater",
+        "season": "Autumn/Winter"
+      },
+      "note": "Seasonal query: Winter knitwear"
+    },
+    {
+      "id": "T30",
+      "type": "text",
+      "query": "striped top",
+      "relevant_attributes": {
+        "pattern": "Stripe"
+      },
+      "note": "Pattern query: Striped items"
+    },
+    {
+      "id": "T31",
+      "type": "text",
+      "query": "sleeveless summer top",
+      "relevant_attributes": {
+        "sleeve": "Sleeveless",
+        "season": "Spring/Summer"
+      },
+      "note": "Summer sleeveless tops"
+    },
+    {
+      "id": "T32",
+      "type": "text",
+      "query": "oversized fit jacket or blazer",
+      "relevant_attributes": {
+        "fit": "Oversized"
+      },
+      "note": "Fit query: Oversized outerwear"
+    },
+    {
+      "id": "T33",
+      "type": "text",
+      "query": "áo sát nách màu xám đậm",
+      "relevant_skus": [
+        "SP00800"
+      ],
+      "relevant_attributes": {
+        "product_type": "Vest top",
+        "color_family": "Grey"
+      },
+      "note": "VI query: Áo sát nách xám"
+    },
+    {
+      "id": "T34",
+      "type": "text",
+      "query": "quần ống rộng cạp cao màu xanh",
+      "relevant_skus": [
+        "SP00250"
+      ],
+      "relevant_attributes": {
+        "product_type": "Trousers",
+        "color_family": "Blue"
+      },
+      "note": "VI query: Quần ống rộng xanh"
+    },
+    {
+      "id": "T35",
+      "type": "text",
+      "query": "chân váy lưới màu hồng dáng dài",
+      "relevant_skus": [
+        "SP02528"
+      ],
+      "relevant_attributes": {
+        "product_type": "Skirt",
+        "color_family": "Pink"
+      },
+      "note": "VI query: Chân váy lưới hồng"
+    },
+    {
+      "id": "T36",
+      "type": "text",
+      "query": "áo khoác phao màu vàng có mũ",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Jacket",
+        "color_family": "Yellow"
+      },
+      "note": "VI query: Áo phao vàng có mũ"
+    },
+    {
+      "id": "T37",
+      "type": "text",
+      "query": "áo len cổ tròn dệt kim",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Sweater"
+      },
+      "note": "VI query: Áo len dệt kim"
+    },
+    {
+      "id": "T38",
+      "type": "text",
+      "query": "áo thun cotton trắng trơn",
+      "relevant_skus": [
+        "SP00687"
+      ],
+      "relevant_attributes": {
+        "product_type": "T-shirt",
+        "color_family": "White"
+      },
+      "note": "VI query: Áo thun trắng"
+    },
+    {
+      "id": "T39",
+      "type": "text",
+      "query": "đầm xòe voan lưới màu xanh lá",
+      "relevant_skus": [],
+      "relevant_attributes": {
+        "product_type": "Dress",
+        "color_family": "Green"
+      },
+      "note": "VI query: Đầm xanh voan lưới"
+    },
+    {
+      "id": "IA100",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00094_crop.jpg",
+      "relevant_skus": [
+        "SP00094"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00094"
+    },
+    {
+      "id": "IA101",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00094_lighting.jpg",
+      "relevant_skus": [
+        "SP00094"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00094"
+    },
+    {
+      "id": "IA102",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00094_compressed.jpg",
+      "relevant_skus": [
+        "SP00094"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00094"
+    },
+    {
+      "id": "IA103",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00179_crop.jpg",
+      "relevant_skus": [
+        "SP00179"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00179"
+    },
+    {
+      "id": "IA104",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00179_lighting.jpg",
+      "relevant_skus": [
+        "SP00179"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00179"
+    },
+    {
+      "id": "IA105",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00179_compressed.jpg",
+      "relevant_skus": [
+        "SP00179"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00179"
+    },
+    {
+      "id": "IA106",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00207_crop.jpg",
+      "relevant_skus": [
+        "SP00207"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00207"
+    },
+    {
+      "id": "IA107",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00207_lighting.jpg",
+      "relevant_skus": [
+        "SP00207"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00207"
+    },
+    {
+      "id": "IA108",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00207_compressed.jpg",
+      "relevant_skus": [
+        "SP00207"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00207"
+    },
+    {
+      "id": "IA109",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00250_crop.jpg",
+      "relevant_skus": [
+        "SP00250"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00250"
+    },
+    {
+      "id": "IA110",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00250_lighting.jpg",
+      "relevant_skus": [
+        "SP00250"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00250"
+    },
+    {
+      "id": "IA111",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00250_compressed.jpg",
+      "relevant_skus": [
+        "SP00250"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00250"
+    },
+    {
+      "id": "IA112",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00255_crop.jpg",
+      "relevant_skus": [
+        "SP00255"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00255"
+    },
+    {
+      "id": "IA113",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00255_lighting.jpg",
+      "relevant_skus": [
+        "SP00255"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00255"
+    },
+    {
+      "id": "IA114",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00255_compressed.jpg",
+      "relevant_skus": [
+        "SP00255"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00255"
+    },
+    {
+      "id": "IA115",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00260_crop.jpg",
+      "relevant_skus": [
+        "SP00260"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00260"
+    },
+    {
+      "id": "IA116",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00260_lighting.jpg",
+      "relevant_skus": [
+        "SP00260"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00260"
+    },
+    {
+      "id": "IA117",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00260_compressed.jpg",
+      "relevant_skus": [
+        "SP00260"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00260"
+    },
+    {
+      "id": "IA118",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00328_crop.jpg",
+      "relevant_skus": [
+        "SP00328"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00328"
+    },
+    {
+      "id": "IA119",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00328_lighting.jpg",
+      "relevant_skus": [
+        "SP00328"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00328"
+    },
+    {
+      "id": "IA120",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00328_compressed.jpg",
+      "relevant_skus": [
+        "SP00328"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00328"
+    },
+    {
+      "id": "IA121",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00360_crop.jpg",
+      "relevant_skus": [
+        "SP00360"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00360"
+    },
+    {
+      "id": "IA122",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00360_lighting.jpg",
+      "relevant_skus": [
+        "SP00360"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00360"
+    },
+    {
+      "id": "IA123",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00360_compressed.jpg",
+      "relevant_skus": [
+        "SP00360"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00360"
+    },
+    {
+      "id": "IA124",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00527_crop.jpg",
+      "relevant_skus": [
+        "SP00527"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00527"
+    },
+    {
+      "id": "IA125",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00527_lighting.jpg",
+      "relevant_skus": [
+        "SP00527"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00527"
+    },
+    {
+      "id": "IA126",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00527_compressed.jpg",
+      "relevant_skus": [
+        "SP00527"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00527"
+    },
+    {
+      "id": "IA127",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00561_crop.jpg",
+      "relevant_skus": [
+        "SP00561"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00561"
+    },
+    {
+      "id": "IA128",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00561_lighting.jpg",
+      "relevant_skus": [
+        "SP00561"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00561"
+    },
+    {
+      "id": "IA129",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00561_compressed.jpg",
+      "relevant_skus": [
+        "SP00561"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00561"
+    },
+    {
+      "id": "IA130",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00588_crop.jpg",
+      "relevant_skus": [
+        "SP00588"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00588"
+    },
+    {
+      "id": "IA131",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00588_lighting.jpg",
+      "relevant_skus": [
+        "SP00588"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00588"
+    },
+    {
+      "id": "IA132",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00588_compressed.jpg",
+      "relevant_skus": [
+        "SP00588"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00588"
+    },
+    {
+      "id": "IA133",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00610_crop.jpg",
+      "relevant_skus": [
+        "SP00610"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00610"
+    },
+    {
+      "id": "IA134",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00610_lighting.jpg",
+      "relevant_skus": [
+        "SP00610"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00610"
+    },
+    {
+      "id": "IA135",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00610_compressed.jpg",
+      "relevant_skus": [
+        "SP00610"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00610"
+    },
+    {
+      "id": "IA136",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00613_crop.jpg",
+      "relevant_skus": [
+        "SP00613"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00613"
+    },
+    {
+      "id": "IA137",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00613_lighting.jpg",
+      "relevant_skus": [
+        "SP00613"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00613"
+    },
+    {
+      "id": "IA138",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00613_compressed.jpg",
+      "relevant_skus": [
+        "SP00613"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00613"
+    },
+    {
+      "id": "IA139",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00684_crop.jpg",
+      "relevant_skus": [
+        "SP00684"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00684"
+    },
+    {
+      "id": "IA140",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00684_lighting.jpg",
+      "relevant_skus": [
+        "SP00684"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00684"
+    },
+    {
+      "id": "IA141",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00684_compressed.jpg",
+      "relevant_skus": [
+        "SP00684"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00684"
+    },
+    {
+      "id": "IA142",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00686_crop.jpg",
+      "relevant_skus": [
+        "SP00686"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00686"
+    },
+    {
+      "id": "IA143",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00686_lighting.jpg",
+      "relevant_skus": [
+        "SP00686"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00686"
+    },
+    {
+      "id": "IA144",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00686_compressed.jpg",
+      "relevant_skus": [
+        "SP00686"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00686"
+    },
+    {
+      "id": "IA145",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00687_crop.jpg",
+      "relevant_skus": [
+        "SP00687"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00687"
+    },
+    {
+      "id": "IA146",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00687_lighting.jpg",
+      "relevant_skus": [
+        "SP00687"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00687"
+    },
+    {
+      "id": "IA147",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00687_compressed.jpg",
+      "relevant_skus": [
+        "SP00687"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00687"
+    },
+    {
+      "id": "IA148",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00800_crop.jpg",
+      "relevant_skus": [
+        "SP00800"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00800"
+    },
+    {
+      "id": "IA149",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00800_lighting.jpg",
+      "relevant_skus": [
+        "SP00800"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00800"
+    },
+    {
+      "id": "IA150",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00800_compressed.jpg",
+      "relevant_skus": [
+        "SP00800"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00800"
+    },
+    {
+      "id": "IA151",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00940_crop.jpg",
+      "relevant_skus": [
+        "SP00940"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00940"
+    },
+    {
+      "id": "IA152",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00940_lighting.jpg",
+      "relevant_skus": [
+        "SP00940"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00940"
+    },
+    {
+      "id": "IA153",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00940_compressed.jpg",
+      "relevant_skus": [
+        "SP00940"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00940"
+    },
+    {
+      "id": "IA154",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00951_crop.jpg",
+      "relevant_skus": [
+        "SP00951"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00951"
+    },
+    {
+      "id": "IA155",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00951_lighting.jpg",
+      "relevant_skus": [
+        "SP00951"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00951"
+    },
+    {
+      "id": "IA156",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00951_compressed.jpg",
+      "relevant_skus": [
+        "SP00951"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00951"
+    },
+    {
+      "id": "IA157",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00955_crop.jpg",
+      "relevant_skus": [
+        "SP00955"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP00955"
+    },
+    {
+      "id": "IA158",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00955_lighting.jpg",
+      "relevant_skus": [
+        "SP00955"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP00955"
+    },
+    {
+      "id": "IA159",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP00955_compressed.jpg",
+      "relevant_skus": [
+        "SP00955"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP00955"
+    },
+    {
+      "id": "IA160",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01012_crop.jpg",
+      "relevant_skus": [
+        "SP01012"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01012"
+    },
+    {
+      "id": "IA161",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01012_lighting.jpg",
+      "relevant_skus": [
+        "SP01012"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01012"
+    },
+    {
+      "id": "IA162",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01012_compressed.jpg",
+      "relevant_skus": [
+        "SP01012"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01012"
+    },
+    {
+      "id": "IA163",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01053_crop.jpg",
+      "relevant_skus": [
+        "SP01053"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01053"
+    },
+    {
+      "id": "IA164",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01053_lighting.jpg",
+      "relevant_skus": [
+        "SP01053"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01053"
+    },
+    {
+      "id": "IA165",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01053_compressed.jpg",
+      "relevant_skus": [
+        "SP01053"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01053"
+    },
+    {
+      "id": "IA166",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01063_crop.jpg",
+      "relevant_skus": [
+        "SP01063"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01063"
+    },
+    {
+      "id": "IA167",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01063_lighting.jpg",
+      "relevant_skus": [
+        "SP01063"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01063"
+    },
+    {
+      "id": "IA168",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01063_compressed.jpg",
+      "relevant_skus": [
+        "SP01063"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01063"
+    },
+    {
+      "id": "IA169",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01070_crop.jpg",
+      "relevant_skus": [
+        "SP01070"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01070"
+    },
+    {
+      "id": "IA170",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01070_lighting.jpg",
+      "relevant_skus": [
+        "SP01070"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01070"
+    },
+    {
+      "id": "IA171",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01070_compressed.jpg",
+      "relevant_skus": [
+        "SP01070"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01070"
+    },
+    {
+      "id": "IA172",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01118_crop.jpg",
+      "relevant_skus": [
+        "SP01118"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01118"
+    },
+    {
+      "id": "IA173",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01118_lighting.jpg",
+      "relevant_skus": [
+        "SP01118"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01118"
+    },
+    {
+      "id": "IA174",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01118_compressed.jpg",
+      "relevant_skus": [
+        "SP01118"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01118"
+    },
+    {
+      "id": "IA175",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01228_crop.jpg",
+      "relevant_skus": [
+        "SP01228"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01228"
+    },
+    {
+      "id": "IA176",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01228_lighting.jpg",
+      "relevant_skus": [
+        "SP01228"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01228"
+    },
+    {
+      "id": "IA177",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01228_compressed.jpg",
+      "relevant_skus": [
+        "SP01228"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01228"
+    },
+    {
+      "id": "IA178",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01232_crop.jpg",
+      "relevant_skus": [
+        "SP01232"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01232"
+    },
+    {
+      "id": "IA179",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01232_lighting.jpg",
+      "relevant_skus": [
+        "SP01232"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01232"
+    },
+    {
+      "id": "IA180",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01232_compressed.jpg",
+      "relevant_skus": [
+        "SP01232"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01232"
+    },
+    {
+      "id": "IA181",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01283_crop.jpg",
+      "relevant_skus": [
+        "SP01283"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01283"
+    },
+    {
+      "id": "IA182",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01283_lighting.jpg",
+      "relevant_skus": [
+        "SP01283"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01283"
+    },
+    {
+      "id": "IA183",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01283_compressed.jpg",
+      "relevant_skus": [
+        "SP01283"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01283"
+    },
+    {
+      "id": "IA184",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01348_crop.jpg",
+      "relevant_skus": [
+        "SP01348"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01348"
+    },
+    {
+      "id": "IA185",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01348_lighting.jpg",
+      "relevant_skus": [
+        "SP01348"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01348"
+    },
+    {
+      "id": "IA186",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01348_compressed.jpg",
+      "relevant_skus": [
+        "SP01348"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01348"
+    },
+    {
+      "id": "IA187",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01379_crop.jpg",
+      "relevant_skus": [
+        "SP01379"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01379"
+    },
+    {
+      "id": "IA188",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01379_lighting.jpg",
+      "relevant_skus": [
+        "SP01379"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01379"
+    },
+    {
+      "id": "IA189",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01379_compressed.jpg",
+      "relevant_skus": [
+        "SP01379"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01379"
+    },
+    {
+      "id": "IA190",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01427_crop.jpg",
+      "relevant_skus": [
+        "SP01427"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01427"
+    },
+    {
+      "id": "IA191",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01427_lighting.jpg",
+      "relevant_skus": [
+        "SP01427"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01427"
+    },
+    {
+      "id": "IA192",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01427_compressed.jpg",
+      "relevant_skus": [
+        "SP01427"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01427"
+    },
+    {
+      "id": "IA193",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01459_crop.jpg",
+      "relevant_skus": [
+        "SP01459"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01459"
+    },
+    {
+      "id": "IA194",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01459_lighting.jpg",
+      "relevant_skus": [
+        "SP01459"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01459"
+    },
+    {
+      "id": "IA195",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01459_compressed.jpg",
+      "relevant_skus": [
+        "SP01459"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01459"
+    },
+    {
+      "id": "IA196",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01492_crop.jpg",
+      "relevant_skus": [
+        "SP01492"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01492"
+    },
+    {
+      "id": "IA197",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01492_lighting.jpg",
+      "relevant_skus": [
+        "SP01492"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01492"
+    },
+    {
+      "id": "IA198",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01492_compressed.jpg",
+      "relevant_skus": [
+        "SP01492"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01492"
+    },
+    {
+      "id": "IA199",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01698_crop.jpg",
+      "relevant_skus": [
+        "SP01698"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01698"
+    },
+    {
+      "id": "IA200",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01698_lighting.jpg",
+      "relevant_skus": [
+        "SP01698"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01698"
+    },
+    {
+      "id": "IA201",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01698_compressed.jpg",
+      "relevant_skus": [
+        "SP01698"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01698"
+    },
+    {
+      "id": "IA202",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01707_crop.jpg",
+      "relevant_skus": [
+        "SP01707"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01707"
+    },
+    {
+      "id": "IA203",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01707_lighting.jpg",
+      "relevant_skus": [
+        "SP01707"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01707"
+    },
+    {
+      "id": "IA204",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01707_compressed.jpg",
+      "relevant_skus": [
+        "SP01707"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01707"
+    },
+    {
+      "id": "IA205",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01724_crop.jpg",
+      "relevant_skus": [
+        "SP01724"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01724"
+    },
+    {
+      "id": "IA206",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01724_lighting.jpg",
+      "relevant_skus": [
+        "SP01724"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01724"
+    },
+    {
+      "id": "IA207",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01724_compressed.jpg",
+      "relevant_skus": [
+        "SP01724"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01724"
+    },
+    {
+      "id": "IA208",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01736_crop.jpg",
+      "relevant_skus": [
+        "SP01736"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01736"
+    },
+    {
+      "id": "IA209",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01736_lighting.jpg",
+      "relevant_skus": [
+        "SP01736"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01736"
+    },
+    {
+      "id": "IA210",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01736_compressed.jpg",
+      "relevant_skus": [
+        "SP01736"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01736"
+    },
+    {
+      "id": "IA211",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01809_crop.jpg",
+      "relevant_skus": [
+        "SP01809"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01809"
+    },
+    {
+      "id": "IA212",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01809_lighting.jpg",
+      "relevant_skus": [
+        "SP01809"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01809"
+    },
+    {
+      "id": "IA213",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01809_compressed.jpg",
+      "relevant_skus": [
+        "SP01809"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01809"
+    },
+    {
+      "id": "IA214",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01957_crop.jpg",
+      "relevant_skus": [
+        "SP01957"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP01957"
+    },
+    {
+      "id": "IA215",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01957_lighting.jpg",
+      "relevant_skus": [
+        "SP01957"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP01957"
+    },
+    {
+      "id": "IA216",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP01957_compressed.jpg",
+      "relevant_skus": [
+        "SP01957"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP01957"
+    },
+    {
+      "id": "IA217",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02076_crop.jpg",
+      "relevant_skus": [
+        "SP02076"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02076"
+    },
+    {
+      "id": "IA218",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02076_lighting.jpg",
+      "relevant_skus": [
+        "SP02076"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02076"
+    },
+    {
+      "id": "IA219",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02076_compressed.jpg",
+      "relevant_skus": [
+        "SP02076"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02076"
+    },
+    {
+      "id": "IA220",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02293_crop.jpg",
+      "relevant_skus": [
+        "SP02293"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02293"
+    },
+    {
+      "id": "IA221",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02293_lighting.jpg",
+      "relevant_skus": [
+        "SP02293"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02293"
+    },
+    {
+      "id": "IA222",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02293_compressed.jpg",
+      "relevant_skus": [
+        "SP02293"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02293"
+    },
+    {
+      "id": "IA223",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02348_crop.jpg",
+      "relevant_skus": [
+        "SP02348"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02348"
+    },
+    {
+      "id": "IA224",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02348_lighting.jpg",
+      "relevant_skus": [
+        "SP02348"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02348"
+    },
+    {
+      "id": "IA225",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02348_compressed.jpg",
+      "relevant_skus": [
+        "SP02348"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02348"
+    },
+    {
+      "id": "IA226",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02420_crop.jpg",
+      "relevant_skus": [
+        "SP02420"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02420"
+    },
+    {
+      "id": "IA227",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02420_lighting.jpg",
+      "relevant_skus": [
+        "SP02420"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02420"
+    },
+    {
+      "id": "IA228",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02420_compressed.jpg",
+      "relevant_skus": [
+        "SP02420"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02420"
+    },
+    {
+      "id": "IA229",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02528_crop.jpg",
+      "relevant_skus": [
+        "SP02528"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02528"
+    },
+    {
+      "id": "IA230",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02528_lighting.jpg",
+      "relevant_skus": [
+        "SP02528"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02528"
+    },
+    {
+      "id": "IA231",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02528_compressed.jpg",
+      "relevant_skus": [
+        "SP02528"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02528"
+    },
+    {
+      "id": "IA232",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02538_crop.jpg",
+      "relevant_skus": [
+        "SP02538"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02538"
+    },
+    {
+      "id": "IA233",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02538_lighting.jpg",
+      "relevant_skus": [
+        "SP02538"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02538"
+    },
+    {
+      "id": "IA234",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02538_compressed.jpg",
+      "relevant_skus": [
+        "SP02538"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02538"
+    },
+    {
+      "id": "IA235",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02552_crop.jpg",
+      "relevant_skus": [
+        "SP02552"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02552"
+    },
+    {
+      "id": "IA236",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02552_lighting.jpg",
+      "relevant_skus": [
+        "SP02552"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02552"
+    },
+    {
+      "id": "IA237",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02552_compressed.jpg",
+      "relevant_skus": [
+        "SP02552"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02552"
+    },
+    {
+      "id": "IA238",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02813_crop.jpg",
+      "relevant_skus": [
+        "SP02813"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02813"
+    },
+    {
+      "id": "IA239",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02813_lighting.jpg",
+      "relevant_skus": [
+        "SP02813"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02813"
+    },
+    {
+      "id": "IA240",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02813_compressed.jpg",
+      "relevant_skus": [
+        "SP02813"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02813"
+    },
+    {
+      "id": "IA241",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02886_crop.jpg",
+      "relevant_skus": [
+        "SP02886"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02886"
+    },
+    {
+      "id": "IA242",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02886_lighting.jpg",
+      "relevant_skus": [
+        "SP02886"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02886"
+    },
+    {
+      "id": "IA243",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02886_compressed.jpg",
+      "relevant_skus": [
+        "SP02886"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02886"
+    },
+    {
+      "id": "IA244",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02898_crop.jpg",
+      "relevant_skus": [
+        "SP02898"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02898"
+    },
+    {
+      "id": "IA245",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02898_lighting.jpg",
+      "relevant_skus": [
+        "SP02898"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02898"
+    },
+    {
+      "id": "IA246",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02898_compressed.jpg",
+      "relevant_skus": [
+        "SP02898"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02898"
+    },
+    {
+      "id": "IA247",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02987_crop.jpg",
+      "relevant_skus": [
+        "SP02987"
+      ],
+      "transformation": "crop",
+      "note": "Cropped query for SP02987"
+    },
+    {
+      "id": "IA248",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02987_lighting.jpg",
+      "relevant_skus": [
+        "SP02987"
+      ],
+      "transformation": "lighting",
+      "note": "Lighting adjusted query for SP02987"
+    },
+    {
+      "id": "IA249",
+      "type": "image",
+      "image": "data/evaluation/retrieval/augmented_images/SP02987_compressed.jpg",
+      "relevant_skus": [
+        "SP02987"
+      ],
+      "transformation": "compression_blur",
+      "note": "Compressed and blurred query for SP02987"
+    }
+  ]
+}

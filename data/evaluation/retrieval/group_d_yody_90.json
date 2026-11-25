@@ -1,0 +1,1082 @@
+[
+  {
+    "query_id": "D_001",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "I want to find something nice to wear today.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_002",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Can you help me choose an attractive outfit?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_003",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "What are the best-selling clothes at your store right now?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_004",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Suggest some trendy clothes for me to check out.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_005",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "I need an outfit that makes me look handsome and attractive.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_006",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "What should I buy from your shop this season?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_007",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Recommend me some nice fashion items available in stock.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_008",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "I have some budget and want to buy fresh new clothes.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_009",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Can you recommend popular clothes for me to wear?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_010",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "I need fashion advice on what looks good on me.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_011",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Show me top trending fashion picks from your catalog.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_012",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "I want a complete wardrobe upgrade, what do you have?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_013",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Give me some good fashion ideas for modern daily life.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_014",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "What are your most fashionable clothing items right now?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_015",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1a_level0_zero_grounding",
+    "query": "Can you consult and help me pick out suitable clothing?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_016",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "I need an appropriate outfit for an upcoming party.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_017",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Comfortable clothes for traveling this weekend.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_018",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "What should I wear to look really stylish and impressive?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_019",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Clothing suitable for cold winter weather.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_020",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Clothes that help keep me cool in extremely hot weather.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_021",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "I am looking for an outfit for an informal reunion.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_022",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "What to wear for an outdoor weekend outing with friends?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_023",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Fashionable clothes that make my body look slim and fit.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_024",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "I need something respectable to wear for an important event.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_025",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Attire for going out on a romantic evening dinner date.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_026",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "What clothes are ideal for relaxing at home on weekends?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_027",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "I need proper clothing for morning physical exercise.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_028",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "Clothes to wear on a sunny summer beach vacation.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_029",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "What is a good outfit for meeting new colleagues?",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_030",
+    "scenario": "D1_underspecified",
+    "sub_scenario": "D1b_level1_single_abstract_slot",
+    "query": "I want to dress smartly for a creative workshop session.",
+    "target_gender": "Unspecified",
+    "target_category": "Unspecified",
+    "expected_needs_clarification": true,
+    "expected_step_back_active": false,
+    "expected_missing_slots": [
+      "target_customer",
+      "product_type"
+    ]
+  },
+  {
+    "query_id": "D_031",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "An elegant and flattering shirt for everyday office work.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_032",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Tasteful polo shirt for a smart casual office look.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_033",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Sophisticated trousers that look professional yet modern.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_034",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "A chic skirt suitable for business casual meetings.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_035",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Neat dress shirt for professional presentation days.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_036",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Polite trousers that match well with work shirts.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_037",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Smart casual polo shirt that gives a neat impression.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_038",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Modest office dress for semi-formal workplace environments.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_039",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Stylish blazer to elevate a simple work outfit.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_040",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Tailored trousers that feel comfortable for long desk hours.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_041",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Comfortable and trendy shorts for a weekend getaway.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_042",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Cozy warm jacket for a chilly evening street walk.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_043",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Breezy summer dress for relaxed weekend coffee dates.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_044",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Youthful sporty t-shirt for outdoor park activities.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_045",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Easygoing denim jeans that offer great freedom of movement.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_046",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Lightweight windbreaker jacket for breezy morning jogs.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_047",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Casual shorts for lounging around and quick neighborhood errands.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_048",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Relaxed fit sweatshirt for comfortable travel days.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_049",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Flattering feminine skirt for romantic outdoor photography.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_050",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Pleasant and soft lounge set for cozy resting at home.",
+    "target_gender": "Women",
+    "target_category": "Homewear",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_051",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Minimalist plain t-shirt with a premium aesthetic feel.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_052",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Flowy gentle dress that gives a delicate graceful vibe.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_053",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Versatile dark jeans that can be easily dressed up or down.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_054",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Crisp clean polo shirt that stays fresh all day long.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_055",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Subtle textured trousers for an understated fashionable style.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_056",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Modern cropped jacket to create an edgy youthful silhouette.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_057",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Supple stretch pants for people on the move constantly.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_058",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Comfortable breathable top for hot humid weather conditions.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_059",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Warm snug fleece jacket that feels very soft on the skin.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_060",
+    "scenario": "D2_subjective",
+    "sub_scenario": "D2_subjective_step_back",
+    "query": "Charming floral dress for garden parties and sunny days.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": true,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_061",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's black cotton polo shirt.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_062",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's long sleeve white button-up dress shirt.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_063",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's dark navy slim-fit tailored dress trousers.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_064",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's straight-leg blue denim jeans.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_065",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's black athletic shorts with elastic waistband.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_066",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's lightweight hooded windbreaker jacket in grey.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_067",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's warm down-filled puffer jacket for winter.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_068",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's crewneck white cotton t-shirt.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_069",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's zip-up fleece sweatshirt jacket.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_070",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's khaki casual flat-front shorts.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_071",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's short sleeve linen button-down shirt.",
+    "target_gender": "Men",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_072",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Men's dark grey stretch dress trousers.",
+    "target_gender": "Men",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_073",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's yellow floral print A-line summer dress.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_074",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's high-waisted blue wide-leg jeans.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_075",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's black pleated knee-length skirt.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_076",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's white short-sleeve collared polo shirt.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_077",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's formal tailored blazer in beige.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_078",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's long-sleeve sun protection jacket in pastel pink.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_079",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's soft cotton short-sleeve loungewear set.",
+    "target_gender": "Women",
+    "target_category": "Homewear",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_080",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's slim-fit black formal trousers.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_081",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's sleeveless tiered maxi dress.",
+    "target_gender": "Women",
+    "target_category": "Dresses",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_082",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's knitted crewneck sweater in cream.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_083",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's lightweight breathable athletic t-shirt.",
+    "target_gender": "Women",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_084",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Women's denim A-line button-front skirt.",
+    "target_gender": "Women",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_085",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Unisex oversized graphic printed black t-shirt.",
+    "target_gender": "Unisex",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_086",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Boys short sleeve polo shirt in bright red.",
+    "target_gender": "Kids",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_087",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Girls casual floral skirt with elastic waist.",
+    "target_gender": "Kids",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_088",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Thermal long-sleeve base layer top in charcoal.",
+    "target_gender": "Unisex",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_089",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Water-resistant outdoor sports windbreaker in navy.",
+    "target_gender": "Unisex",
+    "target_category": "Tops",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  },
+  {
+    "query_id": "D_090",
+    "scenario": "D3_well_specified",
+    "sub_scenario": "D3_well_specified_control",
+    "query": "Solid black straight cut cotton casual pants.",
+    "target_gender": "Unisex",
+    "target_category": "Bottoms",
+    "expected_needs_clarification": false,
+    "expected_step_back_active": false,
+    "expected_missing_slots": []
+  }
+]

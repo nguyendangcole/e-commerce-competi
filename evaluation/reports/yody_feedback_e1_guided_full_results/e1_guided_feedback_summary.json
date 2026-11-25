@@ -1,0 +1,47 @@
+{
+  "total_queries": 1987,
+  "total_skus": 79,
+  "correct_top1_count": 128,
+  "correct_top5_count": 547,
+  "failed_top1_count": 1859,
+  "failed_top5_count": 1440,
+  "cross_type_fail_count": 298,
+  "micro_hit_at_1": 6.44,
+  "micro_hit_at_3": 19.48,
+  "micro_hit_at_5": 27.53,
+  "macro_hit_at_1": 18.29,
+  "macro_hit_at_5": 38.11,
+  "mrr_at_5": 0.1369,
+  "ndcg_at_5": 0.1711,
+  "detection_coverage_rate": 100.0,
+  "fallback_rate": 0.0,
+  "avg_box_area_ratio": 63.63,
+  "background_removed_ratio": 36.37,
+  "avg_latency_ms": 358.48,
+  "by_category": {
+    "Tops": {
+      "queries": 1466,
+      "hit_at_1_count": 116,
+      "fail_at_1_count": 1350,
+      "hit_at_1": 7.91,
+      "hit_at_5": 22.58,
+      "mrr_at_5": 0.1278
+    },
+    "Bottoms": {
+      "queries": 518,
+      "hit_at_1_count": 12,
+      "fail_at_1_count": 506,
+      "hit_at_1": 2.32,
+      "hit_at_5": 41.31,
+      "mrr_at_5": 0.1622
+    },
+    "Full body": {
+      "queries": 3,
+      "hit_at_1_count": 0,
+      "fail_at_1_count": 3,
+      "hit_at_1": 0.0,
+      "hit_at_5": 66.67,
+      "mrr_at_5": 0.2333
+    }
+  }
+}

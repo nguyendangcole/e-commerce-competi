@@ -1,0 +1,122 @@
+<mxfile host="65bd71144e">
+    <diagram id="multimodal-retrieval-pipeline" name="7. Multimodal Retrieval Pipeline">
+        <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1540" pageHeight="500" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="mm_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="0" width="1540" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_title" value="Multimodal Retrieval Pipeline (Product)" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="30" width="800" height="45" as="geometry"/>
+                </mxCell>
+
+                <!-- Inputs -->
+                <mxCell id="mm_img_in" value="Image Input" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="140" width="160" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_txt_in" value="Text Input" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="310" width="160" height="72" as="geometry"/>
+                </mxCell>
+
+                <!-- Encoders -->
+                <mxCell id="mm_img_enc" value="Image Encoding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="255" y="140" width="175" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_img_sub" value="Detection &amp; visual features" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="245" y="218" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="mm_txt_enc" value="Text Encoding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="255" y="310" width="175" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_txt_sub" value="Semantic text features" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="245" y="388" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Fusion Mode Selector -->
+                <mxCell id="mm_mode" value="Fusion Mode&#10;Selector" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="480" y="225" width="175" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_mode_sub" value="Auto: edit vs. general" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="305" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Branch 1: Query-Side Blend -->
+                <mxCell id="mm_blend" value="Query-Side Blend" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="705" y="140" width="175" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_blend_sub" value="Weighted vector merge" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="695" y="218" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="mm_uni_search" value="Unified Catalog&#10;Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="140" width="175" height="72" as="geometry"/>
+                </mxCell>
+
+                <!-- Branch 2: Dual-Branch Rank Fusion -->
+                <mxCell id="mm_dual" value="Dual-Branch&#10;Search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="705" y="310" width="175" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_dual_sub" value="Image + text branches" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="695" y="388" width="195" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="mm_fusion" value="Rank / Score&#10;Fusion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="310" width="175" height="72" as="geometry"/>
+                </mxCell>
+
+                <!-- Outputs -->
+                <mxCell id="mm_rank" value="Ranked Products" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1145" y="225" width="160" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_rank_sub" value="Top-K items" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1135" y="305" width="180" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="mm_llm" value="LLM Generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="1340" y="225" width="155" height="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="mm_llm_sub" value="Optional · chat mode" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="1330" y="305" width="175" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Arrows -->
+                <mxCell id="mme1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="mm_img_in" target="mm_img_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="mm_txt_in" target="mm_txt_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" parent="1" source="mm_img_enc" target="mm_mode" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" parent="1" source="mm_txt_enc" target="mm_mode" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" parent="1" source="mm_mode" target="mm_blend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" parent="1" source="mm_mode" target="mm_dual" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme7" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="mm_blend" target="mm_uni_search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme8" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="mm_dual" target="mm_fusion" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" parent="1" source="mm_uni_search" target="mm_rank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" parent="1" source="mm_fusion" target="mm_rank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mme11" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;" parent="1" source="mm_rank" target="mm_llm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
+

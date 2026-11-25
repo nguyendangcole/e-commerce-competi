@@ -1,0 +1,2776 @@
+{
+  "benchmark": "YODY Multimodal Retrieval Full Benchmark (160 Queries)",
+  "total_queries": 160,
+  "scenarios": {
+    "M1_target_grounding": 40,
+    "M2_attribute_modification": 40,
+    "M3_attribute_preservation": 40,
+    "M4_multi_constraint_composition": 40
+  },
+  "leakage_guarantees": "Zero lexical leakage; disjoint reference and target SKUs; isolated evaluator",
+  "queries": [
+    {
+      "query_id": "M1_001",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ACN6002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_001_ref.jpg",
+      "text_query": "Find the grey sun protection jacket the model is wearing.",
+      "target_skus": [
+        "ACN6002"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_002",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "AKM7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_002_ref.jpg",
+      "text_query": "Find the beige bomber jacket the model is wearing.",
+      "target_skus": [
+        "AKM7011"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_003",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ALK7018",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_003_ref.jpg",
+      "text_query": "Find the brown sweater top worn by the model.",
+      "target_skus": [
+        "ALK7018"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_004",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "APK7060",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_004_ref.jpg",
+      "text_query": "Find the green polo shirt the model is wearing.",
+      "target_skus": [
+        "APK7060"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_005",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "APM7440",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_005_ref.jpg",
+      "text_query": "Find the white polo shirt the model is wearing.",
+      "target_skus": [
+        "APM7440"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_006",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ATK7031",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_006_ref.jpg",
+      "text_query": "Find the black thermal top top worn by the model.",
+      "target_skus": [
+        "ATK7031"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_007",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ATM7004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_007_ref.jpg",
+      "text_query": "Find the brown thermal top top worn by the model.",
+      "target_skus": [
+        "ATM7004"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_008",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "ATN7020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_008_ref.jpg",
+      "text_query": "Find the black t-shirt the model is wearing.",
+      "target_skus": [
+        "ATN7020"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_009",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BCJE25S029",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_009_ref.jpg",
+      "text_query": "Find the black shorts bottoms worn in this photo.",
+      "target_skus": [
+        "BCJE25S029"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_010",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BCSP25F020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_010_ref.jpg",
+      "text_query": "Find the khaki green sweatpants the model is wearing.",
+      "target_skus": [
+        "BCSP25F020"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_011",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BKCS25S049",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_011_ref.jpg",
+      "text_query": "Find the beige shorts bottoms worn in this photo.",
+      "target_skus": [
+        "BKCS25S049"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_012",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BKTS25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_012_ref.jpg",
+      "text_query": "Find the white t-shirt the model is wearing.",
+      "target_skus": [
+        "BKTS25S091"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_013",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BTCH25S001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_013_ref.jpg",
+      "text_query": "Find the beige chinos bottoms worn in this photo.",
+      "target_skus": [
+        "BTCH25S001"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_014",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "BTN7006",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_014_ref.jpg",
+      "text_query": "Find the khaki green lounge set the model is wearing.",
+      "target_skus": [
+        "BTN7006"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_015",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "CJN7018",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_015_ref.jpg",
+      "text_query": "Find the blue skirt bottoms worn in this photo.",
+      "target_skus": [
+        "CJN7018"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_016",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "CVN7178",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_016_ref.jpg",
+      "text_query": "Find the grey skirt bottoms worn in this photo.",
+      "target_skus": [
+        "CVN7178"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_017",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "GCSW25F037",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_017_ref.jpg",
+      "text_query": "Find the beige sweatshirt the model is wearing.",
+      "target_skus": [
+        "GCSW25F037"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_018",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "GKSK25S001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_018_ref.jpg",
+      "text_query": "Find the blue skirt bottoms worn in this photo.",
+      "target_skus": [
+        "GKSK25S001"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_019",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "GTCH25S002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_019_ref.jpg",
+      "text_query": "Find the beige chinos bottoms worn in this photo.",
+      "target_skus": [
+        "GTCH25S002"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_020",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "GUA7011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_020_ref.jpg",
+      "text_query": "Find the white sweatshirt the model is wearing.",
+      "target_skus": [
+        "GUA7011"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_021",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "GUT7085",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_021_ref.jpg",
+      "text_query": "Find the black t-shirt the model is wearing.",
+      "target_skus": [
+        "GUT7085"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_022",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "KAPO25S270",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_022_ref.jpg",
+      "text_query": "Find the white polo shirt the model is wearing.",
+      "target_skus": [
+        "KAPO25S270"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_023",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "KCLT25F058",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_023_ref.jpg",
+      "text_query": "Find the black t-shirt the model is wearing.",
+      "target_skus": [
+        "KCLT25F058"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_024",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "KCPO26A001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_024_ref.jpg",
+      "text_query": "Find the white polo shirt the model is wearing.",
+      "target_skus": [
+        "KCPO26A001"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_025",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "KCTL25F004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_025_ref.jpg",
+      "text_query": "Find the white thermal top top worn by the model.",
+      "target_skus": [
+        "KCTL25F004"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_026",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "KESJ25S001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_026_ref.jpg",
+      "text_query": "Find the lilac purple sun protection jacket the model is wearing.",
+      "target_skus": [
+        "KESJ25S001"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_027",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MAJT26S006",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_027_ref.jpg",
+      "text_query": "Find the black shorts bottoms worn in this photo.",
+      "target_skus": [
+        "MAJT26S006"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_028",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MAPO25A371",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_028_ref.jpg",
+      "text_query": "Find the orange polo shirt the model is wearing.",
+      "target_skus": [
+        "MAPO25A371"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_029",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MAPO25S108",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_029_ref.jpg",
+      "text_query": "Find the white polo shirt the model is wearing.",
+      "target_skus": [
+        "MAPO25S108"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_030",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MAPO26A059",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_030_ref.jpg",
+      "text_query": "Find the khaki green polo shirt the model is wearing.",
+      "target_skus": [
+        "MAPO26A059"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_031",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MATA25S010",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_031_ref.jpg",
+      "text_query": "Find the green tank top top worn by the model.",
+      "target_skus": [
+        "MATA25S010"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_032",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MATS25S022",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_032_ref.jpg",
+      "text_query": "Find the grey t-shirt the model is wearing.",
+      "target_skus": [
+        "MATS25S022"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_033",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MATS26S019",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_033_ref.jpg",
+      "text_query": "Find the red t-shirt the model is wearing.",
+      "target_skus": [
+        "MATS26S019"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_034",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCCS25S004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_034_ref.jpg",
+      "text_query": "Find the beige shorts bottoms worn in this photo.",
+      "target_skus": [
+        "MCCS25S004"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_035",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCJE25A020",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_035_ref.jpg",
+      "text_query": "Find the blue jeans the model is wearing.",
+      "target_skus": [
+        "MCJE25A020"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_036",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCJE26A004",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_036_ref.jpg",
+      "text_query": "Find the blue jeans the model is wearing.",
+      "target_skus": [
+        "MCJE26A004"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_037",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCJS26S010",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_037_ref.jpg",
+      "text_query": "Find the blue denim shorts bottoms worn in this photo.",
+      "target_skus": [
+        "MCJS26S010"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_038",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCKN26F002",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_038_ref.jpg",
+      "text_query": "Find the blue sweater top worn by the model.",
+      "target_skus": [
+        "MCKN26F002"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_039",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCPJ25F019",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_039_ref.jpg",
+      "text_query": "Find the black puffer jacket the model is wearing.",
+      "target_skus": [
+        "MCPJ25F019"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M1_040",
+      "scenario": "M1_target_grounding",
+      "reference_sku": "MCPO25S037",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_040_ref.jpg",
+      "text_query": "Find the white polo shirt the model is wearing.",
+      "target_skus": [
+        "MCPO25S037"
+      ],
+      "required_changes": {},
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_001",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM5031",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_001_ref.jpg",
+      "text_query": "Find a similar men's belt buckle but in black color.",
+      "target_skus": [
+        "TLM5033"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_002",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_002_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "SMM4073"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_003",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM4073",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_003_ref.jpg",
+      "text_query": "Find a similar men's shirt but in pink color.",
+      "target_skus": [
+        "SMM3011"
+      ],
+      "required_changes": {
+        "color_family": "Pink"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_004",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM3011",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_004_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "SMM3010"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_005",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM3010",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_005_ref.jpg",
+      "text_query": "Find a similar men's shirt but in black color.",
+      "target_skus": [
+        "SCM4033"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_006",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SCM4033",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_006_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "SNM5005"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_007",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SNM5005",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_007_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "SMM6103"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_008",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM6103",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_008_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "SMM7087"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_009",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM7087",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_009_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "SMM7076"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_010",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SMM7076",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_010_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "SCM7125"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_011",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SCM7125",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_011_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "SCM7106"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_012",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "SCM7106",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_012_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "SMM7086"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_013",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCSH25S042",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_013_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSH25S081"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_014",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH25S091",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_014_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSH25S108"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_015",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH25S090",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_015_ref.jpg",
+      "text_query": "Find a similar men's shirt but in brown color.",
+      "target_skus": [
+        "MOSH25A079"
+      ],
+      "required_changes": {
+        "color_family": "Brown"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_016",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCSH25S058",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_016_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSH25S063"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_017",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH25A165",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_017_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSH25A174"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_018",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH25A174",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_018_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSH25A227"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_019",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH25A227",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_019_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "MOSS25A007"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_020",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS25A007",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_020_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSS25A016"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_021",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS25A016",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_021_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSH26A007"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_022",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCSH26A005",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_022_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "MOSS26A008"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_023",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A008",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_023_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSS26A011"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_024",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A010",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_024_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "MOSH26A005"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_025",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH26A005",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_025_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSS26A006"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_026",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A006",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_026_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSH26A012"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_027",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH26A012",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_027_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSH26A019"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_028",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSH26A019",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_028_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MCSH26A006"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_029",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCSH26A006",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_029_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "MOSS26A013"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_030",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A013",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_030_ref.jpg",
+      "text_query": "Find a similar men's shirt but in turquoise color.",
+      "target_skus": [
+        "MOSS26A015"
+      ],
+      "required_changes": {
+        "color_family": "Turquoise"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_031",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A015",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_031_ref.jpg",
+      "text_query": "Find a similar men's shirt but in blue color.",
+      "target_skus": [
+        "MOSS26A016"
+      ],
+      "required_changes": {
+        "color_family": "Blue"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_032",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A016",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_032_ref.jpg",
+      "text_query": "Find a similar men's shirt but in white color.",
+      "target_skus": [
+        "MOSS26A017"
+      ],
+      "required_changes": {
+        "color_family": "White"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_033",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MOSS26A017",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_033_ref.jpg",
+      "text_query": "Find a similar men's shirt but in grey color.",
+      "target_skus": [
+        "MCSH26A010"
+      ],
+      "required_changes": {
+        "color_family": "Grey"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_034",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM5035",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_034_ref.jpg",
+      "text_query": "Find a similar men's belt but in black color.",
+      "target_skus": [
+        "TLM5029"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_035",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM4019",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_035_ref.jpg",
+      "text_query": "Find a similar men's belt but in brown color.",
+      "target_skus": [
+        "TLM4011"
+      ],
+      "required_changes": {
+        "color_family": "Brown"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_036",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM6067",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_036_ref.jpg",
+      "text_query": "Find a similar men's belt but in black color.",
+      "target_skus": [
+        "TLM6069"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_037",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM7022",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_037_ref.jpg",
+      "text_query": "Find a similar men's belt but in brown color.",
+      "target_skus": [
+        "TLM7024"
+      ],
+      "required_changes": {
+        "color_family": "Brown"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_038",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "TLM7024",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_038_ref.jpg",
+      "text_query": "Find a similar men's belt but in black color.",
+      "target_skus": [
+        "TLM7025"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_039",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCBE25A005",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_039_ref.jpg",
+      "text_query": "Find a similar men's belt but in brown color.",
+      "target_skus": [
+        "MCBE25A008"
+      ],
+      "required_changes": {
+        "color_family": "Brown"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M2_040",
+      "scenario": "M2_attribute_modification",
+      "reference_sku": "MCBE25A008",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_040_ref.jpg",
+      "text_query": "Find a similar men's belt but in black color.",
+      "target_skus": [
+        "MCBE25A002"
+      ],
+      "required_changes": {
+        "color_family": "Black"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_001",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_001_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SCN3000"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_002",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_002_ref.jpg",
+      "text_query": "Same black style and fabric but as a windbreaker.",
+      "target_skus": [
+        "AKM5037"
+      ],
+      "required_changes": {
+        "product_type": "Windbreaker"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_003",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_003_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "SAM7019"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_004",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_004_ref.jpg",
+      "text_query": "Same black style and fabric but as a puffer vest.",
+      "target_skus": [
+        "PVM7007"
+      ],
+      "required_changes": {
+        "product_type": "Puffer vest"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_005",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_005_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "SAM7101"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_006",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_006_ref.jpg",
+      "text_query": "Same black style and fabric but as a sweatshirt.",
+      "target_skus": [
+        "GUA7006"
+      ],
+      "required_changes": {
+        "product_type": "Sweatshirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_007",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_007_ref.jpg",
+      "text_query": "Same black style and fabric but as a puffer jacket.",
+      "target_skus": [
+        "PVM7011"
+      ],
+      "required_changes": {
+        "product_type": "Puffer jacket"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_008",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_008_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for kids.",
+      "target_skus": [
+        "SMK7024"
+      ],
+      "required_changes": {
+        "gender": "Kids"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_009",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_009_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7221"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_010",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_010_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "GUP7006"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_011",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_011_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7224"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_012",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_012_ref.jpg",
+      "text_query": "Same black style and fabric but as a bomber jacket.",
+      "target_skus": [
+        "AKM7021"
+      ],
+      "required_changes": {
+        "product_type": "Bomber jacket"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_013",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_013_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SCN7215"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_014",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_014_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7226"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_015",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_015_ref.jpg",
+      "text_query": "Same black style and fabric but as a jacket.",
+      "target_skus": [
+        "SWM7001"
+      ],
+      "required_changes": {
+        "product_type": "Jacket"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_016",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_016_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7225"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_017",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_017_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7218"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_018",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_018_ref.jpg",
+      "text_query": "Same black style and fabric but as a jacket.",
+      "target_skus": [
+        "SWM7004"
+      ],
+      "required_changes": {
+        "product_type": "Jacket"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_019",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_019_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "SMN7220"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_020",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_020_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "APM7453"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_021",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_021_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S071"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_022",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_022_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S009"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_023",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_023_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WOSH25S040"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_024",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_024_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S008"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_025",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_025_ref.jpg",
+      "text_query": "Same black style and fabric but as a t-shirt.",
+      "target_skus": [
+        "MATS25S021"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_026",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_026_ref.jpg",
+      "text_query": "Same black style and fabric but as a t-shirt.",
+      "target_skus": [
+        "MATS25S177"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_027",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_027_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "MAPO25S026"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_028",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_028_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S028"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_029",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_029_ref.jpg",
+      "text_query": "Same black style and fabric but as a t-shirt.",
+      "target_skus": [
+        "MCTS25S080"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_030",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_030_ref.jpg",
+      "text_query": "Same black style and fabric but as a polo shirt.",
+      "target_skus": [
+        "APM7003"
+      ],
+      "required_changes": {
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_031",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_031_ref.jpg",
+      "text_query": "Same black style and fabric but as a t-shirt.",
+      "target_skus": [
+        "UYTS25S087"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_032",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_032_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S022"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_033",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_033_ref.jpg",
+      "text_query": "Same black style and fabric but as a tank top.",
+      "target_skus": [
+        "MATA25S037"
+      ],
+      "required_changes": {
+        "product_type": "Tank top"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_034",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_034_ref.jpg",
+      "text_query": "Same black style and fabric but as a t-shirt.",
+      "target_skus": [
+        "MCTS25A361"
+      ],
+      "required_changes": {
+        "product_type": "T-shirt"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_035",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_035_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25A232"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_036",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_036_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25F220"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_037",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_037_ref.jpg",
+      "text_query": "Same black style and fabric but as a windbreaker.",
+      "target_skus": [
+        "MATJ25F015"
+      ],
+      "required_changes": {
+        "product_type": "Windbreaker"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M3_038",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_038_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S064"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_039",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_039_ref.jpg",
+      "text_query": "Find a similar shirt with the same style but for women.",
+      "target_skus": [
+        "WCSH25S158"
+      ],
+      "required_changes": {
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category",
+        "product_type"
+      ]
+    },
+    {
+      "query_id": "M3_040",
+      "scenario": "M3_attribute_preservation",
+      "reference_sku": "SCM4039",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_040_ref.jpg",
+      "text_query": "Same black style and fabric but as a puffer jacket.",
+      "target_skus": [
+        "MCPJ25F019"
+      ],
+      "required_changes": {
+        "product_type": "Puffer jacket"
+      },
+      "preserved_attributes": [
+        "category",
+        "gender",
+        "color_family"
+      ]
+    },
+    {
+      "query_id": "M4_001",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_001_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a shirt.",
+      "target_skus": [
+        "SCM4039"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Shirt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_002",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_002_ref.jpg",
+      "text_query": "Find a similar item but in brown color, designed as a belt.",
+      "target_skus": [
+        "TLM5035"
+      ],
+      "required_changes": {
+        "color_family": "Brown",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_003",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_003_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a belt.",
+      "target_skus": [
+        "TLM5029"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_004",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_004_ref.jpg",
+      "text_query": "Find a similar item but in green color, designed as a polo shirt.",
+      "target_skus": [
+        "APM4239"
+      ],
+      "required_changes": {
+        "color_family": "Green",
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_005",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_005_ref.jpg",
+      "text_query": "Find a similar item but in beige color, designed as a trousers, tailored for women.",
+      "target_skus": [
+        "QAN5092"
+      ],
+      "required_changes": {
+        "color_family": "Beige",
+        "product_type": "Trousers",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_006",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_006_ref.jpg",
+      "text_query": "Find a similar item but in turquoise color, designed as a polo shirt, tailored for women.",
+      "target_skus": [
+        "APN5320"
+      ],
+      "required_changes": {
+        "color_family": "Turquoise",
+        "product_type": "Polo shirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_007",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_007_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a windbreaker.",
+      "target_skus": [
+        "AKM4027"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Windbreaker"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_008",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_008_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a belt, tailored for women.",
+      "target_skus": [
+        "TLN4002"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "Belt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_009",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_009_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a shirt, tailored for women.",
+      "target_skus": [
+        "SCN3000"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Shirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_010",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_010_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a shirt.",
+      "target_skus": [
+        "SMM4073"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Shirt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_011",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_011_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a jeans, tailored for women.",
+      "target_skus": [
+        "QJN4022"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Jeans",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_012",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_012_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a skirt, tailored for women.",
+      "target_skus": [
+        "CVN4096"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Skirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_013",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_013_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a puffer jacket, tailored for kids.",
+      "target_skus": [
+        "PHK4002"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Puffer jacket",
+        "gender": "Kids"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_014",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_014_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a polo shirt.",
+      "target_skus": [
+        "APM3635"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "Polo shirt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_015",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_015_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a denim shorts, tailored for women.",
+      "target_skus": [
+        "SJN3070"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Denim shorts",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_016",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_016_ref.jpg",
+      "text_query": "Find a similar item but in pink color, designed as a shirt.",
+      "target_skus": [
+        "SMM3011"
+      ],
+      "required_changes": {
+        "color_family": "Pink",
+        "product_type": "Shirt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_017",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_017_ref.jpg",
+      "text_query": "Find a similar item but in brown color, designed as a shorts, tailored for kids.",
+      "target_skus": [
+        "QSK5041"
+      ],
+      "required_changes": {
+        "color_family": "Brown",
+        "product_type": "Shorts",
+        "gender": "Kids"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_018",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_018_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a t-shirt, tailored for women.",
+      "target_skus": [
+        "TSN5136"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "T-shirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_019",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_019_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a t-shirt, tailored for women.",
+      "target_skus": [
+        "TSN5138"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "T-shirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_020",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_020_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a t-shirt, tailored for women.",
+      "target_skus": [
+        "TSN5164"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "T-shirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_021",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_021_ref.jpg",
+      "text_query": "Find a similar item but in beige color, designed as a sandals, tailored for women.",
+      "target_skus": [
+        "GIN5012"
+      ],
+      "required_changes": {
+        "color_family": "Beige",
+        "product_type": "Sandals",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_022",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_022_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a heels, tailored for women.",
+      "target_skus": [
+        "GIN5024"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Heels",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_023",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_023_ref.jpg",
+      "text_query": "Find a similar item but in pink color, designed as a socks, tailored for women.",
+      "target_skus": [
+        "TAN5020"
+      ],
+      "required_changes": {
+        "color_family": "Pink",
+        "product_type": "Socks",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_024",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_024_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a shoes.",
+      "target_skus": [
+        "GIM5013"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Shoes"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_025",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_025_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a loafers.",
+      "target_skus": [
+        "GIM5015"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Loafers"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_026",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_026_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a belt.",
+      "target_skus": [
+        "TLM5021"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_027",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_027_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a denim shorts, tailored for women.",
+      "target_skus": [
+        "SJN5044"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Denim shorts",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_028",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_028_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a belt.",
+      "target_skus": [
+        "TLM4025"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_029",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_029_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a belt.",
+      "target_skus": [
+        "TLM4019"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_030",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_030_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a skirt, tailored for women.",
+      "target_skus": [
+        "CVN4222"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Skirt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_031",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_031_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a windbreaker, tailored for women.",
+      "target_skus": [
+        "AKN4024"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Windbreaker",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_032",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_032_ref.jpg",
+      "text_query": "Find a similar item but in brown color, designed as a belt.",
+      "target_skus": [
+        "TLM4011"
+      ],
+      "required_changes": {
+        "color_family": "Brown",
+        "product_type": "Belt"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_033",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_033_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a belt, tailored for women.",
+      "target_skus": [
+        "TLN4004"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Belt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_034",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_034_ref.jpg",
+      "text_query": "Find a similar item but in yellow color, designed as a crossbody bag.",
+      "target_skus": [
+        "TUN4006"
+      ],
+      "required_changes": {
+        "color_family": "Yellow",
+        "product_type": "Crossbody bag"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_035",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_035_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a belt, tailored for women.",
+      "target_skus": [
+        "TLN4006"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "Belt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_036",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_036_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a belt, tailored for women.",
+      "target_skus": [
+        "TLN4003"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "Belt",
+        "gender": "Women"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_037",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_037_ref.jpg",
+      "text_query": "Find a similar item but in black color, designed as a boxer briefs.",
+      "target_skus": [
+        "QCM4005"
+      ],
+      "required_changes": {
+        "color_family": "Black",
+        "product_type": "Boxer briefs"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_038",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_038_ref.jpg",
+      "text_query": "Find a similar item but in grey color, designed as a briefs.",
+      "target_skus": [
+        "QCM4011"
+      ],
+      "required_changes": {
+        "color_family": "Grey",
+        "product_type": "Briefs"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_039",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_039_ref.jpg",
+      "text_query": "Find a similar item but in white color, designed as a polo shirt, tailored for kids.",
+      "target_skus": [
+        "APK5179"
+      ],
+      "required_changes": {
+        "color_family": "White",
+        "product_type": "Polo shirt",
+        "gender": "Kids"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    },
+    {
+      "query_id": "M4_040",
+      "scenario": "M4_multi_constraint_composition",
+      "reference_sku": "MTM4001",
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_040_ref.jpg",
+      "text_query": "Find a similar item but in blue color, designed as a loafers.",
+      "target_skus": [
+        "GIM4001"
+      ],
+      "required_changes": {
+        "color_family": "Blue",
+        "product_type": "Loafers"
+      },
+      "preserved_attributes": [
+        "category"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "Text ➔ Image Vector": {
+    "1": {
+      "hit_rate": 0.5483870967741935,
+      "precision": 0.5483870967741935,
+      "recall": 0.2564516129032258,
+      "mrr": 0.5483870967741935,
+      "hits": 17,
+      "total": 31,
+      "avg_latency_ms": 37.522588614299295,
+      "misses": []
+    },
+    "3": {
+      "hit_rate": 0.7741935483870968,
+      "precision": 0.41935483870967744,
+      "recall": 0.5451612903225806,
+      "mrr": 0.6505376344086021,
+      "hits": 24,
+      "total": 31,
+      "avg_latency_ms": 32.615208261338395,
+      "misses": []
+    },
+    "5": {
+      "hit_rate": 0.7741935483870968,
+      "precision": 0.3096774193548387,
+      "recall": 0.6244623655913979,
+      "mrr": 0.6505376344086021,
+      "hits": 24,
+      "total": 31,
+      "avg_latency_ms": 34.54620426148927,
+      "misses": [
+        {
+          "id": "T09",
+          "query": "beige wide linen blend trousers",
+          "expected": [
+            "SP01232"
+          ],
+          "top_retrieved": [
+            "SP00255",
+            "SP02806",
+            "SP01063"
+          ]
+        },
+        {
+          "id": "T10",
+          "query": "dark grey straight leg casual trousers",
+          "expected": [
+            "SP02538"
+          ],
+          "top_retrieved": [
+            "SP01379",
+            "SP00951",
+            "SP01459"
+          ]
+        },
+        {
+          "id": "T13",
+          "query": "orange pleated midi skirt",
+          "expected": [
+            "SP01459"
+          ],
+          "top_retrieved": [
+            "SP02528",
+            "SP00561",
+            "SP01724"
+          ]
+        },
+        {
+          "id": "T14",
+          "query": "denim mini skirt with front buttons",
+          "expected": [
+            "SP00955"
+          ],
+          "top_retrieved": [
+            "SP02538",
+            "SP01736",
+            "SP01957"
+          ]
+        },
+        {
+          "id": "T17",
+          "query": "black long sleeve knit bodycon dress",
+          "expected": [
+            "SP02999",
+            "SP02813"
+          ],
+          "top_retrieved": [
+            "SP01809",
+            "SP00207",
+            "SP01427"
+          ]
+        },
+        {
+          "id": "T34",
+          "query": "quần ống rộng cạp cao màu xanh",
+          "expected": [
+            "SP01379",
+            "SP00951",
+            "SP00250",
+            "SP00684"
+          ],
+          "top_retrieved": [
+            "SP00001",
+            "SP02993",
+            "SP002"
+          ]
+        },
+        {
+          "id": "T38",
+          "query": "áo thun cotton trắng trơn",
+          "expected": [
+            "SP00687",
+            "SP01012",
+            "SP01232"
+          ],
+          "top_retrieved": [
+            "SP02813",
+            "SP01070",
+            "SP02993"
+          ]
+        }
+      ]
+    }
+  },
+  "Text ➔ Text Vector": {
+    "1": {
+      "hit_rate": 0.41935483870967744,
+      "precision": 0.41935483870967744,
+      "recall": 0.23387096774193547,
+      "mrr": 0.41935483870967744,
+      "hits": 13,
+      "total": 31,
+      "avg_latency_ms": 34.77286548642892,
+      "misses": []
+    },
+    "3": {
+      "hit_rate": 0.6774193548387096,
+      "precision": 0.3118279569892473,
+      "recall": 0.44596774193548383,
+      "mrr": 0.5215053763440861,
+      "hits": 21,
+      "total": 31,
+      "avg_latency_ms": 31.468892548864165,
+      "misses": []
+    },
+    "5": {
+      "hit_rate": 0.7096774193548387,
+      "precision": 0.24516129032258066,
+      "recall": 0.5169354838709677,
+      "mrr": 0.5295698924731184,
+      "hits": 22,
+      "total": 31,
+      "avg_latency_ms": 34.73124861240297,
+      "misses": [
+        {
+          "id": "T09",
+          "query": "beige wide linen blend trousers",
+          "expected": [
+            "SP01232"
+          ],
+          "top_retrieved": [
+            "SP01379",
+            "SP00001",
+            "SP01459"
+          ]
+        },
+        {
+          "id": "T10",
+          "query": "dark grey straight leg casual trousers",
+          "expected": [
+            "SP02538"
+          ],
+          "top_retrieved": [
+            "SP00001",
+            "SP01379",
+            "SP00684"
+          ]
+        },
+        {
+          "id": "T13",
+          "query": "orange pleated midi skirt",
+          "expected": [
+            "SP01459"
+          ],
+          "top_retrieved": [
+            "SP01736",
+            "SP001",
+            "SP00001"
+          ]
+        },
+        {
+          "id": "T14",
+          "query": "denim mini skirt with front buttons",
+          "expected": [
+            "SP00955"
+          ],
+          "top_retrieved": [
+            "SP02538",
+            "SP00951",
+            "SP00001"
+          ]
+        },
+        {
+          "id": "T17",
+          "query": "black long sleeve knit bodycon dress",
+          "expected": [
+            "SP02999",
+            "SP02813"
+          ],
+          "top_retrieved": [
+            "SP00207",
+            "SP01707",
+            "SP01427"
+          ]
+        },
+        {
+          "id": "T33",
+          "query": "áo sát nách màu xám đậm",
+          "expected": [
+            "SP00800"
+          ],
+          "top_retrieved": [
+            "SP002",
+            "SP00001",
+            "SP001"
+          ]
+        },
+        {
+          "id": "T35",
+          "query": "chân váy lưới màu hồng dáng dài",
+          "expected": [
+            "SP02528"
+          ],
+          "top_retrieved": [
+            "SP00001",
+            "SP001",
+            "SP002"
+          ]
+        },
+        {
+          "id": "T37",
+          "query": "áo len cổ tròn dệt kim",
+          "expected": [
+            "SP01707",
+            "SP00207",
+            "SP00255",
+            "SP00527",
+            "SP01809",
+            "SP02348",
+            "SP01459",
+            "SP00588"
+          ],
+          "top_retrieved": [
+            "SP00001",
+            "SP002",
+            "SP001"
+          ]
+        },
+        {
+          "id": "T38",
+          "query": "áo thun cotton trắng trơn",
+          "expected": [
+            "SP00687",
+            "SP01012",
+            "SP01232"
+          ],
+          "top_retrieved": [
+            "SP002",
+            "SP00001",
+            "SP00686"
+          ]
+        }
+      ]
+    }
+  },
+  "Image ➔ Image Vector": {
+    "1": {
+      "hit_rate": 0.9933333333333333,
+      "precision": 0.9933333333333333,
+      "recall": 0.9933333333333333,
+      "mrr": 0.9933333333333333,
+      "hits": 149,
+      "total": 150,
+      "avg_latency_ms": 56.63020388688892,
+      "misses": []
+    },
+    "3": {
+      "hit_rate": 0.9933333333333333,
+      "precision": 0.3311111111111111,
+      "recall": 0.9933333333333333,
+      "mrr": 0.9933333333333333,
+      "hits": 149,
+      "total": 150,
+      "avg_latency_ms": 55.241174140634634,
+      "misses": []
+    },
+    "5": {
+      "hit_rate": 0.9933333333333333,
+      "precision": 0.19866666666666666,
+      "recall": 0.9933333333333333,
+      "mrr": 0.9933333333333333,
+      "hits": 149,
+      "total": 150,
+      "avg_latency_ms": 55.08879497395052,
+      "misses": [
+        {
+          "id": "IA164",
+          "image": "data/evaluation/retrieval/augmented_images/SP01053_lighting.jpg",
+          "expected": [
+            "SP01053"
+          ],
+          "top_retrieved": [
+            "SP01063",
+            "SP01118",
+            "SP00001"
+          ]
+        }
+      ]
+    }
+  }
+}

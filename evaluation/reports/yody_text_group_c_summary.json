@@ -1,0 +1,251 @@
+{
+  "benchmark": "/Users/nguyencolece/Desktop/retail system/data/evaluation/retrieval/group_c_yody_300.json",
+  "total_queries": 300,
+  "top_k": 10,
+  "e0_baseline": {
+    "overall": {
+      "total_queries": 300,
+      "positive_queries": 280,
+      "no_match_queries": 20,
+      "csr@1": 47.5,
+      "csr@5": 45.57,
+      "csr@10": 41.14,
+      "hit@1": 47.5,
+      "hit@5": 86.79,
+      "hit@10": 93.21,
+      "recall@10": 30.67,
+      "precision@10": 41.14,
+      "no_match_accuracy": 0.0,
+      "latency_p50_ms": 34.96,
+      "latency_p95_ms": 39.86
+    },
+    "scenarios": {
+      "C10_no_match": {
+        "count": 20,
+        "no_match_acc": 0.0
+      },
+      "C1_price_ceiling": {
+        "count": 40,
+        "csr@1": 72.5,
+        "csr@5": 47.0,
+        "csr@10": 42.75,
+        "hit@1": 72.5,
+        "hit@5": 92.5,
+        "hit@10": 100.0,
+        "recall@10": 33.55,
+        "precision@10": 42.75
+      },
+      "C2_size_in_stock": {
+        "count": 40,
+        "csr@1": 57.5,
+        "csr@5": 58.0,
+        "csr@10": 45.75,
+        "hit@1": 57.5,
+        "hit@5": 92.5,
+        "hit@10": 95.0,
+        "recall@10": 29.39,
+        "precision@10": 45.75
+      },
+      "C3_availability": {
+        "count": 30,
+        "csr@1": 60.0,
+        "csr@5": 60.0,
+        "csr@10": 55.67,
+        "hit@1": 60.0,
+        "hit@5": 96.67,
+        "hit@10": 100.0,
+        "recall@10": 35.98,
+        "precision@10": 55.67
+      },
+      "C4_color_size_stock": {
+        "count": 40,
+        "csr@1": 35.0,
+        "csr@5": 45.0,
+        "csr@10": 38.75,
+        "hit@1": 35.0,
+        "hit@5": 92.5,
+        "hit@10": 92.5,
+        "recall@10": 34.31,
+        "precision@10": 38.75
+      },
+      "C5_negative_pattern": {
+        "count": 30,
+        "csr@1": 56.67,
+        "csr@5": 62.67,
+        "csr@10": 57.0,
+        "hit@1": 56.67,
+        "hit@5": 96.67,
+        "hit@10": 100.0,
+        "recall@10": 29.43,
+        "precision@10": 57.0
+      },
+      "C6_material_exclusion": {
+        "count": 25,
+        "csr@1": 40.0,
+        "csr@5": 28.0,
+        "csr@10": 29.6,
+        "hit@1": 40.0,
+        "hit@5": 68.0,
+        "hit@10": 88.0,
+        "recall@10": 21.23,
+        "precision@10": 29.6
+      },
+      "C7_price_range": {
+        "count": 25,
+        "csr@1": 36.0,
+        "csr@5": 32.8,
+        "csr@10": 34.4,
+        "hit@1": 36.0,
+        "hit@5": 72.0,
+        "hit@10": 88.0,
+        "recall@10": 26.1,
+        "precision@10": 34.4
+      },
+      "C8_features": {
+        "count": 20,
+        "csr@1": 20.0,
+        "csr@5": 30.0,
+        "csr@10": 28.0,
+        "hit@1": 20.0,
+        "hit@5": 80.0,
+        "hit@10": 85.0,
+        "recall@10": 26.33,
+        "precision@10": 28.0
+      },
+      "C9_multi_constraint": {
+        "count": 30,
+        "csr@1": 30.0,
+        "csr@5": 32.0,
+        "csr@10": 29.67,
+        "hit@1": 30.0,
+        "hit@5": 76.67,
+        "hit@10": 83.33,
+        "recall@10": 34.19,
+        "precision@10": 29.67
+      }
+    }
+  },
+  "e1_constraint_aware": {
+    "overall": {
+      "total_queries": 300,
+      "positive_queries": 280,
+      "no_match_queries": 20,
+      "csr@1": 89.29,
+      "csr@5": 89.33,
+      "csr@10": 88.38,
+      "hit@1": 89.29,
+      "hit@5": 100.0,
+      "hit@10": 100.0,
+      "recall@10": 61.29,
+      "precision@10": 88.38,
+      "no_match_accuracy": 100.0,
+      "latency_p50_ms": 34.17,
+      "latency_p95_ms": 38.24
+    },
+    "scenarios": {
+      "C10_no_match": {
+        "count": 20,
+        "no_match_acc": 100.0
+      },
+      "C1_price_ceiling": {
+        "count": 40,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 65.26,
+        "precision@10": 100.0
+      },
+      "C2_size_in_stock": {
+        "count": 40,
+        "csr@1": 85.0,
+        "csr@5": 81.83,
+        "csr@10": 81.58,
+        "hit@1": 85.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 47.9,
+        "precision@10": 81.58
+      },
+      "C3_availability": {
+        "count": 30,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 59.76,
+        "precision@10": 100.0
+      },
+      "C4_color_size_stock": {
+        "count": 40,
+        "csr@1": 70.0,
+        "csr@5": 70.0,
+        "csr@10": 64.7,
+        "hit@1": 70.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 57.6,
+        "precision@10": 64.7
+      },
+      "C5_negative_pattern": {
+        "count": 30,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 41.15,
+        "precision@10": 100.0
+      },
+      "C6_material_exclusion": {
+        "count": 25,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 68.48,
+        "precision@10": 100.0
+      },
+      "C7_price_range": {
+        "count": 25,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 74.78,
+        "precision@10": 100.0
+      },
+      "C8_features": {
+        "count": 20,
+        "csr@1": 100.0,
+        "csr@5": 100.0,
+        "csr@10": 100.0,
+        "hit@1": 100.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 78.34,
+        "precision@10": 100.0
+      },
+      "C9_multi_constraint": {
+        "count": 30,
+        "csr@1": 60.0,
+        "csr@5": 64.67,
+        "csr@10": 63.17,
+        "hit@1": 60.0,
+        "hit@5": 100.0,
+        "hit@10": 100.0,
+        "recall@10": 71.85,
+        "precision@10": 63.17
+      }
+    }
+  }
+}

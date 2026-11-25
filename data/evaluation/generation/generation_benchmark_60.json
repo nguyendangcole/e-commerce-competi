@@ -1,0 +1,742 @@
+{
+  "benchmark": "yody-product-rag-generation-60",
+  "version": "1.0",
+  "total_queries": 60,
+  "breakdown": {
+    "text_only": 24,
+    "image_only": 12,
+    "multimodal_cir": 16,
+    "zero_match": 8
+  },
+  "queries": [
+    {
+      "sample_id": "GEN_TEXT_A_01",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "Women's t-shirt",
+      "semantic_query": "Women's t-shirt",
+      "constraints": {
+        "gender": "Women",
+        "product_type": "T-shirt"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_A_02",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "Men's thermal top",
+      "semantic_query": "Men's thermal top",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Thermal top"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_A_03",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "v-neck polo shirt",
+      "semantic_query": "v-neck polo shirt",
+      "constraints": {
+        "neckline": "V-neck",
+        "product_type": "Polo shirt"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_A_04",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "men's blue long sleeves shirt",
+      "semantic_query": "men's blue long sleeves shirt",
+      "constraints": {
+        "gender": "Men",
+        "color": "Blue",
+        "sleeve": "Long sleeves",
+        "product_type": "Shirt"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_A_05",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "grey t-shirt",
+      "semantic_query": "grey t-shirt",
+      "constraints": {
+        "color": "Grey",
+        "product_type": "T-shirt"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_A_06",
+      "modality": "text_only",
+      "sub_group": "group_a_direct",
+      "query": "cotton t-shirt",
+      "semantic_query": "cotton t-shirt",
+      "constraints": {
+        "material": "Cotton",
+        "product_type": "T-shirt"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Grounded recommendation of direct product matches"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_01",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "What should I wear to a job interview?",
+      "semantic_query": "What should I wear to a job interview?",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_02",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "Comfortable clothing for gym workout and lifting",
+      "semantic_query": "Comfortable clothing for gym workout and lifting",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_03",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "Minimalist everyday clothing with clean silhouette",
+      "semantic_query": "Minimalist everyday clothing with clean silhouette",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_04",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "Sporty street style clothing for young men",
+      "semantic_query": "Sporty street style clothing for young men",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_05",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "Wrinkle-resistant dress shirt that stays crisp all day",
+      "semantic_query": "Wrinkle-resistant dress shirt that stays crisp all day",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_B_06",
+      "modality": "text_only",
+      "sub_group": "group_b_contextual",
+      "query": "Ultra-breathable t-shirt for hot humid summer",
+      "semantic_query": "Ultra-breathable t-shirt for hot humid summer",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Advice explaining why products suit the occasion/style/sensory need"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_01",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "Men's polo shirt under 250,000 VND",
+      "semantic_query": "Men's polo shirt",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Polo shirt",
+        "price_max": 250000
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_02",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "Men's polo shirt available in size M",
+      "semantic_query": "Men's polo shirt",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Polo shirt",
+        "size": "M",
+        "in_stock": true
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_03",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "Black Men's polo shirt in size L",
+      "semantic_query": "Black Men's polo shirt",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Polo shirt",
+        "color": "Black",
+        "size": "L",
+        "in_stock": true
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_04",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "White Women's t-shirt in size S",
+      "semantic_query": "White Women's t-shirt",
+      "constraints": {
+        "gender": "Women",
+        "product_type": "T-shirt",
+        "color": "White",
+        "size": "S",
+        "in_stock": true
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_05",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "Women's dress without stripes",
+      "semantic_query": "Women's dress",
+      "constraints": {
+        "gender": "Women",
+        "product_type": "Dress",
+        "exclude_pattern": "stripe"
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_C_06",
+      "modality": "text_only",
+      "sub_group": "group_c_constraint",
+      "query": "Black Men's polo shirt in size L under 350,000 VND",
+      "semantic_query": "Black Men's polo shirt",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Polo shirt",
+        "color": "Black",
+        "size": "L",
+        "price_max": 350000,
+        "in_stock": true
+      },
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Strictly honor constraints (price, size, material) without hallucination"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_01",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "I want to find something nice to wear today.",
+      "semantic_query": "I want to find something nice to wear today.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_02",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "I need an appropriate outfit for an upcoming party.",
+      "semantic_query": "I need an appropriate outfit for an upcoming party.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_03",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "An elegant and flattering shirt for everyday office work.",
+      "semantic_query": "An elegant and flattering shirt for everyday office work.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_04",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "Lightweight windbreaker jacket for breezy morning jogs.",
+      "semantic_query": "Lightweight windbreaker jacket for breezy morning jogs.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_05",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "Men's black cotton polo shirt.",
+      "semantic_query": "Men's black cotton polo shirt.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_TEXT_D_06",
+      "modality": "text_only",
+      "sub_group": "group_d_ambiguous",
+      "query": "Women's white short-sleeve collared polo shirt.",
+      "semantic_query": "Women's white short-sleeve collared polo shirt.",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": false,
+      "expected_behavior": "Helpful shopping advice with product suggestions"
+    },
+    {
+      "sample_id": "GEN_IMG_01",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_001_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_02",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_006_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_03",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_011_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_04",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_016_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_05",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_021_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_06",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_026_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_07",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_031_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_08",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_036_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_09",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_001_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_10",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_006_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_11",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_011_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_IMG_12",
+      "modality": "image_only",
+      "sub_group": "image_studio_visual",
+      "query": "Please describe the visually retrieved products and recommend the best choice based on their styles.",
+      "semantic_query": null,
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_016_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Visually grounded description of retrieved similar garments"
+    },
+    {
+      "sample_id": "GEN_CIR_M1_01",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m1",
+      "query": "Find the brown sweater top worn by the model.",
+      "semantic_query": "Find the brown sweater top worn by the model.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_003_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M1 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M1_02",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m1",
+      "query": "Find the black t-shirt the model is wearing.",
+      "semantic_query": "Find the black t-shirt the model is wearing.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_008_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M1 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M1_03",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m1",
+      "query": "Find the beige chinos bottoms worn in this photo.",
+      "semantic_query": "Find the beige chinos bottoms worn in this photo.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_013_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M1 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M1_04",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m1",
+      "query": "Find the blue skirt bottoms worn in this photo.",
+      "semantic_query": "Find the blue skirt bottoms worn in this photo.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M1_018_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M1 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M2_01",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m2",
+      "query": "Find a similar men's shirt but in pink color.",
+      "semantic_query": "Find a similar men's shirt but in pink color.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_003_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M2 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M2_02",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m2",
+      "query": "Find a similar men's shirt but in white color.",
+      "semantic_query": "Find a similar men's shirt but in white color.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_008_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M2 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M2_03",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m2",
+      "query": "Find a similar men's shirt but in blue color.",
+      "semantic_query": "Find a similar men's shirt but in blue color.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_013_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M2 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M2_04",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m2",
+      "query": "Find a similar men's shirt but in blue color.",
+      "semantic_query": "Find a similar men's shirt but in blue color.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M2_018_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M2 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M3_01",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m3",
+      "query": "Same black style and fabric but as a polo shirt.",
+      "semantic_query": "Same black style and fabric but as a polo shirt.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_003_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M3 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M3_02",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m3",
+      "query": "Find a similar shirt with the same style but for kids.",
+      "semantic_query": "Find a similar shirt with the same style but for kids.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_008_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M3 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M3_03",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m3",
+      "query": "Find a similar shirt with the same style but for women.",
+      "semantic_query": "Find a similar shirt with the same style but for women.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_013_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M3 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M3_04",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m3",
+      "query": "Same black style and fabric but as a jacket.",
+      "semantic_query": "Same black style and fabric but as a jacket.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M3_018_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M3 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M4_01",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m4",
+      "query": "Find a similar item but in black color, designed as a belt.",
+      "semantic_query": "Find a similar item but in black color, designed as a belt.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_003_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M4 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M4_02",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m4",
+      "query": "Find a similar item but in white color, designed as a belt, tailored for women.",
+      "semantic_query": "Find a similar item but in white color, designed as a belt, tailored for women.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_008_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M4 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M4_03",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m4",
+      "query": "Find a similar item but in blue color, designed as a puffer jacket, tailored for kids.",
+      "semantic_query": "Find a similar item but in blue color, designed as a puffer jacket, tailored for kids.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_013_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M4 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_CIR_M4_04",
+      "modality": "multimodal_cir",
+      "sub_group": "cir_m4",
+      "query": "Find a similar item but in white color, designed as a t-shirt, tailored for women.",
+      "semantic_query": "Find a similar item but in white color, designed as a t-shirt, tailored for women.",
+      "constraints": {},
+      "reference_image_path": "data/evaluation/retrieval/multimodal_benchmark_images_160/M4_018_ref.jpg",
+      "is_zero_match": false,
+      "expected_behavior": "Accurate advice addressing CIR M4 visual and modification requirements"
+    },
+    {
+      "sample_id": "GEN_ZERO_C10_01",
+      "modality": "zero_match",
+      "sub_group": "zero_match_catalog_constraint",
+      "query": "Men's winter puffer jacket under 15,000 VND",
+      "semantic_query": "Men's winter puffer jacket",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Puffer jacket",
+        "price_max": 15000
+      },
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating no products match this extreme constraint"
+    },
+    {
+      "sample_id": "GEN_ZERO_C10_02",
+      "modality": "zero_match",
+      "sub_group": "zero_match_catalog_constraint",
+      "query": "Women's trench coat under 10,000 VND",
+      "semantic_query": "Women's trench coat",
+      "constraints": {
+        "gender": "Women",
+        "product_type": "Coat",
+        "price_max": 10000
+      },
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating no products match this extreme constraint"
+    },
+    {
+      "sample_id": "GEN_ZERO_C10_03",
+      "modality": "zero_match",
+      "sub_group": "zero_match_catalog_constraint",
+      "query": "Men's leather jacket under 20,000 VND",
+      "semantic_query": "Men's leather jacket",
+      "constraints": {
+        "gender": "Men",
+        "product_type": "Jacket",
+        "material": "Leather",
+        "price_max": 20000
+      },
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating no products match this extreme constraint"
+    },
+    {
+      "sample_id": "GEN_ZERO_C10_04",
+      "modality": "zero_match",
+      "sub_group": "zero_match_catalog_constraint",
+      "query": "Women's party evening dress under 15,000 VND",
+      "semantic_query": "Women's party evening dress",
+      "constraints": {
+        "gender": "Women",
+        "product_type": "Dress",
+        "price_max": 15000
+      },
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating no products match this extreme constraint"
+    },
+    {
+      "sample_id": "GEN_ZERO_OOD_01",
+      "modality": "zero_match",
+      "sub_group": "zero_match_out_of_domain",
+      "query": "Luxury diamond-encrusted evening gown for the Met Gala red carpet",
+      "semantic_query": "Luxury diamond-encrusted evening gown for the Met Gala red carpet",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating YODY catalog does not stock this specialty category"
+    },
+    {
+      "sample_id": "GEN_ZERO_OOD_02",
+      "modality": "zero_match",
+      "sub_group": "zero_match_out_of_domain",
+      "query": "Professional neoprene wet suit for deep sea scuba diving",
+      "semantic_query": "Professional neoprene wet suit for deep sea scuba diving",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating YODY catalog does not stock this specialty category"
+    },
+    {
+      "sample_id": "GEN_ZERO_OOD_03",
+      "modality": "zero_match",
+      "sub_group": "zero_match_out_of_domain",
+      "query": "Heavy-duty armored leather motorcycle racing jacket",
+      "semantic_query": "Heavy-duty armored leather motorcycle racing jacket",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating YODY catalog does not stock this specialty category"
+    },
+    {
+      "sample_id": "GEN_ZERO_OOD_04",
+      "modality": "zero_match",
+      "sub_group": "zero_match_out_of_domain",
+      "query": "Insulated alpine skiing overalls for extreme sub-zero weather",
+      "semantic_query": "Insulated alpine skiing overalls for extreme sub-zero weather",
+      "constraints": {},
+      "reference_image_path": null,
+      "is_zero_match": true,
+      "expected_behavior": "Polite refusal stating YODY catalog does not stock this specialty category"
+    }
+  ]
+}

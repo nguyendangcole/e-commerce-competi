@@ -1,0 +1,146 @@
+{
+  "split": "feedback",
+  "experiments": {
+    "E0": {
+      "total_queries": 1987,
+      "total_skus": 79,
+      "correct_top1_count": 125,
+      "correct_top5_count": 535,
+      "failed_top1_count": 1862,
+      "failed_top5_count": 1452,
+      "cross_type_fail_count": 313,
+      "micro_hit_at_1": 6.29,
+      "micro_hit_at_3": 18.82,
+      "micro_hit_at_5": 26.93,
+      "macro_hit_at_1": 18.02,
+      "macro_hit_at_5": 39.9,
+      "mrr_at_5": 0.1333,
+      "ndcg_at_5": 0.1668,
+      "detection_coverage_rate": 100.0,
+      "fallback_rate": 0.0,
+      "avg_box_area_ratio": 100.0,
+      "background_removed_ratio": 0.0,
+      "avg_latency_ms": 42.85,
+      "by_category": {
+        "Tops": {
+          "queries": 1466,
+          "hit_at_1_count": 115,
+          "fail_at_1_count": 1351,
+          "hit_at_1": 7.84,
+          "hit_at_5": 22.65,
+          "mrr_at_5": 0.1275
+        },
+        "Bottoms": {
+          "queries": 518,
+          "hit_at_1_count": 10,
+          "fail_at_1_count": 508,
+          "hit_at_1": 1.93,
+          "hit_at_5": 39.0,
+          "mrr_at_5": 0.1495
+        },
+        "Full body": {
+          "queries": 3,
+          "hit_at_1_count": 0,
+          "fail_at_1_count": 3,
+          "hit_at_1": 0.0,
+          "hit_at_5": 33.33,
+          "mrr_at_5": 0.1667
+        }
+      }
+    },
+    "E1_generic": {
+      "total_queries": 1987,
+      "total_skus": 79,
+      "correct_top1_count": 124,
+      "correct_top5_count": 549,
+      "failed_top1_count": 1863,
+      "failed_top5_count": 1438,
+      "cross_type_fail_count": 282,
+      "micro_hit_at_1": 6.24,
+      "micro_hit_at_3": 20.08,
+      "micro_hit_at_5": 27.63,
+      "macro_hit_at_1": 18.79,
+      "macro_hit_at_5": 40.42,
+      "mrr_at_5": 0.1371,
+      "ndcg_at_5": 0.1716,
+      "detection_coverage_rate": 100.0,
+      "fallback_rate": 0.0,
+      "avg_box_area_ratio": 76.25,
+      "background_removed_ratio": 23.75,
+      "avg_latency_ms": 359.8,
+      "by_category": {
+        "Tops": {
+          "queries": 1466,
+          "hit_at_1_count": 111,
+          "fail_at_1_count": 1355,
+          "hit_at_1": 7.57,
+          "hit_at_5": 23.06,
+          "mrr_at_5": 0.1282
+        },
+        "Bottoms": {
+          "queries": 518,
+          "hit_at_1_count": 12,
+          "fail_at_1_count": 506,
+          "hit_at_1": 2.32,
+          "hit_at_5": 40.35,
+          "mrr_at_5": 0.1608
+        },
+        "Full body": {
+          "queries": 3,
+          "hit_at_1_count": 1,
+          "fail_at_1_count": 2,
+          "hit_at_1": 33.33,
+          "hit_at_5": 66.67,
+          "mrr_at_5": 0.4
+        }
+      }
+    },
+    "E1_guided": {
+      "total_queries": 1987,
+      "total_skus": 79,
+      "correct_top1_count": 128,
+      "correct_top5_count": 547,
+      "failed_top1_count": 1859,
+      "failed_top5_count": 1440,
+      "cross_type_fail_count": 298,
+      "micro_hit_at_1": 6.44,
+      "micro_hit_at_3": 19.48,
+      "micro_hit_at_5": 27.53,
+      "macro_hit_at_1": 18.29,
+      "macro_hit_at_5": 38.11,
+      "mrr_at_5": 0.1369,
+      "ndcg_at_5": 0.1711,
+      "detection_coverage_rate": 100.0,
+      "fallback_rate": 0.0,
+      "avg_box_area_ratio": 63.63,
+      "background_removed_ratio": 36.37,
+      "avg_latency_ms": 358.48,
+      "by_category": {
+        "Tops": {
+          "queries": 1466,
+          "hit_at_1_count": 116,
+          "fail_at_1_count": 1350,
+          "hit_at_1": 7.91,
+          "hit_at_5": 22.58,
+          "mrr_at_5": 0.1278
+        },
+        "Bottoms": {
+          "queries": 518,
+          "hit_at_1_count": 12,
+          "fail_at_1_count": 506,
+          "hit_at_1": 2.32,
+          "hit_at_5": 41.31,
+          "mrr_at_5": 0.1622
+        },
+        "Full body": {
+          "queries": 3,
+          "hit_at_1_count": 0,
+          "fail_at_1_count": 3,
+          "hit_at_1": 0.0,
+          "hit_at_5": 66.67,
+          "mrr_at_5": 0.2333
+        }
+      }
+    }
+  }
+}

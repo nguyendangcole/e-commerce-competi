@@ -1,0 +1,35 @@
+# Keep the build context small: the Dockerfile only COPYs backend/ ai/ database/
+# configs/ scripts/ and requirements.txt.
+.git/
+.venv/
+venv/
+.env
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.claude/
+.vscode/
+.idea/
+
+# Data, images and model weights never belong in the image
+data/
+anh_san_pham/
+*.csv
+models/
+storage/
+logs/
+notebooks/
+experiments/
+evaluation/reports/
+.cache/
+huggingface/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Not needed by the backend
+apps/
+docs/
+tests/
+node_modules/

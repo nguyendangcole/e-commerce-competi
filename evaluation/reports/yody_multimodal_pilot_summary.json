@@ -1,0 +1,566 @@
+{
+  "benchmark": "YODY Multimodal Retrieval Pilot Benchmark (40 Queries)",
+  "total_queries": 40,
+  "experiments": {
+    "E0_image_only": {
+      "label": "E0: Image-Only",
+      "hit_at_1": 5.0,
+      "hit_at_5": 20.0,
+      "hit_at_10": 20.0,
+      "mrr_at_10": 0.0933,
+      "msr_at_5": 47.5,
+      "psr_at_5": 68.0,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 60.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 10.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 10.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "SWM7004",
+            "AKM7018",
+            "AKM7011",
+            "AKM7021",
+            "PVM7011"
+          ],
+          "hit_at_5": true,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "WCWC25F045",
+            "SWM7004",
+            "MCST25S002",
+            "KESJ25S001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MAPO25S039",
+            "MCPO25S045",
+            "MAPO25S108",
+            "MCPO25S109"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E1_text_only": {
+      "label": "E1: Text-Only",
+      "hit_at_1": 0.0,
+      "hit_at_5": 7.5,
+      "hit_at_10": 7.5,
+      "mrr_at_10": 0.0196,
+      "msr_at_5": 82.0,
+      "psr_at_5": 45.0,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 20.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 10.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "WCWC26S001",
+            "WCWC26A001",
+            "MCWC26S002",
+            "MCWC26A001",
+            "MCWC26S001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "AKM4027",
+            "KCSJ26A002",
+            "MATJ25F015",
+            "KCSJ26A001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MCKN26F009",
+            "SAN7094",
+            "MAPO26A036",
+            "APM7440",
+            "MCPO25S037"
+          ],
+          "hit_at_5": true,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E2_weighted_fusion": {
+      "label": "E2: Weighted Fusion",
+      "hit_at_1": 0.0,
+      "hit_at_5": 7.5,
+      "hit_at_10": 15.0,
+      "mrr_at_10": 0.0401,
+      "msr_at_5": 77.5,
+      "psr_at_5": 55.0,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 30.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "WCWC26A001",
+            "WCWC26S001",
+            "WCWC26S003",
+            "MCWC25F044",
+            "WCJA25F092"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "KCSJ26A002",
+            "MCWC26S002",
+            "WCSJ26A005",
+            "WCWC25F045"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MCPO25S045",
+            "MCKN26F009",
+            "MCPO25S109",
+            "MCPO25S095"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E3_rrf_fusion": {
+      "label": "E3: RRF Fusion",
+      "hit_at_1": 0.0,
+      "hit_at_5": 2.5,
+      "hit_at_10": 10.0,
+      "mrr_at_10": 0.0155,
+      "msr_at_5": 80.5,
+      "psr_at_5": 47.5,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 10.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "WCWC26A001",
+            "WCWC26S001",
+            "MCWC26S001",
+            "MCWC26A001",
+            "MCSJ26A002"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "KCSJ26A002",
+            "MEJA25S007",
+            "MCWC26S002",
+            "WCSJ26A005",
+            "KCSJ26A001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MCPO26A065",
+            "MCPO25S045",
+            "MCPO25S109",
+            "MCKN26F009"
+          ],
+          "hit_at_5": false,
+          "alpha_used": null
+        }
+      ]
+    },
+    "E4_blend_alpha_0.5": {
+      "label": "E4: Blend (α=0.5)",
+      "hit_at_1": 5.0,
+      "hit_at_5": 7.5,
+      "hit_at_10": 12.5,
+      "mrr_at_10": 0.0692,
+      "msr_at_5": 60.0,
+      "psr_at_5": 67.0,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 30.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "AKK7002",
+            "MCWC25F044",
+            "MCWC25F024",
+            "MEJA25S007",
+            "WCWC25F045"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.5
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "WCWC25F045",
+            "MATJ25F015",
+            "KCSJ26A001",
+            "SWM7004"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.5
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MCPO25S045",
+            "MCPO25S109",
+            "MAPO25S108",
+            "MCKN26F009"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.5
+        }
+      ]
+    },
+    "E5_blend_alpha_0.7": {
+      "label": "E5: Blend (α=0.7)",
+      "hit_at_1": 5.0,
+      "hit_at_5": 12.5,
+      "hit_at_10": 17.5,
+      "mrr_at_10": 0.0815,
+      "msr_at_5": 52.0,
+      "psr_at_5": 67.5,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 50.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "SWM7004",
+            "AKM7018",
+            "AKM7021",
+            "AKK7002",
+            "AKM7011"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "WCWC25F045",
+            "MATJ25F015",
+            "SWM7004",
+            "KESJ25S001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MCPO25S045",
+            "MAPO25S108",
+            "MCPO25S109",
+            "MAPO25S039"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        }
+      ]
+    },
+    "E6_blend_dynamic_llm": {
+      "label": "E6: Blend (Dynamic α - LLM)",
+      "hit_at_1": 5.0,
+      "hit_at_5": 12.5,
+      "hit_at_10": 17.5,
+      "mrr_at_10": 0.0815,
+      "msr_at_5": 52.0,
+      "psr_at_5": 67.5,
+      "scenario_breakdown": {
+        "M1_target_grounding": {
+          "hit_at_5": 50.0,
+          "count": 10
+        },
+        "M2_attribute_modification": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M3_attribute_preservation": {
+          "hit_at_5": 0.0,
+          "count": 10
+        },
+        "M4_multi_constraint_composition": {
+          "hit_at_5": 0.0,
+          "count": 10
+        }
+      },
+      "samples": [
+        {
+          "query_id": "M1_001",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black hooded windbreaker jacket the model is wearing.",
+          "target_skus": [
+            "AKM7011"
+          ],
+          "retrieved_skus": [
+            "SWM7004",
+            "AKM7018",
+            "AKM7021",
+            "AKK7002",
+            "AKM7011"
+          ],
+          "hit_at_5": true,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_002",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the lightweight sun protection jacket in this photo.",
+          "target_skus": [
+            "ACN6002"
+          ],
+          "retrieved_skus": [
+            "MEJA25S007",
+            "WCWC25F045",
+            "MATJ25F015",
+            "SWM7004",
+            "KESJ25S001"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        },
+        {
+          "query_id": "M1_003",
+          "scenario": "M1_target_grounding",
+          "text_query": "Find the black short-sleeve polo shirt.",
+          "target_skus": [
+            "APM7440"
+          ],
+          "retrieved_skus": [
+            "MAPO25S174",
+            "MCPO25S045",
+            "MAPO25S108",
+            "MCPO25S109",
+            "MAPO25S039"
+          ],
+          "hit_at_5": false,
+          "alpha_used": 0.7
+        }
+      ]
+    }
+  }
+}

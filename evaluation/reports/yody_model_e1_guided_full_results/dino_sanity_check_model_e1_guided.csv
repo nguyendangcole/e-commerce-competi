@@ -1,0 +1,51 @@
+﻿image_id,target_sku,target_product_type,target_category,dino_detected_label,dino_confidence,box_area_ratio,preview_file,correct_crop
+ACN6002_GHI_01.webp,ACN6002,Sun protection jacket,Tops,shirt t - shirt polo shirt,0.2724,0.5811,001_ACN6002_ACN6002_GHI_01.jpg,0
+ACN6002_GHI_06.webp,ACN6002,Sun protection jacket,Tops,jacket coat dress,0.3106,0.6164,002_ACN6002_ACN6002_GHI_06.jpg,1
+ACN6002_GHI_07.webp,ACN6002,Sun protection jacket,Tops,t - shirt polo shirt vest,0.2074,0.2676,003_ACN6002_ACN6002_GHI_07.jpg,1
+ACN6002_GHI_08.webp,ACN6002,Sun protection jacket,Tops,t - shirt polo shirt vest,0.386,0.133,004_ACN6002_ACN6002_GHI_08.jpg,0
+ACN6002_TIT_01.webp,ACN6002,Sun protection jacket,Tops,shirt - shirt shirt jacket coat,0.3733,0.1404,005_ACN6002_ACN6002_TIT_01.jpg,0
+ACN6002_TIT_02.webp,ACN6002,Sun protection jacket,Tops,shirt jacket coat,0.3025,0.8541,006_ACN6002_ACN6002_TIT_02.jpg,1
+ACN6002_TIT_04.webp,ACN6002,Sun protection jacket,Tops,shirt - shirt shirt jacket coat,0.3285,0.1209,007_ACN6002_ACN6002_TIT_04.jpg,0
+ACN6002_TIT_08.webp,ACN6002,Sun protection jacket,Tops,t - shirt polo shirt vest,0.2365,0.4594,008_ACN6002_ACN6002_TIT_08.jpg,0
+ACN6002_XXM_04.webp,ACN6002,Sun protection jacket,Tops,t - shirt polo shirt vest,0.346,0.1342,009_ACN6002_ACN6002_XXM_04.jpg,0
+ACN6002_XXM_06.webp,ACN6002,Sun protection jacket,Tops,shirt jacket,0.296,0.6908,010_ACN6002_ACN6002_XXM_06.jpg,1
+ACN6010_GXM_04.webp,ACN6010,Sun protection jacket,Tops,jacket coat,0.4803,0.9835,011_ACN6010_ACN6010_GXM_04.jpg,1
+ACN6010_GXM_06.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt vest,0.3764,0.2041,012_ACN6010_ACN6010_GXM_06.jpg,1
+ACN6010_GXM_07.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt,0.4383,0.3261,013_ACN6010_ACN6010_GXM_07.jpg,1
+ACN6010_GXM_10.webp,ACN6010,Sun protection jacket,Tops, shirt polo shirt jacket coat,0.3445,0.1421,014_ACN6010_ACN6010_GXM_10.jpg,0
+ACN6010_TIT_03.webp,ACN6010,Sun protection jacket,Tops, shirt polo shirt jacket vest,0.4146,0.0747,015_ACN6010_ACN6010_TIT_03.jpg,0
+ACN6010_TIT_04.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt,0.3986,0.0382,016_ACN6010_ACN6010_TIT_04.jpg,1
+ACN6010_TIT_06.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt vest,0.428,0.1554,017_ACN6010_ACN6010_TIT_06.jpg,1
+ACN6010_TIT_07.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt,0.4239,0.3493,018_ACN6010_ACN6010_TIT_07.jpg,1
+ACN6010_XNH_01.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt vest,0.4194,0.0966,019_ACN6010_ACN6010_XNH_01.jpg,0
+ACN6010_XNH_03.webp,ACN6010,Sun protection jacket,Tops,t - shirt polo shirt vest,0.4117,0.0876,020_ACN6010_ACN6010_XNH_03.jpg,0
+ACN6010_XNH_04.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt vest,0.3209,0.4746,021_ACN6010_ACN6010_XNH_04.jpg,1
+ACN6010_XNH_06.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt jacket,0.3926,0.5168,022_ACN6010_ACN6010_XNH_06.jpg,0
+ACN6010_XNH_07.webp,ACN6010,Sun protection jacket,Tops,shirt t - shirt polo shirt jacket,0.3986,0.1352,023_ACN6010_ACN6010_XNH_07.jpg,0
+ACN6010_XNH_08.webp,ACN6010,Sun protection jacket,Tops,jacket,0.2256,0.3051,024_ACN6010_ACN6010_XNH_08.jpg,1
+ACN6010_XNH_09.webp,ACN6010,Sun protection jacket,Tops,jacket coat,0.3337,0.2087,025_ACN6010_ACN6010_XNH_09.jpg,0
+AJM7001_DEN_01.webp,AJM7001,Jacket,Tops,jacket coat,0.5207,0.4245,026_AJM7001_AJM7001_DEN_01.jpg,1
+AJM7001_DEN_02.webp,AJM7001,Jacket,Tops,jacket coat,0.5346,0.4237,027_AJM7001_AJM7001_DEN_02.jpg,1
+AJM7001_DEN_03.webp,AJM7001,Jacket,Tops,jacket coat,0.5122,0.392,028_AJM7001_AJM7001_DEN_03.jpg,1
+AJM7001_DEN_04.webp,AJM7001,Jacket,Tops,shirt t - shirt polo shirt jacket coat vest,0.3672,0.3869,029_AJM7001_AJM7001_DEN_04.jpg,1
+AJM7001_DEN_05.webp,AJM7001,Jacket,Tops,jacket coat,0.4255,0.1671,030_AJM7001_AJM7001_DEN_05.jpg,1
+AJM7001_DEN_06.webp,AJM7001,Jacket,Tops,jacket coat,0.4835,0.1612,031_AJM7001_AJM7001_DEN_06.jpg,1
+AJM7001_DEN_07.webp,AJM7001,Jacket,Tops,jacket coat,0.464,0.1661,032_AJM7001_AJM7001_DEN_07.jpg,1
+AJM7002_XNH_01.webp,AJM7002,Jacket,Tops,jacket coat,0.5314,0.6284,033_AJM7002_AJM7002_XNH_01.jpg,1
+AJM7002_XNH_02.webp,AJM7002,Jacket,Tops,jacket coat,0.4953,0.4073,034_AJM7002_AJM7002_XNH_02.jpg,1
+AJM7002_XNH_03.webp,AJM7002,Jacket,Tops,shirt shirt jacket coat,0.3935,0.5501,035_AJM7002_AJM7002_XNH_03.jpg,1
+AJM7002_XNH_04.webp,AJM7002,Jacket,Tops,jacket coat,0.4724,0.1523,036_AJM7002_AJM7002_XNH_04.jpg,1
+AJM7002_XNH_07.webp,AJM7002,Jacket,Tops,trousers jeans skirt,0.3477,1,037_AJM7002_AJM7002_XNH_07.jpg,1
+AJM7002_XTU_01.webp,AJM7002,Jacket,Tops,jacket coat,0.4803,0.5457,038_AJM7002_AJM7002_XTU_01.jpg,1
+AJM7002_XTU_02.webp,AJM7002,Jacket,Tops,jacket coat,0.4657,0.4835,039_AJM7002_AJM7002_XTU_02.jpg,1
+AJM7002_XTU_03.webp,AJM7002,Jacket,Tops,shirt shirt shirt jacket coat,0.353,0.4203,040_AJM7002_AJM7002_XTU_03.jpg,1
+AJM7002_XTU_04.webp,AJM7002,Jacket,Tops,jacket coat,0.4472,0.1684,041_AJM7002_AJM7002_XTU_04.jpg,1
+AJM7002_XTU_05.webp,AJM7002,Jacket,Tops,shirt jacket coat,0.4082,0.1244,042_AJM7002_AJM7002_XTU_05.jpg,1
+AKK7002_DEN_01.webp,AKK7002,Jacket,Tops,jacket coat,0.5492,0.6342,043_AKK7002_AKK7002_DEN_01.jpg,1
+AKK7002_DEN_02.webp,AKK7002,Jacket,Tops,jacket,0.4601,0.6656,044_AKK7002_AKK7002_DEN_02.jpg,1
+AKK7002_DEN_03.webp,AKK7002,Jacket,Tops,jacket coat,0.4628,0.3704,045_AKK7002_AKK7002_DEN_03.jpg,1
+AKK7002_DEN_04.webp,AKK7002,Jacket,Tops,jacket coat,0.501,0.1746,046_AKK7002_AKK7002_DEN_04.jpg,1
+AKK7002_GHI_01.webp,AKK7002,Jacket,Tops,jacket,0.2182,0.6897,047_AKK7002_AKK7002_GHI_01.jpg,1
+AKK7002_GHI_02.webp,AKK7002,Jacket,Tops,shirt shirt jacket coat,0.3691,0.2618,048_AKK7002_AKK7002_GHI_02.jpg,1
+AKK7002_GHI_03.webp,AKK7002,Jacket,Tops,shirt jacket coat,0.3826,0.372,049_AKK7002_AKK7002_GHI_03.jpg,1
+AKK7002_GHI_04.webp,AKK7002,Jacket,Tops,shirt t - shirt polo shirt jacket coat,0.3542,0.1509,050_AKK7002_AKK7002_GHI_04.jpg,1

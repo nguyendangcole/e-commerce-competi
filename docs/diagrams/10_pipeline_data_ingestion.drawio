@@ -1,0 +1,123 @@
+<mxfile host="65bd71144e">
+    <diagram id="data-ingestion-pipeline" name="10. Data Ingestion Pipeline">
+        <mxGraphModel dx="1400" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="500" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="di_pad" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="0" width="1440" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_title" value="Data Ingestion Pipeline" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=28;fontStyle=1;fontColor=#0F2544;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="30" width="800" height="45" as="geometry"/>
+                </mxCell>
+
+                <!-- Row 1: Product Catalog Ingestion -->
+                <mxCell id="di_p_in" value="Product Input" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="135" width="190" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_p_in_sub" value="Images + product metadata" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="213" width="210" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="di_p_val" value="Validation &amp;&#10;Preprocessing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="135" width="200" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_p_val_sub" value="Format &amp; schema check" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="305" y="213" width="220" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="di_p_enc" value="Multimodal&#10;Encoding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="135" width="210" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_p_enc_sub" value="Image &amp; text embeddings" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="570" y="213" width="230" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Row 2: Policy Document Ingestion -->
+                <mxCell id="di_k_in" value="Policy Documents" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE8F5;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="310" width="190" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_k_in_sub" value="Handbook, FAQ (.md, .pdf)" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="388" width="210" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="di_k_chk" value="Cleaning &amp;&#10;Chunking" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="310" width="200" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_k_chk_sub" value="Structure-aware splitting" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="305" y="388" width="220" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="di_k_enc" value="Embedding &amp;&#10;Keyword Indexing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CDE8E4;strokeColor=none;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="310" width="210" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_k_enc_sub" value="Semantic + keyword vectors" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="570" y="388" width="230" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Right: Storage Targets (Cylinders) -->
+                <mxCell id="di_vec" value="Vector Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="960" y="130" width="210" height="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_vec_sub" value="Product &amp; policy indexes" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="950" y="218" width="230" height="24" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="di_fs" value="File Storage" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#0F2544;" parent="1" vertex="1">
+                    <mxGeometry x="960" y="305" width="210" height="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_fs_sub" value="Raw images &amp; documents" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#475569;align=center;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="950" y="393" width="230" height="24" as="geometry"/>
+                </mxCell>
+
+                <!-- Arrows: Row 1 -->
+                <mxCell id="die1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="di_p_in" target="di_p_val" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="die2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="di_p_val" target="di_p_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="die3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="di_p_enc" target="di_vec" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- Arrows: Row 2 -->
+                <mxCell id="die4" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="di_k_in" target="di_k_chk" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="die5" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;" parent="1" source="di_k_chk" target="di_k_enc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="die6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.35;entryX=0;entryY=0.72;" parent="1" source="di_k_enc" target="di_vec" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="860" y="335"/>
+                            <mxPoint x="860" y="189"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Arrows to File Storage (raw assets & docs) -->
+                <mxCell id="die7" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" parent="1" source="di_p_in" target="di_fs" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="155" y="100"/>
+                            <mxPoint x="1230" y="100"/>
+                            <mxPoint x="1230" y="290"/>
+                            <mxPoint x="1065" y="290"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="die8" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;dashPattern=4 4;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" parent="1" source="di_k_in" target="di_fs" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="155" y="445"/>
+                            <mxPoint x="1065" y="445"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
+
