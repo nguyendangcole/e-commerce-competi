@@ -1,0 +1,27 @@
+{%- comment -%}
+  snippets/category-tile.liquid — one category tile.
+  Params: tile_handle (collection handle), tile_image (optional override),
+          tile_text (optional label override).
+  Image falls back to the collection image, then its first product.
+  Renders nothing if no collection is chosen.
+{%- endcomment -%}
+{%- if tile_handle != blank -%}
+  {%- assign tile_key = tile_handle.handle | default: tile_handle -%}
+  {%- assign tile_col = collections[tile_key] -%}
+  {%- assign tile_href = tile_col.url | default: '/collections/all' -%}
+  {%- assign tile_name = tile_text | default: tile_col.title -%}
+  <a class="cat-tile" href="{{ tile_href }}">
+    <span class="cat-tile__media">
+      {%- if tile_image -%}
+        <img src="{{ tile_image | img_url: 'grande' }}" srcset="{% include 'image-srcset', srcset_image: tile_image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="(min-width: 1024px) 15vw, 116px" width="600" height="600" alt="{{ tile_name | escape }}" loading="lazy" decoding="async">
+      {%- elsif tile_col.image -%}
+        <img src="{{ tile_col.image | img_url: 'grande' }}" srcset="{% include 'image-srcset', srcset_image: tile_col.image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="(min-width: 1024px) 15vw, 116px" width="600" height="600" alt="{{ tile_name | escape }}" loading="lazy" decoding="async">
+      {%- elsif tile_col.products.first.featured_image -%}
+        <img src="{{ tile_col.products.first.featured_image | img_url: 'grande' }}" srcset="{% include 'image-srcset', srcset_image: tile_col.products.first.featured_image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="(min-width: 1024px) 15vw, 116px" width="600" height="600" alt="{{ tile_name | escape }}" loading="lazy" decoding="async">
+      {%- else -%}
+        <span class="cat-tile__placeholder">{% include 'placeholder-mark' %}</span>
+      {%- endif -%}
+    </span>
+    <span class="cat-tile__label">{{ tile_name }}</span>
+  </a>
+{%- endif -%}

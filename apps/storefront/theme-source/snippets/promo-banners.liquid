@@ -1,0 +1,52 @@
+{%- comment -%}
+  snippets/promo-banners.liquid — the promotional banner row.
+  Three slots, configured in Theme Settings → Banner khuyến mãi
+  (promo1_* … promo3_*). A slot with no image and no heading is skipped, and
+  the whole section disappears when none are filled, so a fresh install shows
+  no empty band.
+
+  Layouts: "mosaic" gives slot 1 a tall tile with slots 2 and 3 stacked beside
+  it; "three" and "two" are equal columns.
+{%- endcomment -%}
+{%- assign promo_count = 0 -%}
+{%- if settings.promo1_image or settings.promo1_image_mobile or settings.promo1_heading != blank -%}
+  {%- assign promo_count = promo_count | plus: 1 -%}
+{%- endif -%}
+{%- if settings.promo2_image or settings.promo2_image_mobile or settings.promo2_heading != blank -%}
+  {%- assign promo_count = promo_count | plus: 1 -%}
+{%- endif -%}
+{%- if settings.promo3_image or settings.promo3_image_mobile or settings.promo3_heading != blank -%}
+  {%- assign promo_count = promo_count | plus: 1 -%}
+{%- endif -%}
+
+{%- if promo_count > 0 -%}
+  {%- assign promo_layout = settings.promos_layout | default: 'mosaic' -%}
+  {%- if promo_layout == 'mosaic' -%}
+    {%- assign promo1_span = 'tall' -%}
+    {%- assign promo1_rw = 4 -%}
+    {%- assign promo1_rh = 5 -%}
+  {%- else -%}
+    {%- assign promo1_span = 'std' -%}
+    {%- assign promo1_rw = 1 -%}
+    {%- assign promo1_rh = 1 -%}
+  {%- endif -%}
+  <section class="section-pad promos" data-promos>
+    <div class="page-container">
+      {%- if settings.promos_title != blank or settings.promos_eyebrow != blank -%}
+        <div class="section-head section-head--center" data-reveal>
+          {%- if settings.promos_eyebrow != blank -%}
+            <p class="section-eyebrow">{{ settings.promos_eyebrow }}</p>
+          {%- endif -%}
+          {%- if settings.promos_title != blank -%}
+            <h2 class="section-title">{{ settings.promos_title }}</h2>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="promos__grid promos__grid--{{ promo_layout }}">
+        {% include 'promo-banner', pb_image: settings.promo1_image, pb_image_mobile: settings.promo1_image_mobile, pb_eyebrow: settings.promo1_eyebrow, pb_heading: settings.promo1_heading, pb_link_label: settings.promo1_link_label, pb_link: settings.promo1_link, pb_span: promo1_span, pb_ratio_w: promo1_rw, pb_ratio_h: promo1_rh %}
+        {% include 'promo-banner', pb_image: settings.promo2_image, pb_image_mobile: settings.promo2_image_mobile, pb_eyebrow: settings.promo2_eyebrow, pb_heading: settings.promo2_heading, pb_link_label: settings.promo2_link_label, pb_link: settings.promo2_link, pb_span: 'std', pb_ratio_w: 1, pb_ratio_h: 1 %}
+        {% include 'promo-banner', pb_image: settings.promo3_image, pb_image_mobile: settings.promo3_image_mobile, pb_eyebrow: settings.promo3_eyebrow, pb_heading: settings.promo3_heading, pb_link_label: settings.promo3_link_label, pb_link: settings.promo3_link, pb_span: 'std', pb_ratio_w: 1, pb_ratio_h: 1 %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

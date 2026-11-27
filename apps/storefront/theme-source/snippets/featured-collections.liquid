@@ -1,0 +1,41 @@
+{% comment %}
+  snippets/featured-collections.liquid — category tiles.
+  Circular or rounded-square tiles; horizontal scroll track on mobile.
+  Six slots, configured in Theme Settings → Featured collections
+  (cat1_* … cat6_*). A slot with no collection chosen is skipped.
+{% endcomment %}
+
+{%- comment -%} Skipped entirely when no collection is chosen, so a fresh install never shows a heading over an empty row. {%- endcomment -%}
+{%- assign cats_count = 0 -%}
+{%- if settings.cat1_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if settings.cat2_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if settings.cat3_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if settings.cat4_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if settings.cat5_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if settings.cat6_collection != blank -%}{%- assign cats_count = cats_count | plus: 1 -%}{%- endif -%}
+{%- if cats_count > 0 -%}
+<section class="section-pad">
+  <div class="page-container">
+    {%- if settings.cats_title != blank or settings.cats_eyebrow != blank -%}
+      <div class="section-head section-head--center" data-reveal>
+        {%- if settings.cats_eyebrow != blank -%}
+          <p class="section-eyebrow">{{ settings.cats_eyebrow }}</p>
+        {%- endif -%}
+        {%- if settings.cats_title != blank -%}
+          <h2 class="section-title">{{ settings.cats_title }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} The tile count drives the row width on desktop, so the row centres on however many slots the merchant filled instead of leaving empty columns. {%- endcomment -%}
+    <div class="cat-tiles cat-tiles--{{ settings.cats_shape | default: 'circle' }}" style="--cats-n: {{ cats_count }}" data-reveal-list>
+      {% include 'category-tile', tile_handle: settings.cat1_collection, tile_image: settings.cat1_image, tile_text: settings.cat1_label %}
+      {% include 'category-tile', tile_handle: settings.cat2_collection, tile_image: settings.cat2_image, tile_text: settings.cat2_label %}
+      {% include 'category-tile', tile_handle: settings.cat3_collection, tile_image: settings.cat3_image, tile_text: settings.cat3_label %}
+      {% include 'category-tile', tile_handle: settings.cat4_collection, tile_image: settings.cat4_image, tile_text: settings.cat4_label %}
+      {% include 'category-tile', tile_handle: settings.cat5_collection, tile_image: settings.cat5_image, tile_text: settings.cat5_label %}
+      {% include 'category-tile', tile_handle: settings.cat6_collection, tile_image: settings.cat6_image, tile_text: settings.cat6_label %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

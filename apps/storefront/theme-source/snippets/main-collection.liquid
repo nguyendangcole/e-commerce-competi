@@ -1,0 +1,893 @@
+{% comment %}
+  snippets/main-collection.liquid — collection page.
+  - Filters: sidebar on desktop, slide-out drawer on mobile.
+    Tag-based groups by prefix — "size-*", "color-*"/"mau-*", "brand-*",
+    everything else under "Khác".
+    EVERY group is multi-select and the groups combine — colour AND brand AND
+    "best-seller" at once. Haravan's tag URLs INTERSECT
+    (/collections/x/size-m+brand-cocoon returns the products carrying both,
+    verified live 2026-08-31), which is what a shopper wants ACROSS groups but
+    can never express an OR WITHIN one. See the filter engine in the script.
+  - Price range filter (client-side, filters the loaded grid).
+  - Sort: a details/summary dropdown of links, not a native select.
+{% endcomment %}
+
+{%- assign pp = settings.coll_products_per_page | default: '24' | plus: 0 -%}
+
+{%- assign size_tags = '' -%}
+{%- assign color_tags = '' -%}
+{%- assign brand_tags = '' -%}
+{%- assign other_tags = '' -%}
+{%- for tag in collection.all_tags -%}
+  {%- assign dt = tag | downcase -%}
+  {%- assign p4 = dt | slice: 0, 4 -%}
+  {%- assign p5 = dt | slice: 0, 5 -%}
+  {%- assign p6 = dt | slice: 0, 6 -%}
+  {%- if p5 == 'size-' -%}
+    {%- assign size_tags = size_tags | append: tag | append: '||' -%}
+  {%- elsif p6 == 'color-' or p4 == 'mau-' -%}
+    {%- assign color_tags = color_tags | append: tag | append: '||' -%}
+  {%- elsif p6 == 'brand-' -%}
+    {%- assign brand_tags = brand_tags | append: tag | append: '||' -%}
+  {%- else -%}
+    {%- assign other_tags = other_tags | append: tag | append: '||' -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%} Haravan returns a one-element array of empty string for a blank split, so the groups below test the raw string, not list.size. {%- endcomment -%}
+{%- assign size_list = size_tags | split: '||' -%}
+{%- assign color_list = color_tags | split: '||' -%}
+{%- assign brand_list = brand_tags | split: '||' -%}
+{%- assign other_list = other_tags | split: '||' -%}
+{%- assign has_filters = false -%}
+{%- if settings.coll_show_filters != false and collection.all_tags.size > 0 -%}
+  {%- assign has_filters = true -%}
+{%- endif -%}
+
+{%- comment -%} The tags already in the URL, in the joined form Haravan reads back. Sort links and the brand requests both have to keep them. {%- endcomment -%}
+{%- capture cur_tag_path -%}{%- for t in current_tags -%}{{ t | handleize }}{%- unless forloop.last -%}+{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign cur_tag_path = cur_tag_path | strip -%}
+{%- assign sort_base = collection.url | default: '/collections/all' -%}
+{%- if cur_tag_path != '' -%}{%- assign sort_base = sort_base | append: '/' | append: cur_tag_path -%}{%- endif -%}
+{%- assign sort_now = collection.sort_by -%}
+{%- if sort_now == blank -%}{%- assign sort_now = 'manual' -%}{%- endif -%}
+{%- assign sort_opts = 'manual~Nổi bật|best-selling~Bán chạy|price-ascending~Giá: Thấp đến Cao|price-descending~Giá: Cao đến Thấp|created-descending~Mới nhất|title-ascending~A–Z' | split: '|' -%}
+{%- capture sort_now_label -%}{%- for opt in sort_opts -%}{%- assign sp = opt | split: '~' -%}{%- if sp[0] == sort_now -%}{{ sp[1] }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+
+{%- comment -%} Haravan names the built-in catch-all collection "Products" in English whatever the storefront language, and that name reaches the heading, the trail and the social card. Named here so all four agree. {%- endcomment -%}
+{%- assign coll_title = collection.title -%}
+{%- if collection.handle == 'all' -%}{%- assign coll_title = 'Tất cả sản phẩm' -%}{%- endif -%}
+
+{% paginate collection.products by pp %}
+<section class="coll page-container" data-collection data-base-url="{{ collection.url | default: '/collections/all' }}" data-tag-path="{{ cur_tag_path }}" data-sort-by="{{ sort_now }}">
+  {%- comment -%} A banner when the collection has its own image, the plain heading when it does not. The image is what turns a list of products into a category with a face, and every Haravan collection has an image field the merchant can fill. {%- endcomment -%}
+  {%- assign coll_banner = false -%}
+  {%- unless settings.coll_show_banner == false -%}
+    {%- if collection.image -%}{%- assign coll_banner = true -%}{%- endif -%}
+  {%- endunless -%}
+
+  {%- if coll_banner -%}
+    <div class="coll__banner">
+      <img class="coll__banner-img" src="{{ collection.image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: collection.image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="100vw" width="1024" height="1024" alt="{{ collection.title | default: shop.name | escape }}" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async">
+      <div class="coll__banner-body">
+        <h1 class="coll__title coll__title--onbanner">{{ coll_title }}</h1>
+        {%- if collection.description != blank and current_tags.size == 0 -%}
+          <div class="coll__desc coll__desc--onbanner rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <header class="coll__header">
+      <h1 class="coll__title">{{ coll_title }}</h1>
+      {%- if collection.description != blank and current_tags.size == 0 -%}
+        <div class="coll__desc rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+  {%- endif -%}
+
+  {%- comment -%} Category rail — the sibling categories, so a shopper can move sideways without going back up to the menu. A menu the merchant picks wins, because it is the only way to control order and wording. With no menu set it falls back to walking the store's own collections; if that global turns out not to be iterable on Haravan the loop simply yields nothing and the rail hides, which is the same as today. {%- endcomment -%}
+  {%- assign cat_menu = linklists[settings.coll_category_menu] -%}
+  {%- capture cat_links -%}
+    {%- if cat_menu.links.size > 0 -%}
+      {%- for link in cat_menu.links -%}
+        <a class="coll__cat{% if link.url == collection.url %} is-current{% endif %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for c in collections -%}
+        {%- unless c.handle == 'frontpage' or c.handle == 'all' or c.products_count == 0 -%}
+          <a class="coll__cat{% if c.handle == collection.handle %} is-current{% endif %}" href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- comment -%} The rail had no way back to the whole catalogue: every chip narrowed and none widened. "Tất cả" leads it, and because it is a plain link to the base collection it also drops any filters the shopper had on. Skipped when the merchant's own menu already links there. {%- endcomment -%}
+  {%- if cat_links contains 'coll__cat' -%}
+    <nav class="coll__cats" aria-label="Danh mục sản phẩm">
+      <div class="coll__cats-track">
+        {%- unless cat_links contains 'href="/collections/all"' -%}
+          <a class="coll__cat{% if collection.handle == 'all' %} is-current{% endif %}" href="/collections/all"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>Tất cả</a>
+        {%- endunless -%}
+        {{ cat_links }}
+      </div>
+    </nav>
+  {%- endif -%}
+
+  <div class="coll__toolbar">
+    <button type="button" class="coll__filter-btn" data-filters-open {% unless has_filters %}hidden{% endunless %}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      Bộ lọc
+      <span class="coll__filter-count" data-filter-count {% unless current_tags.size > 0 %}hidden{% endunless %}>{{ current_tags.size }}</span>
+    </button>
+    <span class="coll__count" data-count>{{ collection.products_count }} sản phẩm</span>
+    {%- comment -%} Sort. The checklist asks for this control to be switchable from Theme Settings. It is a details/summary dropdown of links rather than a select: a native select opens as the operating system's own menu, which cannot be styled to match the theme, and links keep the control working with JS off. {%- endcomment -%}
+    <div class="coll__sort" {% if settings.coll_show_sort == false %}hidden{% endif %}>
+      <span class="coll__sort-label">Sắp xếp</span>
+      <details class="csort" data-sort>
+        <summary class="csort__toggle" aria-label="Sắp xếp sản phẩm">
+          <span class="csort__value">{{ sort_now_label }}</span>
+          <svg class="csort__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="csort__panel" role="listbox" aria-label="Sắp xếp sản phẩm">
+          {%- for opt in sort_opts -%}
+            {%- assign sp = opt | split: '~' -%}
+            <a class="csort__opt{% if sp[0] == sort_now %} is-active{% endif %}" role="option" aria-selected="{% if sp[0] == sort_now %}true{% else %}false{% endif %}" href="{{ sort_base }}?sort_by={{ sp[0] }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>{{ sp[1] }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </details>
+    </div>
+  </div>
+
+  {%- comment -%} Active filters. The row is always in the markup, empty and hidden, because the brand chips are added to it from script — a ticked brand is not in the URL path. {%- endcomment -%}
+  <div class="coll__active" data-active-row {% unless current_tags.size > 0 %}hidden{% endunless %}>
+    {%- for tag in current_tags -%}
+      {%- capture remove_path -%}
+        {%- for t in current_tags -%}{%- unless t == tag -%}{{ t | handleize }}+{%- endunless -%}{%- endfor -%}
+      {%- endcapture -%}
+      {%- assign remove_path = remove_path | strip | split: '+' | join: '+' -%}
+      <a class="coll__chip" data-tag-chip="{{ tag | handleize }}" href="{{ collection.url | default: '/collections/all' }}{% if remove_path != '' %}/{{ remove_path }}{% endif %}">
+        {{ tag }}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+      </a>
+    {%- endfor -%}
+    <a class="coll__clear" href="{{ collection.url | default: '/collections/all' }}" data-clear-all {% unless current_tags.size > 0 %}hidden{% endunless %}>Xóa tất cả</a>
+  </div>
+
+  <div class="coll__layout{% unless has_filters %} coll__layout--full{% endunless %}">
+    {%- if has_filters -%}
+      <div class="coll__filters-overlay" data-filters-overlay></div>
+      <aside class="coll__filters" data-filters aria-label="Bộ lọc">
+        <div class="coll__filters-head">
+          <strong>Bộ lọc</strong>
+          <button type="button" class="tap-target" data-filters-close aria-label="Đóng bộ lọc">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        {%- if settings.coll_show_price_filter != false -%}
+          <details class="cgroup" open>
+            <summary>Giá</summary>
+            <div class="cgroup__body">
+              {%- comment -%} A two-thumb range. Bounds are read from the cards actually on the page, in đồng, because that is exactly the set this filter can act on - and they widen again after "Xem thêm" loads more. {%- endcomment -%}
+              <div class="cprice" data-price-range>
+                <p class="cprice__readout">
+                  <span data-price-out-min>—</span>
+                  <span class="cprice__dash" aria-hidden="true">–</span>
+                  <span data-price-out-max>—</span>
+                </p>
+                <div class="cprice__slider">
+                  <span class="cprice__rail" aria-hidden="true"></span>
+                  <span class="cprice__fill" data-price-fill aria-hidden="true"></span>
+                  <input class="cprice__input" type="range" value="0" min="0" max="100" step="1" data-price-min aria-label="Giá tối thiểu">
+                  <input class="cprice__input" type="range" value="100" min="0" max="100" step="1" data-price-max aria-label="Giá tối đa">
+                </div>
+              </div>
+              <div class="cprice__actions">
+                <button type="button" class="btn btn--primary" data-price-apply>Áp dụng</button>
+                <button type="button" class="btn btn--secondary" data-price-reset>Đặt lại</button>
+              </div>
+              <p class="cprice__hint" data-price-hint hidden>Lọc sản phẩm trên trang này.</p>
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if size_tags != blank -%}
+          <details class="cgroup" open>
+            <summary>Kích cỡ</summary>
+            <div class="cgroup__body">
+              {%- for tag in size_list -%}
+                {%- assign f_label = tag | downcase | remove_first: 'size-' | upcase -%}
+                {% include 'filter-tag', tag: tag, label: f_label, display: 'check', group: 'size' %}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if color_tags != blank -%}
+          <details class="cgroup" open>
+            <summary>Màu sắc</summary>
+            <div class="cgroup__body">
+              {%- for tag in color_list -%}
+                {%- assign f_label = tag | downcase | remove_first: 'color-' | remove_first: 'mau-' | capitalize -%}
+                {% include 'filter-tag', tag: tag, label: f_label, display: 'swatch', group: 'color' %}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if brand_tags != blank -%}
+          <details class="cgroup" open>
+            <summary>Thương hiệu</summary>
+            <div class="cgroup__body">
+              {%- for tag in brand_list -%}
+                {%- assign f_label = tag | downcase | remove_first: 'brand-' | capitalize -%}
+                {% include 'filter-tag', tag: tag, label: f_label, display: 'check', group: 'brand' %}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if other_tags != blank -%}
+          <details class="cgroup">
+            <summary>Khác</summary>
+            <div class="cgroup__body">
+              {%- for tag in other_list limit: 20 -%}
+                {% include 'filter-tag', tag: tag, label: tag, display: 'check', group: 'other' %}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+      </aside>
+    {%- endif -%}
+
+    {%- comment -%} The grid element is always here, even with nothing in it, so ticking a brand from a collection that currently shows no products still has somewhere to put the results. {%- endcomment -%}
+    <div class="coll__main" data-coll-main>
+      <h2 class="visually-hidden">Sản phẩm</h2>
+      <div class="product-grid" data-collection-grid>
+        {%- for product in collection.products -%}
+          {%- comment -%} The first row is the collection page's largest contentful paint; leaving it lazy delayed it behind the whole grid. {%- endcomment -%}
+          {%- assign card_above_fold = false -%}
+          {%- if forloop.index <= 2 -%}{%- assign card_above_fold = true -%}{%- endif -%}
+          {% include 'product-card', product: product, card_eager: card_above_fold %}
+        {%- endfor -%}
+      </div>
+      <p class="coll__no-match" data-no-match hidden>Không có sản phẩm nào trong khoảng giá này trên trang.</p>
+      <p class="coll__no-match" data-filter-empty hidden>Không có sản phẩm nào khớp với bộ lọc đã chọn.</p>
+
+      <div class="coll__empty" data-empty-msg {% if collection.products.size > 0 %}hidden{% endif %}>
+        <p>Không tìm thấy sản phẩm nào{% if current_tags.size > 0 %} với bộ lọc đã chọn{% endif %}.</p>
+        {%- if current_tags.size > 0 -%}
+          <a class="btn btn--secondary" href="{{ collection.url | default: '/collections/all' }}">Xóa bộ lọc</a>
+        {%- endif -%}
+      </div>
+
+      <div data-paging-slot>
+        {%- if collection.products.size > 0 and paginate.pages > 1 -%}
+          {%- if settings.coll_pagination_type == 'load_more' -%}
+            <div class="coll__more">
+              {%- if paginate.next -%}
+                <button type="button" class="btn btn--secondary" data-load-more data-next-url="{{ paginate.next.url }}">
+                  Xem thêm
+                </button>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="pagination">{{ paginate | default_pagination }}</div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% endpaginate %}
+<script>
+  (function () {
+    'use strict';
+    var root = document.querySelector('[data-collection]');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+
+    /* ---- Sort dropdown ----
+       The panel is a details element, so it opens, closes and takes focus on
+       its own with JS off. This adds only what a listbox is expected to do on
+       top: close on a click outside or on Escape, and move between the options
+       with the arrow keys. */
+    var sortBox = root.querySelector('[data-sort]');
+    var sortToggle = sortBox ? sortBox.querySelector('summary') : null;
+    if (sortBox && sortToggle) {
+      sortBox.addEventListener('toggle', function () {
+        sortToggle.setAttribute('aria-expanded', sortBox.open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (event) {
+        if (sortBox.open && !sortBox.contains(event.target)) sortBox.open = false;
+      });
+      sortBox.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (!sortBox.open) return;
+          sortBox.open = false;
+          sortToggle.focus();
+          return;
+        }
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        var opts = Array.prototype.slice.call(sortBox.querySelectorAll('.csort__opt'));
+        if (!opts.length) return;
+        event.preventDefault();
+        if (!sortBox.open) {
+          sortBox.open = true;
+          opts[0].focus();
+          return;
+        }
+        var at = opts.indexOf(document.activeElement);
+        var next = event.key === 'ArrowDown' ? at + 1 : at - 1;
+        if (next < 0) next = opts.length - 1;
+        if (next >= opts.length) next = 0;
+        opts[next].focus();
+      });
+    }
+
+    /* ---- Where the sidebar sticks ----
+       The filter column scrolls inside itself, which needs a real height, and
+       that depends on how tall the header actually is - it grows with the
+       announcement bar and shrinks on mobile. Measured rather than guessed. */
+    var stickyTimer = null;
+    function syncFiltersTop() {
+      var header = document.querySelector('.site-header--sticky');
+      var top = (header ? header.getBoundingClientRect().height : 0) + 24;
+      root.style.setProperty('--filters-top', Math.round(top) + 'px');
+    }
+    syncFiltersTop();
+    window.addEventListener('resize', function () {
+      if (stickyTimer) clearTimeout(stickyTimer);
+      stickyTimer = setTimeout(syncFiltersTop, 150);
+    });
+
+    /* ---- Mobile filter drawer ---- */
+    var filters = root.querySelector('[data-filters]');
+    var overlay = root.querySelector('[data-filters-overlay]');
+    var filtersLastFocus = null;
+    function filtersTrap(event) {
+      if (event.key !== 'Tab') return;
+      /* offsetParent filters out controls inside collapsed filter groups. */
+      var focusables = Array.prototype.filter.call(
+        filters.querySelectorAll('a[href], button:not([disabled]), input, summary'),
+        function (el) { return el.offsetParent !== null; }
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    function setFilters(open) {
+      if (!filters || !overlay) return;
+      var was = filters.classList.contains('is-open');
+      filters.classList.toggle('is-open', open);
+      overlay.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('no-scroll', open);
+      /* The trap and the focus swap only apply to the mobile drawer state -
+         applyPrice() also calls setFilters(false) on desktop, where the
+         sidebar was never "open" and focus must not jump. */
+      if (open && !was) {
+        filtersLastFocus = document.activeElement;
+        filters.addEventListener('keydown', filtersTrap);
+        var closeBtnFirst = filters.querySelector('[data-filters-close]');
+        if (closeBtnFirst) closeBtnFirst.focus();
+      } else if (!open && was) {
+        filters.removeEventListener('keydown', filtersTrap);
+        if (filtersLastFocus && filtersLastFocus.focus) filtersLastFocus.focus();
+        filtersLastFocus = null;
+      }
+    }
+    var openBtn = root.querySelector('[data-filters-open]');
+    if (openBtn) openBtn.addEventListener('click', function () { setFilters(true); });
+    var closeBtn = root.querySelector('[data-filters-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { setFilters(false); });
+    if (overlay) overlay.addEventListener('click', function () { setFilters(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && filters && filters.classList.contains('is-open')) setFilters(false);
+    });
+
+    /* ---- Client-side price filter (two-thumb range) ---- */
+    var grid = root.querySelector('[data-collection-grid]');
+    var minInput = root.querySelector('[data-price-min]');
+    var maxInput = root.querySelector('[data-price-max]');
+    var fillEl = root.querySelector('[data-price-fill]');
+    var outMin = root.querySelector('[data-price-out-min]');
+    var outMax = root.querySelector('[data-price-out-max]');
+    var noMatch = root.querySelector('[data-no-match]');
+    var hint = root.querySelector('[data-price-hint]');
+    /* Everything below is in đồng; data-price is in subunits like every other
+       Haravan price (see DIVISOR in assets/theme.js), so it is scaled on read
+       and scaled back when comparing. */
+    var bounds = { min: 0, max: 0, step: 1000 };
+
+    function money(dong) {
+      if (window.theme && typeof theme.formatMoney === 'function') return theme.formatMoney(dong * 100);
+      return String(dong);
+    }
+
+    /* The bounds come from the cards on the page, which is precisely the set
+       this filter can reach - and they widen again when "Xem thêm" adds more. */
+    function readBounds() {
+      if (!grid) return false;
+      var lo = null;
+      var hi = null;
+      grid.querySelectorAll('[data-product-card]').forEach(function (card) {
+        var raw = parseInt(card.getAttribute('data-price'), 10);
+        if (isNaN(raw) || raw <= 0) return;
+        var dong = Math.round(raw / 100);
+        if (lo === null || dong < lo) lo = dong;
+        if (hi === null || dong > hi) hi = dong;
+      });
+      if (lo === null) return false;
+      /* One step should be a round number a shopper recognises, whether the
+         catalogue spans 200k or 20 million. */
+      var span = hi - lo;
+      var step = span > 2000000 ? 50000 : span > 400000 ? 10000 : 1000;
+      lo = Math.floor(lo / step) * step;
+      hi = Math.ceil(hi / step) * step;
+      if (hi <= lo) hi = lo + step;
+      bounds = { min: lo, max: hi, step: step };
+      return true;
+    }
+
+    function currentRange() {
+      return {
+        from: Math.min(parseInt(minInput.value, 10), parseInt(maxInput.value, 10)),
+        to: Math.max(parseInt(minInput.value, 10), parseInt(maxInput.value, 10))
+      };
+    }
+
+    function syncUI() {
+      var r = currentRange();
+      var span = bounds.max - bounds.min || 1;
+      var left = ((r.from - bounds.min) / span) * 100;
+      var right = ((r.to - bounds.min) / span) * 100;
+      if (fillEl) {
+        fillEl.style.left = left + '%';
+        fillEl.style.width = Math.max(0, right - left) + '%';
+      }
+      if (outMin) outMin.textContent = money(r.from);
+      if (outMax) outMax.textContent = money(r.to);
+      /* A range input announces a bare number; give it the money value. */
+      minInput.setAttribute('aria-valuetext', money(r.from));
+      maxInput.setAttribute('aria-valuetext', money(r.to));
+      /* With both thumbs at the ceiling the max thumb would sit on top and the
+         min one could never be grabbed again. */
+      minInput.style.zIndex = r.from >= bounds.max - bounds.step ? '5' : '';
+    }
+
+    function applyPrice(closeDrawer) {
+      if (!grid) return;
+      var r = currentRange();
+      var active = r.from > bounds.min || r.to < bounds.max;
+      var from = r.from * 100;
+      var to = r.to * 100;
+      var visible = 0;
+      grid.querySelectorAll('[data-product-card]').forEach(function (card) {
+        var price = parseInt(card.getAttribute('data-price'), 10) || 0;
+        var show = !active || (price >= from && price <= to);
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (noMatch) noMatch.hidden = !(active && visible === 0);
+      if (hint) hint.hidden = !active;
+      if (closeDrawer) setFilters(false);
+    }
+
+    /* Re-read the bounds after new cards land, keeping whatever the shopper
+       had chosen as long as it still falls inside the widened range. */
+    function refreshBounds(keepSelection) {
+      if (!minInput || !maxInput || !readBounds()) return;
+      var prev = keepSelection ? currentRange() : null;
+      [minInput, maxInput].forEach(function (input) {
+        input.min = bounds.min;
+        input.max = bounds.max;
+        input.step = bounds.step;
+      });
+      minInput.value = prev ? Math.max(bounds.min, Math.min(prev.from, bounds.max)) : bounds.min;
+      maxInput.value = prev ? Math.min(bounds.max, Math.max(prev.to, bounds.min)) : bounds.max;
+      syncUI();
+    }
+
+    if (minInput && maxInput) {
+      refreshBounds(false);
+      [minInput, maxInput].forEach(function (input) {
+        input.addEventListener('input', function () {
+          /* Keep the thumbs from crossing over each other. */
+          var from = parseInt(minInput.value, 10);
+          var to = parseInt(maxInput.value, 10);
+          if (from > to) {
+            if (input === minInput) minInput.value = to;
+            else maxInput.value = from;
+          }
+          syncUI();
+        });
+        /* Filter on release, so a drag does not re-lay out the grid every frame. */
+        input.addEventListener('change', function () { applyPrice(false); });
+      });
+      /* assets/theme.js is deferred, so formatMoney does not exist while this
+         parses and the first readout would render as bare digits. Redraw it
+         once theme.js has landed (deferred scripts run before this event). */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncUI);
+      }
+    }
+
+    var applyBtn = root.querySelector('[data-price-apply]');
+    if (applyBtn) applyBtn.addEventListener('click', function () { applyPrice(true); });
+    var resetBtn = root.querySelector('[data-price-reset]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        refreshBounds(false);
+        applyPrice(false);
+      });
+    }
+
+    /* ---- Filters: several at once, across groups ----
+       Haravan's tag URLs AND: /collections/x/size-m+brand-cocoon returns the
+       products carrying both (verified live 2026-08-31). Across groups that is
+       exactly what "black AND Cocoon AND best-seller" means, but inside one
+       group no URL can say "Cocoon OR Lena-Bao". So a selection is answered as:
+
+         · one value per group  -> ONE request for the joined tag path. It comes
+           back filtered by the server, with a true count and its own
+           pagination, which are taken along with the cards.
+         · a group holding several values -> one request per value of the
+           SMALLEST such group (fewest requests), merged and de-duplicated; any
+           further multi-value group is then applied to the merged cards
+           through each card's data-tags. Paging is hidden there, because a
+           merged set has no next page.
+
+       The selection lives in ?filters= so a reload or a shared link restores
+       it. Landing on a plain /collections/x/tag URL folds that tag into the
+       boxes, and a tag in the path that the sidebar does not offer stays
+       pinned to every request. */
+    var filterInputs = Array.prototype.slice.call(root.querySelectorAll('[data-filter]'));
+    var collMain = root.querySelector('[data-coll-main]');
+    var countEl = root.querySelector('[data-count]');
+    var activeRow = root.querySelector('[data-active-row]');
+    var clearAll = root.querySelector('[data-clear-all]');
+    var emptyMsg = root.querySelector('[data-empty-msg]');
+    var filterEmpty = root.querySelector('[data-filter-empty]');
+    var filterCount = root.querySelector('[data-filter-count]');
+    var pagingSlot = root.querySelector('[data-paging-slot]');
+    var baseUrl = root.getAttribute('data-base-url') || '/collections/all';
+    var sortNow = root.getAttribute('data-sort-by') || 'manual';
+    var knownFilters = filterInputs.map(function (input) { return input.getAttribute('data-filter'); });
+    /* Read the active tags off the URL rather than from data-tag-path, which
+       comes from current_tags - and current_tags is NIL on a multi-tag URL even
+       though the products are correctly filtered (§ 3.9 in HANDOVER.md). Without
+       this, following the pagination of a two-tag selection would land with the
+       grid filtered and every box unticked. */
+    function tagsFromUrl() {
+      var path = window.location.pathname.replace(/\/+$/, '');
+      var base = baseUrl.replace(/\/+$/, '');
+      if (path.indexOf(base + '/') !== 0) return null;
+      var rest = path.slice(base.length + 1);
+      if (!rest) return null;
+      try { rest = decodeURIComponent(rest); } catch (err) { /* leave it as-is */ }
+      return rest.split('+').filter(function (t) { return t !== ''; });
+    }
+    var pathTags = tagsFromUrl() || (root.getAttribute('data-tag-path') || '').split('+').filter(function (t) { return t !== ''; });
+    var pathKnown = pathTags.filter(function (t) { return knownFilters.indexOf(t) !== -1; });
+    var pinnedTags = pathTags.filter(function (t) { return knownFilters.indexOf(t) === -1; });
+    var gridSnapshot = grid ? grid.innerHTML : '';
+    var countSnapshot = countEl ? countEl.textContent : '';
+    var pagingSnapshot = pagingSlot ? pagingSlot.innerHTML : '';
+    var filterRequest = 0;
+
+    function sortSuffix() {
+      return sortNow && sortNow !== 'manual' ? '?sort_by=' + encodeURIComponent(sortNow) : '';
+    }
+    function tagUrl(tags) {
+      var all = pinnedTags.concat(tags);
+      return baseUrl + (all.length ? '/' + all.join('+') : '') + sortSuffix();
+    }
+    function pickedFilters() {
+      var out = [];
+      filterInputs.forEach(function (input) { if (input.checked) out.push(input.getAttribute('data-filter')); });
+      return out;
+    }
+    function groupOf(slug) {
+      for (var i = 0; i < filterInputs.length; i++) {
+        if (filterInputs[i].getAttribute('data-filter') === slug) {
+          return filterInputs[i].getAttribute('data-filter-group') || 'other';
+        }
+      }
+      return 'other';
+    }
+    /* One bucket per group. Inside a bucket the values are an OR; the buckets
+       are ANDed with each other. */
+    function bucketise(list) {
+      var buckets = {};
+      list.forEach(function (slug) {
+        var name = groupOf(slug);
+        if (!buckets[name]) buckets[name] = [];
+        buckets[name].push(slug);
+      });
+      return buckets;
+    }
+    /* The fewest requests that can answer this selection. */
+    function planFor(list) {
+      var buckets = bucketise(list);
+      var single = [];
+      var multi = [];
+      Object.keys(buckets).forEach(function (name) {
+        (buckets[name].length > 1 ? multi : single).push(name);
+      });
+      var andTags = single.map(function (name) { return buckets[name][0]; });
+      if (!multi.length) {
+        return { urls: [tagUrl(andTags)], residual: [], paginated: true };
+      }
+      multi.sort(function (a, b) { return buckets[a].length - buckets[b].length; });
+      return {
+        urls: buckets[multi[0]].map(function (slug) { return tagUrl(andTags.concat([slug])); }),
+        residual: multi.slice(1).map(function (name) { return buckets[name]; }),
+        paginated: false
+      };
+    }
+    /* A card survives only if it carries one of the values of every group that
+       could not be put into the requests. */
+    function keeps(card, residual) {
+      if (!residual.length) return true;
+      var tags = ' ' + (card.getAttribute('data-tags') || '') + ' ';
+      return residual.every(function (group) {
+        return group.some(function (slug) { return tags.indexOf(' ' + slug + ' ') !== -1; });
+      });
+    }
+    function cardKey(card) {
+      var link = card.querySelector('a[href]');
+      return link ? link.getAttribute('href').split('?')[0] : '';
+    }
+    function cardTitle(card) {
+      var el = card.querySelector('.product-card__title');
+      return el ? el.textContent.trim() : '';
+    }
+    /* Round-robin, so the first value of the expanded group does not own the
+       whole first row. A price sort can be redone across the merged set;
+       "Nổi bật", "Bán chạy" and "Mới nhất" are the server's own order, so
+       those keep the interleave. A single request is already in order. */
+    function mergeCards(groups) {
+      var out = [];
+      var seen = {};
+      var i = 0;
+      var more = true;
+      while (more) {
+        more = false;
+        groups.forEach(function (cards) {
+          var card = cards[i];
+          if (!card) return;
+          more = true;
+          var key = cardKey(card);
+          if (key && seen[key]) return;
+          seen[key] = true;
+          out.push(card);
+        });
+        i++;
+      }
+      if (groups.length < 2) return out;
+      if (sortNow === 'price-ascending' || sortNow === 'price-descending') {
+        var dir = sortNow === 'price-ascending' ? 1 : -1;
+        out.sort(function (a, b) {
+          return dir * ((parseInt(a.getAttribute('data-price'), 10) || 0) - (parseInt(b.getAttribute('data-price'), 10) || 0));
+        });
+      } else if (sortNow === 'title-ascending') {
+        out.sort(function (a, b) { return cardTitle(a).localeCompare(cardTitle(b), 'vi'); });
+      }
+      return out;
+    }
+    /* Anything that navigates away has to take the selection with it. */
+    function decorateLinks(list) {
+      var query = list.join(',');
+      Array.prototype.forEach.call(root.querySelectorAll('.csort__opt, .coll__chip'), function (link) {
+        var href = link.getAttribute('href');
+        if (!href) return;
+        var url = new URL(href, window.location.origin);
+        if (query) url.searchParams.set('filters', query);
+        else url.searchParams.delete('filters');
+        link.setAttribute('href', url.pathname + url.search);
+      });
+    }
+    /* The selection, mirrored into the boxes, the chip row above the grid and
+       the count on the mobile "Bộ lọc" button. */
+    function markSelection(list) {
+      filterInputs.forEach(function (input) {
+        var on = list.indexOf(input.getAttribute('data-filter')) !== -1;
+        input.checked = on;
+        if (input.parentNode) input.parentNode.classList.toggle('is-active', on);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-filter-chip]'), function (el) {
+        el.parentNode.removeChild(el);
+      });
+      var pinnedChips = root.querySelectorAll('[data-tag-chip]').length;
+      if (activeRow) {
+        list.forEach(function (slug) {
+          var input = root.querySelector('[data-filter="' + slug + '"]');
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'coll__chip';
+          chip.setAttribute('data-filter-chip', slug);
+          chip.appendChild(document.createTextNode(input ? input.getAttribute('data-filter-label') : slug));
+          chip.insertAdjacentHTML('beforeend', '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>');
+          chip.addEventListener('click', function () {
+            if (input) input.checked = false;
+            commitFilters();
+          });
+          activeRow.insertBefore(chip, clearAll || null);
+        });
+        var any = pinnedChips > 0 || list.length > 0;
+        activeRow.hidden = !any;
+        if (clearAll) clearAll.hidden = !any;
+      }
+      if (filterCount) {
+        var total = pinnedChips + list.length;
+        filterCount.textContent = total;
+        filterCount.hidden = total === 0;
+      }
+    }
+    function showSelection(list) {
+      if (!grid) return;
+      markSelection(list);
+      if (!list.length) {
+        /* Nothing ticked. When the server rendered this page already narrowed
+           by a tag the sidebar offers, there is no unfiltered grid to fall
+           back to - go and fetch it. */
+        if (pathKnown.length) {
+          window.location.href = tagUrl([]);
+          return;
+        }
+        grid.innerHTML = gridSnapshot;
+        if (countEl) countEl.textContent = countSnapshot;
+        if (pagingSlot) {
+          pagingSlot.innerHTML = pagingSnapshot;
+          pagingSlot.hidden = false;
+        }
+        if (filterEmpty) filterEmpty.hidden = true;
+        if (emptyMsg) emptyMsg.hidden = grid.children.length > 0;
+        refreshBounds(false);
+        applyPrice(false);
+        return;
+      }
+      var plan = planFor(list);
+      var ticket = ++filterRequest;
+      if (collMain) collMain.classList.add('is-loading');
+      Promise.all(plan.urls.map(function (url) {
+        return fetch(url)
+          .then(function (res) { return res.ok ? res.text() : ''; })
+          .then(function (html) { return html ? new DOMParser().parseFromString(html, 'text/html') : null; })
+          .catch(function () { return null; });
+      })).then(function (docs) {
+        /* A slower answer to an older tick must not overwrite a newer one. */
+        if (ticket !== filterRequest) return;
+        var groups = docs.map(function (doc) {
+          if (!doc) return [];
+          return Array.prototype.slice.call(doc.querySelectorAll('[data-collection-grid] [data-product-card]'))
+            .filter(function (card) { return keeps(card, plan.residual); });
+        });
+        var cards = mergeCards(groups);
+        grid.innerHTML = '';
+        cards.forEach(function (card) { grid.appendChild(document.importNode(card, true)); });
+        if (plan.paginated && docs[0]) {
+          /* One request is the server's own answer, so its count and its
+             pagination are the right ones. */
+          var srvCount = docs[0].querySelector('[data-count]');
+          if (countEl && srvCount) countEl.textContent = srvCount.textContent;
+          var srvPaging = docs[0].querySelector('[data-paging-slot]');
+          if (pagingSlot) {
+            pagingSlot.innerHTML = srvPaging ? srvPaging.innerHTML : '';
+            pagingSlot.hidden = false;
+          }
+        } else {
+          if (countEl) countEl.textContent = cards.length + ' sản phẩm';
+          if (pagingSlot) {
+            pagingSlot.innerHTML = '';
+            pagingSlot.hidden = true;
+          }
+        }
+        if (filterEmpty) filterEmpty.hidden = cards.length > 0;
+        if (emptyMsg) emptyMsg.hidden = true;
+        if (collMain) collMain.classList.remove('is-loading');
+        refreshBounds(false);
+        applyPrice(false);
+        /* The hearts on the new cards start blank - sync them to the saved list. */
+        if (window.theme && theme.wishlist) {
+          document.dispatchEvent(new CustomEvent('wishlist:updated', {
+            detail: { handles: theme.wishlist.list(), count: theme.wishlist.count() }
+          }));
+        }
+      });
+    }
+    function commitFilters() {
+      var list = pickedFilters();
+      var url = new URL(window.location.href);
+      if (list.length) url.searchParams.set('filters', list.join(','));
+      else url.searchParams.delete('filters');
+      url.searchParams.delete('page');
+      window.history.replaceState({}, '', url.toString());
+      decorateLinks(list);
+      showSelection(list);
+    }
+
+    if (filterInputs.length && grid) {
+      filterInputs.forEach(function (input) { input.addEventListener('change', commitFilters); });
+      if (clearAll) {
+        clearAll.addEventListener('click', function (event) {
+          /* With nothing but ticked boxes on, clearing needs no round trip. */
+          if (pathTags.length || !pickedFilters().length) return;
+          event.preventDefault();
+          filterInputs.forEach(function (input) { input.checked = false; });
+          commitFilters();
+        });
+      }
+      /* A server chip for a tag the sidebar offers would sit next to the chip
+         the script draws for the same tag. Drop the server's copy. */
+      Array.prototype.forEach.call(root.querySelectorAll('[data-tag-chip]'), function (chip) {
+        if (knownFilters.indexOf(chip.getAttribute('data-tag-chip')) !== -1) chip.parentNode.removeChild(chip);
+      });
+      var start = [];
+      var fromQuery = new URL(window.location.href).searchParams.get('filters') || '';
+      fromQuery.split(',').forEach(function (raw) {
+        var slug = raw.trim();
+        if (slug && knownFilters.indexOf(slug) !== -1 && start.indexOf(slug) === -1) start.push(slug);
+      });
+      pathKnown.forEach(function (slug) { if (start.indexOf(slug) === -1) start.push(slug); });
+      decorateLinks(start);
+      /* If the selection IS the path and the path could express it, the server
+         has already rendered exactly this - do not ask again. */
+      var served = start.length === pathKnown.length &&
+        start.every(function (slug) { return pathKnown.indexOf(slug) !== -1; }) &&
+        planFor(start).paginated;
+      if (!start.length || served) markSelection(start);
+      else showSelection(start);
+    }
+
+    /* ---- Ajax "Xem thêm" ----
+       Delegated: a filter request that comes back with the server's own
+       pagination replaces this button. */
+    root.addEventListener('click', function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest('[data-load-more]') : null;
+      if (!btn || !grid) return;
+      var nextUrl = btn.getAttribute('data-next-url');
+      if (!nextUrl) return;
+      btn.disabled = true;
+      btn.classList.add('is-loading');
+      fetch(nextUrl)
+        .then(function (res) { return res.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var newGrid = doc.querySelector('[data-collection-grid]');
+          if (newGrid) {
+            while (newGrid.firstElementChild) grid.appendChild(newGrid.firstElementChild);
+          }
+          var newBtn = doc.querySelector('[data-load-more]');
+          if (newBtn && newBtn.getAttribute('data-next-url')) {
+            btn.setAttribute('data-next-url', newBtn.getAttribute('data-next-url'));
+            btn.disabled = false;
+            btn.classList.remove('is-loading');
+          } else {
+            btn.parentNode.removeChild(btn);
+          }
+          refreshBounds(true);
+          applyPrice(false);
+          /* The hearts on the appended cards start blank - sync them. */
+          if (window.theme && theme.wishlist) {
+            document.dispatchEvent(new CustomEvent('wishlist:updated', {
+              detail: { handles: theme.wishlist.list(), count: theme.wishlist.count() }
+            }));
+          }
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.classList.remove('is-loading');
+        });
+    });
+  })();
+</script>
+

@@ -1,0 +1,59 @@
+{% comment %}
+  templates/search.liquid — product search results with card grid.
+
+  search.terms arrives from Haravan ALREADY HTML-encoded — "áo" comes back as
+  the literal seven characters &#225;o, a quote as &quot;, an ampersand as
+  &amp;, and a "<" truncates the rest of the term server-side. Passing it
+  through the escape filter therefore encodes it a second time and the page
+  prints the entity itself: Kết quả tìm kiếm cho "&#225;o". So it is printed
+  raw here, which is both correct and safe — Haravan has already done the
+  escaping, and page_title (used for the title tag in layout/theme.liquid)
+  carries the same pre-encoded form.
+{% endcomment %}
+{% paginate search.results by 24 %}
+<section class="page-container section-pad">
+  <div class="search-head">
+    <h1 class="section-title">
+      {%- if search.performed -%}
+        Kết quả tìm kiếm{% if search.terms != blank %} cho “{{ search.terms }}”{% endif %}
+      {%- else -%}
+        Tìm kiếm
+      {%- endif -%}
+    </h1>
+    <form action="/search" method="get" role="search" class="search-form">
+      <input type="hidden" name="type" value="product">
+      <input class="input" type="search" name="q" value="{{ search.terms }}" placeholder="Tìm kiếm sản phẩm…" aria-label="Tìm kiếm sản phẩm">
+      <button type="submit" class="btn btn--primary">Tìm kiếm</button>
+    </form>
+  </div>
+
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <div class="search-empty">
+        <p>Không tìm thấy kết quả{% if search.terms != blank %} cho “{{ search.terms }}”{% endif %}. Hãy thử từ khóa khác.</p>
+        <a class="btn btn--secondary" href="/collections/all">Xem tất cả sản phẩm</a>
+      </div>
+    {%- else -%}
+      <p class="search-count" data-search-count="{{ search.results_count }}">{{ search.results_count }} kết quả</p>
+      <h2 class="visually-hidden">Sản phẩm</h2>
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' or item.price -%}
+            {% include 'product-card', product: item, card_eager: false %}
+          {%- else -%}
+            <article class="search-result">
+              <a href="{{ item.url }}">{{ item.title }}</a>
+              {%- if item.content -%}
+                <p>{{ item.content | strip_html | truncate: 120 }}</p>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <div class="pagination">{{ paginate | default_pagination }}</div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{% endpaginate %}

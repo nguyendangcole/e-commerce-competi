@@ -1,0 +1,19 @@
+node_modules/
+.next*/
+out/
+.env
+.env.local
+# Local no-database store (customers, orders) — see lib/data/local-store.ts
+.data/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+# MODA test catalogue: generated from the Dataset MODA folder, never committed
+# (scripts/build-moda-seed.mjs)
+data/seed/tables.moda.json
+public/catalog/
+# YODY catalogue: generated from the "Yody- file jpg" folder, never committed
+# (scripts/upload-yody-images.mjs, build-yody-banners.mjs, build-yody-seed.mjs)
+data/seed/tables.yody.json
+data/seed/yody-images.json
+data/seed/yody-banners.json

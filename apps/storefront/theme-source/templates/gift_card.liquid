@@ -1,0 +1,25 @@
+{% comment %} templates/gift_card.liquid — gift card voucher page. {% endcomment %}
+<section class="page-container section-pad account-narrow" style="text-align: center;">
+  <p class="account-sub" style="margin: 0 0 0.35rem;">{{ shop.name }}</p>
+  <h1 class="section-title">Thẻ quà tặng của bạn</h1>
+
+  <div class="giftcard">
+    <p class="giftcard__amount">{{ gift_card.initial_value | money }}</p>
+    {%- if gift_card.balance != gift_card.initial_value -%}
+      <p class="giftcard__balance">Số dư còn lại: {{ gift_card.balance | money }}</p>
+    {%- endif -%}
+
+    {%- if gift_card.qr_identifier -%}
+      <img class="giftcard__qr" width="160" height="160" src="{{ gift_card.qr_identifier | img_url: 'medium' }}" alt="Mã QR thẻ quà tặng" loading="lazy">
+    {%- endif -%}
+
+    <p class="giftcard__label">Mã thẻ quà tặng</p>
+    <p class="giftcard__code">{{ gift_card.code | format_code }}</p>
+
+    {%- if gift_card.expires_on -%}
+      <p class="giftcard__expiry">Hết hạn ngày {{ gift_card.expires_on | date: '%d/%m/%Y' }}</p>
+    {%- endif -%}
+  </div>
+
+  <a class="btn btn--primary btn--full" href="{{ shop.url }}">Bắt đầu mua sắm</a>
+</section>

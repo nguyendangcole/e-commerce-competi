@@ -1,0 +1,43 @@
+{%- comment -%}
+  snippets/newsletter-band.liquid — full-width newsletter call to action.
+  Configured in Theme Settings → Dải đăng ký nhận tin (nlb_* settings).
+
+  Every text has a Liquid-side default so the band is complete on a fresh
+  install, where the merchant's settings_data.json has no value for any of
+  these yet. It posts to the same 'customer' form as the footer signup.
+{%- endcomment -%}
+{%- comment -%} Only one signup form may render per page — see the note in snippets/footer.liquid. A popup the merchant deliberately switched on wins over this band, which exists only to capture the same email. {%- endcomment -%}
+{%- assign nlb_show = true -%}
+{%- if settings.nlb_enable == false -%}{%- assign nlb_show = false -%}{%- endif -%}
+{%- if settings.popup_enable and settings.popup_newsletter -%}{%- assign nlb_show = false -%}{%- endif -%}
+{%- if nlb_show -%}
+  <section class="nlb{% if settings.nlb_background %} nlb--has-bg{% endif %}">
+    {%- if settings.nlb_background -%}
+      <img class="nlb__bg" src="{{ settings.nlb_background | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: settings.nlb_background, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="100vw" width="1024" height="1024" alt="{{ settings.nlb_title | default: shop.name | escape }}" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
+    {%- endif -%}
+    <div class="nlb__inner page-container" data-reveal>
+      {%- if settings.nlb_eyebrow != blank -%}
+        <p class="section-eyebrow">{{ settings.nlb_eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="nlb__title">{{ settings.nlb_title | default: 'Đăng ký nhận tin' }}</h2>
+      <p class="nlb__text">{{ settings.nlb_text | default: 'Nhận thông tin bộ sưu tập mới và ưu đãi dành riêng cho người đăng ký.' }}</p>
+      {% form 'customer' %}
+        {%- if form.posted_successfully? -%}
+          <p class="form-success nlb__result">Cảm ơn bạn đã đăng ký!</p>
+        {%- else -%}
+          {%- if form.errors -%}
+            <p class="form-errors nlb__result">Vui lòng nhập địa chỉ email hợp lệ.</p>
+          {%- endif -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="nlb__form">
+            <input class="input nlb__input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autocomplete="email">
+            <button type="submit" class="btn btn--primary nlb__submit">{{ settings.nlb_button | default: 'Đăng ký' }}</button>
+          </div>
+        {%- endif -%}
+      {% endform %}
+      {%- if settings.nlb_note != blank -%}
+        <p class="nlb__note">{{ settings.nlb_note }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}

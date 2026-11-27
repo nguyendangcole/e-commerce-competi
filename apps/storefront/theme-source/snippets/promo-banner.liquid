@@ -1,0 +1,39 @@
+{%- comment -%}
+  snippets/promo-banner.liquid — one promotional banner tile.
+  Params: pb_image, pb_image_mobile, pb_eyebrow, pb_heading, pb_link_label,
+          pb_link, pb_span, pb_ratio_w, pb_ratio_h.
+  Renders nothing unless an image or a heading is set.
+
+  The include tag shares scope, so the caller must pass every parameter on
+  every call — an omitted one silently keeps the previous tile's value.
+{%- endcomment -%}
+{%- if pb_image or pb_image_mobile or pb_heading != blank -%}
+  {%- assign pb_source = pb_image | default: pb_image_mobile -%}
+  <a class="promo-tile promo-tile--{{ pb_span | default: 'std' }}" href="{{ pb_link | default: '/collections/all' }}" data-reveal>
+    <span class="promo-tile__media">
+      {%- if pb_source -%}
+        <picture>
+          {%- if pb_image_mobile -%}
+            <source media="(max-width: 767px)" srcset="{% include 'image-srcset', srcset_image: pb_image_mobile, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="100vw">
+          {%- endif -%}
+          <img class="promo-tile__img" src="{{ pb_source | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: pb_source, srcset_ratio_w: pb_ratio_w, srcset_ratio_h: pb_ratio_h %}" sizes="(min-width: 1024px) 45vw, 100vw" width="{{ pb_ratio_w | default: 16 | times: 100 }}" height="{{ pb_ratio_h | default: 10 | times: 100 }}" alt="{{ pb_heading | escape }}" loading="lazy" decoding="async">
+        </picture>
+      {%- else -%}
+        <span class="promo-tile__placeholder">{% include 'placeholder-mark' %}</span>
+      {%- endif -%}
+    </span>
+    {%- comment -%} The overlay text is white on a scrim, which reads only over a photograph. With no image set the slot is pale, so the tile falls back to dark text — otherwise a fresh install shows an invisible banner. {%- endcomment -%}
+    <span class="promo-tile__body{% unless pb_source %} promo-tile__body--dark{% endunless %}">
+      {%- if pb_eyebrow != blank -%}
+        <span class="promo-tile__eyebrow">{{ pb_eyebrow }}</span>
+      {%- endif -%}
+      {%- if pb_heading != blank -%}
+        <span class="promo-tile__heading">{{ pb_heading }}</span>
+      {%- endif -%}
+      <span class="promo-tile__cta">
+        {{ pb_link_label | default: 'Khám phá' }}
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </span>
+    </span>
+  </a>
+{%- endif -%}

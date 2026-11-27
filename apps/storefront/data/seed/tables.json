@@ -1,0 +1,3222 @@
+{
+  "store_settings": [
+    {
+      "key": "shop",
+      "value": {
+        "name": "MODA",
+        "description": "Minimal everyday clothing: considered design, made to last.",
+        "email": "hello@moda.store",
+        "phone": "1900 1234",
+        "address": "123 Nguyen Trai St, District 1, Ho Chi Minh City",
+        "currency": "VND",
+        "money_format": "{{amount}}₫",
+        "money_with_currency_format": "{{amount}}₫ VND"
+      }
+    },
+    {
+      "key": "theme",
+      "value": {
+        "logo_max_width": "140",
+        "show_logo": true,
+        "show_back_to_top": true,
+        "home_order": "hero,usp,cats,promos,ptabs,showcase,stl,brands,blog,sgal,newsletter",
+        "enable_scroll_animation": true,
+        "color_background": "#FFFFFF",
+        "color_text": "#111111",
+        "color_border": "#E5E7EB",
+        "color_accent": "#E11D48",
+        "color_surface": "#F6F5F2",
+        "font_heading": "Inter",
+        "font_body": "Inter",
+        "show_announcement": true,
+        "announcement_text_1": "Free shipping on orders from 500,000₫",
+        "announcement_text_2": "Use code SALE10 for 10% off your first order",
+        "announcement_autoscroll": true,
+        "announcement_speed": "normal",
+        "announcement_bg": "#111111",
+        "announcement_text_color": "#FFFFFF",
+        "main_menu": "main-menu",
+        "logo_position": "left",
+        "sticky_header": true,
+        "sticky_header_shrink": true,
+        "show_search": true,
+        "search_predictive": true,
+        "show_account": true,
+        "show_wishlist": true,
+        "wishlist_url": "/pages/wishlist",
+        "mega_promo_enable": false,
+        "mega_promo_heading": "The new season collection",
+        "mega_promo_text": "Minimal design, refined details",
+        "mega_promo_link": "/collections/all",
+        "mega_promo_button": "Shop now",
+        "sticky_header_hide": false,
+        "hero_enable": true,
+        "hero_desktop_ratio": "16 / 7",
+        "hero_autoplay": "6",
+        "hero_slide1_enable": true,
+        "hero_slide1_subheading": "New collection",
+        "hero_slide1_heading": "Everyday minimal style",
+        "hero_slide1_button_label": "Shop now",
+        "hero_slide1_button_link": "/collections/new-arrivals",
+        "hero_slide1_text_position": "middle-left",
+        "hero_slide1_text_position_mobile": "middle-left",
+        "hero_slide1_text_scheme": "light",
+        "hero_slide2_enable": true,
+        "hero_slide2_subheading": "New season designs",
+        "hero_slide2_heading": "Elegance in every movement",
+        "hero_slide2_button_label": "Explore now",
+        "hero_slide2_button_link": "/collections/all",
+        "hero_slide2_text_position": "middle-left",
+        "hero_slide2_text_position_mobile": "bottom-left",
+        "hero_slide2_text_scheme": "light",
+        "hero_slide3_enable": true,
+        "hero_slide3_subheading": "Workwear edit",
+        "hero_slide3_heading": "Define your modern style",
+        "hero_slide3_button_label": "Shop the collection",
+        "hero_slide3_button_link": "/collections/all",
+        "hero_slide3_text_position": "middle-left",
+        "hero_slide3_text_position_mobile": "middle-left",
+        "hero_slide3_text_scheme": "light",
+        "cats_enable": true,
+        "cats_title": "Shop by category",
+        "cats_shape": "rounded",
+        "promos_enable": true,
+        "promos_layout": "mosaic",
+        "ptabs_enable": true,
+        "ptabs_title": "Our products",
+        "ptabs_products_limit": "8",
+        "ptabs_tab1_label": "New arrivals",
+        "ptabs_tab2_label": "Best sellers",
+        "ptabs_tab3_label": "On sale",
+        "ptabs_countdown_enable": false,
+        "ptabs_countdown_label": "Flash sale ends in",
+        "ptabs_layout": "grid",
+        "show_enable": true,
+        "show_title": "Featured collections",
+        "stl_enable": true,
+        "stl_title": "Shop the look",
+        "stl_subtitle": "Tap a pin to shop each piece",
+        "stl_pin1_x": "54.5",
+        "stl_pin1_y": "45",
+        "stl_pin2_x": "47",
+        "stl_pin2_y": "55",
+        "stl_pin3_x": "46",
+        "stl_pin3_y": "31",
+        "stl_pin4_x": "50",
+        "stl_pin4_y": "50",
+        "brands_enable": true,
+        "usp_enable": true,
+        "usp1_icon": "return",
+        "usp1_title": "7-day returns",
+        "usp1_text": "Quick, easy exchanges",
+        "usp2_icon": "shipping",
+        "usp2_title": "Express delivery",
+        "usp2_text": "Fast shipping nationwide",
+        "usp3_icon": "authentic",
+        "usp3_title": "100% authentic",
+        "usp3_text": "Quality you can trust",
+        "usp4_icon": "support",
+        "usp4_title": "24/7 support",
+        "usp4_text": "Always here to help",
+        "blogt_enable": true,
+        "blogt_title": "Journal & style",
+        "blogt_blog": "news",
+        "blogt_count": "3",
+        "sgal_enable": true,
+        "sgal_title": "Follow us on Instagram",
+        "sgal_handle_text": "@moda.store",
+        "nlb_enable": true,
+        "nlb_title": "Join our newsletter",
+        "nlb_text": "Be the first to hear about new collections and subscriber-only offers.",
+        "nlb_button": "Subscribe",
+        "show_secondary_image": true,
+        "show_color_swatches": true,
+        "show_discount_badge": true,
+        "show_quick_add": true,
+        "show_quick_view": true,
+        "pdp_show_vendor": true,
+        "pdp_show_sku": false,
+        "pdp_sticky_atc_enable": true,
+        "pdp_size_guide_enable": true,
+        "pdp_size_guide_html": "<table><tr><th>Size</th><th>Chest (cm)</th><th>Waist (cm)</th><th>Height (cm)</th><th>Weight (kg)</th></tr><tr><td>S</td><td>84–88</td><td>68–72</td><td>160–168</td><td>50–58</td></tr><tr><td>M</td><td>88–94</td><td>72–78</td><td>166–173</td><td>58–66</td></tr><tr><td>L</td><td>94–100</td><td>78–84</td><td>170–178</td><td>66–75</td></tr><tr><td>XL</td><td>100–106</td><td>84–92</td><td>175–184</td><td>75–85</td></tr></table>",
+        "pdp_size_guide_html_bottoms": "<table><tr><th>Size</th><th>Waist (cm)</th><th>Hips (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>",
+        "pdp_size_guide_html_shoes": "<table><tr><th>Size (EU)</th><th>Foot length (cm)</th></tr><tr><td>35</td><td>22.0–22.4</td></tr><tr><td>36</td><td>22.5–22.9</td></tr><tr><td>37</td><td>23.0–23.4</td></tr><tr><td>38</td><td>23.5–23.9</td></tr><tr><td>39</td><td>24.0–24.4</td></tr><tr><td>40</td><td>24.5–24.9</td></tr><tr><td>41</td><td>25.0–25.4</td></tr><tr><td>42</td><td>25.5–26.0</td></tr></table>",
+        "pdp_scarcity_enable": true,
+        "pdp_scarcity_threshold": "5",
+        "pdp_bis_enable": true,
+        "pdp_material_text": "Premium 100% cotton, 220gsm.\nRegular fit: take your usual size.",
+        "pdp_care_text": "Machine wash cold with similar dark colours.\nDo not bleach. Tumble dry and iron on low heat.",
+        "pdp_shipping_text": "Nationwide delivery in 2–4 business days.\nFree returns within 7 days on unworn items.",
+        "pdp_fbt_enable": false,
+        "pdp_fbt_title": "Frequently bought together",
+        "pdp_related_enable": true,
+        "pdp_related_title": "You may also like",
+        "pdp_zoom_enable": true,
+        "pdp_share_enable": true,
+        "pdp_recently_enable": true,
+        "pdp_recently_title": "Recently viewed",
+        "pdp_fb_comments": false,
+        "pdp_fb_comments_count": "5",
+        "coll_show_sort": true,
+        "coll_products_per_page": "24",
+        "coll_pagination_type": "load_more",
+        "coll_show_filters": true,
+        "coll_show_price_filter": true,
+        "coll_show_banner": true,
+        "enable_cart_drawer": true,
+        "enable_free_shipping_bar": true,
+        "free_shipping_threshold": "500000",
+        "popup_enable": false,
+        "popup_delay": "5",
+        "popup_dismiss_days": "7",
+        "popup_heading": "10% off your first order",
+        "popup_text": "Join our newsletter so you never miss a new collection or a members-only offer.",
+        "popup_newsletter": true,
+        "popup_button_label": "Subscribe",
+        "popup_button_link": "/collections/all",
+        "contact_intro": "Questions about an order, sizing or returns? Send us a message and our team will reply within one business day.",
+        "footer_about_text": "Minimal everyday clothing: considered design, made to last.",
+        "footer_address": "123 Nguyen Trai St, District 1, Ho Chi Minh City",
+        "footer_hotline": "1900 1234",
+        "footer_email": "hello@moda.store",
+        "footer_title_policy": "Policies",
+        "footer_title_quick": "Quick links",
+        "footer_title_newsletter": "Stay connected",
+        "footer_newsletter_text": "Sign up for early news on new arrivals and member offers.",
+        "footer_newsletter_enable": true,
+        "footer_payment_enable": true,
+        "cb_enable": true,
+        "logo": null,
+        "hero_slide1_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_29__2026_at_11_36_46_pm_b20c92ea4c0444eeb78aa34e92a6f394.png",
+        "hero_slide1_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_59_13_am_fa7d3f7832874c96be8e7cf5e968a1b6.png",
+        "hero_slide2_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_47_51_am_5444dfb0a6434f0ca3c95ca211d5ece2.png",
+        "hero_slide2_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_55_53_am_1edc7a842eb54fe992635dc52c030812.png",
+        "hero_slide3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_49_01_am_2d81bb789f724119b3ded25c9eeb20c7.png",
+        "hero_slide3_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_57_35_am_b7e3b5b722864d2da9807b6671045cd8.png",
+        "cat1_collection": "womens-tops",
+        "cat1_image": "https://cdn.hstatic.net/files/200001193703/file/7_9d259e8c31f342f7b74748a6eb0fd0a3.png",
+        "cat1_label": "Tops",
+        "cat2_collection": "womens-bottoms",
+        "cat2_image": "https://cdn.hstatic.net/files/200001193703/file/8_2f792f6e77f24707a52143515b650203.png",
+        "cat2_label": "Trousers",
+        "cat3_collection": "dresses-skirts",
+        "cat3_image": "https://cdn.hstatic.net/files/200001193703/file/9_217703ae6ec540a5b2e2cd7e9bde1213.png",
+        "cat3_label": "Dresses & Skirts",
+        "cat4_collection": "accessories",
+        "cat4_image": "https://cdn.hstatic.net/files/200001193703/file/10_dce4d3f7fda04d1ca7e112d5d757a005.png",
+        "cat4_label": "Accessories",
+        "promos_eyebrow": "New collection",
+        "promos_title": "Autumn Offers",
+        "promo1_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_29__2026_at_11_42_53_pm_0d7c23b18c8e4aeeae75946a366315d5.png",
+        "promo1_link": "/collections/all",
+        "promo1_link_label": "Explore",
+        "promo2_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_01_20_am_cc88ae98e5fc46b1a62b6915d4f2958c.png",
+        "promo2_link": "/collections/all",
+        "promo2_link_label": "Explore",
+        "promo3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_01_54_am_e98d1285c13d4f16b6d1699b80b0f1a7.png",
+        "promo3_link": "/collections/all",
+        "promo3_link_label": "Explore",
+        "ptabs_tab1_collection": "new-arrivals",
+        "ptabs_tab2_collection": "best-sellers",
+        "ptabs_tab3_collection": "sale",
+        "show_background": "https://cdn.hstatic.net/files/200001193703/file/17_027cf9be38c4409aa1745b7b1b46594f.png",
+        "show1_collection": "womens-tops",
+        "show1_image": "https://cdn.hstatic.net/files/200001193703/file/7_9d259e8c31f342f7b74748a6eb0fd0a3.png",
+        "show2_collection": "womens-bottoms",
+        "show2_image": "https://cdn.hstatic.net/files/200001193703/file/8_2f792f6e77f24707a52143515b650203.png",
+        "show3_collection": "dresses-skirts",
+        "show3_image": "https://cdn.hstatic.net/files/200001193703/file/9_217703ae6ec540a5b2e2cd7e9bde1213.png",
+        "stl_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_06_27_am_9ed55411a8fc46c5949daaa6784b3572.png",
+        "stl_pin1_product": "leather-tote-bag",
+        "stl_pin2_product": "tailored-trousers-camel",
+        "stl_pin3_product": "tailored-blazer-charcoal",
+        "sgal_handle_link": "https://www.instagram.com/",
+        "sgal_post1_image": "https://cdn.hstatic.net/files/200001193703/file/11_468099c69cff4eb2a0e34de695b263a5.png",
+        "sgal_post2_image": "https://cdn.hstatic.net/files/200001193703/file/12_6eb8f5d1bf7b428f9ffadbf4d449c863.png",
+        "sgal_post3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_32_14_am_9a24522476494e118656065a3da2728d.png",
+        "sgal_post4_image": "https://cdn.hstatic.net/files/200001193703/file/15_1af80b1f0d3240eb8a8e9e8f39905d87.png",
+        "sgal_post5_image": "https://cdn.hstatic.net/files/200001193703/file/13_c94c15962daf48f39026f52ef330dd72.png",
+        "sgal_post6_image": "https://cdn.hstatic.net/files/200001193703/file/17_cbdece3257314cc0948090d27939887d.png",
+        "nlb_background": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_36_48_am_6f51780eaaea442b8a974f67aa0ebdbf.png",
+        "social_facebook": "https://www.facebook.com/",
+        "social_instagram": "https://www.instagram.com/",
+        "social_tiktok": "https://www.tiktok.com/",
+        "pdp_fbt_collection": "frontpage",
+        "pdp_related_collection": "frontpage",
+        "footer_menu_policy": "policies",
+        "footer_menu_quick": "quick-links",
+        "coll_category_menu": "categories",
+        "checkout_bank_details": "Bank: Vietcombank\nAccount name: MODA Fashion Co., Ltd\nAccount number: 0123 456 789\nReference: your order number"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": 1001,
+      "handle": "womens-cotton-basic-tee",
+      "title": "Women's Cotton Basic Tee",
+      "description": "<p>A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.</p><ul><li>100% cotton, 220gsm</li><li>Regular fit that keeps its shape wash after wash</li><li>Double-stitched neckline and hem</li></ul>",
+      "summary": "A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.",
+      "vendor": "MODA Studio",
+      "product_type": "T-shirt",
+      "tags": [
+        "new",
+        "best-seller",
+        "color-black",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-moda-studio",
+        "t-shirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Women's Cotton Basic Tee | MODA Studio",
+      "seo_description": "A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.",
+      "published": true,
+      "created_at": "2026-08-30T12:00:00.000Z"
+    },
+    {
+      "id": 1002,
+      "handle": "silk-long-sleeve-shirt",
+      "title": "Silk Long-Sleeve Shirt",
+      "description": "<p>A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.</p><ul><li>Premium silk-feel fabric that resists creasing</li><li>Long sleeves with buttoned cuffs and self-covered buttons</li><li>Holds its shape through machine washing</li></ul>",
+      "summary": "A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.",
+      "vendor": "MODA Studio",
+      "product_type": "Shirt",
+      "tags": [
+        "best-seller",
+        "color-cream",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-moda-studio",
+        "shirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Silk Long-Sleeve Shirt | MODA Studio",
+      "seo_description": "A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.",
+      "published": true,
+      "created_at": "2026-08-30T11:00:00.000Z"
+    },
+    {
+      "id": 1003,
+      "handle": "relaxed-fit-blazer",
+      "title": "Relaxed-Fit Blazer",
+      "description": "<p>A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.</p><ul><li>Woven suiting with a touch of stretch</li><li>Front lining and two flap pockets</li><li>Oversized fit that flatters the arms</li></ul>",
+      "summary": "A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.",
+      "vendor": "Lena Bao",
+      "product_type": "Blazer",
+      "tags": [
+        "new",
+        "best-seller",
+        "color-black",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-lena-bao",
+        "blazer",
+        "outerwear"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Relaxed-Fit Blazer | Lena Bao",
+      "seo_description": "A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.",
+      "published": true,
+      "created_at": "2026-08-30T10:00:00.000Z"
+    },
+    {
+      "id": 1004,
+      "handle": "classic-trench-coat",
+      "title": "Classic Trench Coat",
+      "description": "<p>A double-breasted trench that falls below the knee, with a tie belt to define the waist.</p><ul><li>Dense gabardine that blocks the wind</li><li>Double-breasted front, shoulder yoke and removable belt</li><li>Below-the-knee length with a back vent</li></ul>",
+      "summary": "A double-breasted trench that falls below the knee, with a tie belt to define the waist.",
+      "vendor": "Lena Bao",
+      "product_type": "Coat",
+      "tags": [
+        "new",
+        "color-beige",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-lena-bao",
+        "coat",
+        "outerwear"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Classic Trench Coat | Lena Bao",
+      "seo_description": "A double-breasted trench that falls below the knee, with a tie belt to define the waist.",
+      "published": true,
+      "created_at": "2026-08-30T09:00:00.000Z"
+    },
+    {
+      "id": 1005,
+      "handle": "crew-neck-sweater",
+      "title": "Crew-Neck Sweater",
+      "description": "<p>A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.</p><ul><li>Wool-blend yarn that never itches</li><li>Fine knit with firm ribbed collar and hem</li><li>Regular fit, hits just below the waist</li></ul>",
+      "summary": "A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.",
+      "vendor": "Cocoon",
+      "product_type": "Sweater",
+      "tags": [
+        "color-yellow",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-cocoon",
+        "sweater"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Crew-Neck Sweater | Cocoon",
+      "seo_description": "A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.",
+      "published": true,
+      "created_at": "2026-08-30T08:00:00.000Z"
+    },
+    {
+      "id": 1006,
+      "handle": "silk-straight-dress",
+      "title": "Silk Straight-Cut Dress",
+      "description": "<p>A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.</p><ul><li>Premium satin with a soft sheen</li><li>Adjustable shoulder straps</li><li>Straight cut with a small back slit</li></ul>",
+      "summary": "A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.",
+      "vendor": "Cocoon",
+      "product_type": "Dress",
+      "tags": [
+        "best-seller",
+        "color-black",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-cocoon",
+        "dress"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Silk Straight-Cut Dress | Cocoon",
+      "seo_description": "A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.",
+      "published": true,
+      "created_at": "2026-08-30T07:00:00.000Z"
+    },
+    {
+      "id": 1007,
+      "handle": "white-maxi-dress",
+      "title": "White Maxi Dress",
+      "description": "<p>A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.</p><ul><li>Breathable cotton-linen blend</li><li>Smocked back bodice for a close fit</li><li>Softly flared skirt that reaches the ankle</li></ul>",
+      "summary": "A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.",
+      "vendor": "Cocoon",
+      "product_type": "Dress",
+      "tags": [
+        "new",
+        "color-white",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-cocoon",
+        "dress"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "White Maxi Dress | Cocoon",
+      "seo_description": "A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.",
+      "published": true,
+      "created_at": "2026-08-30T06:00:00.000Z"
+    },
+    {
+      "id": 1008,
+      "handle": "pleated-midi-skirt",
+      "title": "Pleated Midi Skirt",
+      "description": "<p>A crisp pleated midi skirt with a stretch waistband, falling just below the calf.</p><ul><li>Heat-set pleats that stay sharp</li><li>Wide elastic waistband, comfortable all day</li><li>Fully lined</li></ul>",
+      "summary": "A crisp pleated midi skirt with a stretch waistband, falling just below the calf.",
+      "vendor": "MODA Studio",
+      "product_type": "Skirt",
+      "tags": [
+        "new",
+        "color-black",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-moda-studio",
+        "skirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Pleated Midi Skirt | MODA Studio",
+      "seo_description": "A crisp pleated midi skirt with a stretch waistband, falling just below the calf.",
+      "published": true,
+      "created_at": "2026-08-30T05:00:00.000Z"
+    },
+    {
+      "id": 1009,
+      "handle": "tailored-office-dress",
+      "title": "Tailored Office Dress",
+      "description": "<p>A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.</p><ul><li>Soft suiting fabric that keeps its shape</li><li>Waist darts and a concealed back zip</li><li>Knee length, right for work and evening events</li></ul>",
+      "summary": "A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.",
+      "vendor": "Lena Bao",
+      "product_type": "Dress",
+      "tags": [
+        "color-navy",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-lena-bao",
+        "dress"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Tailored Office Dress | Lena Bao",
+      "seo_description": "A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.",
+      "published": true,
+      "created_at": "2026-08-30T04:00:00.000Z"
+    },
+    {
+      "id": 1010,
+      "handle": "mens-straight-leg-trousers",
+      "title": "Men's Straight-Leg Trousers",
+      "description": "<p>Straight-leg trousers with a pressed center crease and a clean line for the office.</p><ul><li>Suiting fabric with a touch of stretch</li><li>Single front pleat and a grip-lined waistband</li><li>Straight leg, neither slim nor wide</li></ul>",
+      "summary": "Straight-leg trousers with a pressed center crease and a clean line for the office.",
+      "vendor": "MOD Menswear",
+      "product_type": "Trousers",
+      "tags": [
+        "new",
+        "color-black",
+        "size-m",
+        "size-l",
+        "size-xl",
+        "brand-mod-menswear",
+        "trousers"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Men's Straight-Leg Trousers | MOD Menswear",
+      "seo_description": "Straight-leg trousers with a pressed center crease and a clean line for the office.",
+      "published": true,
+      "created_at": "2026-08-30T03:00:00.000Z"
+    },
+    {
+      "id": 1011,
+      "handle": "mens-long-sleeve-shirt",
+      "title": "Men's Long-Sleeve Shirt",
+      "description": "<p>A crisp white long-sleeve shirt with a structured point collar, made to wear all year.</p><ul><li>Easy-iron, crease-resistant cotton blend</li><li>Interlined collar that holds its shape</li><li>Slim-regular fit, never tight</li></ul>",
+      "summary": "A crisp white long-sleeve shirt with a structured point collar, made to wear all year.",
+      "vendor": "MOD Menswear",
+      "product_type": "Shirt",
+      "tags": [
+        "best-seller",
+        "color-white",
+        "size-m",
+        "size-l",
+        "size-xl",
+        "brand-mod-menswear",
+        "shirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Men's Long-Sleeve Shirt | MOD Menswear",
+      "seo_description": "A crisp white long-sleeve shirt with a structured point collar, made to wear all year.",
+      "published": true,
+      "created_at": "2026-08-30T02:00:00.000Z"
+    },
+    {
+      "id": 1012,
+      "handle": "mens-tailored-blazer",
+      "title": "Men's Tailored Blazer",
+      "description": "<p>A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.</p><ul><li>Premium crease-resistant suiting</li><li>Fully lined with a double back vent</li><li>Lightly structured shoulders</li></ul>",
+      "summary": "A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.",
+      "vendor": "MOD Menswear",
+      "product_type": "Blazer",
+      "tags": [
+        "best-seller",
+        "color-gray",
+        "size-m",
+        "size-l",
+        "size-xl",
+        "brand-mod-menswear",
+        "blazer",
+        "outerwear"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Men's Tailored Blazer | MOD Menswear",
+      "seo_description": "A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.",
+      "published": true,
+      "created_at": "2026-08-30T01:00:00.000Z"
+    },
+    {
+      "id": 1013,
+      "handle": "mens-slim-fit-jeans",
+      "title": "Men's Slim-Fit Jeans",
+      "description": "<p>Dark-wash slim-fit jeans with just enough stretch to move freely.</p><ul><li>Denim with a touch of spandex</li><li>Dark wash that resists fading</li><li>Slim fit with a slightly tapered leg</li></ul>",
+      "summary": "Dark-wash slim-fit jeans with just enough stretch to move freely.",
+      "vendor": "MOD Menswear",
+      "product_type": "Jeans",
+      "tags": [
+        "best-seller",
+        "color-denim",
+        "size-m",
+        "size-l",
+        "size-xl",
+        "brand-mod-menswear",
+        "jeans"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Men's Slim-Fit Jeans | MOD Menswear",
+      "seo_description": "Dark-wash slim-fit jeans with just enough stretch to move freely.",
+      "published": true,
+      "created_at": "2026-08-30T00:00:00.000Z"
+    },
+    {
+      "id": 1014,
+      "handle": "womens-wide-leg-trousers",
+      "title": "Women's Wide-Leg Trousers",
+      "description": "<p>High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.</p><ul><li>Fluid suiting that holds a crease</li><li>High waist with an elastic back</li><li>Wide leg that reaches the top of the foot</li></ul>",
+      "summary": "High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.",
+      "vendor": "MODA Studio",
+      "product_type": "Trousers",
+      "tags": [
+        "best-seller",
+        "color-black",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-moda-studio",
+        "trousers"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Women's Wide-Leg Trousers | MODA Studio",
+      "seo_description": "High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.",
+      "published": true,
+      "created_at": "2026-08-29T23:00:00.000Z"
+    },
+    {
+      "id": 1015,
+      "handle": "leather-tote-bag",
+      "title": "Leather Tote Bag",
+      "description": "<p>A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.</p><ul><li>Genuine cowhide that develops a rich patina</li><li>Roomy interior fits a 14-inch laptop</li><li>Flat shoulder straps and an inner zip pocket</li></ul>",
+      "summary": "A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.",
+      "vendor": "Cocoon",
+      "product_type": "Bag",
+      "tags": [
+        "new",
+        "best-seller",
+        "color-brown",
+        "brand-cocoon",
+        "bag"
+      ],
+      "options": [
+        "Color"
+      ],
+      "seo_title": "Leather Tote Bag | Cocoon",
+      "seo_description": "A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.",
+      "published": true,
+      "created_at": "2026-08-29T22:00:00.000Z"
+    },
+    {
+      "id": 1016,
+      "handle": "structured-top-handle-bag",
+      "title": "Structured Top-Handle Bag",
+      "description": "<p>A cream box bag with a firm shape and a detachable crossbody strap.</p><ul><li>Premium PU leather, smooth and easy to wipe clean</li><li>Rigid box shape that never slumps</li><li>Detachable crossbody strap included</li></ul>",
+      "summary": "A cream box bag with a firm shape and a detachable crossbody strap.",
+      "vendor": "Cocoon",
+      "product_type": "Bag",
+      "tags": [
+        "color-cream",
+        "brand-cocoon",
+        "bag"
+      ],
+      "options": [
+        "Color"
+      ],
+      "seo_title": "Structured Top-Handle Bag | Cocoon",
+      "seo_description": "A cream box bag with a firm shape and a detachable crossbody strap.",
+      "published": true,
+      "created_at": "2026-08-29T21:00:00.000Z"
+    },
+    {
+      "id": 1017,
+      "handle": "white-leather-sneakers",
+      "title": "White Leather Sneakers",
+      "description": "<p>Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.</p><ul><li>Soft leather upper, easy to clean</li><li>Molded rubber sole with good grip</li><li>Clean design that goes with everything</li></ul>",
+      "summary": "Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.",
+      "vendor": "Urban Line",
+      "product_type": "Shoes",
+      "tags": [
+        "best-seller",
+        "color-white",
+        "size-38",
+        "size-39",
+        "size-40",
+        "size-41",
+        "brand-urban-line",
+        "shoes"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "White Leather Sneakers | Urban Line",
+      "seo_description": "Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.",
+      "published": true,
+      "created_at": "2026-08-29T20:00:00.000Z"
+    },
+    {
+      "id": 1018,
+      "handle": "oversized-silk-shirt-cream",
+      "title": "Oversized Silk Shirt in Cream",
+      "description": "<p>An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.</p><ul><li>Soft satin with a natural sheen</li><li>Oversized fit, dropped shoulders, soft puff sleeves</li><li>Neutral cream that pairs with anything</li></ul>",
+      "summary": "An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.",
+      "vendor": "MODA Studio",
+      "product_type": "Shirt",
+      "tags": [
+        "new",
+        "color-cream",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-moda-studio",
+        "shirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Oversized Silk Shirt in Cream | MODA Studio",
+      "seo_description": "An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.",
+      "published": true,
+      "created_at": "2026-08-29T19:00:00.000Z"
+    },
+    {
+      "id": 1019,
+      "handle": "tailored-trousers-camel",
+      "title": "Tailored Trousers in Camel",
+      "description": "<p>Camel tailored trousers with a high waist, wide leg and sharp pressed crease.</p><ul><li>Heat-pressed crease that stays sharp</li><li>High waist with belt loops</li><li>Warm camel for autumn and winter</li></ul>",
+      "summary": "Camel tailored trousers with a high waist, wide leg and sharp pressed crease.",
+      "vendor": "Lena Bao",
+      "product_type": "Trousers",
+      "tags": [
+        "new",
+        "color-camel",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-lena-bao",
+        "trousers"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Tailored Trousers in Camel | Lena Bao",
+      "seo_description": "Camel tailored trousers with a high waist, wide leg and sharp pressed crease.",
+      "published": true,
+      "created_at": "2026-08-29T18:00:00.000Z"
+    },
+    {
+      "id": 1020,
+      "handle": "tailored-blazer-charcoal",
+      "title": "Tailored Blazer in Charcoal",
+      "description": "<p>A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.</p><ul><li>Wool-blend suiting that keeps its shape</li><li>Medium lapels, single-breasted</li><li>Matching trousers available in the same fabric</li></ul>",
+      "summary": "A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.",
+      "vendor": "Lena Bao",
+      "product_type": "Blazer",
+      "tags": [
+        "new",
+        "best-seller",
+        "color-charcoal",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-lena-bao",
+        "blazer",
+        "outerwear"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Tailored Blazer in Charcoal | Lena Bao",
+      "seo_description": "A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.",
+      "published": true,
+      "created_at": "2026-08-29T17:00:00.000Z"
+    },
+    {
+      "id": 1021,
+      "handle": "premium-white-crew-tee",
+      "title": "Premium White Crew-Neck Tee",
+      "description": "<p>A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.</p><ul><li>240gsm compact cotton, opaque and substantial</li><li>Separately knitted collar that does not stretch out</li><li>Regular fit, on its own or as a layer</li></ul>",
+      "summary": "A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.",
+      "vendor": "MOD Menswear",
+      "product_type": "T-shirt",
+      "tags": [
+        "new",
+        "best-seller",
+        "color-white",
+        "size-m",
+        "size-l",
+        "size-xl",
+        "brand-mod-menswear",
+        "t-shirt"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Premium White Crew-Neck Tee | MOD Menswear",
+      "seo_description": "A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.",
+      "published": true,
+      "created_at": "2026-08-29T16:00:00.000Z"
+    },
+    {
+      "id": 1022,
+      "handle": "cream-satin-slip-dress",
+      "title": "Cream Satin Slip Dress",
+      "description": "<p>A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.</p><ul><li>Bias-cut satin that drapes with the body</li><li>Soft cowl neck and adjustable straps</li><li>Cream with a soft sheen, made for evenings</li></ul>",
+      "summary": "A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.",
+      "vendor": "Cocoon",
+      "product_type": "Dress",
+      "tags": [
+        "new",
+        "color-cream",
+        "size-s",
+        "size-m",
+        "size-l",
+        "brand-cocoon",
+        "dress"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Cream Satin Slip Dress | Cocoon",
+      "seo_description": "A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.",
+      "published": true,
+      "created_at": "2026-08-29T15:00:00.000Z"
+    },
+    {
+      "id": 1023,
+      "handle": "leather-loafers-brown",
+      "title": "Minimal Leather Loafers in Brown",
+      "description": "<p>Dark brown leather loafers with a clean, unadorned design and a soft leather lining.</p><ul><li>Genuine cowhide with a stitched sole</li><li>Soft, breathable leather lining</li><li>Non-slip rubber sole, 2.5cm heel</li></ul>",
+      "summary": "Dark brown leather loafers with a clean, unadorned design and a soft leather lining.",
+      "vendor": "Urban Line",
+      "product_type": "Shoes",
+      "tags": [
+        "best-seller",
+        "color-brown",
+        "size-39",
+        "size-40",
+        "size-41",
+        "size-42",
+        "brand-urban-line",
+        "shoes"
+      ],
+      "options": [
+        "Color",
+        "Size"
+      ],
+      "seo_title": "Minimal Leather Loafers in Brown | Urban Line",
+      "seo_description": "Dark brown leather loafers with a clean, unadorned design and a soft leather lining.",
+      "published": true,
+      "created_at": "2026-08-29T14:00:00.000Z"
+    }
+  ],
+  "product_images": [
+    {
+      "id": 5001,
+      "product_id": 1001,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_24_16_am.png",
+      "alt": "Women's Cotton Basic Tee — Black",
+      "position": 1
+    },
+    {
+      "id": 5002,
+      "product_id": 1002,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_27_15_am.png",
+      "alt": "Silk Long-Sleeve Shirt — Cream",
+      "position": 1
+    },
+    {
+      "id": 5003,
+      "product_id": 1003,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_28_17_am.png",
+      "alt": "Relaxed-Fit Blazer — Black",
+      "position": 1
+    },
+    {
+      "id": 5004,
+      "product_id": 1004,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_29_00_am.png",
+      "alt": "Classic Trench Coat — Beige",
+      "position": 1
+    },
+    {
+      "id": 5005,
+      "product_id": 1005,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_30_38_am.png",
+      "alt": "Crew-Neck Sweater — Yellow",
+      "position": 1
+    },
+    {
+      "id": 5006,
+      "product_id": 1006,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_32_10_am.png",
+      "alt": "Silk Straight-Cut Dress — Black",
+      "position": 1
+    },
+    {
+      "id": 5007,
+      "product_id": 1007,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_33_47_am.png",
+      "alt": "White Maxi Dress — White",
+      "position": 1
+    },
+    {
+      "id": 5008,
+      "product_id": 1008,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_34_27_am.png",
+      "alt": "Pleated Midi Skirt — Black",
+      "position": 1
+    },
+    {
+      "id": 5009,
+      "product_id": 1009,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_35_42_am.png",
+      "alt": "Tailored Office Dress — Navy",
+      "position": 1
+    },
+    {
+      "id": 5010,
+      "product_id": 1010,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_51_56_am.png",
+      "alt": "Men's Straight-Leg Trousers — Black",
+      "position": 1
+    },
+    {
+      "id": 5011,
+      "product_id": 1011,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_38_49_am.png",
+      "alt": "Men's Long-Sleeve Shirt — White",
+      "position": 1
+    },
+    {
+      "id": 5012,
+      "product_id": 1012,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_39_59_am.png",
+      "alt": "Men's Tailored Blazer — Gray",
+      "position": 1
+    },
+    {
+      "id": 5013,
+      "product_id": 1013,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_41_22_am.png",
+      "alt": "Men's Slim-Fit Jeans — Denim",
+      "position": 1
+    },
+    {
+      "id": 5014,
+      "product_id": 1014,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_37_25_am.png",
+      "alt": "Women's Wide-Leg Trousers — Black",
+      "position": 1
+    },
+    {
+      "id": 5015,
+      "product_id": 1015,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_42_05_am.png",
+      "alt": "Leather Tote Bag — Brown",
+      "position": 1
+    },
+    {
+      "id": 5016,
+      "product_id": 1016,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_43_47_am.png",
+      "alt": "Structured Top-Handle Bag — Cream",
+      "position": 1
+    },
+    {
+      "id": 5017,
+      "product_id": 1017,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_44_37_am.png",
+      "alt": "White Leather Sneakers — White",
+      "position": 1
+    },
+    {
+      "id": 5018,
+      "product_id": 1018,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_46_18_am.png",
+      "alt": "Oversized Silk Shirt in Cream — Cream",
+      "position": 1
+    },
+    {
+      "id": 5019,
+      "product_id": 1019,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_47_05_am.png",
+      "alt": "Tailored Trousers in Camel — Camel",
+      "position": 1
+    },
+    {
+      "id": 5020,
+      "product_id": 1020,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_47_48_am.png",
+      "alt": "Tailored Blazer in Charcoal — Charcoal",
+      "position": 1
+    },
+    {
+      "id": 5021,
+      "product_id": 1021,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_48_35_am.png",
+      "alt": "Premium White Crew-Neck Tee — White",
+      "position": 1
+    },
+    {
+      "id": 5022,
+      "product_id": 1022,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_49_15_am.png",
+      "alt": "Cream Satin Slip Dress — Cream",
+      "position": 1
+    },
+    {
+      "id": 5023,
+      "product_id": 1023,
+      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_50_07_am.png",
+      "alt": "Minimal Leather Loafers in Brown — Brown",
+      "position": 1
+    }
+  ],
+  "variants": [
+    {
+      "id": 100001,
+      "product_id": 1001,
+      "position": 1,
+      "option1": "Black",
+      "option2": "S",
+      "option3": null,
+      "sku": "ATN01-DEN-S",
+      "barcode": null,
+      "price": 199000,
+      "compare_at_price": 259000,
+      "inventory_quantity": 48,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 180,
+      "image_id": 5001
+    },
+    {
+      "id": 100002,
+      "product_id": 1001,
+      "position": 2,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "ATN01-DEN-M",
+      "barcode": null,
+      "price": 199000,
+      "compare_at_price": 259000,
+      "inventory_quantity": 62,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 180,
+      "image_id": 5001
+    },
+    {
+      "id": 100003,
+      "product_id": 1001,
+      "position": 3,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "ATN01-DEN-L",
+      "barcode": null,
+      "price": 199000,
+      "compare_at_price": 259000,
+      "inventory_quantity": 0,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 180,
+      "image_id": 5001
+    },
+    {
+      "id": 100004,
+      "product_id": 1002,
+      "position": 1,
+      "option1": "Cream",
+      "option2": "S",
+      "option3": null,
+      "sku": "ASM02-KEM-S",
+      "barcode": null,
+      "price": 459000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 26,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 240,
+      "image_id": 5002
+    },
+    {
+      "id": 100005,
+      "product_id": 1002,
+      "position": 2,
+      "option1": "Cream",
+      "option2": "M",
+      "option3": null,
+      "sku": "ASM02-KEM-M",
+      "barcode": null,
+      "price": 459000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 44,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 240,
+      "image_id": 5002
+    },
+    {
+      "id": 100006,
+      "product_id": 1002,
+      "position": 3,
+      "option1": "Cream",
+      "option2": "L",
+      "option3": null,
+      "sku": "ASM02-KEM-L",
+      "barcode": null,
+      "price": 459000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 19,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 240,
+      "image_id": 5002
+    },
+    {
+      "id": 100007,
+      "product_id": 1003,
+      "position": 1,
+      "option1": "Black",
+      "option2": "S",
+      "option3": null,
+      "sku": "BLZ03-DEN-S",
+      "barcode": null,
+      "price": 890000,
+      "compare_at_price": 1190000,
+      "inventory_quantity": 18,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 700,
+      "image_id": 5003
+    },
+    {
+      "id": 100008,
+      "product_id": 1003,
+      "position": 2,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "BLZ03-DEN-M",
+      "barcode": null,
+      "price": 890000,
+      "compare_at_price": 1190000,
+      "inventory_quantity": 31,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 700,
+      "image_id": 5003
+    },
+    {
+      "id": 100009,
+      "product_id": 1003,
+      "position": 3,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "BLZ03-DEN-L",
+      "barcode": null,
+      "price": 890000,
+      "compare_at_price": 1190000,
+      "inventory_quantity": 22,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 700,
+      "image_id": 5003
+    },
+    {
+      "id": 100010,
+      "product_id": 1004,
+      "position": 1,
+      "option1": "Beige",
+      "option2": "S",
+      "option3": null,
+      "sku": "TRC04-BE-S",
+      "barcode": null,
+      "price": 1290000,
+      "compare_at_price": 1590000,
+      "inventory_quantity": 12,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 1100,
+      "image_id": 5004
+    },
+    {
+      "id": 100011,
+      "product_id": 1004,
+      "position": 2,
+      "option1": "Beige",
+      "option2": "M",
+      "option3": null,
+      "sku": "TRC04-BE-M",
+      "barcode": null,
+      "price": 1290000,
+      "compare_at_price": 1590000,
+      "inventory_quantity": 24,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 1100,
+      "image_id": 5004
+    },
+    {
+      "id": 100012,
+      "product_id": 1004,
+      "position": 3,
+      "option1": "Beige",
+      "option2": "L",
+      "option3": null,
+      "sku": "TRC04-BE-L",
+      "barcode": null,
+      "price": 1290000,
+      "compare_at_price": 1590000,
+      "inventory_quantity": 16,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 1100,
+      "image_id": 5004
+    },
+    {
+      "id": 100013,
+      "product_id": 1005,
+      "position": 1,
+      "option1": "Yellow",
+      "option2": "S",
+      "option3": null,
+      "sku": "ALN05-VANG-S",
+      "barcode": null,
+      "price": 389000,
+      "compare_at_price": 489000,
+      "inventory_quantity": 21,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 450,
+      "image_id": 5005
+    },
+    {
+      "id": 100014,
+      "product_id": 1005,
+      "position": 2,
+      "option1": "Yellow",
+      "option2": "M",
+      "option3": null,
+      "sku": "ALN05-VANG-M",
+      "barcode": null,
+      "price": 389000,
+      "compare_at_price": 489000,
+      "inventory_quantity": 38,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 450,
+      "image_id": 5005
+    },
+    {
+      "id": 100015,
+      "product_id": 1005,
+      "position": 3,
+      "option1": "Yellow",
+      "option2": "L",
+      "option3": null,
+      "sku": "ALN05-VANG-L",
+      "barcode": null,
+      "price": 389000,
+      "compare_at_price": 489000,
+      "inventory_quantity": 27,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 450,
+      "image_id": 5005
+    },
+    {
+      "id": 100016,
+      "product_id": 1006,
+      "position": 1,
+      "option1": "Black",
+      "option2": "S",
+      "option3": null,
+      "sku": "DLS06-DEN-S",
+      "barcode": null,
+      "price": 750000,
+      "compare_at_price": 990000,
+      "inventory_quantity": 17,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 300,
+      "image_id": 5006
+    },
+    {
+      "id": 100017,
+      "product_id": 1006,
+      "position": 2,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "DLS06-DEN-M",
+      "barcode": null,
+      "price": 750000,
+      "compare_at_price": 990000,
+      "inventory_quantity": 29,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 300,
+      "image_id": 5006
+    },
+    {
+      "id": 100018,
+      "product_id": 1006,
+      "position": 3,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "DLS06-DEN-L",
+      "barcode": null,
+      "price": 750000,
+      "compare_at_price": 990000,
+      "inventory_quantity": 14,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 300,
+      "image_id": 5006
+    },
+    {
+      "id": 100019,
+      "product_id": 1007,
+      "position": 1,
+      "option1": "White",
+      "option2": "S",
+      "option3": null,
+      "sku": "DMX07-TRANG-S",
+      "barcode": null,
+      "price": 690000,
+      "compare_at_price": 890000,
+      "inventory_quantity": 22,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5007
+    },
+    {
+      "id": 100020,
+      "product_id": 1007,
+      "position": 2,
+      "option1": "White",
+      "option2": "M",
+      "option3": null,
+      "sku": "DMX07-TRANG-M",
+      "barcode": null,
+      "price": 690000,
+      "compare_at_price": 890000,
+      "inventory_quantity": 34,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5007
+    },
+    {
+      "id": 100021,
+      "product_id": 1007,
+      "position": 3,
+      "option1": "White",
+      "option2": "L",
+      "option3": null,
+      "sku": "DMX07-TRANG-L",
+      "barcode": null,
+      "price": 690000,
+      "compare_at_price": 890000,
+      "inventory_quantity": 18,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5007
+    },
+    {
+      "id": 100022,
+      "product_id": 1008,
+      "position": 1,
+      "option1": "Black",
+      "option2": "S",
+      "option3": null,
+      "sku": "CVM08-DEN-S",
+      "barcode": null,
+      "price": 429000,
+      "compare_at_price": 549000,
+      "inventory_quantity": 25,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 380,
+      "image_id": 5008
+    },
+    {
+      "id": 100023,
+      "product_id": 1008,
+      "position": 2,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "CVM08-DEN-M",
+      "barcode": null,
+      "price": 429000,
+      "compare_at_price": 549000,
+      "inventory_quantity": 41,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 380,
+      "image_id": 5008
+    },
+    {
+      "id": 100024,
+      "product_id": 1008,
+      "position": 3,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "CVM08-DEN-L",
+      "barcode": null,
+      "price": 429000,
+      "compare_at_price": 549000,
+      "inventory_quantity": 23,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 380,
+      "image_id": 5008
+    },
+    {
+      "id": 100025,
+      "product_id": 1009,
+      "position": 1,
+      "option1": "Navy",
+      "option2": "S",
+      "option3": null,
+      "sku": "DCS09-NAVY-S",
+      "barcode": null,
+      "price": 780000,
+      "compare_at_price": 950000,
+      "inventory_quantity": 19,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 400,
+      "image_id": 5009
+    },
+    {
+      "id": 100026,
+      "product_id": 1009,
+      "position": 2,
+      "option1": "Navy",
+      "option2": "M",
+      "option3": null,
+      "sku": "DCS09-NAVY-M",
+      "barcode": null,
+      "price": 780000,
+      "compare_at_price": 950000,
+      "inventory_quantity": 33,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 400,
+      "image_id": 5009
+    },
+    {
+      "id": 100027,
+      "product_id": 1009,
+      "position": 3,
+      "option1": "Navy",
+      "option2": "L",
+      "option3": null,
+      "sku": "DCS09-NAVY-L",
+      "barcode": null,
+      "price": 780000,
+      "compare_at_price": 950000,
+      "inventory_quantity": 21,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 400,
+      "image_id": 5009
+    },
+    {
+      "id": 100028,
+      "product_id": 1010,
+      "position": 1,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "QAN10-DEN-M",
+      "barcode": null,
+      "price": 599000,
+      "compare_at_price": 750000,
+      "inventory_quantity": 34,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 460,
+      "image_id": 5010
+    },
+    {
+      "id": 100029,
+      "product_id": 1010,
+      "position": 2,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "QAN10-DEN-L",
+      "barcode": null,
+      "price": 599000,
+      "compare_at_price": 750000,
+      "inventory_quantity": 47,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 460,
+      "image_id": 5010
+    },
+    {
+      "id": 100030,
+      "product_id": 1010,
+      "position": 3,
+      "option1": "Black",
+      "option2": "XL",
+      "option3": null,
+      "sku": "QAN10-DEN-XL",
+      "barcode": null,
+      "price": 599000,
+      "compare_at_price": 750000,
+      "inventory_quantity": 26,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 460,
+      "image_id": 5010
+    },
+    {
+      "id": 100031,
+      "product_id": 1011,
+      "position": 1,
+      "option1": "White",
+      "option2": "M",
+      "option3": null,
+      "sku": "ASN11-TRANG-M",
+      "barcode": null,
+      "price": 479000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 52,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 250,
+      "image_id": 5011
+    },
+    {
+      "id": 100032,
+      "product_id": 1011,
+      "position": 2,
+      "option1": "White",
+      "option2": "L",
+      "option3": null,
+      "sku": "ASN11-TRANG-L",
+      "barcode": null,
+      "price": 479000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 63,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 250,
+      "image_id": 5011
+    },
+    {
+      "id": 100033,
+      "product_id": 1011,
+      "position": 3,
+      "option1": "White",
+      "option2": "XL",
+      "option3": null,
+      "sku": "ASN11-TRANG-XL",
+      "barcode": null,
+      "price": 479000,
+      "compare_at_price": 599000,
+      "inventory_quantity": 29,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 250,
+      "image_id": 5011
+    },
+    {
+      "id": 100034,
+      "product_id": 1012,
+      "position": 1,
+      "option1": "Gray",
+      "option2": "M",
+      "option3": null,
+      "sku": "BZN12-XAM-M",
+      "barcode": null,
+      "price": 1590000,
+      "compare_at_price": 1890000,
+      "inventory_quantity": 16,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 850,
+      "image_id": 5012
+    },
+    {
+      "id": 100035,
+      "product_id": 1012,
+      "position": 2,
+      "option1": "Gray",
+      "option2": "L",
+      "option3": null,
+      "sku": "BZN12-XAM-L",
+      "barcode": null,
+      "price": 1590000,
+      "compare_at_price": 1890000,
+      "inventory_quantity": 23,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 850,
+      "image_id": 5012
+    },
+    {
+      "id": 100036,
+      "product_id": 1012,
+      "position": 3,
+      "option1": "Gray",
+      "option2": "XL",
+      "option3": null,
+      "sku": "BZN12-XAM-XL",
+      "barcode": null,
+      "price": 1590000,
+      "compare_at_price": 1890000,
+      "inventory_quantity": 12,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 850,
+      "image_id": 5012
+    },
+    {
+      "id": 100037,
+      "product_id": 1013,
+      "position": 1,
+      "option1": "Denim",
+      "option2": "M",
+      "option3": null,
+      "sku": "QJN13-DENIM-M",
+      "barcode": null,
+      "price": 659000,
+      "compare_at_price": 799000,
+      "inventory_quantity": 41,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 600,
+      "image_id": 5013
+    },
+    {
+      "id": 100038,
+      "product_id": 1013,
+      "position": 2,
+      "option1": "Denim",
+      "option2": "L",
+      "option3": null,
+      "sku": "QJN13-DENIM-L",
+      "barcode": null,
+      "price": 659000,
+      "compare_at_price": 799000,
+      "inventory_quantity": 55,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 600,
+      "image_id": 5013
+    },
+    {
+      "id": 100039,
+      "product_id": 1013,
+      "position": 3,
+      "option1": "Denim",
+      "option2": "XL",
+      "option3": null,
+      "sku": "QJN13-DENIM-XL",
+      "barcode": null,
+      "price": 659000,
+      "compare_at_price": 799000,
+      "inventory_quantity": 24,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 600,
+      "image_id": 5013
+    },
+    {
+      "id": 100040,
+      "product_id": 1014,
+      "position": 1,
+      "option1": "Black",
+      "option2": "S",
+      "option3": null,
+      "sku": "QAU14-DEN-S",
+      "barcode": null,
+      "price": 549000,
+      "compare_at_price": 690000,
+      "inventory_quantity": 31,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5014
+    },
+    {
+      "id": 100041,
+      "product_id": 1014,
+      "position": 2,
+      "option1": "Black",
+      "option2": "M",
+      "option3": null,
+      "sku": "QAU14-DEN-M",
+      "barcode": null,
+      "price": 549000,
+      "compare_at_price": 690000,
+      "inventory_quantity": 46,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5014
+    },
+    {
+      "id": 100042,
+      "product_id": 1014,
+      "position": 3,
+      "option1": "Black",
+      "option2": "L",
+      "option3": null,
+      "sku": "QAU14-DEN-L",
+      "barcode": null,
+      "price": 549000,
+      "compare_at_price": 690000,
+      "inventory_quantity": 28,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 420,
+      "image_id": 5014
+    },
+    {
+      "id": 100043,
+      "product_id": 1015,
+      "position": 1,
+      "option1": "Brown",
+      "option2": null,
+      "option3": null,
+      "sku": "TTD15-NAU",
+      "barcode": null,
+      "price": 1290000,
+      "compare_at_price": 1590000,
+      "inventory_quantity": 27,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 900,
+      "image_id": 5015
+    },
+    {
+      "id": 100044,
+      "product_id": 1016,
+      "position": 1,
+      "option1": "Cream",
+      "option2": null,
+      "option3": null,
+      "sku": "TXT16-KEM",
+      "barcode": null,
+      "price": 890000,
+      "compare_at_price": 1150000,
+      "inventory_quantity": 34,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 700,
+      "image_id": 5016
+    },
+    {
+      "id": 100045,
+      "product_id": 1017,
+      "position": 1,
+      "option1": "White",
+      "option2": "38",
+      "option3": null,
+      "sku": "GSN17-TRANG-38",
+      "barcode": null,
+      "price": 1190000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 23,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 900,
+      "image_id": 5017
+    },
+    {
+      "id": 100046,
+      "product_id": 1017,
+      "position": 2,
+      "option1": "White",
+      "option2": "39",
+      "option3": null,
+      "sku": "GSN17-TRANG-39",
+      "barcode": null,
+      "price": 1190000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 37,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 900,
+      "image_id": 5017
+    },
+    {
+      "id": 100047,
+      "product_id": 1017,
+      "position": 3,
+      "option1": "White",
+      "option2": "40",
+      "option3": null,
+      "sku": "GSN17-TRANG-40",
+      "barcode": null,
+      "price": 1190000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 41,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 900,
+      "image_id": 5017
+    },
+    {
+      "id": 100048,
+      "product_id": 1017,
+      "position": 4,
+      "option1": "White",
+      "option2": "41",
+      "option3": null,
+      "sku": "GSN17-TRANG-41",
+      "barcode": null,
+      "price": 1190000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 19,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 900,
+      "image_id": 5017
+    },
+    {
+      "id": 100049,
+      "product_id": 1018,
+      "position": 1,
+      "option1": "Cream",
+      "option2": "S",
+      "option3": null,
+      "sku": "ASO18-KEM-S",
+      "barcode": null,
+      "price": 529000,
+      "compare_at_price": 669000,
+      "inventory_quantity": 20,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 260,
+      "image_id": 5018
+    },
+    {
+      "id": 100050,
+      "product_id": 1018,
+      "position": 2,
+      "option1": "Cream",
+      "option2": "M",
+      "option3": null,
+      "sku": "ASO18-KEM-M",
+      "barcode": null,
+      "price": 529000,
+      "compare_at_price": 669000,
+      "inventory_quantity": 33,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 260,
+      "image_id": 5018
+    },
+    {
+      "id": 100051,
+      "product_id": 1018,
+      "position": 3,
+      "option1": "Cream",
+      "option2": "L",
+      "option3": null,
+      "sku": "ASO18-KEM-L",
+      "barcode": null,
+      "price": 529000,
+      "compare_at_price": 669000,
+      "inventory_quantity": 17,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 260,
+      "image_id": 5018
+    },
+    {
+      "id": 100052,
+      "product_id": 1019,
+      "position": 1,
+      "option1": "Camel",
+      "option2": "S",
+      "option3": null,
+      "sku": "QAC19-CAMEL-S",
+      "barcode": null,
+      "price": 649000,
+      "compare_at_price": 820000,
+      "inventory_quantity": 18,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 440,
+      "image_id": 5019
+    },
+    {
+      "id": 100053,
+      "product_id": 1019,
+      "position": 2,
+      "option1": "Camel",
+      "option2": "M",
+      "option3": null,
+      "sku": "QAC19-CAMEL-M",
+      "barcode": null,
+      "price": 649000,
+      "compare_at_price": 820000,
+      "inventory_quantity": 29,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 440,
+      "image_id": 5019
+    },
+    {
+      "id": 100054,
+      "product_id": 1019,
+      "position": 3,
+      "option1": "Camel",
+      "option2": "L",
+      "option3": null,
+      "sku": "QAC19-CAMEL-L",
+      "barcode": null,
+      "price": 649000,
+      "compare_at_price": 820000,
+      "inventory_quantity": 15,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 440,
+      "image_id": 5019
+    },
+    {
+      "id": 100055,
+      "product_id": 1020,
+      "position": 1,
+      "option1": "Charcoal",
+      "option2": "S",
+      "option3": null,
+      "sku": "BMD20-CHARCOAL-S",
+      "barcode": null,
+      "price": 1150000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 14,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 780,
+      "image_id": 5020
+    },
+    {
+      "id": 100056,
+      "product_id": 1020,
+      "position": 2,
+      "option1": "Charcoal",
+      "option2": "M",
+      "option3": null,
+      "sku": "BMD20-CHARCOAL-M",
+      "barcode": null,
+      "price": 1150000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 26,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 780,
+      "image_id": 5020
+    },
+    {
+      "id": 100057,
+      "product_id": 1020,
+      "position": 3,
+      "option1": "Charcoal",
+      "option2": "L",
+      "option3": null,
+      "sku": "BMD20-CHARCOAL-L",
+      "barcode": null,
+      "price": 1150000,
+      "compare_at_price": 1450000,
+      "inventory_quantity": 13,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 780,
+      "image_id": 5020
+    },
+    {
+      "id": 100058,
+      "product_id": 1021,
+      "position": 1,
+      "option1": "White",
+      "option2": "M",
+      "option3": null,
+      "sku": "ATC21-TRANG-M",
+      "barcode": null,
+      "price": 249000,
+      "compare_at_price": 319000,
+      "inventory_quantity": 58,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 200,
+      "image_id": 5021
+    },
+    {
+      "id": 100059,
+      "product_id": 1021,
+      "position": 2,
+      "option1": "White",
+      "option2": "L",
+      "option3": null,
+      "sku": "ATC21-TRANG-L",
+      "barcode": null,
+      "price": 249000,
+      "compare_at_price": 319000,
+      "inventory_quantity": 71,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 200,
+      "image_id": 5021
+    },
+    {
+      "id": 100060,
+      "product_id": 1021,
+      "position": 3,
+      "option1": "White",
+      "option2": "XL",
+      "option3": null,
+      "sku": "ATC21-TRANG-XL",
+      "barcode": null,
+      "price": 249000,
+      "compare_at_price": 319000,
+      "inventory_quantity": 33,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 200,
+      "image_id": 5021
+    },
+    {
+      "id": 100061,
+      "product_id": 1022,
+      "position": 1,
+      "option1": "Cream",
+      "option2": "S",
+      "option3": null,
+      "sku": "DSD22-KEM-S",
+      "barcode": null,
+      "price": 850000,
+      "compare_at_price": 1090000,
+      "inventory_quantity": 16,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 310,
+      "image_id": 5022
+    },
+    {
+      "id": 100062,
+      "product_id": 1022,
+      "position": 2,
+      "option1": "Cream",
+      "option2": "M",
+      "option3": null,
+      "sku": "DSD22-KEM-M",
+      "barcode": null,
+      "price": 850000,
+      "compare_at_price": 1090000,
+      "inventory_quantity": 27,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 310,
+      "image_id": 5022
+    },
+    {
+      "id": 100063,
+      "product_id": 1022,
+      "position": 3,
+      "option1": "Cream",
+      "option2": "L",
+      "option3": null,
+      "sku": "DSD22-KEM-L",
+      "barcode": null,
+      "price": 850000,
+      "compare_at_price": 1090000,
+      "inventory_quantity": 12,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 310,
+      "image_id": 5022
+    },
+    {
+      "id": 100064,
+      "product_id": 1023,
+      "position": 1,
+      "option1": "Brown",
+      "option2": "39",
+      "option3": null,
+      "sku": "GLF23-NAU-39",
+      "barcode": null,
+      "price": 1390000,
+      "compare_at_price": 1690000,
+      "inventory_quantity": 18,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 800,
+      "image_id": 5023
+    },
+    {
+      "id": 100065,
+      "product_id": 1023,
+      "position": 2,
+      "option1": "Brown",
+      "option2": "40",
+      "option3": null,
+      "sku": "GLF23-NAU-40",
+      "barcode": null,
+      "price": 1390000,
+      "compare_at_price": 1690000,
+      "inventory_quantity": 29,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 800,
+      "image_id": 5023
+    },
+    {
+      "id": 100066,
+      "product_id": 1023,
+      "position": 3,
+      "option1": "Brown",
+      "option2": "41",
+      "option3": null,
+      "sku": "GLF23-NAU-41",
+      "barcode": null,
+      "price": 1390000,
+      "compare_at_price": 1690000,
+      "inventory_quantity": 26,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 800,
+      "image_id": 5023
+    },
+    {
+      "id": 100067,
+      "product_id": 1023,
+      "position": 4,
+      "option1": "Brown",
+      "option2": "42",
+      "option3": null,
+      "sku": "GLF23-NAU-42",
+      "barcode": null,
+      "price": 1390000,
+      "compare_at_price": 1690000,
+      "inventory_quantity": 14,
+      "inventory_management": "haravan",
+      "inventory_policy": "deny",
+      "requires_shipping": true,
+      "weight": 800,
+      "image_id": 5023
+    }
+  ],
+  "collections": [
+    {
+      "id": 2001,
+      "handle": "womens-tops",
+      "title": "Women's Tops",
+      "description": "Tees, silk shirts, knitwear and blazers: the foundation of a minimal wardrobe.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2002,
+      "handle": "frontpage",
+      "title": "Featured",
+      "description": "",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2003,
+      "handle": "sale",
+      "title": "Sale",
+      "description": "Limited-time prices on our most-loved pieces.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2004,
+      "handle": "best-sellers",
+      "title": "Best Sellers",
+      "description": "The pieces everyone is reaching for this season.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2005,
+      "handle": "dresses-skirts",
+      "title": "Dresses & Skirts",
+      "description": "Silk slips, maxis and midi skirts for the workweek and the weekend.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2006,
+      "handle": "mens",
+      "title": "Men's",
+      "description": "Shirts, blazers, trousers and denim for the modern man.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2007,
+      "handle": "womens-bottoms",
+      "title": "Women's Bottoms",
+      "description": "Wide-leg and tailored trousers with a clean, elegant line.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2008,
+      "handle": "accessories",
+      "title": "Bags & Accessories",
+      "description": "Leather bags, sneakers and loafers to finish every outfit.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": null,
+      "published": true
+    },
+    {
+      "id": 2009,
+      "description": "Fresh designs, just landed.",
+      "image_url": null,
+      "sort_order": "manual",
+      "rule_tags": [
+        "new"
+      ],
+      "published": true,
+      "handle": "new-arrivals",
+      "title": "New Arrivals"
+    }
+  ],
+  "collection_products": [
+    {
+      "collection_id": 2001,
+      "product_id": 1001,
+      "position": 1
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1001,
+      "position": 1
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1001,
+      "position": 1
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1001,
+      "position": 1
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1002,
+      "position": 2
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1002,
+      "position": 2
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1002,
+      "position": 2
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1003,
+      "position": 3
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1003,
+      "position": 3
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1003,
+      "position": 3
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1003,
+      "position": 2
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1004,
+      "position": 4
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1004,
+      "position": 4
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1004,
+      "position": 4
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1005,
+      "position": 5
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1005,
+      "position": 5
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1005,
+      "position": 5
+    },
+    {
+      "collection_id": 2005,
+      "product_id": 1006,
+      "position": 1
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1006,
+      "position": 6
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1006,
+      "position": 6
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1006,
+      "position": 3
+    },
+    {
+      "collection_id": 2005,
+      "product_id": 1007,
+      "position": 2
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1007,
+      "position": 7
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1007,
+      "position": 7
+    },
+    {
+      "collection_id": 2005,
+      "product_id": 1008,
+      "position": 3
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1008,
+      "position": 8
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1008,
+      "position": 8
+    },
+    {
+      "collection_id": 2005,
+      "product_id": 1009,
+      "position": 4
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1009,
+      "position": 9
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1009,
+      "position": 9
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1009,
+      "position": 4
+    },
+    {
+      "collection_id": 2006,
+      "product_id": 1010,
+      "position": 1
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1010,
+      "position": 10
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1010,
+      "position": 10
+    },
+    {
+      "collection_id": 2006,
+      "product_id": 1011,
+      "position": 2
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1011,
+      "position": 11
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1011,
+      "position": 11
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1011,
+      "position": 5
+    },
+    {
+      "collection_id": 2006,
+      "product_id": 1012,
+      "position": 3
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1012,
+      "position": 12
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1012,
+      "position": 12
+    },
+    {
+      "collection_id": 2006,
+      "product_id": 1013,
+      "position": 4
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1013,
+      "position": 13
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1013,
+      "position": 13
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1013,
+      "position": 6
+    },
+    {
+      "collection_id": 2007,
+      "product_id": 1014,
+      "position": 1
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1014,
+      "position": 14
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1014,
+      "position": 14
+    },
+    {
+      "collection_id": 2008,
+      "product_id": 1015,
+      "position": 1
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1015,
+      "position": 15
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1015,
+      "position": 15
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1015,
+      "position": 7
+    },
+    {
+      "collection_id": 2008,
+      "product_id": 1016,
+      "position": 2
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1016,
+      "position": 16
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1016,
+      "position": 16
+    },
+    {
+      "collection_id": 2008,
+      "product_id": 1017,
+      "position": 3
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1017,
+      "position": 17
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1017,
+      "position": 17
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1017,
+      "position": 8
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1018,
+      "position": 6
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1018,
+      "position": 18
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1018,
+      "position": 18
+    },
+    {
+      "collection_id": 2007,
+      "product_id": 1019,
+      "position": 2
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1019,
+      "position": 19
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1019,
+      "position": 19
+    },
+    {
+      "collection_id": 2001,
+      "product_id": 1020,
+      "position": 7
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1020,
+      "position": 20
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1020,
+      "position": 20
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1020,
+      "position": 9
+    },
+    {
+      "collection_id": 2006,
+      "product_id": 1021,
+      "position": 5
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1021,
+      "position": 21
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1021,
+      "position": 21
+    },
+    {
+      "collection_id": 2005,
+      "product_id": 1022,
+      "position": 5
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1022,
+      "position": 22
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1022,
+      "position": 22
+    },
+    {
+      "collection_id": 2004,
+      "product_id": 1022,
+      "position": 10
+    },
+    {
+      "collection_id": 2008,
+      "product_id": 1023,
+      "position": 4
+    },
+    {
+      "collection_id": 2002,
+      "product_id": 1023,
+      "position": 23
+    },
+    {
+      "collection_id": 2003,
+      "product_id": 1023,
+      "position": 23
+    }
+  ],
+  "menus": [
+    {
+      "handle": "main-menu",
+      "title": "Main menu"
+    },
+    {
+      "handle": "categories",
+      "title": "Shop by category"
+    },
+    {
+      "handle": "policies",
+      "title": "Policies"
+    },
+    {
+      "handle": "quick-links",
+      "title": "Quick links"
+    },
+    {
+      "handle": "footer",
+      "title": "Footer"
+    }
+  ],
+  "menu_links": [
+    {
+      "id": 7001,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "New Arrivals",
+      "url": "/collections/new-arrivals",
+      "position": 1
+    },
+    {
+      "id": 7002,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "Women",
+      "url": "/collections/womens-tops",
+      "position": 2
+    },
+    {
+      "id": 7003,
+      "menu_handle": "main-menu",
+      "parent_id": 7002,
+      "title": "Tops",
+      "url": "/collections/womens-tops",
+      "position": 1
+    },
+    {
+      "id": 7004,
+      "menu_handle": "main-menu",
+      "parent_id": 7003,
+      "title": "T-shirts",
+      "url": "/collections/womens-tops/t-shirt",
+      "position": 1
+    },
+    {
+      "id": 7005,
+      "menu_handle": "main-menu",
+      "parent_id": 7003,
+      "title": "Shirts",
+      "url": "/collections/womens-tops/shirt",
+      "position": 2
+    },
+    {
+      "id": 7006,
+      "menu_handle": "main-menu",
+      "parent_id": 7003,
+      "title": "Knitwear",
+      "url": "/collections/womens-tops/sweater",
+      "position": 3
+    },
+    {
+      "id": 7007,
+      "menu_handle": "main-menu",
+      "parent_id": 7003,
+      "title": "Blazers & coats",
+      "url": "/collections/womens-tops/outerwear",
+      "position": 4
+    },
+    {
+      "id": 7008,
+      "menu_handle": "main-menu",
+      "parent_id": 7002,
+      "title": "Bottoms",
+      "url": "/collections/womens-bottoms",
+      "position": 2
+    },
+    {
+      "id": 7009,
+      "menu_handle": "main-menu",
+      "parent_id": 7008,
+      "title": "Trousers",
+      "url": "/collections/womens-bottoms/trousers",
+      "position": 1
+    },
+    {
+      "id": 7010,
+      "menu_handle": "main-menu",
+      "parent_id": 7002,
+      "title": "Dresses & Skirts",
+      "url": "/collections/dresses-skirts",
+      "position": 3
+    },
+    {
+      "id": 7011,
+      "menu_handle": "main-menu",
+      "parent_id": 7010,
+      "title": "Dresses",
+      "url": "/collections/dresses-skirts/dress",
+      "position": 1
+    },
+    {
+      "id": 7012,
+      "menu_handle": "main-menu",
+      "parent_id": 7010,
+      "title": "Skirts",
+      "url": "/collections/dresses-skirts/skirt",
+      "position": 2
+    },
+    {
+      "id": 7013,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "Men",
+      "url": "/collections/mens",
+      "position": 3
+    },
+    {
+      "id": 7014,
+      "menu_handle": "main-menu",
+      "parent_id": 7013,
+      "title": "Tops",
+      "url": "/collections/mens",
+      "position": 1
+    },
+    {
+      "id": 7015,
+      "menu_handle": "main-menu",
+      "parent_id": 7014,
+      "title": "T-shirts",
+      "url": "/collections/mens/t-shirt",
+      "position": 1
+    },
+    {
+      "id": 7016,
+      "menu_handle": "main-menu",
+      "parent_id": 7014,
+      "title": "Shirts",
+      "url": "/collections/mens/shirt",
+      "position": 2
+    },
+    {
+      "id": 7017,
+      "menu_handle": "main-menu",
+      "parent_id": 7014,
+      "title": "Blazers",
+      "url": "/collections/mens/blazer",
+      "position": 3
+    },
+    {
+      "id": 7018,
+      "menu_handle": "main-menu",
+      "parent_id": 7013,
+      "title": "Bottoms",
+      "url": "/collections/mens",
+      "position": 2
+    },
+    {
+      "id": 7019,
+      "menu_handle": "main-menu",
+      "parent_id": 7018,
+      "title": "Trousers",
+      "url": "/collections/mens/trousers",
+      "position": 1
+    },
+    {
+      "id": 7020,
+      "menu_handle": "main-menu",
+      "parent_id": 7018,
+      "title": "Jeans",
+      "url": "/collections/mens/jeans",
+      "position": 2
+    },
+    {
+      "id": 7021,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "Accessories",
+      "url": "/collections/accessories",
+      "position": 4
+    },
+    {
+      "id": 7022,
+      "menu_handle": "main-menu",
+      "parent_id": 7021,
+      "title": "Bags",
+      "url": "/collections/accessories/bag",
+      "position": 1
+    },
+    {
+      "id": 7023,
+      "menu_handle": "main-menu",
+      "parent_id": 7021,
+      "title": "Shoes",
+      "url": "/collections/accessories/shoes",
+      "position": 2
+    },
+    {
+      "id": 7024,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "Sale",
+      "url": "/collections/sale",
+      "position": 5
+    },
+    {
+      "id": 7025,
+      "menu_handle": "main-menu",
+      "parent_id": null,
+      "title": "Journal",
+      "url": "/blogs/news",
+      "position": 6
+    },
+    {
+      "id": 7026,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "All products",
+      "url": "/collections/all",
+      "position": 1
+    },
+    {
+      "id": 7027,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "New Arrivals",
+      "url": "/collections/new-arrivals",
+      "position": 2
+    },
+    {
+      "id": 7028,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Best Sellers",
+      "url": "/collections/best-sellers",
+      "position": 3
+    },
+    {
+      "id": 7029,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Women's Tops",
+      "url": "/collections/womens-tops",
+      "position": 4
+    },
+    {
+      "id": 7030,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Dresses & Skirts",
+      "url": "/collections/dresses-skirts",
+      "position": 5
+    },
+    {
+      "id": 7031,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Women's Bottoms",
+      "url": "/collections/womens-bottoms",
+      "position": 6
+    },
+    {
+      "id": 7032,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Men's",
+      "url": "/collections/mens",
+      "position": 7
+    },
+    {
+      "id": 7033,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Bags & Accessories",
+      "url": "/collections/accessories",
+      "position": 8
+    },
+    {
+      "id": 7034,
+      "menu_handle": "categories",
+      "parent_id": null,
+      "title": "Sale",
+      "url": "/collections/sale",
+      "position": 9
+    },
+    {
+      "id": 7035,
+      "menu_handle": "policies",
+      "parent_id": null,
+      "title": "Returns & exchanges",
+      "url": "/pages/returns-policy",
+      "position": 1
+    },
+    {
+      "id": 7036,
+      "menu_handle": "policies",
+      "parent_id": null,
+      "title": "Privacy policy",
+      "url": "/pages/privacy-policy",
+      "position": 2
+    },
+    {
+      "id": 7037,
+      "menu_handle": "policies",
+      "parent_id": null,
+      "title": "Terms of service",
+      "url": "/pages/terms-of-service",
+      "position": 3
+    },
+    {
+      "id": 7038,
+      "menu_handle": "quick-links",
+      "parent_id": null,
+      "title": "About",
+      "url": "/pages/about-us",
+      "position": 1
+    },
+    {
+      "id": 7039,
+      "menu_handle": "quick-links",
+      "parent_id": null,
+      "title": "All products",
+      "url": "/collections/all",
+      "position": 2
+    },
+    {
+      "id": 7040,
+      "menu_handle": "quick-links",
+      "parent_id": null,
+      "title": "Journal",
+      "url": "/blogs/news",
+      "position": 3
+    },
+    {
+      "id": 7041,
+      "menu_handle": "quick-links",
+      "parent_id": null,
+      "title": "Contact",
+      "url": "/pages/contact",
+      "position": 4
+    },
+    {
+      "id": 7042,
+      "menu_handle": "quick-links",
+      "parent_id": null,
+      "title": "Search",
+      "url": "/search",
+      "position": 5
+    },
+    {
+      "id": 7043,
+      "menu_handle": "footer",
+      "parent_id": null,
+      "title": "Search",
+      "url": "/search",
+      "position": 1
+    },
+    {
+      "id": 7044,
+      "menu_handle": "footer",
+      "parent_id": null,
+      "title": "About",
+      "url": "/pages/about-us",
+      "position": 2
+    },
+    {
+      "id": 7045,
+      "menu_handle": "footer",
+      "parent_id": null,
+      "title": "Contact",
+      "url": "/pages/contact",
+      "position": 3
+    }
+  ],
+  "pages": [
+    {
+      "id": 3001,
+      "published": true,
+      "template_suffix": "contact",
+      "handle": "contact",
+      "title": "Contact",
+      "content": ""
+    },
+    {
+      "id": 3002,
+      "published": true,
+      "template_suffix": "about",
+      "handle": "about-us",
+      "title": "About",
+      "content": "<p>MODA started with a simple idea: the best clothes are the ones you wear the most.</p><p>Every piece is cut from natural fabrics, finished with double stitching and designed in shapes that outlast the season, so your wardrobe can hold fewer things, and better ones.</p><p>We work directly with small workshops in Ho Chi Minh City and check every step, from the yarn to the final fold, before an order reaches you.</p>"
+    },
+    {
+      "id": 3003,
+      "published": true,
+      "template_suffix": "policy",
+      "handle": "returns-policy",
+      "title": "Returns & exchanges",
+      "content": "<p><strong>1. Eligibility</strong></p>\n<p>Items must be unworn, unwashed and have all original tags attached.</p>\n<p>Returns and exchanges are accepted within 7 days of delivery.</p>\n<p><strong>2. Exclusions</strong></p>\n<p>Underwear, personal accessories and final-sale items cannot be returned.</p>\n<p><strong>3. How to return</strong></p>\n<p>Contact us on 1900 1234 or at hello@moda.store with your order number.</p>\n<p>Pack the item securely and send it to our store address. We process returns within 2–3 business days.</p>\n<p><strong>4. Refunds</strong></p>\n<p>Refunds are made by bank transfer within 5 business days of receiving the returned item.</p>"
+    },
+    {
+      "id": 3004,
+      "published": true,
+      "template_suffix": "policy",
+      "handle": "privacy-policy",
+      "title": "Privacy policy",
+      "content": "<p><strong>1. What we collect</strong></p>\n<p>Your name, email, phone number and delivery address when you place an order or create an account.</p>\n<p><strong>2. How we use it</strong></p>\n<p>To process orders, provide customer care and, if you opt in, send you news and offers.</p>\n<p><strong>3. Keeping it safe</strong></p>\n<p>Passwords are stored as one-way hashes. We never share your details with third parties other than our delivery partners.</p>\n<p><strong>4. Your rights</strong></p>\n<p>You can ask to see, correct or delete your personal data at any time by emailing our support team.</p>"
+    },
+    {
+      "id": 3005,
+      "published": true,
+      "template_suffix": "policy",
+      "handle": "terms-of-service",
+      "title": "Terms of service",
+      "content": "<p><strong>1. Overview</strong></p>\n<p>By using this website you agree to the terms below.</p>\n<p><strong>2. Prices and payment</strong></p>\n<p>All prices include VAT. We accept cash on delivery (COD) and bank transfer.</p>\n<p><strong>3. Delivery</strong></p>\n<p>We deliver nationwide in 2–4 business days. Shipping is free on orders from 500,000₫.</p>\n<p><strong>4. Changes to these terms</strong></p>\n<p>We may update these terms without notice; the new version applies as soon as it is published.</p>"
+    },
+    {
+      "id": 3006,
+      "published": true,
+      "template_suffix": "wishlist",
+      "handle": "wishlist",
+      "title": "Wishlist",
+      "content": ""
+    }
+  ],
+  "blogs": [
+    {
+      "id": 4001,
+      "comments_enabled": true,
+      "handle": "news",
+      "title": "Journal"
+    }
+  ],
+  "articles": [
+    {
+      "id": 4101,
+      "blog_id": 4001,
+      "published": true,
+      "tags": [
+        "Trends",
+        "Colour"
+      ],
+      "handle": "autumn-winter-colour-trends",
+      "title": "The colours defining autumn and winter",
+      "author": "MODA Studio",
+      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_05_26_am_200f533870164fe1b9ebed2097f94ad0.png",
+      "published_at": "2026-09-24T02:00:00Z",
+      "excerpt": "Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix.",
+      "content": "<p>Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix. Here is how to wear it without starting your wardrobe from scratch.</p><p><strong>Camel as the new neutral</strong></p><p>A pair of camel trousers or a camel coat works the way black used to: it goes with almost everything, but feels softer.</p><p><strong>Tone on tone</strong></p><p>Layer cream, beige and brown in one outfit. Different textures, like silk against wool, keep it from looking flat.</p><p><strong>One deep accent</strong></p><p>Anchor light colours with a single dark piece, such as a charcoal blazer or brown leather loafers.</p>"
+    },
+    {
+      "id": 4102,
+      "blog_id": 4001,
+      "published": true,
+      "tags": [
+        "Styling",
+        "Minimalism"
+      ],
+      "handle": "capsule-wardrobe-10-pieces",
+      "title": "Capsule wardrobe: 10 pieces that never date",
+      "author": "MODA Studio",
+      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_08_19_am_b382e89f8a10417fa52cc095626b96ca.png",
+      "published_at": "2026-09-17T02:00:00Z",
+      "excerpt": "Fewer, better things: ten pieces that add up to more than thirty outfits a month.",
+      "content": "<p>Fewer, better things: ten pieces that add up to more than thirty outfits a month.</p><p><strong>The foundation</strong></p><p>Two basic tees, one silk shirt and one crew-neck sweater.</p><p><strong>The statement layers</strong></p><p>One blazer, one trench coat and one slip dress.</p><p><strong>The finishing touches</strong></p><p>One pair of tailored trousers, one midi skirt and one pair of leather shoes.</p>"
+    },
+    {
+      "id": 4103,
+      "blog_id": 4001,
+      "published": true,
+      "tags": [
+        "Fabric care"
+      ],
+      "handle": "caring-for-silk-and-wool",
+      "title": "How to care for silk and wool",
+      "author": "Lena Bao",
+      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_09_30_am_407bbe27f9984e2280aa08614da719b0.png",
+      "published_at": "2026-09-10T02:00:00Z",
+      "excerpt": "Natural fibres reward a little attention. A few simple habits keep them looking new for years.",
+      "content": "<p>Natural fibres reward a little attention. A few simple habits keep them looking new for years.</p><p><strong>Wash less, air more</strong></p><p>Silk and wool rarely need washing after every wear. Hang them by an open window overnight instead.</p><p><strong>Cold water, gentle hands</strong></p><p>Hand wash in cold water with a mild detergent, then press out the water in a towel. Never wring.</p><p><strong>Store them flat</strong></p><p>Fold knitwear rather than hanging it, and keep silk away from direct sunlight.</p>"
+    },
+    {
+      "id": 4104,
+      "blog_id": 4001,
+      "published": true,
+      "tags": [
+        "Styling",
+        "Workwear"
+      ],
+      "handle": "5-ways-to-style-a-blazer",
+      "title": "5 ways to style a blazer for work and beyond",
+      "author": "MODA Studio",
+      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_10_40_am_ef1fa2dac8724470a38aaa0818168dbe.png",
+      "published_at": "2026-09-03T02:00:00Z",
+      "excerpt": "A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.",
+      "content": "<p>A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.</p><p><strong>1. With a basic tee</strong></p><p>The safest formula: a white tee, straight-leg trousers and loafers.</p><p><strong>2. Over a slip dress</strong></p><p>A blazer over silk balances soft and sharp.</p><p><strong>3. With jeans</strong></p><p>Just right for a relaxed Friday at the office.</p><p><strong>4. As a suit</strong></p><p>Match it with trousers in the same fabric for meetings that matter.</p><p><strong>5. Belted</strong></p><p>Add a slim belt at the waist to turn a boxy blazer into a sharper silhouette.</p>"
+    }
+  ]
+}

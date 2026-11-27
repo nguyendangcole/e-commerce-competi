@@ -1,0 +1,1179 @@
+/*
+ * MODA assistant tools — the tool cards inside the chat (size finder, colour
+ * match, order tracking, return / exchange / cancellation requests, message
+ * our team) and the style profile. Spec: docs/ASSISTANT-WORKSPACE.md.
+ *
+ * Runs after public/assistant.js and plugs into it through
+ * window.modaAssistant (registerTool, registerBlock, startTool, finishTool,
+ * addReply …). Talks to POST /api/assistant/tools/<tool>.
+ *
+ * Colour match analyses the face in the browser with MediaPipe Face
+ * Landmarker (loaded from jsDelivr only when the shopper starts it). Photos
+ * and camera frames never leave the device; only the season is sent.
+ *
+ * Safety: server text is only ever set with textContent, and colours are
+ * checked as #rrggbb before they become styles.
+ */
+(function () {
+  'use strict';
+
+  var api = window.modaAssistant;
+  if (!api || api.toolsReady) return;
+  api.toolsReady = true;
+
+  /* ------------------------------------------------------------------ */
+  /* Colour analysis: starting values, to be calibrated (spec § 5.1)     */
+  /* ------------------------------------------------------------------ */
+  var COLOUR = {
+    HUE_NEUTRAL: 57,      // skin hue angle (°) between cool and warm
+    HUE_SPAN: 8,          // degrees from neutral to a full warm / cool score
+    L_NEUTRAL: 60,        // skin lightness (L*) between light and deep
+    L_SPAN: 15,
+    CONTRAST_NEUTRAL: 40, // skin L* minus hair / eye L*
+    CONTRAST_SPAN: 20,
+    L_MIN: 25,            // darker skin readings mean bad light
+    L_MAX: 92,            // brighter ones mean overexposure
+    CAST: 25              // frame a*/b* this far from neutral = coloured light
+  };
+  var MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  var MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+
+  var SEASON_NAMES = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
+  var KIND_NAMES = { tops: 'tops', bottoms: 'bottoms', shoes: 'shoes' };
+  var HEX = /^#[0-9a-f]{6}$/i;
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                             */
+  /* ------------------------------------------------------------------ */
+  var seq = 0;
+  function uid(prefix) { return (prefix || 'at') + '-' + Date.now().toString(36) + (seq++).toString(36); }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function button(label, cls, onClick) {
+    var b = el('button', cls || 'assistant-tool__btn', label);
+    b.type = 'button';
+    if (onClick) b.addEventListener('click', onClick);
+    return b;
+  }
+  function icon(paths, size) {
+    var s = size || 18;
+    var wrap = el('span', 'assistant-tool__icon');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+    return wrap;
+  }
+  var ICONS = {
+    size: '<rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M6.5 8.5v3M10.25 8.5v2M14 8.5v3M17.75 8.5v2"/>',
+    colour: '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+    order: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>',
+    request: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    contact: '<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5Z"/>',
+    close: '<path d="M6 18 18 6M6 6l12 12"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  };
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+
+  function post(tool, payload) {
+    return fetch('/api/assistant/tools/' + tool, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload || {})
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        return { ok: res.ok, status: res.status, data: data || {} };
+      });
+    }, function () {
+      var offline = navigator.onLine === false;
+      return { ok: false, status: 0, data: { error: { code: 'network', message: offline ? 'You’re offline. Check your connection and try again.' : 'I couldn’t reach the shop just now — please try again.' } } };
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Style profile (localStorage, this device only)                      */
+  /* ------------------------------------------------------------------ */
+  /* On the shared kiosk the profile lives in memory only and is cleared with the chat (assistant:reset). */
+  var memoryProfile = api.kiosk ? {} : null;
+  if (memoryProfile) api.root.addEventListener('assistant:reset', function () { memoryProfile = {}; });
+
+  function getProfile() {
+    if (memoryProfile) return memoryProfile;
+    try {
+      var p = JSON.parse(window.localStorage.getItem(api.profileKey));
+      return p && typeof p === 'object' ? p : {};
+    } catch (e) { return {}; }
+  }
+  function setProfile(patch) {
+    var p = getProfile();
+    Object.keys(patch).forEach(function (k) {
+      if (patch[k] == null) delete p[k];
+      else p[k] = patch[k];
+    });
+    p.updated = new Date().toISOString().slice(0, 10);
+    if (memoryProfile) {
+      memoryProfile = p;
+      return renderProfile();
+    }
+    try { window.localStorage.setItem(api.profileKey, JSON.stringify(p)); } catch (e) {}
+    renderProfile();
+  }
+  function clearProfile() {
+    if (memoryProfile) memoryProfile = {};
+    else try { window.localStorage.removeItem(api.profileKey); } catch (e) {}
+    renderProfile();
+    api.announce('Style profile cleared');
+  }
+  function hasProfile(p) {
+    return !!(p.season || p.fit || (p.sizes && Object.keys(p.sizes).length));
+  }
+
+  function swatchDots(hexes) {
+    var dots = el('span', 'assistant-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    (hexes || []).filter(function (h) { return HEX.test(h); }).slice(0, 8).forEach(function (h) {
+      var d = el('span', 'assistant-dots__dot');
+      d.style.backgroundColor = h;
+      dots.appendChild(d);
+    });
+    return dots;
+  }
+
+  function renderProfile() {
+    var p = getProfile();
+    var has = hasProfile(p);
+    var sizes = p.sizes || {};
+
+    var line = api.root.querySelector('[data-assistant-profile-line]');
+    if (line) {
+      line.textContent = '';
+      line.hidden = !has;
+      if (has) {
+        var parts = [];
+        if (p.season && SEASON_NAMES[p.season]) parts.push(SEASON_NAMES[p.season]);
+        ['tops', 'bottoms', 'shoes'].forEach(function (k) { if (sizes[k]) parts.push(cap(KIND_NAMES[k]) + ' ' + sizes[k]); });
+        line.appendChild(el('span', 'assistant__profile-label', 'Your profile'));
+        if (p.season) line.appendChild(swatchDots(p.swatches));
+        line.appendChild(el('span', 'assistant__profile-text', parts.join(' · ')));
+        var clear = button('Clear', 'assistant__profile-clear', clearProfile);
+        clear.setAttribute('aria-label', 'Clear your style profile');
+        line.appendChild(clear);
+      }
+    }
+
+    var card = document.querySelector('[data-assistant-profile-card]');
+    if (!card) return;
+    card.textContent = '';
+    if (!has) {
+      card.appendChild(el('p', 'assistant-page__note', 'Nothing saved yet. Results from Colour match and Find my size appear here, saved on this device only.'));
+      var start = el('div', 'assistant-page__actions');
+      var c = button('Colour match', 'assistant-link');
+      c.setAttribute('data-assistant-tool', 'colour');
+      var s = button('Find my size', 'assistant-link');
+      s.setAttribute('data-assistant-tool', 'size');
+      start.appendChild(c);
+      start.appendChild(s);
+      card.appendChild(start);
+      return;
+    }
+    var list = el('dl', 'assistant-profile');
+    function row(label, value, extra) {
+      var r = el('div', 'assistant-profile__row');
+      r.appendChild(el('dt', null, label));
+      var dd = el('dd', null);
+      if (extra) dd.appendChild(extra);
+      dd.appendChild(el('span', null, value));
+      r.appendChild(dd);
+      list.appendChild(r);
+    }
+    if (p.season && SEASON_NAMES[p.season]) row('Colours', SEASON_NAMES[p.season] + (p.undertone ? ' · ' + p.undertone : ''), swatchDots(p.swatches));
+    ['tops', 'bottoms', 'shoes'].forEach(function (k) { if (sizes[k]) row(cap(KIND_NAMES[k]), sizes[k]); });
+    if (p.fit) row('Fit', cap(p.fit));
+    card.appendChild(list);
+    var actions = el('div', 'assistant-page__actions');
+    var redo = button(p.season ? 'Redo colour match' : 'Colour match', 'assistant-link');
+    redo.setAttribute('data-assistant-tool', 'colour');
+    var size = button(Object.keys(sizes).length ? 'Update my size' : 'Find my size', 'assistant-link');
+    size.setAttribute('data-assistant-tool', 'size');
+    actions.appendChild(redo);
+    actions.appendChild(size);
+    actions.appendChild(button('Clear profile', 'assistant-link assistant-link--quiet', clearProfile));
+    card.appendChild(actions);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === api.profileKey) renderProfile(); });
+
+  /* ------------------------------------------------------------------ */
+  /* Card scaffolding and form fields                                    */
+  /* ------------------------------------------------------------------ */
+  function scaffold(node, m, title, iconName) {
+    var id = 'Tool-' + m.id;
+    node.setAttribute('aria-labelledby', id);
+    var head = el('div', 'assistant-tool__head');
+    head.appendChild(icon(ICONS[iconName]));
+    var h = el('h3', 'assistant-tool__title', title);
+    h.id = id;
+    head.appendChild(h);
+    var close = el('button', 'assistant-tool__close');
+    close.type = 'button';
+    close.setAttribute('data-tool-close', '');
+    close.setAttribute('aria-label', 'Close ' + title);
+    close.appendChild(icon(ICONS.close, 18));
+    close.addEventListener('click', function () { api.removeTool(m.id); });
+    head.appendChild(close);
+    node.appendChild(head);
+    var body = el('div', 'assistant-tool__body');
+    node.appendChild(body);
+    return body;
+  }
+
+  function field(name, label, opts) {
+    opts = opts || {};
+    var id = uid('f');
+    var wrap = el('div', 'assistant-field');
+    var lab = el('label', 'assistant-field__label', label);
+    lab.htmlFor = id;
+    wrap.appendChild(lab);
+    var box = el('div', 'assistant-field__box');
+    var input;
+    if (opts.multiline) {
+      input = el('textarea', 'assistant-field__input');
+      input.rows = opts.rows || 4;
+      if (opts.max) input.maxLength = opts.max;
+    } else if (opts.options) {
+      input = el('select', 'assistant-field__input');
+      opts.options.forEach(function (o) {
+        var option = el('option', null, o[1]);
+        option.value = o[0];
+        input.appendChild(option);
+      });
+    } else {
+      input = el('input', 'assistant-field__input');
+      input.type = opts.type || 'text';
+      if (opts.numeric) input.inputMode = 'decimal';
+      if (opts.autocomplete) input.autocomplete = opts.autocomplete;
+      else input.autocomplete = 'off';
+      if (opts.max) input.maxLength = opts.max;
+    }
+    input.id = id;
+    input.name = name;
+    if (opts.value != null) input.value = opts.value;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    box.appendChild(input);
+    if (opts.unit) box.appendChild(el('span', 'assistant-field__unit', opts.unit));
+    wrap.appendChild(box);
+    var err = el('p', 'assistant-field__error');
+    err.id = id + '-error';
+    err.hidden = true;
+    wrap.appendChild(err);
+    input.setAttribute('aria-describedby', err.id);
+    input.addEventListener('input', function () { setFieldError(input, null); });
+    return { wrap: wrap, input: input };
+  }
+  function setFieldError(input, message) {
+    var err = document.getElementById(input.id + '-error');
+    if (!err) return;
+    err.textContent = message || '';
+    err.hidden = !message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  /* A row of pill radios: [[value, label], …]. */
+  function choice(name, legend, options, value) {
+    var set = el('fieldset', 'assistant-choice');
+    set.appendChild(el('legend', 'assistant-field__label', legend));
+    var row = el('div', 'assistant-choice__options');
+    options.forEach(function (o) {
+      var lab = el('label', 'assistant-choice__option');
+      var input = el('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = o[0];
+      if (o[0] === value) input.checked = true;
+      lab.appendChild(input);
+      lab.appendChild(el('span', null, o[1]));
+      row.appendChild(lab);
+    });
+    set.appendChild(row);
+    return {
+      wrap: set,
+      value: function () {
+        var c = set.querySelector('input:checked');
+        return c ? c.value : '';
+      }
+    };
+  }
+
+  function checkbox(label, checked) {
+    var lab = el('label', 'assistant-check');
+    var input = el('input');
+    input.type = 'checkbox';
+    input.checked = !!checked;
+    lab.appendChild(input);
+    lab.appendChild(el('span', null, label));
+    return { wrap: lab, input: input };
+  }
+
+  function formError(form) {
+    var p = el('p', 'assistant-tool__error');
+    p.setAttribute('role', 'alert');
+    p.hidden = true;
+    form.appendChild(p);
+    return p;
+  }
+  /* Show a server error: on its field when it names one, else under the form. */
+  function showError(form, errorNode, error) {
+    var e = error || {};
+    var message = e.message || 'Something went wrong — please try again.';
+    var target = e.field && form.querySelector('[name="' + e.field + '"]');
+    if (target) {
+      setFieldError(target, message);
+      target.focus();
+      errorNode.hidden = true;
+    } else {
+      errorNode.textContent = message;
+      errorNode.hidden = false;
+    }
+    api.announce(message);
+  }
+  function busy(btn, on, label) {
+    if (on) {
+      btn.dataset.label = btn.textContent;
+      btn.textContent = label || 'Working…';
+      btn.disabled = true;
+      btn.classList.add('is-loading');
+    } else {
+      btn.textContent = btn.dataset.label || btn.textContent;
+      btn.disabled = false;
+      btn.classList.remove('is-loading');
+    }
+  }
+  function actions() { return el('div', 'assistant-tool__actions'); }
+  function primary(label) {
+    var b = el('button', 'assistant-tool__primary', label);
+    b.type = 'submit';
+    return b;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Size finder                                                         */
+  /* ------------------------------------------------------------------ */
+  api.registerTool('size', function (m, node) {
+    var ctx = m.context || {};
+    var body = scaffold(node, m, 'Find my size', 'size');
+    var profile = getProfile();
+    var saved = profile.measurements || {};
+    var fixedKind = ctx.kind === 'tops' || ctx.kind === 'bottoms' || ctx.kind === 'shoes' ? ctx.kind : null;
+
+    body.appendChild(el('p', 'assistant-tool__lead', ctx.product
+      ? 'Your size for this piece, worked out from our size chart.'
+      : 'Your size from our size chart. Measurements stay on this device.'));
+    var form = el('form', 'assistant-tool__form');
+    form.noValidate = true;
+
+    var kind = null;
+    if (!ctx.product) {
+      kind = choice('kind', 'What for?', [['tops', 'Tops'], ['bottoms', 'Bottoms'], ['shoes', 'Shoes']], 'tops');
+      form.appendChild(kind.wrap);
+    }
+    function currentKind() { return kind ? kind.value() : fixedKind || 'tops'; }
+
+    var clothes = el('div', 'assistant-tool__grid');
+    var height = field('height', 'Height', { unit: 'cm', numeric: true, value: saved.height });
+    var weight = field('weight', 'Weight', { unit: 'kg', numeric: true, value: saved.weight });
+    clothes.appendChild(height.wrap);
+    clothes.appendChild(weight.wrap);
+    form.appendChild(clothes);
+
+    var fit = choice('fit', 'How do you like it to fit?', [['fitted', 'Fitted'], ['regular', 'Regular'], ['relaxed', 'Relaxed']], profile.fit || 'regular');
+    form.appendChild(fit.wrap);
+
+    var more = el('details', 'assistant-tool__more');
+    more.appendChild(el('summary', null, 'More precise (optional)'));
+    var moreGrid = el('div', 'assistant-tool__grid assistant-tool__grid--3');
+    var chest = field('chest', 'Chest', { unit: 'cm', numeric: true, value: saved.chest });
+    var waist = field('waist', 'Waist', { unit: 'cm', numeric: true, value: saved.waist });
+    var hips = field('hips', 'Hips', { unit: 'cm', numeric: true, value: saved.hips });
+    moreGrid.appendChild(chest.wrap);
+    moreGrid.appendChild(waist.wrap);
+    moreGrid.appendChild(hips.wrap);
+    more.appendChild(moreGrid);
+    if (saved.chest || saved.waist || saved.hips) more.open = true;
+    form.appendChild(more);
+
+    var shoes = el('div', 'assistant-tool__grid');
+    var foot = field('foot', 'Foot length', { unit: 'cm', numeric: true, value: saved.foot });
+    var euSizes = [['', '—']];
+    for (var n = 34; n <= 45; n++) euSizes.push([String(n), 'EU ' + n]);
+    var shoe = field('shoe', 'Or the size you usually wear', { options: euSizes });
+    shoes.appendChild(foot.wrap);
+    shoes.appendChild(shoe.wrap);
+    form.appendChild(shoes);
+
+    var remember = checkbox('Remember my measurements on this device', true);
+    if (!api.kiosk) form.appendChild(remember.wrap);
+    else remember.input.checked = false;
+
+    var row = actions();
+    var submit = primary('Find my size');
+    row.appendChild(submit);
+    form.appendChild(row);
+    var errorNode = formError(form);
+    body.appendChild(form);
+
+    function syncKind() {
+      var k = currentKind();
+      shoes.hidden = k !== 'shoes';
+      clothes.hidden = k === 'shoes';
+      fit.wrap.hidden = k === 'shoes';
+      more.hidden = k === 'shoes';
+    }
+    if (kind) kind.wrap.addEventListener('change', syncKind);
+    syncKind();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorNode.hidden = true;
+      var k = currentKind();
+      var payload = { product: ctx.product || undefined, kind: k, fit: fit.value() || 'regular' };
+      var numbers = {};
+      (k === 'shoes' ? [foot] : [height, weight, chest, waist, hips]).forEach(function (f) {
+        var v = f.input.value.trim().replace(',', '.');
+        if (v) payload[f.input.name] = numbers[f.input.name] = v;
+      });
+      if (k === 'shoes' && shoe.input.value) payload.shoe = shoe.input.value;
+      busy(submit, true, 'Checking our size chart…');
+      post('size', payload).then(function (r) {
+        busy(submit, false);
+        if (!r.ok) return showError(form, errorNode, r.data.error);
+        var d = r.data;
+        var patch = {};
+        if (k !== 'shoes') patch.fit = payload.fit;
+        if (d.size && !d.outside && d.kind) {
+          var sizes = Object.assign({}, getProfile().sizes);
+          sizes[d.kind] = d.size;
+          patch.sizes = sizes;
+        }
+        if (remember.input.checked) {
+          var keep = Object.assign({}, getProfile().measurements);
+          Object.keys(numbers).forEach(function (key) { keep[key] = Number(numbers[key]); });
+          patch.measurements = keep;
+        } else {
+          patch.measurements = null;
+        }
+        setProfile(patch);
+
+        var what = d.product ? d.product.title : KIND_NAMES[d.kind] || 'tops';
+        api.finishTool(m.id, d.size && !d.outside ? 'Size finder · ' + d.size + ' for ' + what : 'Size finder');
+        var text = d.reply || '';
+        if (d.reasons && d.reasons.length) text += '\n\n' + d.reasons.map(function (x) { return '• ' + x; }).join('\n');
+        if (d.confidence && !d.outside) text += '\n\nConfidence: ' + cap(d.confidence) + (d.confidence === 'low' ? ' — our team can help with fit.' : '');
+        var blocks = [];
+        if (d.size && !d.outside && d.product) blocks.push({ type: 'select-size', data: { handle: d.product.handle, size: d.size, alternative: d.alternative || null } });
+        api.addReply({
+          reply: text,
+          blocks: blocks,
+          tools: d.outside || d.confidence === 'low' ? ['contact'] : [],
+          links: d.product && !onProductPage(d.product.handle) ? [{ label: 'View ' + d.product.title, url: d.product.url }] : []
+        });
+      });
+    });
+  });
+
+  /* The product page's size radio for a value, when this is that product's page. */
+  function onProductPage(handle) {
+    return new RegExp('/products/' + handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$').test(window.location.pathname);
+  }
+  function sizeInput(value) {
+    var sets = document.querySelectorAll('.pdp__option');
+    for (var i = 0; i < sets.length; i++) {
+      var legend = sets[i].querySelector('legend');
+      if (!legend || !/size|kích|cỡ/i.test(legend.textContent)) continue;
+      var inputs = sets[i].querySelectorAll('input.pdp__option-input');
+      for (var j = 0; j < inputs.length; j++) if (inputs[j].value.toUpperCase() === String(value).toUpperCase()) return inputs[j];
+    }
+    return null;
+  }
+
+  api.registerBlock('select-size', function (data) {
+    if (!data.handle || !onProductPage(data.handle)) return null;
+    var row = el('div', 'assistant-links');
+    [data.size, data.alternative].forEach(function (size) {
+      if (!size) return;
+      var input = sizeInput(size);
+      if (!input) return;
+      var b = button('Select ' + size, 'assistant-link' + (size === data.size ? ' assistant-link--strong' : ''), function () {
+        input.click();
+        b.textContent = size + ' selected ✓';
+        api.announce('Size ' + size + ' selected on this page');
+      });
+      row.appendChild(b);
+    });
+    return row.childNodes.length ? row : null;
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Colour match                                                        */
+  /* ------------------------------------------------------------------ */
+  var landmarker = null;
+  function loadLandmarker() {
+    if (!landmarker) {
+      landmarker = import(MP_BASE + '/vision_bundle.mjs').then(function (vision) {
+        return vision.FilesetResolver.forVisionTasks(MP_BASE + '/wasm').then(function (files) {
+          return vision.FaceLandmarker.createFromOptions(files, {
+            baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' },
+            runningMode: 'IMAGE',
+            numFaces: 1
+          });
+        });
+      });
+      landmarker.catch(function () { landmarker = null; });
+    }
+    return landmarker;
+  }
+
+  /* sRGB 0–255 → CIELAB (D65); the same formula as lib/colour-season.ts. */
+  function toLab(r, g, b) {
+    var lin = [r, g, b].map(function (v) {
+      var c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    var x = (lin[0] * 0.4124 + lin[1] * 0.3576 + lin[2] * 0.1805) / 0.95047;
+    var y = lin[0] * 0.2126 + lin[1] * 0.7152 + lin[2] * 0.0722;
+    var z = (lin[0] * 0.0193 + lin[1] * 0.1192 + lin[2] * 0.9505) / 1.08883;
+    var f = function (t) { return t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116; };
+    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+  }
+  function median(list) {
+    var s = list.slice().sort(function (a, b) { return a - b; });
+    return s.length ? s[Math.floor(s.length / 2)] : 0;
+  }
+  function deltaE(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
+
+  /*
+   * Measures undertone (u: −1 cool … +1 warm) and depth (d: −1 light … +1 deep)
+   * from a face: cheek and forehead patches for skin, the irises for the eyes,
+   * a band above the forehead for hair (used only when it clearly differs from
+   * the skin). Returns { problem } when the light makes the reading unreliable.
+   */
+  function measureFace(canvas, lm) {
+    var W = canvas.width, H = canvas.height;
+    var data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+    function pt(i) { return { x: lm[i].x * W, y: lm[i].y * H }; }
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    var faceW = dist(pt(234), pt(454));
+    var faceH = dist(pt(10), pt(152));
+    if (faceW < 70) return { problem: 'small' };
+
+    function patch(c, r) {
+      var rs = [], gs = [], bs = [];
+      var r2 = r * r;
+      for (var y = Math.max(0, Math.floor(c.y - r)); y <= Math.min(H - 1, Math.ceil(c.y + r)); y++) {
+        for (var x = Math.max(0, Math.floor(c.x - r)); x <= Math.min(W - 1, Math.ceil(c.x + r)); x++) {
+          if ((x - c.x) * (x - c.x) + (y - c.y) * (y - c.y) > r2) continue;
+          var i = (y * W + x) * 4;
+          var luma = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+          if (luma < 0.05 || luma > 0.95) continue; // shadows and highlights
+          rs.push(data[i]); gs.push(data[i + 1]); bs.push(data[i + 2]);
+        }
+      }
+      if (rs.length < 12) return null;
+      return toLab(median(rs), median(gs), median(bs));
+    }
+
+    var skinR = faceW * 0.045;
+    var spots = [205, 425, 50, 280, 151];
+    var skins = spots.map(function (i) { return patch(pt(i), skinR); }).filter(Boolean);
+    if (skins.length < 3) return { problem: 'light' };
+    var skin = [0, 1, 2].map(function (k) { return median(skins.map(function (s) { return s[k]; })); });
+
+    var irisR = Math.max(2, dist(pt(468), pt(469)) * 0.8);
+    var eyes = [patch(pt(468), irisR), patch(pt(473), irisR)].filter(Boolean);
+    var eyeL = eyes.length ? (eyes[0][0] + (eyes[1] || eyes[0])[0]) / 2 : null;
+
+    var top = pt(10);
+    var hairAt = { x: top.x, y: top.y - faceH * 0.12 };
+    var hair = hairAt.y > 4 ? patch(hairAt, faceW * 0.06) : null;
+    var hairValid = !!hair && hair[0] < skin[0] - 5 && deltaE(hair, skin) > 15;
+
+    if (skin[0] < COLOUR.L_MIN) return { problem: 'dark' };
+    if (skin[0] > COLOUR.L_MAX) return { problem: 'bright' };
+
+    // Coloured light: the whole frame's median a*/b* far from neutral.
+    var as = [], bs2 = [];
+    var step = Math.max(4, Math.floor(Math.min(W, H) / 60));
+    for (var y = 0; y < H; y += step) {
+      for (var x = 0; x < W; x += step) {
+        var i = (y * W + x) * 4;
+        var lab = toLab(data[i], data[i + 1], data[i + 2]);
+        as.push(lab[1]); bs2.push(lab[2]);
+      }
+    }
+    if (Math.hypot(median(as), median(bs2)) > COLOUR.CAST) return { problem: 'cast' };
+
+    var hue = Math.atan2(skin[2], skin[1]) * 180 / Math.PI;
+    var dark = hairValid ? (eyeL != null ? 0.6 * hair[0] + 0.4 * eyeL : hair[0]) : eyeL;
+    var contrast = dark != null ? skin[0] - dark : COLOUR.CONTRAST_NEUTRAL;
+    return {
+      u: clamp((hue - COLOUR.HUE_NEUTRAL) / COLOUR.HUE_SPAN),
+      d: clamp(((COLOUR.L_NEUTRAL - skin[0]) / COLOUR.L_SPAN + (contrast - COLOUR.CONTRAST_NEUTRAL) / COLOUR.CONTRAST_SPAN) / 2),
+      spots: spots.map(pt).concat([pt(468), pt(473)]).concat(hairValid ? [hairAt] : []),
+      radius: skinR
+    };
+  }
+
+  /* A small copy of the analysed photo with the sampled spots ringed, so the shopper sees what was measured. */
+  function previewOf(canvas, a) {
+    var scale = 220 / Math.max(canvas.width, canvas.height);
+    var c = document.createElement('canvas');
+    c.width = Math.round(canvas.width * scale);
+    c.height = Math.round(canvas.height * scale);
+    var ctx = c.getContext('2d');
+    ctx.drawImage(canvas, 0, 0, c.width, c.height);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#ffffff';
+    (a.spots || []).forEach(function (p) {
+      ctx.beginPath();
+      ctx.arc(p.x * scale, p.y * scale, Math.max(3, a.radius * scale), 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    c.className = 'assistant-colour__preview';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', 'Your photo, with the spots that were measured on your cheeks, forehead and eyes');
+    return c;
+  }
+
+  var QUESTIONS = [
+    { name: 'veins', text: 'The veins on your inner wrist look…', options: [['green', 'Green or olive', 1, 0], ['blue', 'Blue or purple', -1, 0], ['unsure', 'Can’t tell', 0, 0]] },
+    { name: 'metal', text: 'Which jewellery looks better on you?', options: [['gold', 'Gold', 1, 0], ['silver', 'Silver', -1, 0], ['both', 'Both / not sure', 0, 0]] },
+    { name: 'sun', text: 'In the sun, your skin…', options: [['tans', 'Tans easily', 0.5, 0.5], ['both', 'Burns, then tans', 0, 0], ['burns', 'Burns, rarely tans', -0.5, -0.5]] },
+    { name: 'contrast', text: 'Your natural hair and eyes are…', options: [['light', 'Light or soft', 0, -1], ['medium', 'Medium', 0, 0], ['dark', 'Dark, in strong contrast with your skin', 0, 1]] }
+  ];
+
+  var PROBLEMS = {
+    noface: 'I couldn’t find a face in that photo. Face the camera, with your whole face in the frame.',
+    small: 'Your face is too small in the frame — come a little closer.',
+    light: 'I couldn’t read your skin tone — the light is too uneven. Try facing a window.',
+    dark: 'The photo is too dark to read your skin tone. Try facing a window in daylight.',
+    bright: 'The photo is too bright — move out of direct light or away from the flash.',
+    cast: 'The light has a strong colour (warm bulbs or a screen). Daylight from a window works best.',
+    model: 'The face analysis couldn’t load. Check your connection, or answer the questions instead.',
+    webgl: 'This browser can’t run the face analysis (it needs WebGL). Answer the questions instead — it works just as well.'
+  };
+
+  api.registerTool('colour', function (m, node) {
+    var body = scaffold(node, m, 'Colour match', 'colour');
+    var stream = null;
+    var photo = null;      // { u, d } from the face
+    var previewNode = null;
+
+    function stopCamera() {
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null;
+    }
+    function clear() { stopCamera(); body.textContent = ''; }
+
+    var fileInput = el('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/jpeg,image/png,image/webp';
+    fileInput.hidden = true;
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files && fileInput.files[0];
+      fileInput.value = '';
+      if (file) fromFile(file);
+    });
+    node.appendChild(fileInput);
+
+    function intro(note) {
+      clear();
+      body.appendChild(el('p', 'assistant-tool__lead', 'Find the colours that flatter your skin tone. Use your camera or a selfie — the photo stays on this device and is never uploaded — or just answer four questions.'));
+      if (note) {
+        var n = el('p', 'assistant-tool__error', note);
+        n.setAttribute('role', 'alert');
+        body.appendChild(n);
+      }
+      var row = actions();
+      var cam = button('Use camera', 'assistant-tool__primary', camera);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) cam.disabled = true;
+      row.appendChild(cam);
+      row.appendChild(button('Upload a selfie', 'assistant-tool__btn', function () { fileInput.click(); }));
+      row.appendChild(button('Answer 4 questions', 'assistant-tool__btn', function () { photo = null; quiz(); }));
+      body.appendChild(row);
+      body.appendChild(el('p', 'assistant-tool__hint', 'Best in daylight, facing a window, without make-up filters.'));
+      // Start fetching the model while the shopper decides.
+      loadLandmarker().catch(function () {});
+    }
+
+    function working(text) {
+      clear();
+      var p = el('p', 'assistant-tool__working', text);
+      p.setAttribute('role', 'status');
+      body.appendChild(p);
+    }
+
+    function camera() {
+      clear();
+      body.appendChild(el('p', 'assistant-tool__lead', 'Face a window, look straight at the camera and fit your face in the oval.'));
+      var stage = el('div', 'assistant-camera');
+      var video = el('video');
+      video.playsInline = true;
+      video.muted = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-label', 'Camera preview');
+      stage.appendChild(video);
+      var guide = el('div', 'assistant-camera__guide');
+      guide.setAttribute('aria-hidden', 'true');
+      stage.appendChild(guide);
+      body.appendChild(stage);
+      var status = el('p', 'assistant-tool__hint', 'Starting the camera…');
+      status.setAttribute('role', 'status');
+      body.appendChild(status);
+      var row = actions();
+      var capture = button('Capture', 'assistant-tool__primary', function () {
+        if (!video.videoWidth) return;
+        var c = document.createElement('canvas');
+        var scale = Math.min(1, 1024 / Math.max(video.videoWidth, video.videoHeight));
+        c.width = Math.round(video.videoWidth * scale);
+        c.height = Math.round(video.videoHeight * scale);
+        c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+        stopCamera();
+        analyse(c);
+      });
+      capture.disabled = true;
+      row.appendChild(capture);
+      row.appendChild(button('Back', 'assistant-tool__btn', function () { intro(); }));
+      body.appendChild(row);
+
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function (s) {
+        if (!body.contains(video)) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s;
+        video.srcObject = s;
+        video.play().catch(function () {});
+        video.addEventListener('loadeddata', function () {
+          capture.disabled = false;
+          status.textContent = 'Ready. Press Capture when your face is in the oval.';
+          capture.focus({ preventScroll: true });
+        }, { once: true });
+      }, function (err) {
+        var blocked = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
+        intro(blocked ? 'Camera access was blocked. You can upload a selfie or answer the questions instead.' : 'I couldn’t start a camera on this device. Upload a selfie or answer the questions instead.');
+      });
+    }
+
+    function fromFile(file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return intro('Only JPEG, PNG or WebP photos.');
+      working('Reading your photo…');
+      var decode = window.createImageBitmap ? createImageBitmap(file) : Promise.reject(new Error('decode'));
+      decode.then(function (bitmap) {
+        var scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(bitmap.width * scale);
+        c.height = Math.round(bitmap.height * scale);
+        c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
+        if (bitmap.close) bitmap.close();
+        analyse(c);
+      }, function () { intro('This photo couldn’t be opened — try a JPEG or PNG.'); });
+    }
+
+    function analyse(canvas) {
+      working('Analysing your skin tone… (this stays on your device)');
+      loadLandmarker().then(function (lm) {
+        var faces, a;
+        try {
+          var result = lm.detect(canvas);
+          faces = (result && result.faceLandmarks) || [];
+          if (faces.length) a = measureFace(canvas, faces[0]);
+        } catch (e) {
+          // MediaPipe needs WebGL; some browsers or locked-down devices don't have it.
+          return intro(PROBLEMS.webgl);
+        }
+        if (!faces.length) return intro(PROBLEMS.noface);
+        if (a.problem) return intro(PROBLEMS[a.problem]);
+        photo = { u: a.u, d: a.d };
+        previewNode = previewOf(canvas, a);
+        quiz();
+      }, function () { intro(PROBLEMS.model); });
+    }
+
+    function quiz() {
+      clear();
+      if (photo && previewNode) {
+        var done = el('div', 'assistant-colour__done');
+        done.appendChild(previewNode);
+        done.appendChild(el('p', 'assistant-tool__lead', 'Photo analysed. Four quick questions make the result more reliable — or skip them.'));
+        body.appendChild(done);
+      } else {
+        body.appendChild(el('p', 'assistant-tool__lead', 'Answer what you can — “not sure” is fine.'));
+      }
+      var form = el('form', 'assistant-tool__form');
+      form.noValidate = true;
+      var sets = QUESTIONS.map(function (q) {
+        var c = choice(q.name, q.text, q.options.map(function (o) { return [o[0], o[1]]; }), null);
+        c.wrap.classList.add('assistant-choice--stack');
+        form.appendChild(c.wrap);
+        return c;
+      });
+      var row = actions();
+      var submit = primary('See my colours');
+      row.appendChild(submit);
+      if (photo) row.appendChild(button('Skip — use my photo only', 'assistant-tool__btn', function () { result(null, submit); }));
+      form.appendChild(row);
+      var errorNode = formError(form);
+      body.appendChild(form);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var su = 0, sd = 0, answered = 0;
+        QUESTIONS.forEach(function (q, i) {
+          var v = sets[i].value();
+          var o = q.options.filter(function (x) { return x[0] === v; })[0];
+          if (!o) return;
+          answered++;
+          su += o[2];
+          sd += o[3];
+        });
+        if (!answered && !photo) {
+          errorNode.textContent = 'Answer at least one question, or use a photo.';
+          errorNode.hidden = false;
+          api.announce(errorNode.textContent);
+          return;
+        }
+        result(answered ? { u: clamp(su / 2), d: clamp(sd / 1.25) } : null, submit, form, errorNode);
+      });
+    }
+
+    function result(answers, submit, form, errorNode) {
+      var u, d, conflict = false;
+      if (photo && answers) {
+        u = (photo.u + answers.u) / 2;
+        d = (photo.d + answers.d) / 2;
+        conflict = (photo.u * answers.u < 0 && Math.abs(photo.u) > 0.2 && Math.abs(answers.u) > 0.2) ||
+          (photo.d * answers.d < 0 && Math.abs(photo.d) > 0.2 && Math.abs(answers.d) > 0.2);
+      } else if (photo) {
+        u = photo.u; d = photo.d;
+      } else {
+        u = answers.u; d = answers.d;
+      }
+      var season = u >= 0 ? (d >= 0 ? 'autumn' : 'spring') : (d >= 0 ? 'winter' : 'summer');
+      var strength = Math.min(Math.abs(u), Math.abs(d));
+      var confidence = conflict ? 'low' : strength > 0.5 ? 'high' : strength > 0.2 ? 'medium' : 'low';
+      var method = photo && answers ? 'photo and answers' : photo ? 'photo' : 'answers';
+      var reason = conflict
+        ? 'Your photo and your answers point different ways — a daylight photo helps.'
+        : confidence === 'low'
+          ? 'You’re close to the line between seasons, so colours from the neighbouring season can work too.'
+          : confidence === 'medium' ? 'A clear lean, though not a strong one.' : 'A clear result.';
+
+      if (submit) busy(submit, true, 'Finding your colours…');
+      var p = getProfile();
+      post('colours', { season: season, profile: { season: season, sizes: p.sizes || {}, fit: p.fit || null } }).then(function (r) {
+        if (submit) busy(submit, false);
+        if (!r.ok || !r.data.palette) {
+          if (form && errorNode) return showError(form, errorNode, r.data.error);
+          return intro((r.data.error && r.data.error.message) || 'Something went wrong — please try again.');
+        }
+        var palette = r.data.palette;
+        setProfile({
+          season: season,
+          undertone: u >= 0 ? 'warm' : 'cool',
+          swatches: (palette.wear || []).map(function (s) { return s.hex; }).filter(function (h) { return HEX.test(h); })
+        });
+        stopCamera();
+        api.finishTool(m.id, 'Colour match · ' + palette.name + ' (' + (u >= 0 ? 'warm' : 'cool') + ', ' + palette.depth + ')');
+        api.addReply({
+          reply: 'You’re a ' + palette.name + '. ' + palette.description,
+          blocks: [{ type: 'palette', data: { name: palette.name, wear: palette.wear, avoid: palette.avoid, confidence: confidence, reason: reason, method: method } }]
+        });
+        var picks = r.data;
+        delete picks.palette;
+        api.addReply(picks);
+      });
+    }
+
+    intro();
+    return {
+      destroy: stopCamera,
+      // Closing the chat or hiding the tab turns the camera off and goes back to the start.
+      pause: function () { if (stream) intro('The camera was turned off when the chat closed. Start it again whenever you’re ready.'); }
+    };
+  });
+
+  api.registerBlock('palette', function (data) {
+    var wrap = el('div', 'assistant-palette');
+    function group(label, list) {
+      var ok = (list || []).filter(function (s) { return s && HEX.test(s.hex) && s.name; });
+      if (!ok.length) return;
+      wrap.appendChild(el('p', 'assistant-palette__label', label));
+      var ul = el('ul', 'assistant-palette__swatches');
+      ok.forEach(function (s) {
+        var li = el('li', 'assistant-palette__swatch');
+        var chip = el('span', 'assistant-palette__chip');
+        chip.style.backgroundColor = s.hex;
+        chip.setAttribute('aria-hidden', 'true');
+        li.appendChild(chip);
+        li.appendChild(el('span', null, s.name));
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+    }
+    group('Wear', data.wear);
+    group('Go easy on', data.avoid);
+    if (data.confidence) {
+      wrap.appendChild(el('p', 'assistant-palette__meta', 'Confidence: ' + cap(data.confidence) + (data.method ? ' · from your ' + data.method : '') + '. ' + (data.reason || '')));
+    }
+    return wrap;
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Orders: lookup, status, requests                                    */
+  /* ------------------------------------------------------------------ */
+  /* Emails that verified an order this page view ('' = the signed-in customer's own order). Not stored. */
+  var verified = {};
+
+  /*
+   * Finds an order: the signed-in customer's recent orders to pick from, or
+   * order number + email. Calls onFound(orderView, email) when verified.
+   */
+  function lookup(body, ctx, lead, onFound) {
+    body.textContent = '';
+    var status = el('p', 'assistant-tool__working', 'Checking for your orders…');
+    status.setAttribute('role', 'status');
+    body.appendChild(status);
+    post('orders', {}).then(function (r) {
+      if (r.ok && r.data.orders && r.data.orders.length && !ctx.number) return pick(r.data.orders);
+      form();
+    });
+
+    function pick(orders) {
+      body.textContent = '';
+      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Your recent orders:'));
+      var list = el('ul', 'assistant-orders');
+      orders.forEach(function (o) {
+        var li = el('li');
+        var b = button('', 'assistant-orders__item', function () {
+          b.disabled = true;
+          b.setAttribute('aria-busy', 'true');
+          post('order', { number: o.number }).then(function (r) {
+            b.disabled = false;
+            b.removeAttribute('aria-busy');
+            if (!r.ok) return api.announce((r.data.error && r.data.error.message) || 'Couldn’t open that order.');
+            verified[o.number] = '';
+            onFound(r.data, '');
+          });
+        });
+        b.appendChild(el('strong', null, o.name));
+        b.appendChild(el('span', null, o.date + ' · ' + o.total));
+        b.appendChild(el('span', 'assistant-orders__status', o.status));
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+      var row = actions();
+      row.appendChild(button('Another order', 'assistant-tool__btn', form));
+      body.appendChild(row);
+    }
+
+    function form() {
+      body.textContent = '';
+      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Enter your order number and the email you used at checkout.'));
+      var f = el('form', 'assistant-tool__form');
+      f.noValidate = true;
+      var grid = el('div', 'assistant-tool__grid');
+      var number = field('number', 'Order number', { placeholder: '#1003', value: ctx.number ? '#' + ctx.number : '', max: 12 });
+      var email = field('email', 'Email', { type: 'email', autocomplete: 'email', max: 200 });
+      grid.appendChild(number.wrap);
+      grid.appendChild(email.wrap);
+      f.appendChild(grid);
+      var row = actions();
+      var submit = primary('Find my order');
+      row.appendChild(submit);
+      f.appendChild(row);
+      var errorNode = formError(f);
+      body.appendChild(f);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorNode.hidden = true;
+        busy(submit, true, 'Looking it up…');
+        var mail = email.input.value.trim();
+        post('order', { number: number.input.value, email: mail }).then(function (r) {
+          busy(submit, false);
+          if (!r.ok) return showError(f, errorNode, r.data.error);
+          verified[r.data.order.number] = mail;
+          onFound(r.data, mail);
+        });
+      });
+      (ctx.number ? email : number).input.focus({ preventScroll: true });
+    }
+  }
+
+  api.registerTool('order', function (m, node) {
+    var body = scaffold(node, m, 'Track my order', 'order');
+    lookup(body, m.context || {}, 'I’ll check its status.', function (data) {
+      var o = data.order;
+      api.finishTool(m.id, 'Order lookup · ' + o.name + ' — ' + o.status_label);
+      api.addReply({ reply: data.reply, blocks: [{ type: 'order', data: o }] });
+    });
+  });
+
+  api.registerBlock('order', function (o) {
+    var wrap = el('div', 'assistant-order');
+    var head = el('div', 'assistant-order__head');
+    head.appendChild(el('strong', null, o.name));
+    head.appendChild(el('span', 'assistant-order__badge is-' + String(o.status || '').replace(/[^a-z_]/g, ''), o.status_label));
+    wrap.appendChild(head);
+    var steps = el('ol', 'assistant-order__steps');
+    steps.setAttribute('aria-label', 'Order progress');
+    (o.steps || []).forEach(function (s) {
+      var li = el('li', 'assistant-order__step' + (s.done ? ' is-done' : ''));
+      var dot = el('span', 'assistant-order__dot');
+      dot.setAttribute('aria-hidden', 'true');
+      if (s.done) dot.appendChild(icon(ICONS.check, 12));
+      li.appendChild(dot);
+      var text = el('span', 'assistant-order__label');
+      text.appendChild(el('span', null, s.label + (s.done ? '' : ' (not yet)')));
+      if (s.detail) text.appendChild(el('small', null, s.detail));
+      li.appendChild(text);
+      steps.appendChild(li);
+    });
+    wrap.appendChild(steps);
+    var items = el('ul', 'assistant-order__items');
+    (o.items || []).forEach(function (it) {
+      items.appendChild(el('li', null, it.title + (it.variant_title ? ' — ' + it.variant_title : '') + ' × ' + it.quantity));
+    });
+    wrap.appendChild(items);
+    wrap.appendChild(el('p', 'assistant-order__total', 'Total ' + o.total + (o.payment ? ' · ' + o.payment : '')));
+    var row = el('div', 'assistant-links');
+    function act(label, ctx) {
+      var b = button(label, 'assistant-link');
+      b.setAttribute('data-assistant-tool', ctx.tool);
+      Object.keys(ctx).forEach(function (k) { if (k !== 'tool') b.setAttribute('data-ctx-' + k, String(ctx[k])); });
+      row.appendChild(b);
+    }
+    if (o.can_return) act('Start a return or exchange', { tool: 'request', number: o.number, type: 'return' });
+    if (o.can_cancel) act('Request cancellation', { tool: 'request', number: o.number, type: 'cancel' });
+    act('Message our team', { tool: 'contact', number: o.number });
+    wrap.appendChild(row);
+    return wrap;
+  });
+
+  var REQUEST_LABELS = { return: 'Return', exchange: 'Exchange', cancel: 'Cancel order' };
+  var REASONS = ['Too small', 'Too large', 'Not as pictured', 'Faulty or damaged', 'Changed my mind', 'Other'];
+
+  api.registerTool('request', function (m, node) {
+    var ctx = m.context || {};
+    var body = scaffold(node, m, 'Returns & exchanges', 'request');
+    var number = ctx.number ? String(ctx.number).replace(/[^\d]/g, '') : '';
+
+    if (number && Object.prototype.hasOwnProperty.call(verified, number)) {
+      requestForm(number, verified[number], null, ctx.type);
+    } else {
+      lookup(body, { number: number }, 'First, let’s find the order.', function (data, email) {
+        requestForm(String(data.order.number), email, data.order, ctx.type);
+      });
+    }
+
+    function requestForm(num, email, order, preferred) {
+      body.textContent = '';
+      var types = ['return', 'exchange', 'cancel'];
+      if (order) types = types.filter(function (t) { return t === 'cancel' ? order.can_cancel : order.can_return; });
+      if (!types.length) {
+        body.appendChild(el('p', 'assistant-tool__lead', 'Order #' + num + ' can’t be returned or cancelled from here' + (order && order.status === 'cancelled' ? ' — it’s already cancelled.' : '.') + ' Our team can help.'));
+        var r0 = actions();
+        var c0 = button('Message our team', 'assistant-tool__primary');
+        c0.setAttribute('data-assistant-tool', 'contact');
+        c0.setAttribute('data-ctx-number', num);
+        r0.appendChild(c0);
+        body.appendChild(r0);
+        return;
+      }
+      body.appendChild(el('p', 'assistant-tool__lead', 'Order #' + num + '. Returns and exchanges are for unworn items with their tags, within 7 days of delivery; cancellations only before the order ships. Our team confirms every request.'));
+      var f = el('form', 'assistant-tool__form');
+      f.noValidate = true;
+      var type = choice('type', 'What would you like?', types.map(function (t) { return [t, REQUEST_LABELS[t]]; }), types.indexOf(preferred) >= 0 ? preferred : types[0]);
+      f.appendChild(type.wrap);
+      var reason = field('reason', 'Reason', { options: [['', 'Choose a reason']].concat(REASONS.map(function (r) { return [r, r]; })) });
+      f.appendChild(reason.wrap);
+      var note = field('note', 'Anything we should know? (optional)', { multiline: true, rows: 3, max: 500 });
+      f.appendChild(note.wrap);
+      var row = actions();
+      var submit = primary('Send request');
+      row.appendChild(submit);
+      f.appendChild(row);
+      var errorNode = formError(f);
+      body.appendChild(f);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorNode.hidden = true;
+        if (!reason.input.value) {
+          setFieldError(reason.input, 'Choose a reason.');
+          reason.input.focus();
+          return;
+        }
+        busy(submit, true, 'Sending…');
+        var t = type.value();
+        post('request', { number: num, email: email, type: t, reason: reason.input.value, note: note.input.value }).then(function (r) {
+          busy(submit, false);
+          if (!r.ok) return showError(f, errorNode, r.data.error);
+          api.finishTool(m.id, REQUEST_LABELS[t] + ' request sent · #' + num);
+          api.addReply({ reply: r.data.reply, links: [{ label: 'Returns policy', url: '/pages/returns-policy' }] });
+        });
+      });
+    }
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Message our team                                                    */
+  /* ------------------------------------------------------------------ */
+  api.registerTool('contact', function (m, node) {
+    var ctx = m.context || {};
+    var body = scaffold(node, m, 'Message our team', 'contact');
+    body.appendChild(el('p', 'assistant-tool__lead', 'A person from our team will reply by email within one business day.'));
+    var f = el('form', 'assistant-tool__form');
+    f.noValidate = true;
+    var grid = el('div', 'assistant-tool__grid');
+    var name = field('name', 'Name', { autocomplete: 'name', max: 80 });
+    var email = field('email', 'Email', { type: 'email', autocomplete: 'email', max: 200 });
+    grid.appendChild(name.wrap);
+    grid.appendChild(email.wrap);
+    f.appendChild(grid);
+    var phone = field('phone', 'Phone (optional)', { type: 'tel', autocomplete: 'tel', max: 20 });
+    f.appendChild(phone.wrap);
+    var last = api.lastQuestion();
+    var start = ctx.number ? 'Hi, I have a question about order #' + ctx.number + '. ' : last ? 'Hi, I was asking the assistant about: “' + last + '”. ' : '';
+    var message = field('message', 'Message', { multiline: true, rows: 4, max: 1000, value: start });
+    f.appendChild(message.wrap);
+    var transcript = api.transcript(10);
+    var include = checkbox('Include this conversation, so you don’t have to repeat yourself', !!transcript);
+    if (!transcript) include.wrap.hidden = true;
+    f.appendChild(include.wrap);
+    var row = actions();
+    var submit = primary('Send message');
+    row.appendChild(submit);
+    f.appendChild(row);
+    var errorNode = formError(f);
+    body.appendChild(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorNode.hidden = true;
+      busy(submit, true, 'Sending…');
+      post('contact', {
+        name: name.input.value,
+        email: email.input.value,
+        phone: phone.input.value,
+        message: message.input.value,
+        transcript: include.input.checked ? transcript : ''
+      }).then(function (r) {
+        busy(submit, false);
+        if (!r.ok) return showError(f, errorNode, r.data.error);
+        api.finishTool(m.id, 'Message sent to our team');
+        api.addReply({ reply: r.data.reply });
+      });
+    });
+  });
+
+  renderProfile();
+})();

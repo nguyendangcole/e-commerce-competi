@@ -1,0 +1,108 @@
+{% comment %}
+  snippets/hero-slider.liquid — hero banner slider.
+  Three slide slots, configured in Theme Settings → Hero slider
+  (hero_slide1_* … hero_slide3_*). A slot with no image and no heading is
+  skipped; hero_count below tracks how many actually render so the dots
+  match the DOM.
+{% endcomment %}
+
+{%- comment -%} Each slide has its own show/hide switch, and the block has one of its own — both required by the Themes Store checklist. A slide that is switched off must not be counted, or the dots would outnumber the slides. {%- endcomment -%}
+{%- assign hero_count = 0 -%}
+{%- if settings.hero_slide1_enable != false and settings.hero_slide1_image or settings.hero_slide1_image_mobile or settings.hero_slide1_heading != blank -%}
+  {%- assign hero_count = hero_count | plus: 1 -%}
+{%- endif -%}
+{%- if settings.hero_slide2_enable != false and settings.hero_slide2_image or settings.hero_slide2_image_mobile or settings.hero_slide2_heading != blank -%}
+  {%- assign hero_count = hero_count | plus: 1 -%}
+{%- endif -%}
+{%- if settings.hero_slide3_enable != false and settings.hero_slide3_image or settings.hero_slide3_image_mobile or settings.hero_slide3_heading != blank -%}
+  {%- assign hero_count = hero_count | plus: 1 -%}
+{%- endif -%}
+
+<section class="hero" data-hero data-autoplay="{{ settings.hero_autoplay }}">
+  <div class="hero__track" data-hero-track>
+    {% include 'hero-slide', slide_enable: settings.hero_slide1_enable, slide_image: settings.hero_slide1_image, slide_image_mobile: settings.hero_slide1_image_mobile, slide_sub: settings.hero_slide1_subheading, slide_heading: settings.hero_slide1_heading, slide_btn_label: settings.hero_slide1_button_label, slide_btn_link: settings.hero_slide1_button_link, slide_pos: settings.hero_slide1_text_position, slide_pos_mobile: settings.hero_slide1_text_position_mobile, slide_scheme: settings.hero_slide1_text_scheme, slide_eager: true %}
+    {% include 'hero-slide', slide_enable: settings.hero_slide2_enable, slide_image: settings.hero_slide2_image, slide_image_mobile: settings.hero_slide2_image_mobile, slide_sub: settings.hero_slide2_subheading, slide_heading: settings.hero_slide2_heading, slide_btn_label: settings.hero_slide2_button_label, slide_btn_link: settings.hero_slide2_button_link, slide_pos: settings.hero_slide2_text_position, slide_pos_mobile: settings.hero_slide2_text_position_mobile, slide_scheme: settings.hero_slide2_text_scheme, slide_eager: false %}
+    {% include 'hero-slide', slide_enable: settings.hero_slide3_enable, slide_image: settings.hero_slide3_image, slide_image_mobile: settings.hero_slide3_image_mobile, slide_sub: settings.hero_slide3_subheading, slide_heading: settings.hero_slide3_heading, slide_btn_label: settings.hero_slide3_button_label, slide_btn_link: settings.hero_slide3_button_link, slide_pos: settings.hero_slide3_text_position, slide_pos_mobile: settings.hero_slide3_text_position_mobile, slide_scheme: settings.hero_slide3_text_scheme, slide_eager: false %}
+
+    {%- if hero_count == 0 -%}
+      <div class="hero__slide" data-hero-slide>
+        <div class="hero__img hero__img--placeholder"></div>
+        <div class="hero__content hero__content--y-middle hero__content--x-left hero__content--my-bottom hero__content--mx-left hero__content--light">
+          <p class="hero__sub">Bộ sưu tập mới</p>
+          <h2 class="hero__title">Thêm slide hero trong Cài đặt giao diện</h2>
+          <a class="btn hero__cta" href="/collections/all">Mua ngay</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if hero_count > 1 -%}
+    <button type="button" class="hero__arrow hero__arrow--prev" data-hero-prev aria-label="Slide trước">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+    </button>
+    <button type="button" class="hero__arrow hero__arrow--next" data-hero-next aria-label="Slide sau">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+    </button>
+    <div class="hero__dots" data-hero-dots role="group" aria-label="Chọn slide">
+      {%- for i in (1..hero_count) -%}
+        <button type="button" class="hero__dot{% if forloop.first %} is-active{% endif %}" data-hero-dot="{{ forloop.index0 }}" aria-label="Đến slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+<script>
+  (function () {
+    'use strict';
+    var hero = document.querySelector('[data-hero]');
+    if (!hero || hero.dataset.initialized) return;
+    hero.dataset.initialized = 'true';
+
+    var track = hero.querySelector('[data-hero-track]');
+    var slides = hero.querySelectorAll('[data-hero-slide]');
+    var dots = hero.querySelectorAll('[data-hero-dot]');
+    if (slides.length < 2) return;
+
+    var index = 0;
+    var autoplay = parseInt(hero.getAttribute('data-autoplay'), 10) || 0;
+    var timer = null;
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+    }
+    function syncFromScroll() {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== index) index = i;
+      dots.forEach(function (dot, d) { dot.classList.toggle('is-active', d === index); });
+    }
+    var scrollTicking = false;
+    track.addEventListener('scroll', function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function () { syncFromScroll(); scrollTicking = false; });
+    }, { passive: true });
+
+    var prev = hero.querySelector('[data-hero-prev]');
+    var next = hero.querySelector('[data-hero-next]');
+    if (prev) prev.addEventListener('click', function () { goTo(index - 1); });
+    if (next) next.addEventListener('click', function () { goTo(index + 1); });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () { goTo(parseInt(dot.getAttribute('data-hero-dot'), 10)); });
+    });
+
+    function startAutoplay() {
+      if (!autoplay || timer) return;
+      timer = window.setInterval(function () { goTo(index + 1); }, autoplay * 1000);
+    }
+    function stopAutoplay() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    }
+    if (autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      startAutoplay();
+      hero.addEventListener('pointerenter', stopAutoplay);
+      hero.addEventListener('pointerleave', startAutoplay);
+      hero.addEventListener('touchstart', stopAutoplay, { passive: true });
+    }
+  })();
+</script>
+

@@ -1,0 +1,66 @@
+{% comment %} templates/customers[login].liquid — sign in + recover password. {% endcomment %}
+<section class="page-container section-pad account-narrow">
+  <div data-login-view>
+    <h1 class="section-title">Đăng nhập</h1>
+    {% form 'customer_login' %}
+      {%- if form.errors -%}
+        <div class="form-errors">Email hoặc mật khẩu không đúng. Vui lòng thử lại.</div>
+      {%- endif -%}
+      <div class="field">
+        <label for="LoginEmail">Email</label>
+        <input class="input" type="email" name="customer[email]" id="LoginEmail" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="LoginPassword">Mật khẩu</label>
+        <input class="input" type="password" name="customer[password]" id="LoginPassword" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Đăng nhập</button>
+      <div class="account-links">
+        <button type="button" class="account-link" data-show-recover>Quên mật khẩu?</button>
+        <a class="account-link" href="/account/register">Tạo tài khoản</a>
+      </div>
+    {% endform %}
+  </div>
+
+  <div data-recover-view hidden>
+    <h1 class="section-title">Đặt lại mật khẩu</h1>
+    <p class="account-note">Chúng tôi sẽ gửi email kèm liên kết để đặt lại mật khẩu.</p>
+    {% form 'recover_customer_password' %}
+      {%- if form.posted_successfully? -%}
+        <div class="form-success">Vui lòng kiểm tra email để nhận liên kết đặt lại mật khẩu.</div>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="form-errors">Vui lòng nhập địa chỉ email hợp lệ.</div>
+      {%- endif -%}
+      <div class="field">
+        <label for="RecoverEmail">Email</label>
+        <input class="input" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Gửi liên kết đặt lại</button>
+      <div class="account-links">
+        <button type="button" class="account-link" data-show-login>Quay lại đăng nhập</button>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+
+<script>
+  (function () {
+    'use strict';
+    var loginView = document.querySelector('[data-login-view]');
+    var recoverView = document.querySelector('[data-recover-view]');
+    if (!loginView || !recoverView) return;
+    function toggle(showRecover) {
+      loginView.hidden = showRecover;
+      recoverView.hidden = !showRecover;
+    }
+    document.querySelectorAll('[data-show-recover]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toggle(true); });
+    });
+    document.querySelectorAll('[data-show-login]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toggle(false); });
+    });
+    if (window.location.hash === '#recover') toggle(true);
+  })();
+</script>

@@ -1,0 +1,32 @@
+{% comment %} templates/customers[activate_account].liquid — required by Haravan. {% endcomment %}
+<section class="page-container section-pad account-narrow">
+  <h1 class="section-title">Kích hoạt tài khoản</h1>
+  <p class="account-note">Tạo mật khẩu để kích hoạt tài khoản của bạn.</p>
+
+  {% form 'activate_customer_password' %}
+    {%- if form.errors -%}
+      <div class="form-errors">
+        Vui lòng kiểm tra các trường bên dưới.
+        <ul>
+          {%- for field in form.errors -%}
+            <li>{{ field }}: {{ form.errors.messages[field] }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    <div class="field">
+      <label for="ActivatePassword">Mật khẩu</label>
+      <input class="input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required>
+    </div>
+    <div class="field">
+      <label for="ActivatePasswordConfirm">Xác nhận mật khẩu</label>
+      <input class="input" type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required>
+    </div>
+
+    <button type="submit" class="btn btn--primary btn--full">Kích hoạt tài khoản</button>
+    <div class="account-links">
+      <button type="submit" name="decline" class="account-link">Từ chối lời mời</button>
+    </div>
+  {% endform %}
+</section>

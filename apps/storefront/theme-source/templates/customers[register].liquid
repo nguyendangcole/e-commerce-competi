@@ -1,0 +1,30 @@
+{% comment %} templates/customers[register].liquid — create account. {% endcomment %}
+<section class="page-container section-pad account-narrow">
+  <h1 class="section-title">Tạo tài khoản</h1>
+  {% form 'create_customer' %}
+    {%- if form.errors -%}
+      <div class="form-errors">Vui lòng kiểm tra các trường bên dưới và thử lại.</div>
+    {%- endif -%}
+    <div class="field">
+      <label for="RegFirstName">Tên</label>
+      <input class="input" type="text" name="customer[first_name]" id="RegFirstName" autocomplete="given-name">
+    </div>
+    <div class="field">
+      <label for="RegLastName">Họ</label>
+      <input class="input" type="text" name="customer[last_name]" id="RegLastName" autocomplete="family-name">
+    </div>
+    <div class="field">
+      <label for="RegEmail">Email</label>
+      <input class="input" type="email" name="customer[email]" id="RegEmail" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="RegPassword">Mật khẩu</label>
+      <input class="input" type="password" name="customer[password]" id="RegPassword" autocomplete="new-password" required>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Tạo tài khoản</button>
+    <div class="account-links">
+      <a class="account-link" href="/account/login">Đã có tài khoản? Đăng nhập</a>
+    </div>
+  {% endform %}
+</section>
+

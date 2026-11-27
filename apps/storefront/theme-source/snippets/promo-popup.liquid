@@ -1,0 +1,56 @@
+{%- comment -%}
+  snippets/promo-popup.liquid — newsletter / sale popup.
+
+  Off unless the merchant turns it on, because an unrequested popup is the kind
+  of default that makes a theme feel cheap. Once dismissed the choice is
+  remembered in localStorage for the configured number of days, so it does not
+  reappear on the next page view.
+
+  Closable with the button, the overlay, or Escape; focus moves into the dialog
+  on open and returns to where it was on close.
+{%- endcomment -%}
+{%- if settings.popup_enable -%}
+  <div class="promo-popup" data-promo-popup data-delay="{{ settings.popup_delay | default: 5 }}" data-days="{{ settings.popup_dismiss_days | default: 7 }}" hidden>
+    <div class="promo-popup__overlay" data-promo-close></div>
+    <div class="promo-popup__panel" role="dialog" aria-modal="true" aria-labelledby="PromoPopupTitle">
+      <button type="button" class="promo-popup__close" data-promo-close aria-label="Đóng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+      {%- if settings.popup_image != blank -%}
+        <div class="promo-popup__media">
+          <img src="{{ settings.popup_image | img_url: 'large' }}" srcset="{% include 'image-srcset', srcset_image: settings.popup_image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="(min-width: 768px) 300px, 100vw" width="480" height="480" alt="{{ settings.popup_heading | default: shop.name | escape }}" loading="lazy" decoding="async">
+        </div>
+      {%- endif -%}
+      <div class="promo-popup__body">
+        <h2 class="promo-popup__title" id="PromoPopupTitle">{{ settings.popup_heading | default: 'Giảm 10% cho đơn đầu tiên' }}</h2>
+        {%- if settings.popup_text != blank -%}
+          <p class="promo-popup__text">{{ settings.popup_text }}</p>
+        {%- endif -%}
+        {%- comment -%} The contact and account pages already render a form, and a second one on the page submits without a reCAPTCHA token — see snippets/footer.liquid. The popup keeps its heading and button there, just not a second form. {%- endcomment -%}
+        {%- assign popup_form = settings.popup_newsletter -%}
+        {%- if template contains 'contact' -%}{%- assign popup_form = false -%}{%- endif -%}
+        {%- if template contains 'customers' -%}{%- assign popup_form = false -%}{%- endif -%}
+        {%- if template contains 'product' and settings.pdp_bis_enable != false -%}{%- assign popup_form = false -%}{%- endif -%}
+        {%- if popup_form -%}
+          {% form 'customer' %}
+            {%- if form.posted_successfully? -%}
+              <p class="form-success">Cảm ơn bạn đã đăng ký!</p>
+            {%- else -%}
+              {%- if form.errors -%}
+                <p class="form-errors">Vui lòng nhập địa chỉ email hợp lệ.</p>
+              {%- endif -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="promo-popup__form">
+                <input class="input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autocomplete="email">
+                <button type="submit" class="btn btn--primary">{{ settings.popup_button_label | default: 'Đăng ký' }}</button>
+              </div>
+            {%- endif -%}
+          {% endform %}
+        {%- elsif settings.popup_button_label != blank -%}
+          <a class="btn btn--primary promo-popup__cta" href="{{ settings.popup_button_link | default: '/collections/all' }}">{{ settings.popup_button_label }}</a>
+        {%- endif -%}
+        <button type="button" class="promo-popup__dismiss" data-promo-close>Để sau</button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

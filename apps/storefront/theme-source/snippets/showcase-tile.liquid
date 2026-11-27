@@ -1,0 +1,35 @@
+{%- comment -%}
+  snippets/showcase-tile.liquid — one large collection tile inside the
+  full-width showcase band.
+  Params: sc_handle (collection), sc_image (optional override), sc_label
+  (optional label override), sc_sub (optional line under the label).
+  Image falls back to the collection image, then its first product photo.
+  Renders nothing if no collection is chosen.
+
+  Every parameter must be passed on every call — an include shares scope.
+{%- endcomment -%}
+{%- if sc_handle != blank -%}
+  {%- assign sc_key = sc_handle.handle | default: sc_handle -%}
+  {%- assign sc_col = collections[sc_key] -%}
+  {%- assign sc_name = sc_label | default: sc_col.title -%}
+  <a class="showcase-tile" href="{{ sc_col.url | default: '/collections/all' }}" data-reveal>
+    <span class="showcase-tile__media">
+      {%- if sc_image -%}
+        <img src="{{ sc_image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: sc_image, srcset_ratio_w: 4, srcset_ratio_h: 5 %}" sizes="(min-width: 1024px) 30vw, 80vw" width="1024" height="1280" alt="{{ sc_name | escape }}" loading="lazy" decoding="async">
+      {%- elsif sc_col.image -%}
+        <img src="{{ sc_col.image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: sc_col.image, srcset_ratio_w: 4, srcset_ratio_h: 5 %}" sizes="(min-width: 1024px) 30vw, 80vw" width="1024" height="1280" alt="{{ sc_name | escape }}" loading="lazy" decoding="async">
+      {%- elsif sc_col.products.first.featured_image -%}
+        <img src="{{ sc_col.products.first.featured_image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: sc_col.products.first.featured_image, srcset_ratio_w: 4, srcset_ratio_h: 5 %}" sizes="(min-width: 1024px) 30vw, 80vw" width="1024" height="1280" alt="{{ sc_name | escape }}" loading="lazy" decoding="async">
+      {%- else -%}
+        <span class="showcase-tile__placeholder">{% include 'placeholder-mark' %}</span>
+      {%- endif -%}
+    </span>
+    <span class="showcase-tile__body">
+      <span class="showcase-tile__label">{{ sc_name }}</span>
+      {%- if sc_sub != blank -%}
+        <span class="showcase-tile__sub">{{ sc_sub }}</span>
+      {%- endif -%}
+      <span class="showcase-tile__cta">Xem bộ sưu tập</span>
+    </span>
+  </a>
+{%- endif -%}

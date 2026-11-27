@@ -1,0 +1,70 @@
+{% comment %}
+  templates/blog.liquid — article listing.
+
+  Checklist section 6: the blog's name, its tag list linked to each tag's own
+  listing, and per article the date, author, tags, comment count, cover image
+  and an excerpt — paginated.
+
+  Haravan's article tag route is byte-for-byte, not handleized: only
+  /blogs/news/tagged/%20lookbook finds the article, never /tagged/lookbook.
+  See section 3.9h in HANDOVER.md for the three findings behind this file.
+{% endcomment %}
+{% paginate blog.articles by 12 %}
+<section class="page-container section-pad">
+  <h1 class="section-title" style="margin-bottom: 1.25rem;">{{ blog.title }}</h1>
+
+  {%- comment -%} Blog-level tag filter. Three Haravan behaviours shape it. The tag route matches the stored tag exactly, so the link carries the raw value percent-escaped rather than a handle. blog.all_tags trims the space Haravan leaves after each comma, so the raw form is recovered from the articles themselves. And current_tags on a tag route returns the whole tag list, not the chosen one, so canonical_url marks the active pill. {%- endcomment -%}
+  {%- if blog.all_tags.size > 0 -%}
+    {%- capture blog_raw_tags -%}~{% for tagged_article in blogs[blog.handle].articles %}{% for raw in tagged_article.tags %}{{ raw }}~{% endfor %}{% endfor %}{%- endcapture -%}
+    {%- assign canon_probe = canonical_url | append: '~' -%}
+    <ul class="blog-tags" aria-label="Chủ đề">
+      <li>
+        <a class="blog-tags__tag{% unless canonical_url contains '/tagged/' %} is-active{% endunless %}" href="{{ blog.url }}">Tất cả</a>
+      </li>
+      {%- for tag in blog.all_tags -%}
+        {%- assign tag_probe = tag | prepend: '~' | append: '~' -%}
+        {%- assign tag_raw = tag -%}
+        {%- unless blog_raw_tags contains tag_probe -%}{%- assign tag_raw = tag | prepend: ' ' -%}{%- endunless -%}
+        {%- assign tag_url = tag_raw | url_param_escape -%}
+        {%- assign tag_match = tag_url | prepend: '/tagged/' | append: '~' -%}
+        <li>
+          <a class="blog-tags__tag{% if canon_probe contains tag_match %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag_url }}">{{ tag }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="blog-grid">
+    {%- for article in blog.articles -%}
+      <article class="blog-card">
+        <a class="blog-card__media" href="{{ article.url }}">
+          {%- if article.image -%}
+            <img src="{{ article.image | img_url: 'grande' }}" width="600" height="375" alt="{{ article.title | escape }}" loading="lazy" decoding="async">
+          {%- else -%}
+            <span class="blog-card__placeholder">{% include 'placeholder-mark' %}</span>
+          {%- endif -%}
+        </a>
+        <p class="blog-card__date">
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>
+          {%- if article.author != blank %} · {{ article.author }}{% endif -%}
+          {%- if blog.comments_enabled? %} · {{ article.comments_count }} bình luận{% endif -%}
+        </p>
+        <h2 class="blog-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+        <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+        {%- if article.tags.size > 0 -%}
+          <ul class="blog-card__tags">
+            {%- for tag in article.tags limit: 3 -%}
+              <li><a href="{{ blog.url }}/tagged/{{ tag | url_param_escape }}">{{ tag | strip }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </article>
+    {%- else -%}
+      <p class="blog-empty">Chưa có bài viết nào trong mục này.</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}
+    <div class="pagination">{{ paginate | default_pagination }}</div>
+  {%- endif -%}
+</section>
+{% endpaginate %}

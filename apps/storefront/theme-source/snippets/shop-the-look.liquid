@@ -1,0 +1,132 @@
+{% comment %}
+  snippets/shop-the-look.liquid — lookbook image with interactive hotspots.
+  Each pin fetches its product from /products/<handle>.js on first open and
+  shows a tooltip with image, title, price, Quick Add and a product link.
+{% endcomment %}
+
+{%- comment -%} Skipped entirely until an image or at least one pin is configured, so a fresh install never shows an empty canvas. {%- endcomment -%}
+{%- assign stl_show = false -%}
+{%- if settings.stl_image -%}{%- assign stl_show = true -%}{%- endif -%}
+{%- if settings.stl_pin1_product != blank or settings.stl_pin2_product != blank or settings.stl_pin3_product != blank or settings.stl_pin4_product != blank -%}{%- assign stl_show = true -%}{%- endif -%}
+{%- if stl_show -%}
+<section class="section-pad section--tint" data-stl>
+  <div class="page-container">
+    {%- if settings.stl_title != blank -%}
+      <div class="section-head section-head--center" data-reveal>
+        {%- if settings.stl_eyebrow != blank -%}
+          <p class="section-eyebrow">{{ settings.stl_eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="section-title">{{ settings.stl_title }}</h2>
+        {%- if settings.stl_subtitle != blank -%}
+          <p class="section-sub">{{ settings.stl_subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="stl__canvas" data-reveal>
+      {%- if settings.stl_image -%}
+        <img class="stl__img" src="{{ settings.stl_image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: settings.stl_image, srcset_ratio_w: 21, srcset_ratio_h: 10 %}" sizes="(min-width: 1024px) 70vw, 100vw" width="1024" height="488" alt="{{ settings.stl_title | escape }}" loading="lazy" decoding="async">
+      {%- else -%}
+        <div class="stl__img stl__img--placeholder">{% include 'placeholder-mark' %}</div>
+      {%- endif -%}
+
+      {% include 'lookbook-pin', pin_product: settings.stl_pin1_product, pin_left: settings.stl_pin1_x, pin_top: settings.stl_pin1_y %}
+      {% include 'lookbook-pin', pin_product: settings.stl_pin2_product, pin_left: settings.stl_pin2_x, pin_top: settings.stl_pin2_y %}
+      {% include 'lookbook-pin', pin_product: settings.stl_pin3_product, pin_left: settings.stl_pin3_x, pin_top: settings.stl_pin3_y %}
+      {% include 'lookbook-pin', pin_product: settings.stl_pin4_product, pin_left: settings.stl_pin4_x, pin_top: settings.stl_pin4_y %}
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    'use strict';
+    document.querySelectorAll('[data-stl]').forEach(function (root) {
+      if (root.dataset.initialized) return;
+      root.dataset.initialized = 'true';
+
+      var pins = root.querySelectorAll('[data-stl-pin]');
+
+      function closeAll(except) {
+        pins.forEach(function (pin) {
+          if (pin === except) return;
+          pin.setAttribute('aria-expanded', 'false');
+          pin.parentElement.classList.remove('is-open');
+          var tip = pin.parentElement.querySelector('[data-stl-tooltip]');
+          if (tip) tip.hidden = true;
+        });
+      }
+
+      function escapeHtml(value) {
+        var div = document.createElement('div');
+        div.textContent = value == null ? '' : String(value);
+        return div.innerHTML;
+      }
+
+      function productHtml(product) {
+        var image = product.featured_image || (product.images && product.images[0]) || '';
+        if (image) image = theme.imageSize(image, 'compact');
+        var variant = null;
+        (product.variants || []).some(function (v) {
+          if (v.available) { variant = v; return true; }
+          return false;
+        });
+        var url = '/products/' + product.handle;
+        return (
+          '<div class="stl__product">' +
+            (image ? '<img class="stl__product-img" src="' + image + '" width="56" height="72" alt="' + escapeHtml(product.title) + '" loading="lazy" decoding="async">' : '') +
+            '<div class="stl__product-info">' +
+              '<a class="stl__product-title" href="' + url + '">' + escapeHtml(product.title) + '</a>' +
+              '<p class="stl__product-price">' + theme.formatMoney(product.price) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="stl__actions">' +
+            (variant
+              ? '<button type="button" class="btn btn--primary" data-quick-add="' + variant.id + '">Thêm nhanh</button>'
+              : '<span class="btn btn--secondary" style="pointer-events:none;opacity:.5">Hết hàng</span>') +
+            '<a class="btn btn--secondary" href="' + url + '">Xem</a>' +
+          '</div>'
+        );
+      }
+
+      pins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          var tooltip = pin.parentElement.querySelector('[data-stl-tooltip]');
+          var body = tooltip.querySelector('[data-stl-body]');
+          var open = pin.getAttribute('aria-expanded') === 'true';
+          closeAll(pin);
+          pin.setAttribute('aria-expanded', String(!open));
+          // Lifts this pin's stacking context so the panel clears the other pins.
+          pin.parentElement.classList.toggle('is-open', !open);
+          tooltip.hidden = open;
+          if (open || pin.dataset.loaded) return;
+
+          var handle = pin.getAttribute('data-handle');
+          if (!handle) {
+            body.innerHTML = '<span class="stl__loading">Hãy gán một sản phẩm cho pin này.</span>';
+            return;
+          }
+          fetch('/products/' + handle + '.js')
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.statusText);
+              return res.json();
+            })
+            .then(function (product) {
+              pin.dataset.loaded = 'true';
+              body.innerHTML = productHtml(product);
+            })
+            .catch(function () {
+              body.innerHTML = '<a class="stl__product-title" href="/products/' + encodeURIComponent(handle) + '">Xem sản phẩm →</a>';
+            });
+        });
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!root.contains(event.target)) closeAll(null);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeAll(null);
+      });
+    });
+  })();
+</script>
+{%- endif -%}

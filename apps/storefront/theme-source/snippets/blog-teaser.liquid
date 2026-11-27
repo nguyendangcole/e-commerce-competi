@@ -1,0 +1,50 @@
+{%- comment -%}
+  snippets/blog-teaser.liquid — latest journal articles on the homepage.
+  Configured in Theme Settings → Bài viết trang chủ (blogt_* settings).
+
+  The blog handle is a text setting because Haravan's settings_schema has no
+  blog picker. It falls back to the two handles Haravan itself creates, so the
+  block works on most stores with no configuration at all, and disappears when
+  the store has no articles yet.
+
+  Cards scroll horizontally on mobile and become a grid from 1024px, which
+  avoids a third of the screen being one giant article photo on a phone.
+{%- endcomment -%}
+{%- assign bt_handle = settings.blogt_blog | default: 'news' -%}
+{%- assign bt_blog = blogs[bt_handle] -%}
+{%- unless bt_blog.articles.size > 0 -%}{%- assign bt_blog = blogs['news'] -%}{%- endunless -%}
+{%- unless bt_blog.articles.size > 0 -%}{%- assign bt_blog = blogs['tin-tuc'] -%}{%- endunless -%}
+{%- assign bt_limit = settings.blogt_count | default: 3 | plus: 0 -%}
+
+{%- if bt_blog.articles.size > 0 -%}
+  <section class="section-pad section--tint">
+    <div class="page-container">
+      <div class="section-head" data-reveal>
+        <div>
+          {%- if settings.blogt_eyebrow != blank -%}
+            <p class="section-eyebrow">{{ settings.blogt_eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="section-title">{{ settings.blogt_title | default: 'Tin tức & phong cách' }}</h2>
+        </div>
+        <a class="section-link" href="{{ bt_blog.url }}">Xem tất cả</a>
+      </div>
+      <div class="blog-rail" data-reveal-list>
+        {%- for article in bt_blog.articles limit: bt_limit -%}
+          <article class="blog-card blog-card--teaser">
+            <a class="blog-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+              {%- if article.image -%}
+                <img src="{{ article.image | img_url: 'grande' }}" srcset="{% include 'image-srcset', srcset_image: article.image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="(min-width: 1024px) 30vw, 80vw" width="600" height="375" alt="{{ article.title | escape }}" loading="lazy" decoding="async">
+              {%- else -%}
+                <span class="blog-card__placeholder">{% include 'placeholder-mark' %}</span>
+              {%- endif -%}
+            </a>
+            <p class="blog-card__date">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+            <h3 class="blog-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+            <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 110 }}</p>
+            <a class="blog-card__more" href="{{ article.url }}" aria-label="Đọc tiếp: {{ article.title | strip_html | escape }}">Đọc tiếp</a>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

@@ -1,0 +1,62 @@
+{%- comment -%}
+  snippets/breadcrumbs.liquid — visible navigation trail.
+
+  Included once from layout/theme.liquid, immediately inside main, so every
+  content route gets the same trail in the same place. It renders nothing on the
+  homepage, cart, gift card and customer routes, where a trail adds no value.
+
+  The page type is read from the objects Haravan populates, not from the
+  template name, so alternate page templates are covered automatically. On a
+  product reached from a collection Haravan also sets the collection, which
+  gives the richer three-level trail; a product reached any other way falls back
+  to a generic products level, because a product is never a child of the home
+  page and a two-crumb trail reads as though it were.
+
+  Mirrored as BreadcrumbList JSON-LD in the structured-data snippet — keep the
+  two in step.
+{%- endcomment -%}
+
+{%- assign bc_show = false -%}
+{%- if product != blank or collection != blank or article != blank or blog != blank or page != blank -%}
+  {%- assign bc_show = true -%}
+{%- endif -%}
+{%- if template contains 'search' or template contains 'list-collections' -%}{%- assign bc_show = true -%}{%- endif -%}
+{%- if template contains 'index' or template contains 'cart' or template contains 'customers' or template contains 'gift_card' -%}
+  {%- assign bc_show = false -%}
+{%- endif -%}
+
+{%- comment -%} The built-in "all" collection is named "Products" in English by Haravan - see snippets/main-collection.liquid. {%- endcomment -%}
+{%- assign bc_coll_title = collection.title -%}
+{%- if collection.handle == 'all' -%}{%- assign bc_coll_title = 'Tất cả sản phẩm' -%}{%- endif -%}
+{%- comment -%} A product reached from the front page carries the "frontpage" collection, which Haravan titles after the home page itself - the trail would read "Trang chủ / Trang chủ / …". It is the one collection that is already the first crumb. {%- endcomment -%}
+{%- assign bc_has_coll = false -%}
+{%- if collection != blank and collection.handle != 'frontpage' -%}{%- assign bc_has_coll = true -%}{%- endif -%}
+
+{%- if bc_show -%}
+  <nav class="breadcrumbs" aria-label="Đường dẫn">
+    <ol class="page-container breadcrumbs__list">
+      <li class="breadcrumbs__item"><a href="/">Trang chủ</a></li>
+      {%- if product != blank -%}
+        {%- if bc_has_coll -%}
+          <li class="breadcrumbs__item"><a href="{{ collection.url }}">{{ bc_coll_title }}</a></li>
+        {%- else -%}
+          <li class="breadcrumbs__item"><a href="/collections/all">Sản phẩm</a></li>
+        {%- endif -%}
+        <li class="breadcrumbs__item"><span aria-current="page">{{ product.title }}</span></li>
+      {%- elsif article != blank -%}
+        <li class="breadcrumbs__item"><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+        <li class="breadcrumbs__item"><span aria-current="page">{{ article.title }}</span></li>
+      {%- elsif collection != blank -%}
+        <li class="breadcrumbs__item"><span aria-current="page">{{ bc_coll_title }}</span></li>
+      {%- elsif blog != blank -%}
+        <li class="breadcrumbs__item"><span aria-current="page">{{ blog.title }}</span></li>
+      {%- elsif page != blank -%}
+        <li class="breadcrumbs__item"><span aria-current="page">{{ page.title }}</span></li>
+      {%- elsif template contains 'list-collections' -%}
+        <li class="breadcrumbs__item"><span aria-current="page">Bộ sưu tập</span></li>
+      {%- else -%}
+        <li class="breadcrumbs__item"><span aria-current="page">Kết quả tìm kiếm</span></li>
+      {%- endif -%}
+    </ol>
+  </nav>
+{%- endif -%}

@@ -1,0 +1,39 @@
+{%- comment -%}
+  snippets/collection-showcase.liquid — full-width collection showcase.
+  A dark, edge-to-edge band with an optional background image behind three
+  large collection tiles. Configured in Theme Settings → Bộ sưu tập nổi bật
+  (show_* settings). The band is skipped entirely when no collection is
+  chosen, so a fresh install never shows an empty dark stripe.
+
+  This is the homepage's one full-bleed dark block: it breaks the run of
+  white contained sections and is what makes the page read as designed
+  rather than stacked.
+{%- endcomment -%}
+{%- assign show_count = 0 -%}
+{%- if settings.show1_collection != blank -%}{%- assign show_count = show_count | plus: 1 -%}{%- endif -%}
+{%- if settings.show2_collection != blank -%}{%- assign show_count = show_count | plus: 1 -%}{%- endif -%}
+{%- if settings.show3_collection != blank -%}{%- assign show_count = show_count | plus: 1 -%}{%- endif -%}
+
+{%- if show_count > 0 -%}
+  <section class="showcase{% if settings.show_background %} showcase--has-bg{% endif %}">
+    {%- if settings.show_background -%}
+      <img class="showcase__bg" src="{{ settings.show_background | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: settings.show_background, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="100vw" width="1024" height="1024" alt="{{ settings.show_title | default: shop.name | escape }}" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
+    {%- endif -%}
+    <div class="showcase__inner page-container">
+      <div class="section-head section-head--center section-head--invert" data-reveal>
+        {%- if settings.show_eyebrow != blank -%}
+          <p class="section-eyebrow">{{ settings.show_eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="section-title">{{ settings.show_title | default: 'Bộ sưu tập nổi bật' }}</h2>
+        {%- if settings.show_subtitle != blank -%}
+          <p class="section-sub">{{ settings.show_subtitle }}</p>
+        {%- endif -%}
+      </div>
+      <div class="showcase__grid showcase__grid--{{ show_count }}">
+        {% include 'showcase-tile', sc_handle: settings.show1_collection, sc_image: settings.show1_image, sc_label: settings.show1_label, sc_sub: settings.show1_sub %}
+        {% include 'showcase-tile', sc_handle: settings.show2_collection, sc_image: settings.show2_image, sc_label: settings.show2_label, sc_sub: settings.show2_sub %}
+        {% include 'showcase-tile', sc_handle: settings.show3_collection, sc_image: settings.show3_image, sc_label: settings.show3_label, sc_sub: settings.show3_sub %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

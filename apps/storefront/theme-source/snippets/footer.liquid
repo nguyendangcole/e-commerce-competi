@@ -1,0 +1,247 @@
+{% comment %}
+  snippets/footer.liquid — 4-column footer (accordion stack on mobile).
+  Col 1: brand info / address / hotline / email
+  Col 2: policy links   (Theme Settings → Footer → footer_menu_policy)
+  Col 3: quick links    (Theme Settings → Footer → footer_menu_quick)
+  Col 4: newsletter + social links
+{% endcomment %}
+
+{%- assign policy_menu = linklists[settings.footer_menu_policy] -%}
+{%- assign quick_menu = linklists[settings.footer_menu_quick] -%}
+
+{%- comment -%}
+  The two link columns build themselves when no menu is assigned, because a
+  footer with two empty headings is what a half-finished store looks like, and
+  every Haravan store already has the material: it creates the return, privacy
+  and terms pages on signup, and a "footer" menu that links them.
+
+  So: an assigned menu always wins. With none, the policy column lists the
+  store's own policy pages and the quick column takes the default footer menu
+  minus those same policy links, so nothing appears twice. A column that ends
+  up with no links is not rendered at all — heading included.
+{%- endcomment -%}
+{%- capture footer_policy_links -%}
+  {%- if policy_menu.links.size > 0 -%}
+    {%- for link in policy_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+  {%- else -%}
+    {%- for pg in pages -%}
+      {%- assign ph = pg.handle -%}
+      {%- if ph contains 'chinh-sach' or ph contains 'dieu-khoan' or ph contains 'doi-tra' or ph contains 'bao-hanh' or ph contains 'van-chuyen' or ph contains 'policy' or ph contains 'terms' or ph contains 'privacy' -%}
+        <li><a href="/pages/{{ pg.handle }}">{{ pg.title }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture footer_quick_links -%}
+  {%- if quick_menu.links.size > 0 -%}
+    {%- for link in quick_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+  {%- else -%}
+    {%- for link in linklists['footer'].links -%}
+      {%- assign lu = link.url -%}
+      {%- unless lu contains 'chinh-sach' or lu contains 'dieu-khoan' or lu contains 'doi-tra' or lu contains 'bao-hanh' or lu contains 'van-chuyen' or lu contains 'policy' or lu contains 'terms' or lu contains 'privacy' -%}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<footer class="site-footer">
+  <div class="page-container">
+    <div class="site-footer__grid">
+
+      {%- comment -%} Col 1 — brand {%- endcomment -%}
+      <div class="site-footer__col site-footer__col--static">
+        <div class="site-footer__brand">
+          {%- if settings.logo -%}
+            <img src="{{ settings.logo | img_url: 'grande' }}" alt="{{ shop.name | escape }}" style="max-width: {{ settings.logo_max_width | default: '140' }}px" loading="lazy">
+          {%- else -%}
+            <span class="site-footer__wordmark">{{ shop.name }}</span>
+          {%- endif -%}
+        </div>
+        {%- if settings.footer_about_text != blank -%}
+          <p class="site-footer__about">{{ settings.footer_about_text }}</p>
+        {%- endif -%}
+        <ul class="site-footer__contact">
+          {%- if settings.footer_address != blank -%}
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>{{ settings.footer_address }}</span>
+            </li>
+          {%- endif -%}
+          {%- if settings.footer_hotline != blank -%}
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg>
+              <a href="tel:{{ settings.footer_hotline | remove: ' ' | remove: '.' }}">{{ settings.footer_hotline }}</a>
+            </li>
+          {%- endif -%}
+          {%- if settings.footer_email != blank -%}
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <a href="mailto:{{ settings.footer_email }}">{{ settings.footer_email }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      {%- comment -%} Col 2 — policies (collapsible on mobile) {%- endcomment -%}
+      {%- if footer_policy_links contains '<li>' -%}
+        <div class="site-footer__col" data-footer-col>
+          <button type="button" class="site-footer__heading" data-footer-toggle aria-expanded="false">
+            {{ settings.footer_title_policy | default: 'Chính sách' }}
+            <svg class="site-footer__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div class="site-footer__content">
+            <ul class="site-footer__links">{{ footer_policy_links }}</ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Col 3 — quick links (collapsible on mobile) {%- endcomment -%}
+      {%- if footer_quick_links contains '<li>' -%}
+        <div class="site-footer__col" data-footer-col>
+          <button type="button" class="site-footer__heading" data-footer-toggle aria-expanded="false">
+            {{ settings.footer_title_quick | default: 'Liên kết nhanh' }}
+            <svg class="site-footer__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div class="site-footer__content">
+            <ul class="site-footer__links">{{ footer_quick_links }}</ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Col 4 — newsletter + social {%- endcomment -%}
+      <div class="site-footer__col site-footer__col--static">
+        <p class="site-footer__heading site-footer__heading--plain">{{ settings.footer_title_newsletter | default: 'Kết nối với chúng tôi' }}</p>
+        {%- comment -%} ONE FORM PER PAGE. Haravan injects a reCAPTCHA script for every form on the page, and each one declares the same top-level const and wires up only its own form. A second form therefore makes the second script a SyntaxError, and that form submits with no token — it looks fine and silently fails. So exactly one signup form may render per page, and the footer's is the one that stands down: the popup wins when the merchant deliberately enabled it, the contact and account pages own their own forms, and the homepage band comes first in the DOM. See HANDOVER section 3. {%- endcomment -%}
+        {%- assign footer_news = settings.footer_newsletter_enable -%}
+        {%- if settings.popup_enable and settings.popup_newsletter -%}{%- assign footer_news = false -%}{%- endif -%}
+        {%- if template contains 'contact' -%}{%- assign footer_news = false -%}{%- endif -%}
+        {%- if template contains 'customers' -%}{%- assign footer_news = false -%}{%- endif -%}
+        {%- comment -%} The article page owns the blog comment form. {%- endcomment -%}
+        {%- if template contains 'article' -%}{%- assign footer_news = false -%}{%- endif -%}
+        {%- comment -%} The product page owns its back-in-stock contact form when that block is on. {%- endcomment -%}
+        {%- if template contains 'product' and settings.pdp_bis_enable != false -%}{%- assign footer_news = false -%}{%- endif -%}
+        {%- if template contains 'index' -%}
+          {%- unless settings.nlb_enable == false -%}{%- assign footer_news = false -%}{%- endunless -%}
+        {%- endif -%}
+        {%- if footer_news -%}
+          {%- if settings.footer_newsletter_text != blank -%}
+            <p class="site-footer__about">{{ settings.footer_newsletter_text }}</p>
+          {%- endif -%}
+          {% form 'customer' %}
+            {%- if form.posted_successfully? -%}
+              <p class="form-success">Cảm ơn bạn đã đăng ký!</p>
+            {%- else -%}
+              {%- if form.errors -%}
+                <p class="form-errors">Vui lòng nhập địa chỉ email hợp lệ.</p>
+              {%- endif -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="site-footer__newsletter">
+                <input class="input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autocomplete="email">
+                <button type="submit" class="btn btn--primary">Đăng ký</button>
+              </div>
+            {%- endif -%}
+          {% endform %}
+        {%- endif -%}
+
+        {%- if settings.social_facebook != blank or settings.social_instagram != blank or settings.social_tiktok != blank -%}
+          <div class="site-footer__social">
+            {%- if settings.social_facebook != blank -%}
+              <a class="tap-target" href="{{ settings.social_facebook }}" target="_blank" rel="noopener nofollow" aria-label="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.5-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_instagram != blank -%}
+              <a class="tap-target" href="{{ settings.social_instagram }}" target="_blank" rel="noopener nofollow" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_tiktok != blank -%}
+              <a class="tap-target" href="{{ settings.social_tiktok }}" target="_blank" rel="noopener nofollow" aria-label="TikTok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.59-2.39V9.84a5.76 5.76 0 1 0 4.15 5.54V9.05a7.35 7.35 0 0 0 4.3 1.38V7.29a4.83 4.83 0 0 1-2.71-1.47Z"/></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%}
+    Accepted-payment row. Deliberately generic line icons rather than the card
+    schemes' own marks: those are trademarks, and redistributing them inside a
+    paid theme is a risk we do not need to take. A merchant who wants the real
+    logos can drop them into the footer menu area. Being SVG, this replaces what
+    would otherwise be half a dozen bundled PNGs.
+  {%- endcomment -%}
+  {%- unless settings.footer_payment_enable == false -%}
+    <div class="site-footer__payments">
+      <div class="page-container site-footer__payments-inner">
+        <span class="site-footer__payments-label">Chấp nhận thanh toán</span>
+        <ul class="pay-list">
+          <li class="pay-item" title="Thẻ ATM nội địa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><rect x="5.5" y="13" width="4.5" height="2.8" rx="0.6"/></svg>
+            <span class="visually-hidden">Thẻ ATM nội địa</span>
+          </li>
+          <li class="pay-item" title="Thẻ quốc tế">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M15.6 15.4a3 3 0 0 0 0-4.2M18 17a6 6 0 0 0 0-7.4"/></svg>
+            <span class="visually-hidden">Thẻ quốc tế</span>
+          </li>
+          <li class="pay-item" title="Ví điện tử">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2A2.2 2.2 0 0 1 5.2 6h11.3A2.2 2.2 0 0 1 18.7 8.2"/><rect x="3" y="8.2" width="18" height="10.3" rx="2.2"/><path d="M15.4 13.4h5.6"/></svg>
+            <span class="visually-hidden">Ví điện tử</span>
+          </li>
+          <li class="pay-item" title="Chuyển khoản ngân hàng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 9.8 12 5.2l8.6 4.6"/><path d="M6 11.4v6M10 11.4v6M14 11.4v6M18 11.4v6"/><path d="M3.2 19.4h17.6"/></svg>
+            <span class="visually-hidden">Chuyển khoản ngân hàng</span>
+          </li>
+          <li class="pay-item" title="Thanh toán khi nhận hàng (COD)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
+            <span class="visually-hidden">Thanh toán khi nhận hàng</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  {%- endunless -%}
+
+  <div class="site-footer__bottom">
+    <div class="page-container site-footer__bottom-inner">
+      {%- comment -%}
+        The Themes Store checklist fixes the wording of this line: copyright to
+        the shop, then "Cung cấp bởi Haravan" linking to haravan.com, with
+        nofollow on every link that leaves the site. Only the owner's name and
+        their optional website are a merchant setting — the Haravan half is
+        rendered unconditionally, because a theme that lets a merchant hide it
+        fails the same checklist.
+
+        The owner falls back to the store's own name rather than the words
+        "your store", which is what a merchant would otherwise ship to their
+        customers unnoticed.
+      {%- endcomment -%}
+      {%- assign copyright_owner = settings.copyright_owner | default: shop.name -%}
+      <p class="site-footer__copyright">
+        © Bản quyền thuộc về
+        {%- if settings.copyright_owner_link != blank %}
+          <a href="{{ settings.copyright_owner_link }}" target="_blank" rel="noopener nofollow">{{ copyright_owner }}</a>.
+        {%- else %}
+          {{ copyright_owner }}.
+        {%- endif %}
+        Cung cấp bởi <a href="https://www.haravan.com" target="_blank" rel="noopener nofollow">Haravan</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    'use strict';
+    document.querySelectorAll('[data-footer-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (window.matchMedia('(min-width: 1024px)').matches) return;
+        var col = btn.closest('[data-footer-col]');
+        var open = col.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+  })();
+</script>
+

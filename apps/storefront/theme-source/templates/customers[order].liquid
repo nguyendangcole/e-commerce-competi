@@ -1,0 +1,56 @@
+{% comment %} templates/customers[order].liquid — single order detail. {% endcomment %}
+<section class="page-container section-pad">
+  <div class="account-head">
+    <div>
+      <h1 class="section-title">Đơn hàng {{ order.name }}</h1>
+      <p class="account-sub">Đặt ngày {{ order.created_at | date: '%d/%m/%Y' }} · {% include 'order-status', os_kind: 'financial', os_value: order.financial_status %}</p>
+    </div>
+    <a class="btn btn--secondary" href="/account">Về trang tài khoản</a>
+  </div>
+
+  <div class="account-table-wrap">
+    <table class="account-table">
+      <thead>
+        <tr>
+          <th>Sản phẩm</th>
+          <th>Giá</th>
+          <th>SL</th>
+          <th>Tổng</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>
+              <a href="{{ line_item.url }}">{{ line_item.title }}</a>
+              {%- unless line_item.variant.title contains 'Default' -%}
+                <br><small style="opacity:.6">{{ line_item.variant.title }}</small>
+              {%- endunless -%}
+            </td>
+            <td>{{ line_item.price | money }}</td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Tạm tính</td><td>{{ order.subtotal_price | money }}</td></tr>
+        {%- for shipping_method in order.shipping_methods -%}
+          <tr><td colspan="3">Vận chuyển ({{ shipping_method.title }})</td><td>{{ shipping_method.price | money }}</td></tr>
+        {%- endfor -%}
+        <tr class="account-order-total"><td colspan="3"><strong>Tổng</strong></td><td><strong>{{ order.total_price | money }}</strong></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  {%- if order.shipping_address -%}
+    <h2 class="account-h2">Địa chỉ giao hàng</h2>
+    <p class="account-address">
+      {{ order.shipping_address.name }}<br>
+      {{ order.shipping_address.address1 }}{% if order.shipping_address.address2 != blank %}, {{ order.shipping_address.address2 }}{% endif %}<br>
+      {{ order.shipping_address.city }}{% if order.shipping_address.province != blank %}, {{ order.shipping_address.province }}{% endif %}<br>
+      {{ order.shipping_address.phone }}
+    </p>
+  {%- endif -%}
+</section>
+

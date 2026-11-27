@@ -1,0 +1,174 @@
+{% comment %}
+  snippets/product-tabs.liquid — tabbed product grid + optional flash-sale
+  countdown. Tabs pull from three collections; 2-col mobile / 4-col desktop.
+{% endcomment %}
+
+{%- assign limit = settings.ptabs_products_limit | plus: 0 -%}
+{%- comment -%} Grid or a swipeable rail with arrows, chosen in Theme Settings. The rail keeps a long tab on one screen; the grid shows everything at once. {%- endcomment -%}
+{%- assign ptabs_rail = false -%}
+{%- if settings.ptabs_layout == 'rail' -%}{%- assign ptabs_rail = true -%}{%- endif -%}
+
+{%- comment -%} A tab renders only when it has a label AND its collection resolves with at least one product, so a shopper never meets an empty tab or setup copy. When no tab qualifies the whole section hides, like every other homepage block. Each key is resolved before the bracket lookup because Liquid parses no filter inside brackets. {%- endcomment -%}
+{%- assign tab1_key = settings.ptabs_tab1_collection.handle | default: settings.ptabs_tab1_collection -%}
+{%- assign tab2_key = settings.ptabs_tab2_collection.handle | default: settings.ptabs_tab2_collection -%}
+{%- assign tab3_key = settings.ptabs_tab3_collection.handle | default: settings.ptabs_tab3_collection -%}
+{%- assign tab1_ok = false -%}
+{%- assign tab2_ok = false -%}
+{%- assign tab3_ok = false -%}
+{%- if settings.ptabs_tab1_label != blank and collections[tab1_key].products.size > 0 -%}{%- assign tab1_ok = true -%}{%- endif -%}
+{%- if settings.ptabs_tab2_label != blank and collections[tab2_key].products.size > 0 -%}{%- assign tab2_ok = true -%}{%- endif -%}
+{%- if settings.ptabs_tab3_label != blank and collections[tab3_key].products.size > 0 -%}{%- assign tab3_ok = true -%}{%- endif -%}
+{%- assign ptabs_first = 0 -%}
+{%- if tab1_ok -%}{%- assign ptabs_first = 1 -%}{%- elsif tab2_ok -%}{%- assign ptabs_first = 2 -%}{%- elsif tab3_ok -%}{%- assign ptabs_first = 3 -%}{%- endif -%}
+
+{%- if ptabs_first > 0 -%}
+<section class="section-pad" data-product-tabs>
+  <div class="page-container">
+    <div class="section-head ptabs__head" data-reveal>
+      <div>
+        {%- if settings.ptabs_eyebrow != blank -%}
+          <p class="section-eyebrow">{{ settings.ptabs_eyebrow }}</p>
+        {%- endif -%}
+        {%- if settings.ptabs_title != blank -%}
+          <h2 class="section-title">{{ settings.ptabs_title }}</h2>
+        {%- endif -%}
+        {%- if settings.ptabs_countdown_enable and settings.ptabs_countdown_end != blank -%}
+          <div class="ptabs__countdown" data-countdown data-end="{{ settings.ptabs_countdown_end }}">
+            {%- if settings.ptabs_countdown_label != blank -%}
+              <span class="ptabs__countdown-label">{{ settings.ptabs_countdown_label }}</span>
+            {%- endif -%}
+            <span class="ptabs__countdown-boxes">
+              <span class="ptabs__cd-box"><strong data-cd-days>00</strong><small>D</small></span>
+              <span class="ptabs__cd-box"><strong data-cd-hours>00</strong><small>H</small></span>
+              <span class="ptabs__cd-box"><strong data-cd-mins>00</strong><small>M</small></span>
+              <span class="ptabs__cd-box"><strong data-cd-secs>00</strong><small>S</small></span>
+            </span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="ptabs__tabs" role="tablist" aria-label="{{ settings.ptabs_title | escape }}">
+      {%- for i in (1..3) -%}
+        {%- case i -%}
+          {%- when 1 -%}
+            {%- assign tab_label = settings.ptabs_tab1_label -%}
+            {%- assign tab_ok = tab1_ok -%}
+          {%- when 2 -%}
+            {%- assign tab_label = settings.ptabs_tab2_label -%}
+            {%- assign tab_ok = tab2_ok -%}
+          {%- else -%}
+            {%- assign tab_label = settings.ptabs_tab3_label -%}
+            {%- assign tab_ok = tab3_ok -%}
+        {%- endcase -%}
+        {%- if tab_ok -%}
+          <button type="button"
+                  class="ptabs__tab{% if i == ptabs_first %} is-active{% endif %}"
+                  role="tab"
+                  data-tab-btn="{{ i }}"
+                  aria-selected="{% if i == ptabs_first %}true{% else %}false{% endif %}"
+                  aria-controls="TabPanel-{{ i }}">
+            {{ tab_label }}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- for i in (1..3) -%}
+      {%- case i -%}
+        {%- when 1 -%}
+          {%- assign tab_ok = tab1_ok -%}
+          {%- assign tab_collection = collections[tab1_key] -%}
+        {%- when 2 -%}
+          {%- assign tab_ok = tab2_ok -%}
+          {%- assign tab_collection = collections[tab2_key] -%}
+        {%- else -%}
+          {%- assign tab_ok = tab3_ok -%}
+          {%- assign tab_collection = collections[tab3_key] -%}
+      {%- endcase -%}
+      {%- if tab_ok -%}
+        <div class="ptabs__panel"
+             id="TabPanel-{{ i }}"
+             role="tabpanel"
+             data-tab-panel="{{ i }}"
+             {% unless i == ptabs_first %}hidden{% endunless %}>
+            {%- if ptabs_rail -%}<div class="rail" data-rail>{%- endif -%}
+            <div class="product-grid{% if ptabs_rail %} product-grid--rail{% endif %}"{% if ptabs_rail %} data-rail-track{% endif %} data-reveal-list>
+              {%- for product in tab_collection.products limit: limit -%}
+                {% include 'product-card', product: product, card_eager: false %}
+              {%- endfor -%}
+            </div>
+            {%- if ptabs_rail -%}
+              <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="Sản phẩm trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
+              <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="Sản phẩm tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
+            </div>
+            {%- endif -%}
+            <div class="ptabs__more">
+              <a class="section-link" href="{{ tab_collection.url }}">Xem tất cả</a>
+            </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+<script>
+  (function () {
+    'use strict';
+    document.querySelectorAll('[data-product-tabs]').forEach(function (root) {
+      if (root.dataset.initialized) return;
+      root.dataset.initialized = 'true';
+
+      /* Tabs */
+      var buttons = root.querySelectorAll('[data-tab-btn]');
+      var panels = root.querySelectorAll('[data-tab-panel]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-tab-btn');
+          buttons.forEach(function (other) {
+            var active = other === btn;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-tab-panel') !== id;
+          });
+          /* A rail inside a hidden panel measured as zero-width; now it can. */
+          document.dispatchEvent(new CustomEvent('rail:refresh'));
+        });
+      });
+
+      /* Countdown */
+      var countdown = root.querySelector('[data-countdown]');
+      if (!countdown) return;
+      var endRaw = String(countdown.getAttribute('data-end')).trim().replace(' ', 'T');
+      /* A bare date means "through the end of that day" for the shopper, not
+         UTC midnight - which would stop the clock at 07:00 in Viet Nam. */
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endRaw)) endRaw += 'T23:59:59';
+      var end = new Date(endRaw);
+      if (isNaN(end.getTime())) { countdown.hidden = true; return; }
+      var fields = {
+        d: countdown.querySelector('[data-cd-days]'),
+        h: countdown.querySelector('[data-cd-hours]'),
+        m: countdown.querySelector('[data-cd-mins]'),
+        s: countdown.querySelector('[data-cd-secs]')
+      };
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var diff = end.getTime() - Date.now();
+        if (diff <= 0) {
+          countdown.hidden = true;
+          window.clearInterval(timer);
+          return;
+        }
+        var secs = Math.floor(diff / 1000);
+        fields.d.textContent = pad(Math.floor(secs / 86400));
+        fields.h.textContent = pad(Math.floor((secs % 86400) / 3600));
+        fields.m.textContent = pad(Math.floor((secs % 3600) / 60));
+        fields.s.textContent = pad(secs % 60);
+      }
+      var timer = window.setInterval(tick, 1000);
+      tick();
+    });
+  })();
+</script>
+{%- endif -%}

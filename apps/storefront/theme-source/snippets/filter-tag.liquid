@@ -1,0 +1,26 @@
+{%- comment -%}
+  snippets/filter-tag.liquid — one filter row: a checkbox inside a label.
+  Params: tag (raw tag), label (display text), display ('check' | 'swatch'),
+          group ('size' | 'color' | 'brand' | 'other').
+
+  EVERY group is multi-select, and the selection is applied by the script in
+  snippets/main-collection.liquid rather than by following a link, because
+  Haravan's tag URLs can only AND. /collections/x/size-m+brand-cocoon returns
+  the products carrying both (verified live 2026-08-31); nothing in a URL means
+  "brand A or brand B". Across groups that AND is exactly what a shopper wants,
+  so a selection holding one value per group is fetched as a single tag URL and
+  comes back server-filtered, counted and paginated. A group holding two or
+  more values is expanded into one request per value and merged.
+{%- endcomment -%}
+{%- assign f_label = label | default: tag -%}
+<label class="cfilter cfilter--multi">
+  <input class="cfilter__input" type="checkbox" data-filter="{{ tag | handleize }}" data-filter-group="{{ group | default: 'other' }}" data-filter-label="{{ f_label | escape }}">
+  {%- if display == 'swatch' -%}
+    <span class="cfilter__dot" style="background-color: {% include 'swatch-color', color_name: f_label %};"></span>
+  {%- else -%}
+    <span class="cfilter__box" aria-hidden="true">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.75 6 6 9-13.5"/></svg>
+    </span>
+  {%- endif -%}
+  <span class="cfilter__label">{{ f_label }}</span>
+</label>

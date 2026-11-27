@@ -1,0 +1,24 @@
+{%- comment -%}
+  snippets/lookbook-pin.liquid — one hotspot pin on the lookbook image.
+  Params: pin_product (product handle), pin_left (%), pin_top (%).
+  Renders nothing if no product handle is set.
+{%- endcomment -%}
+{%- if pin_product != blank -%}
+  {%- assign px = pin_left | default: 50 | plus: 0 -%}
+  {%- assign py = pin_top | default: 50 | plus: 0 -%}
+  <div class="stl__pin-wrap" style="left: {{ px }}%; top: {{ py }}%;">
+    <button type="button"
+            class="stl__pin"
+            data-stl-pin
+            data-handle="{{ pin_product.handle | default: pin_product }}"
+            aria-expanded="false"
+            aria-label="Xem chi tiết sản phẩm">
+      <span class="stl__pin-dot"></span>
+    </button>
+    <div class="stl__tooltip{% if px > 55 %} stl__tooltip--left{% endif %}{% if py < 30 %} stl__tooltip--below{% endif %}" data-stl-tooltip hidden>
+      <div class="stl__tooltip-body" data-stl-body>
+        <span class="stl__loading">Đang tải…</span>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

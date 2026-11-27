@@ -1,0 +1,69 @@
+{%- comment -%}
+  snippets/swatch-color.liquid
+  Outputs a CSS color for a color-option value (English + Vietnamese names).
+  Usage: inside a style attribute, include 'swatch-color' with param color_name: value.
+  Two passes: the exact names below, then a 'contains' sweep so a compound value a
+  merchant types in the admin ('Do Ruou', 'Xanh Reu Dam', 'Hong Pastel') still lands
+  on the right family instead of the gray fallback. Order inside the sweep matters -
+  the most specific name has to be tested before the family word it contains.
+  Falls back to the raw value (valid for English CSS color names), else gray.
+{%- endcomment -%}
+{%- assign cn = color_name | strip | downcase -%}
+{%- case cn -%}
+  {%- when 'black', 'đen', 'den' -%}#111111
+  {%- when 'white', 'trắng', 'trang' -%}#FFFFFF
+  {%- when 'gray', 'grey', 'xám', 'xam', 'ghi' -%}#9CA3AF
+  {%- when 'charcoal', 'xám đậm' -%}#374151
+  {%- when 'beige', 'be', 'kem', 'cream', 'ivory' -%}#E8DCC8
+  {%- when 'brown', 'nâu', 'nau', 'chocolate' -%}#8B5A2B
+  {%- when 'tan', 'camel', 'khaki', 'kaki' -%}#C8A165
+  {%- when 'red', 'đỏ', 'do' -%}#DC2626
+  {%- when 'burgundy', 'wine', 'wine red', 'đỏ đô', 'đỏ rượu', 'do ruou', 'đỏ rượu vang', 'rượu vang', 'bordeaux', 'đỏ mận', 'maroon' -%}#7F1D1D
+  {%- when 'pink', 'hồng', 'hong' -%}#EC4899
+  {%- when 'blush', 'hồng nhạt' -%}#F9A8D4
+  {%- when 'orange', 'cam' -%}#F97316
+  {%- when 'yellow', 'vàng', 'vang' -%}#EAB308
+  {%- when 'mustard', 'vàng nghệ' -%}#CA8A04
+  {%- when 'green', 'xanh lá', 'xanh la' -%}#16A34A
+  {%- when 'olive', 'rêu', 'reu', 'xanh rêu' -%}#556B2F
+  {%- when 'mint', 'xanh mint' -%}#6EE7B7
+  {%- when 'blue', 'xanh', 'xanh dương', 'xanh duong' -%}#2563EB
+  {%- when 'navy', 'xanh navy', 'xanh than' -%}#1E3A5F
+  {%- when 'sky', 'light blue', 'xanh nhạt' -%}#7DD3FC
+  {%- when 'denim', 'jean' -%}#3B5B7E
+  {%- when 'purple', 'tím', 'tim' -%}#8B5CF6
+  {%- when 'lavender', 'tím nhạt' -%}#C4B5FD
+  {%- when 'silver', 'bạc', 'bac' -%}#D1D5DB
+  {%- when 'gold', 'vàng gold' -%}#D4AF37
+  {%- when 'multi', 'multicolor', 'nhiều màu', 'họa tiết' -%}#D1D5DB
+  {%- else -%}
+    {%- assign hit = '' -%}
+    {%- if cn contains 'đỏ đô' or cn contains 'đỏ rượu' or cn contains 'do ruou' or cn contains 'rượu vang' or cn contains 'đỏ mận' or cn contains 'burgundy' or cn contains 'bordeaux' or cn contains 'wine' or cn contains 'maroon' -%}{%- assign hit = '#7F1D1D' -%}
+    {%- elsif cn contains 'hồng nhạt' or cn contains 'hồng phấn' or cn contains 'hồng pastel' or cn contains 'blush' -%}{%- assign hit = '#F9A8D4' -%}
+    {%- elsif cn contains 'hồng' or cn contains 'pink' -%}{%- assign hit = '#EC4899' -%}
+    {%- elsif cn contains 'xanh rêu' or cn contains 'rêu' or cn contains 'olive' -%}{%- assign hit = '#556B2F' -%}
+    {%- elsif cn contains 'xanh than' or cn contains 'navy' -%}{%- assign hit = '#1E3A5F' -%}
+    {%- elsif cn contains 'mint' -%}{%- assign hit = '#6EE7B7' -%}
+    {%- elsif cn contains 'xanh lá' or cn contains 'xanh la' or cn contains 'green' -%}{%- assign hit = '#16A34A' -%}
+    {%- elsif cn contains 'xanh nhạt' or cn contains 'light blue' or cn contains 'sky' -%}{%- assign hit = '#7DD3FC' -%}
+    {%- elsif cn contains 'denim' or cn contains 'jean' -%}{%- assign hit = '#3B5B7E' -%}
+    {%- elsif cn contains 'xanh' or cn contains 'blue' -%}{%- assign hit = '#2563EB' -%}
+    {%- elsif cn contains 'xám đậm' or cn contains 'charcoal' -%}{%- assign hit = '#374151' -%}
+    {%- elsif cn contains 'xám' or cn contains 'xam' or cn contains 'gray' or cn contains 'grey' -%}{%- assign hit = '#9CA3AF' -%}
+    {%- elsif cn contains 'đen' or cn contains 'black' -%}{%- assign hit = '#111111' -%}
+    {%- elsif cn contains 'trắng' or cn contains 'white' -%}{%- assign hit = '#FFFFFF' -%}
+    {%- elsif cn contains 'kem' or cn contains 'beige' or cn contains 'cream' or cn contains 'ivory' -%}{%- assign hit = '#E8DCC8' -%}
+    {%- elsif cn contains 'camel' or cn contains 'khaki' or cn contains 'kaki' or cn contains 'da bò' -%}{%- assign hit = '#C8A165' -%}
+    {%- elsif cn contains 'nâu' or cn contains 'nau' or cn contains 'brown' or cn contains 'chocolate' -%}{%- assign hit = '#8B5A2B' -%}
+    {%- elsif cn contains 'đỏ' or cn contains 'red' -%}{%- assign hit = '#DC2626' -%}
+    {%- elsif cn contains 'orange' or cn contains 'cam' -%}{%- assign hit = '#F97316' -%}
+    {%- elsif cn contains 'vàng nghệ' or cn contains 'mustard' -%}{%- assign hit = '#CA8A04' -%}
+    {%- elsif cn contains 'gold' -%}{%- assign hit = '#D4AF37' -%}
+    {%- elsif cn contains 'vàng' or cn contains 'yellow' -%}{%- assign hit = '#EAB308' -%}
+    {%- elsif cn contains 'tím nhạt' or cn contains 'lavender' -%}{%- assign hit = '#C4B5FD' -%}
+    {%- elsif cn contains 'tím' or cn contains 'tim' or cn contains 'purple' -%}{%- assign hit = '#8B5CF6' -%}
+    {%- elsif cn contains 'bạc' or cn contains 'bac' or cn contains 'silver' -%}{%- assign hit = '#D1D5DB' -%}
+    {%- elsif cn contains 'nhiều màu' or cn contains 'họa tiết' or cn contains 'multi' -%}{%- assign hit = '#D1D5DB' -%}
+    {%- endif -%}
+    {%- if hit != '' -%}{{ hit }}{%- elsif cn contains ' ' or cn == '' -%}#D1D5DB{%- else -%}{{ cn }}{%- endif -%}
+{%- endcase -%}

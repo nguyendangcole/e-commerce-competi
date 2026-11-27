@@ -1,0 +1,54 @@
+{% comment %} templates/customers[account].liquid — dashboard with order history. {% endcomment %}
+<section class="page-container section-pad">
+  <div class="account-head">
+    <div>
+      <h1 class="section-title">Tài khoản của tôi</h1>
+      <p class="account-sub">{{ customer.name }} — {{ customer.email }}</p>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <a class="btn btn--secondary" href="/account/addresses">Sổ địa chỉ</a>
+      <a class="btn btn--secondary" href="/account/logout">Đăng xuất</a>
+    </div>
+  </div>
+
+  <h2 class="account-h2">Lịch sử đơn hàng</h2>
+  {%- if customer.orders.size > 0 -%}
+    <div class="account-table-wrap">
+      <table class="account-table">
+        <thead>
+          <tr>
+            <th>Đơn hàng</th>
+            <th>Ngày</th>
+            <th>Thanh toán</th>
+            <th>Giao hàng</th>
+            <th>Tổng</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for order in customer.orders -%}
+            <tr>
+              <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+              <td>{{ order.created_at | date: '%d/%m/%Y' }}</td>
+              <td>{% include 'order-status', os_kind: 'financial', os_value: order.financial_status %}</td>
+              <td>{% include 'order-status', os_kind: 'fulfillment', os_value: order.fulfillment_status %}</td>
+              <td>{{ order.total_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  {%- else -%}
+    <p class="account-empty">Bạn chưa có đơn hàng nào.</p>
+    <a class="btn btn--primary" href="/collections/all">Bắt đầu mua sắm</a>
+  {%- endif -%}
+
+  {%- if customer.default_address -%}
+    <h2 class="account-h2">Địa chỉ mặc định</h2>
+    <p class="account-address">
+      {{ customer.default_address.address1 }}{% if customer.default_address.address2 != blank %}, {{ customer.default_address.address2 }}{% endif %}<br>
+      {{ customer.default_address.city }}{% if customer.default_address.province != blank %}, {{ customer.default_address.province }}{% endif %}<br>
+      {%- if customer.default_address.phone != blank -%}{{ customer.default_address.phone }}{%- endif -%}
+    </p>
+  {%- endif -%}
+</section>
+

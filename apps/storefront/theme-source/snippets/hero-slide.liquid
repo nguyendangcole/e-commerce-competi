@@ -1,0 +1,83 @@
+{%- comment -%}
+  snippets/hero-slide.liquid — one hero slide.
+  Params: slide_enable, slide_image, slide_image_mobile, slide_sub,
+          slide_heading, slide_btn_label, slide_btn_link, slide_pos,
+          slide_pos_mobile, slide_scheme, slide_eager.
+  Renders nothing when the slide is switched off, and nothing unless an image
+  or a heading is set.
+
+  NOTE: the include tag shares scope, so the caller must pass every parameter
+  on every call (including slide_eager: false) to avoid stale values
+  carrying over from the previous slide.
+
+  CAUTION: never write Liquid tag syntax (curly-brace-percent) inside a
+  comment block — Haravan still parses comment contents, and an invalid tag
+  there breaks this whole file with an inline ThemeSyntaxError at every
+  include call site.
+{%- endcomment -%}
+{%- if slide_enable != false and slide_image or slide_image_mobile or slide_heading != blank -%}
+  <div class="hero__slide" data-hero-slide>
+    {%- if slide_image or slide_image_mobile -%}
+      {%- comment -%} The first slide is the page's largest contentful paint on a live store, so it loads eagerly at high priority; the rest stay lazy. {%- endcomment -%}
+      {%- assign hero_source = slide_image | default: slide_image_mobile -%}
+      <picture>
+        {%- if slide_image_mobile -%}
+          <source media="(max-width: 767px)" srcset="{% include 'image-srcset', srcset_image: slide_image_mobile, srcset_ratio_w: 4, srcset_ratio_h: 5 %}" sizes="100vw">
+        {%- endif -%}
+        <img class="hero__img"
+             src="{{ hero_source | img_url: '1024x1024' }}"
+             srcset="{% include 'image-srcset', srcset_image: hero_source, srcset_ratio_w: 16, srcset_ratio_h: 7 %}, {{ hero_source | img_url: '2048x2048' }} 2048w"
+             sizes="100vw"
+             width="2048"
+             height="896"
+             data-max-width="2048"
+             alt="{{ slide_heading | default: shop.name | escape }}"
+             decoding="async"
+             {% if slide_eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="low"{% endif %}>
+      </picture>
+    {%- else -%}
+      <div class="hero__img hero__img--placeholder">{% include 'placeholder-mark' %}</div>
+    {%- endif -%}
+
+    {%- comment -%} The light scheme writes white text over a dark scrim, which assumes a photograph. With no image set the slot is pale, so fall back to dark text — otherwise a fresh install shows an unreadable hero. {%- endcomment -%}
+    {%- assign slide_scheme_used = slide_scheme | default: 'light' -%}
+    {%- unless slide_image or slide_image_mobile -%}{%- assign slide_scheme_used = 'dark' -%}{%- endunless -%}
+    {%- comment -%} The anchor is stored as vertical-horizontal, e.g. bottom-left. Stores set up before the 3x3 grid saved a bare left/center/right, which meant vertically centred — keep that reading so nothing moves on upgrade. {%- endcomment -%}
+    {%- assign slide_pos_used = slide_pos | default: 'middle-left' -%}
+    {%- if slide_pos_used == 'left' or slide_pos_used == 'center' or slide_pos_used == 'right' -%}
+      {%- assign slide_pos_used = 'middle-' | append: slide_pos_used -%}
+    {%- endif -%}
+    {%- assign hero_anchor = slide_pos_used | split: '-' -%}
+    {%- assign hero_y = hero_anchor[0] | default: 'middle' -%}
+    {%- assign hero_x = hero_anchor[1] | default: 'left' -%}
+    {%- unless 'top,middle,bottom' contains hero_y -%}{%- assign hero_y = 'middle' -%}{%- endunless -%}
+    {%- unless 'left,center,right' contains hero_x -%}{%- assign hero_x = 'left' -%}{%- endunless -%}
+
+    {%- comment -%} Mobile crops the same photo to 4:5, so the subject lands somewhere else and the text needs its own anchor. 'auto' reproduces the old behaviour: same side as desktop, pinned to the bottom. {%- endcomment -%}
+    {%- assign slide_pos_m_used = slide_pos_mobile | default: 'auto' -%}
+    {%- if slide_pos_m_used == 'left' or slide_pos_m_used == 'center' or slide_pos_m_used == 'right' -%}
+      {%- assign slide_pos_m_used = 'bottom-' | append: slide_pos_m_used -%}
+    {%- endif -%}
+    {%- if slide_pos_m_used == 'auto' -%}
+      {%- assign hero_my = 'bottom' -%}
+      {%- assign hero_mx = hero_x -%}
+    {%- else -%}
+      {%- assign hero_m_anchor = slide_pos_m_used | split: '-' -%}
+      {%- assign hero_my = hero_m_anchor[0] | default: 'bottom' -%}
+      {%- assign hero_mx = hero_m_anchor[1] | default: 'left' -%}
+      {%- unless 'top,middle,bottom' contains hero_my -%}{%- assign hero_my = 'bottom' -%}{%- endunless -%}
+      {%- unless 'left,center,right' contains hero_mx -%}{%- assign hero_mx = hero_x -%}{%- endunless -%}
+    {%- endif -%}
+    <div class="hero__content hero__content--y-{{ hero_y }} hero__content--x-{{ hero_x }} hero__content--my-{{ hero_my }} hero__content--mx-{{ hero_mx }} hero__content--{{ slide_scheme_used }}">
+      {%- if slide_sub != blank -%}
+        <p class="hero__sub">{{ slide_sub }}</p>
+      {%- endif -%}
+      {%- if slide_heading != blank -%}
+        <h2 class="hero__title">{{ slide_heading }}</h2>
+      {%- endif -%}
+      {%- if slide_btn_label != blank -%}
+        <a class="btn hero__cta" href="{{ slide_btn_link | default: '/collections/all' }}">{{ slide_btn_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

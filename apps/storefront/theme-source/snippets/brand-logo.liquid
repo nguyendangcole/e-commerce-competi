@@ -1,0 +1,16 @@
+{%- comment -%}
+  snippets/brand-logo.liquid — one logo in the brand rail.
+  Params: bl_image, bl_link. Renders nothing if no image is set.
+  Pass both parameters on every call — an include shares scope.
+{%- endcomment -%}
+{%- if bl_image -%}
+  {%- if bl_link != blank -%}
+    <a class="brand-rail__item" href="{{ bl_link }}">
+      <img src="{{ bl_image | img_url: 'medium' }}" srcset="{% include 'image-srcset', srcset_image: bl_image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="160px" width="240" height="240" alt="{{ bl_image.alt | default: 'Logo thương hiệu' | escape }}" loading="lazy" decoding="async">
+    </a>
+  {%- else -%}
+    <span class="brand-rail__item">
+      <img src="{{ bl_image | img_url: 'medium' }}" srcset="{% include 'image-srcset', srcset_image: bl_image, srcset_ratio_w: 1, srcset_ratio_h: 1 %}" sizes="160px" width="240" height="240" alt="{{ bl_image.alt | default: 'Logo thương hiệu' | escape }}" loading="lazy" decoding="async">
+    </span>
+  {%- endif -%}
+{%- endif -%}

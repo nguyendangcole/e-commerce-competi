@@ -1,0 +1,32 @@
+{%- comment -%}
+  snippets/brand-logos.liquid — brand / partner logo rail.
+  Six slots, configured in Theme Settings → Thương hiệu (brand1_* … brand6_*).
+  Skipped entirely when no logo is uploaded, so a fresh install shows nothing
+  rather than an empty strip. Logos sit at reduced opacity and lift to full on
+  hover, which keeps them quiet next to the product photography.
+{%- endcomment -%}
+{%- assign brand_count = 0 -%}
+{%- if settings.brand1_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+{%- if settings.brand2_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+{%- if settings.brand3_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+{%- if settings.brand4_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+{%- if settings.brand5_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+{%- if settings.brand6_image -%}{%- assign brand_count = brand_count | plus: 1 -%}{%- endif -%}
+
+{%- if brand_count > 0 -%}
+  <section class="brand-band">
+    <div class="page-container">
+      {%- if settings.brands_title != blank -%}
+        <p class="brand-band__title" data-reveal>{{ settings.brands_title }}</p>
+      {%- endif -%}
+      <div class="brand-rail" data-reveal-list>
+        {% include 'brand-logo', bl_image: settings.brand1_image, bl_link: settings.brand1_link %}
+        {% include 'brand-logo', bl_image: settings.brand2_image, bl_link: settings.brand2_link %}
+        {% include 'brand-logo', bl_image: settings.brand3_image, bl_link: settings.brand3_link %}
+        {% include 'brand-logo', bl_image: settings.brand4_image, bl_link: settings.brand4_link %}
+        {% include 'brand-logo', bl_image: settings.brand5_image, bl_link: settings.brand5_link %}
+        {% include 'brand-logo', bl_image: settings.brand6_image, bl_link: settings.brand6_link %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

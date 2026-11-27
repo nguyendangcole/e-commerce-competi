@@ -1,0 +1,16 @@
+{% comment %}
+  snippets/usp-icons.liquid — brand value / USP feature blocks.
+  Four slots, configured in Theme Settings → USP icons (usp1_* … usp4_*).
+  A slot with a blank title is skipped.
+{% endcomment %}
+
+<section class="usp">
+  <div class="page-container">
+    <div class="usp__grid" data-reveal-list>
+      {% include 'usp-item', icon: settings.usp1_icon, title: settings.usp1_title, text: settings.usp1_text %}
+      {% include 'usp-item', icon: settings.usp2_icon, title: settings.usp2_title, text: settings.usp2_text %}
+      {% include 'usp-item', icon: settings.usp3_icon, title: settings.usp3_title, text: settings.usp3_text %}
+      {% include 'usp-item', icon: settings.usp4_icon, title: settings.usp4_title, text: settings.usp4_text %}
+    </div>
+  </div>
+</section>

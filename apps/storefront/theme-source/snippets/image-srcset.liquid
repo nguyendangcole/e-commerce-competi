@@ -1,0 +1,29 @@
+{%- comment -%}
+  snippets/image-srcset.liquid — a responsive srcset ladder for one image.
+  Params: srcset_image, srcset_ratio_w, srcset_ratio_h.
+  Pass all three on every call — an include shares scope, so an omitted ratio
+  would silently inherit the previous call's value.
+
+  Two Haravan limits shape this, both verified live on 2026-08-28:
+
+  1. The CDN serves only the named legacy sizes plus 1024x1024, 2048x2048 and
+     master. Arbitrary WxH suffixes 404, and img_url with a crop argument
+     returns an empty string. So the ladder is fixed: compact 160, medium 240,
+     large 480, grande 600, 1024x1024.
+
+  2. Haravan's image drop exposes only src — width, height, aspect_ratio, size
+     and alt are all empty. So the real pixel width of each candidate cannot be
+     read, and a width descriptor has to be inferred.
+
+  Those size names are box dimensions: an image fits inside the box, so only a
+  landscape image is actually box-wide. The descriptors below assume the source
+  matches the slot it is rendered into, which is what the theme's object-fit
+  cover layout expects anyway. Guessing narrow is the safe direction: if the
+  source turns out to be wider than the slot the browser simply steps up one
+  size — sharp, slightly heavier. Guessing wide would serve a blurry image.
+{%- endcomment -%}
+{%- assign is_rw = srcset_ratio_w | default: 3 -%}
+{%- assign is_rh = srcset_ratio_h | default: 4 -%}
+{%- if is_rw > is_rh -%}{%- assign is_rw = is_rh -%}{%- endif -%}
+{%- capture is_out -%}{{ srcset_image | img_url: 'compact' }} {{ 160 | times: is_rw | divided_by: is_rh | round }}w, {{ srcset_image | img_url: 'medium' }} {{ 240 | times: is_rw | divided_by: is_rh | round }}w, {{ srcset_image | img_url: 'large' }} {{ 480 | times: is_rw | divided_by: is_rh | round }}w, {{ srcset_image | img_url: 'grande' }} {{ 600 | times: is_rw | divided_by: is_rh | round }}w, {{ srcset_image | img_url: '1024x1024' }} {{ 1024 | times: is_rw | divided_by: is_rh | round }}w{%- endcapture -%}
+{{- is_out -}}

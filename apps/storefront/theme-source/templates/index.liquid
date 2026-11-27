@@ -1,0 +1,55 @@
+{%- comment -%}
+  templates/index.liquid — homepage.
+
+  Haravan has no sections, so the block order is not drag-and-drop. Instead it
+  comes from one setting, "Thứ tự khối trang chủ" (home_order): a comma
+  separated list of keys the merchant can reorder or shorten in the Theme
+  Customizer, with no code edit and no theme update. An unknown key is
+  ignored, and a key left out simply hides that block.
+
+  Keys: hero, usp, cats, promos, ptabs, showcase, stl, brands, blog, sgal,
+  newsletter.
+
+  Each block also has its own show/hide checkbox in Theme Settings, which the
+  Themes Store checklist requires. Order and visibility are therefore separate
+  controls: unticking a box hides the block without the merchant having to
+  edit the order string.
+
+  The default order alternates contained white sections with full-bleed and
+  tinted ones so the page reads as designed rather than stacked, and puts the
+  trust badges directly under the hero where they do the most work.
+{%- endcomment -%}
+{%- comment -%} The homepage's only heading candidates are block h2s, so without this the most important page has no h1 at all. Visually hidden: the hero already says it with a picture. Skipped when the header is showing the store name as a wordmark, because that is already this page's h1 — see snippets/header.liquid. {%- endcomment -%}
+{%- if settings.logo and settings.show_logo != false -%}
+  <h1 class="visually-hidden">{{ shop.name }}</h1>
+{%- endif -%}
+
+{%- assign home_default = 'hero,usp,cats,promos,ptabs,showcase,stl,brands,blog,sgal,newsletter' -%}
+{%- assign home_blocks = settings.home_order | default: home_default | split: ',' -%}
+{%- for home_block in home_blocks -%}
+  {%- assign home_key = home_block | strip | downcase -%}
+  {%- case home_key -%}
+    {%- when 'hero' -%}
+      {%- unless settings.hero_enable == false -%}{% include 'hero-slider' %}{%- endunless -%}
+    {%- when 'usp' -%}
+      {%- unless settings.usp_enable == false -%}{% include 'usp-icons' %}{%- endunless -%}
+    {%- when 'cats' -%}
+      {%- unless settings.cats_enable == false -%}{% include 'featured-collections' %}{%- endunless -%}
+    {%- when 'promos' -%}
+      {%- unless settings.promos_enable == false -%}{% include 'promo-banners' %}{%- endunless -%}
+    {%- when 'ptabs' -%}
+      {%- unless settings.ptabs_enable == false -%}{% include 'product-tabs' %}{%- endunless -%}
+    {%- when 'showcase' -%}
+      {%- unless settings.show_enable == false -%}{% include 'collection-showcase' %}{%- endunless -%}
+    {%- when 'stl' -%}
+      {%- unless settings.stl_enable == false -%}{% include 'shop-the-look' %}{%- endunless -%}
+    {%- when 'brands' -%}
+      {%- unless settings.brands_enable == false -%}{% include 'brand-logos' %}{%- endunless -%}
+    {%- when 'blog' -%}
+      {%- unless settings.blogt_enable == false -%}{% include 'blog-teaser' %}{%- endunless -%}
+    {%- when 'sgal' -%}
+      {%- unless settings.sgal_enable == false -%}{% include 'social-gallery' %}{%- endunless -%}
+    {%- when 'newsletter' -%}
+      {%- unless settings.nlb_enable == false -%}{% include 'newsletter-band' %}{%- endunless -%}
+  {%- endcase -%}
+{%- endfor -%}

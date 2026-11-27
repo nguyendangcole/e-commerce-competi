@@ -1,0 +1,901 @@
+{% comment %}
+  snippets/main-product.liquid — product detail page.
+  - Gallery: vertical thumbnails (desktop) / swipe slider with counter (mobile)
+  - Variant matrix: color swatches + size pills, live price/SKU/availability
+  - Hướng dẫn chọn size modal, qty stepper, Ajax Add to Cart + Buy It Now
+  - Mobile sticky add-to-cart bar
+  - Accordion info tabs, Frequently Bought Together, related carousel
+{% endcomment %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- if current_variant == blank -%}{%- assign current_variant = product.variants.first -%}{%- endif -%}
+{%- assign has_only_default = false -%}
+{%- if product.variants.size == 1 and current_variant.title contains 'Default' -%}
+  {%- assign has_only_default = true -%}
+{%- endif -%}
+{%- assign on_sale = false -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  {%- assign on_sale = true -%}
+  {%- comment -%} Haravan's divided_by returns a float, so round for display. {%- endcomment -%}
+  {%- assign save_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price | round -%}
+{%- endif -%}
+
+<section class="pdp page-container" data-product>
+  <div class="pdp__layout">
+
+    {%- comment -%} ---------------- Gallery ---------------- {%- endcomment -%}
+    <div class="pdp__gallery" data-gallery>
+      {%- if product.images.size > 1 -%}
+        <div class="pdp__thumbs" role="group" aria-label="Hình ảnh sản phẩm">
+          {%- for image in product.images -%}
+            <button type="button"
+                    class="pdp__thumb{% if forloop.first %} is-active{% endif %}"
+                    data-thumb="{{ forloop.index0 }}"
+                    aria-label="Ảnh {{ forloop.index }}">
+              <img src="{{ image | img_url: 'compact' }}" width="160" height="213" alt="{{ image.alt | default: product.title | escape }}" loading="lazy" fetchpriority="low" decoding="async">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="pdp__track-wrap">
+        <div class="pdp__track" data-gallery-track>
+          {%- for image in product.images -%}
+            <div class="pdp__slide{% if forloop.first %} is-active{% endif %}"
+                 data-slide="{{ forloop.index0 }}"
+                 data-image-url="{{ image | img_url: 'grande' }}"
+                 data-zoom-url="{{ image | img_url: '1024x1024' }}"
+                 data-zoom-hi="{{ image | img_url: '2048x2048' }}">
+              <img src="{{ image | img_url: '1024x1024' }}"
+                   srcset="{% include 'image-srcset', srcset_image: image, srcset_ratio_w: 3, srcset_ratio_h: 4 %}"
+                   sizes="(min-width: 1024px) 52vw, 100vw"
+                   width="1024"
+                   height="1365"
+                   alt="{{ product.title | escape }} — ảnh {{ forloop.index }}"
+                   decoding="async"
+                   {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="low"{% endif %}>
+            </div>
+          {%- endfor -%}
+          {%- if product.images.size == 0 -%}
+            <div class="pdp__slide is-active"><div class="pdp__placeholder">{% include 'placeholder-mark' %}</div></div>
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <span class="pdp__counter"><span data-gallery-current>1</span> / {{ product.images.size }}</span>
+        {%- endif -%}
+        {%- unless settings.pdp_zoom_enable == false -%}
+          {%- if product.images.size > 0 -%}
+            <button type="button" class="pdp__zoom-btn" data-lightbox-open aria-label="Phóng to ảnh">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5"/></svg>
+            </button>
+          {%- endif -%}
+        {%- endunless -%}
+      </div>
+    </div>
+
+    {%- comment -%} ---------------- Buy box ---------------- {%- endcomment -%}
+    <div class="pdp__info">
+      {%- if settings.pdp_show_vendor != false and product.vendor != blank -%}
+        <p class="pdp__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <h1 class="pdp__title">{{ product.title }}</h1>
+
+      <div class="pdp__meta">
+        {%- if settings.pdp_show_sku != false -%}
+          {%- comment -%} Haravan returns an empty object, not nil, for a variant with no SKU. It stringifies to "[object Object]" and sails straight past default / != blank, so capture it and drop that literal. {%- endcomment -%}
+          {%- capture cv_sku -%}{{ current_variant.sku }}{%- endcapture -%}
+          {%- if cv_sku contains 'object Object' -%}{%- assign cv_sku = '' -%}{%- endif -%}
+          <span class="pdp__sku">SKU: <span data-sku>{{ cv_sku | default: '—' }}</span></span>
+        {%- endif -%}
+        <span class="pdp__stock{% unless current_variant.available %} is-soldout{% endunless %}" data-availability>
+          {%- if current_variant.available -%}Còn hàng{%- else -%}Hết hàng{%- endif -%}
+        </span>
+      </div>
+
+      <div class="pdp__prices">
+        <span class="pdp__price{% if on_sale %} price--sale{% endif %}" data-price>{{ current_variant.price | money }}</span>
+        <s class="pdp__compare" data-compare {% unless on_sale %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+        <span class="badge badge--sale" data-save {% unless on_sale %}hidden{% endunless %}>Giảm {{ save_pct }}%</span>
+      </div>
+
+      {%- if settings.pdp_scarcity_enable != false -%}
+        {%- comment -%} inventory_quantity is a plain count, not money - no subunit scaling here. On a store where Haravan does not expose it the default of 0 keeps this permanently hidden. {%- endcomment -%}
+        {%- assign scar_max = settings.pdp_scarcity_threshold | default: '5' | plus: 0 -%}
+        {%- assign scar_qty = current_variant.inventory_quantity | default: 0 -%}
+        {%- assign scar_show = false -%}
+        {%- if current_variant.available and current_variant.inventory_management != blank and scar_qty > 0 and scar_qty <= scar_max -%}
+          {%- assign scar_show = true -%}
+        {%- endif -%}
+        <p class="pdp__scarcity" data-scarcity data-scarcity-max="{{ scar_max }}" {% unless scar_show %}hidden{% endunless %}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5s.75 2.25.75 4.5c0 2.16-1.35 3.75-3.53 3.75-2.19 0-3.72-1.59-3.72-3.75l.03-.36C4.9 8.16 3.75 10.84 3.75 13.5A8.25 8.25 0 0 0 12 21.75a8.25 8.25 0 0 0 8.25-8.25c0-6.51-6.75-12-6.75-12Z"/></svg>
+          Chỉ còn <strong data-scarcity-count>{{ scar_qty }}</strong> sản phẩm — đặt hàng sớm kẻo hết!
+        </p>
+      {%- endif -%}
+
+      <form action="/cart/add" method="post" class="pdp__form" data-product-form>
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+        {%- unless has_only_default -%}
+          {%- for option in product.options -%}
+            {%- assign option_index = forloop.index -%}
+            {%- assign opt_down = option | downcase -%}
+            {%- assign is_color = false -%}
+            {%- if opt_down contains 'color' or opt_down contains 'colour' or opt_down contains 'màu' -%}
+              {%- assign is_color = true -%}
+            {%- endif -%}
+            {%- assign is_size = false -%}
+            {%- if opt_down contains 'size' or opt_down contains 'kích' -%}
+              {%- assign is_size = true -%}
+            {%- endif -%}
+            {%- case option_index -%}
+              {%- when 1 -%}{%- assign current_val = current_variant.option1 -%}
+              {%- when 2 -%}{%- assign current_val = current_variant.option2 -%}
+              {%- else -%}{%- assign current_val = current_variant.option3 -%}
+            {%- endcase -%}
+
+            <fieldset class="pdp__option" data-option-index="{{ option_index }}">
+              <legend class="pdp__option-legend">
+                <span>{{ option }}: <strong data-selected-value>{{ current_val }}</strong></span>
+                {%- if is_size and settings.pdp_size_guide_enable != false -%}
+                  <button type="button" class="pdp__size-guide-btn" data-size-guide-open>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M6.5 8.5v3M10.25 8.5v2M14 8.5v3M17.75 8.5v2"/></svg>
+                    Hướng dẫn chọn size
+                  </button>
+                {%- endif -%}
+              </legend>
+
+              <div class="pdp__option-values{% if is_color %} pdp__option-values--color{% endif %}">
+                {%- assign seen_vals = ',' -%}
+                {%- for variant in product.variants -%}
+                  {%- case option_index -%}
+                    {%- when 1 -%}{%- assign val = variant.option1 -%}
+                    {%- when 2 -%}{%- assign val = variant.option2 -%}
+                    {%- else -%}{%- assign val = variant.option3 -%}
+                  {%- endcase -%}
+                  {%- capture vkey -%},{{ val }},{%- endcapture -%}
+                  {%- unless seen_vals contains vkey -%}
+                    {%- assign seen_vals = seen_vals | append: val | append: ',' -%}
+                    <input type="radio"
+                           class="pdp__option-input"
+                           name="option-{{ option_index }}"
+                           id="Opt-{{ option_index }}-{{ variant.id }}"
+                           value="{{ val | escape }}"
+                           {% if is_color %}aria-label="{{ option | escape }}: {{ val | escape }}"{% endif %}
+                           {% if val == current_val %}checked{% endif %}>
+                    {%- if is_color -%}
+                      <label class="pdp__swatch"
+                             for="Opt-{{ option_index }}-{{ variant.id }}"
+                             title="{{ val | escape }}">
+                        <span style="background-color: {% include 'swatch-color', color_name: val %};"></span>
+                      </label>
+                    {%- else -%}
+                      <label class="pdp__pill" for="Opt-{{ option_index }}-{{ variant.id }}">{{ val }}</label>
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="pdp__buy-row">
+          <div class="qty qty--lg">
+            <button type="button" class="qty__btn" data-qty-minus aria-label="Giảm số lượng">&minus;</button>
+            <input class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" data-qty-input aria-label="Số lượng">
+            <button type="button" class="qty__btn" data-qty-plus aria-label="Tăng số lượng">+</button>
+          </div>
+          <button type="submit"
+                  class="btn btn--secondary pdp__atc"
+                  data-atc
+                  {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}Thêm vào giỏ{%- else -%}Hết hàng{%- endif -%}
+          </button>
+          <button type="button"
+                  class="pdp__wishlist"
+                  data-wishlist-toggle="{{ product.handle }}"
+                  aria-label="Yêu thích {{ product.title | escape }}"
+                  aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          </button>
+        </div>
+        <button type="button"
+                class="btn btn--accent btn--full pdp__buy-now"
+                data-buy-now
+                {% unless current_variant.available %}disabled{% endunless %}>
+          Mua ngay
+        </button>
+      </form>
+
+      {%- comment -%} ---------------- Thông báo khi có hàng ---------------- {%- endcomment -%}
+      {%- comment -%} ONE FORM PER PAGE: when this block is on (the default), the footer newsletter and the popup's form stand down on product templates - see snippets/footer.liquid. The cart form above is plain HTML, not a Liquid form tag, so it draws no reCAPTCHA script and does not count. The request lands in the store's contact inbox; no app needed. Rendered on every product page (hidden while the selected variant is in stock) so the form census stays static per template. {%- endcomment -%}
+      {%- if settings.pdp_bis_enable != false -%}
+        {%- comment -%} Haravan carries a contact form's result in the session across the redirect, so form.errors can be a leftover from a submission on another page entirely. Gate both messages on this variant really being out of stock, or an in-stock product would announce that it is sold out. {%- endcomment -%}
+        {%- assign bis_result = false -%}
+        {%- unless current_variant.available -%}{%- assign bis_result = true -%}{%- endunless -%}
+        <div class="pdp__bis" data-bis {% if current_variant.available %}hidden{% endif %}>
+          {% form 'contact' %}
+            {%- if form.posted_successfully? and bis_result -%}
+              <p class="form-success">Đã ghi nhận! Chúng tôi sẽ báo bạn ngay khi sản phẩm có hàng trở lại.</p>
+            {%- else -%}
+              {%- if form.errors and bis_result -%}
+                <p class="form-errors">Vui lòng nhập địa chỉ email hợp lệ.</p>
+              {%- endif -%}
+              <p class="pdp__bis-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                Sản phẩm tạm hết hàng — để lại email, chúng tôi sẽ báo bạn ngay khi có lại.
+              </p>
+              <input type="hidden" name="contact[name]" value="Thông báo khi có hàng">
+              <input type="hidden" name="contact[body]" value="Yêu cầu báo khi có hàng: {{ product.title | escape }}" data-bis-body>
+              <div class="pdp__bis-row">
+                <input class="input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Email nhận thông báo có hàng" autocomplete="email">
+                <button type="submit" class="btn btn--primary">Nhận thông báo</button>
+              </div>
+            {%- endif -%}
+          {% endform %}
+        </div>
+      {%- endif -%}
+
+      {%- unless settings.pdp_share_enable == false -%}
+        {%- capture pdp_share_url -%}{{ shop.url }}{{ product.url }}{%- endcapture -%}
+        {%- capture pdp_share_image -%}{% if product.featured_image %}https:{{ product.featured_image | img_url: '1024x1024' }}{% endif %}{%- endcapture -%}
+        {% include 'share-buttons', share_url: pdp_share_url, share_title: product.title, share_image: pdp_share_image %}
+      {%- endunless -%}
+
+      {%- comment -%} Info accordions {%- endcomment -%}
+      <div class="pdp__accordions">
+        {%- if product.description != blank -%}
+          <details class="pdp__acc" open>
+            <summary>Mô tả</summary>
+            <div class="rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- if settings.pdp_material_text != blank -%}
+          <details class="pdp__acc">
+            <summary>Chất liệu &amp; Form dáng</summary>
+            <div class="rte">{{ settings.pdp_material_text | newline_to_br }}</div>
+          </details>
+        {%- endif -%}
+        {%- if settings.pdp_care_text != blank -%}
+          <details class="pdp__acc">
+            <summary>Hướng dẫn bảo quản</summary>
+            <div class="rte">{{ settings.pdp_care_text | newline_to_br }}</div>
+          </details>
+        {%- endif -%}
+        {%- if settings.pdp_shipping_text != blank -%}
+          <details class="pdp__acc">
+            <summary>Vận chuyển &amp; Đổi trả</summary>
+            <div class="rte">{{ settings.pdp_shipping_text | newline_to_br }}</div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ---------------- Thường được mua cùng ---------------- {%- endcomment -%}
+  {%- if settings.pdp_fbt_enable -%}
+    {%- assign fbt_key = settings.pdp_fbt_collection.handle | default: settings.pdp_fbt_collection -%}
+    {%- assign fbt_collection = collections[fbt_key] -%}
+    {%- if fbt_collection.products.size > 0 -%}
+      <div class="pdp__fbt" data-fbt>
+        <h2 class="section-title pdp__section-title">{{ settings.pdp_fbt_title | default: 'Thường được mua cùng' }}</h2>
+        <div class="pdp__fbt-box">
+          <label class="pdp__fbt-item">
+            <input type="checkbox" checked disabled>
+            <img src="{{ product.featured_image | img_url: 'compact' }}" width="160" height="213" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" decoding="async">
+            <span class="pdp__fbt-info">
+              <span class="pdp__fbt-name">{{ product.title }} <em>(sản phẩm này)</em></span>
+              <span class="pdp__fbt-price">{{ current_variant.price | money }}</span>
+            </span>
+          </label>
+          {%- assign fbt_count = 0 -%}
+          {%- for p in fbt_collection.products -%}
+            {%- if p.id != product.id and p.available and fbt_count < 2 -%}
+              {%- assign fbt_count = fbt_count | plus: 1 -%}
+              {%- assign fbt_variant = p.first_available_variant | default: p.variants.first -%}
+              <label class="pdp__fbt-item">
+                <input type="checkbox" checked data-fbt-item data-variant="{{ fbt_variant.id }}" data-price="{{ fbt_variant.price }}">
+                <img src="{{ p.featured_image | img_url: 'compact' }}" width="160" height="213" alt="{{ p.featured_image.alt | default: p.title | escape }}" loading="lazy" decoding="async">
+                <span class="pdp__fbt-info">
+                  <a class="pdp__fbt-name" href="{{ p.url }}">{{ p.title }}</a>
+                  <span class="pdp__fbt-price">{{ fbt_variant.price | money }}</span>
+                </span>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+          <div class="pdp__fbt-foot">
+            <span>Tổng cộng: <strong data-fbt-total>—</strong></span>
+            <button type="button" class="btn btn--primary" data-fbt-add>Thêm đã chọn vào giỏ</button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- comment -%} ---------------- Có thể bạn sẽ thích ---------------- {%- endcomment -%}
+  {%- if settings.pdp_related_enable != false -%}
+    {%- comment -%} Two things shape this. Haravan returns the WHOLE collections list — not nil — when you index it with an empty handle, so `collections[x] == blank` never fires and the fallback below was unreachable until the merchant picked a collection by hand. And the fallback itself should be the product's own category: a store's merchandising buckets (frontpage, on sale, best sellers) hold most of the catalogue, while "Áo" or "Đầm & Váy" hold only their own kind, so the smallest collection the product belongs to that still has more than one product is the category. That needs no per-store setup and keeps a shopper looking at trousers seeing trousers. {%- endcomment -%}
+    {%- assign rel_pick = product.collections.first -%}
+    {%- assign rel_pick_count = 999999 -%}
+    {%- for c in product.collections -%}
+      {%- if c.products_count > 1 and c.products_count < rel_pick_count -%}
+        {%- assign rel_pick = c -%}
+        {%- assign rel_pick_count = c.products_count -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign related = rel_pick -%}
+    {%- assign rel_handle = settings.pdp_related_collection.handle | default: settings.pdp_related_collection -%}
+    {%- if rel_handle != blank -%}
+      {%- assign rel_chosen = collections[rel_handle] -%}
+      {%- if rel_chosen.products.size > 0 -%}{%- assign related = rel_chosen -%}{%- endif -%}
+    {%- endif -%}
+    {%- if related.products.size > 1 -%}
+      <div class="pdp__related">
+        <h2 class="section-title pdp__section-title">{{ settings.pdp_related_title | default: 'Có thể bạn sẽ thích' }}</h2>
+        <div class="rail" data-rail>
+        <div class="pdp__related-track" data-rail-track>
+          {%- assign rel_count = 0 -%}
+          {%- for p in related.products -%}
+            {%- if p.id != product.id and rel_count < 8 -%}
+              {%- assign rel_count = rel_count | plus: 1 -%}
+              <div class="pdp__related-item">
+                {% include 'product-card', product: p, card_eager: false %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="Sản phẩm trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
+        <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="Sản phẩm tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {% include 'recently-viewed' %}
+</section>
+
+{%- comment -%} ---------------- Hướng dẫn chọn size modal ---------------- {%- endcomment -%}
+{%- if settings.pdp_size_guide_enable != false -%}
+  {%- comment -%} Pick the size table for this product: an explicit tag wins (size-guide-ao / size-guide-quan / size-guide-giay), then the product type decides, then the general table. A cleared table falls back to the general one rather than an empty dialog. {%- endcomment -%}
+  {%- capture sg_tag_str -%},{{ product.tags | join: ',' | downcase }},{%- endcapture -%}
+  {%- assign sg_type = product.type | downcase -%}
+  {%- assign sg_kind = 'tops' -%}
+  {%- if sg_tag_str contains ',size-guide-quan,' -%}
+    {%- assign sg_kind = 'bottoms' -%}
+  {%- elsif sg_tag_str contains ',size-guide-giay,' -%}
+    {%- assign sg_kind = 'shoes' -%}
+  {%- elsif sg_tag_str contains ',size-guide-ao,' -%}
+    {%- assign sg_kind = 'tops' -%}
+  {%- elsif sg_type contains 'quần' or sg_type contains 'quan' or sg_type contains 'jean' or sg_type contains 'chân váy' -%}
+    {%- assign sg_kind = 'bottoms' -%}
+  {%- elsif sg_type contains 'giày' or sg_type contains 'giay' or sg_type contains 'dép' or sg_type contains 'sandal' or sg_type contains 'sneaker' or sg_type contains 'boot' -%}
+    {%- assign sg_kind = 'shoes' -%}
+  {%- endif -%}
+  {%- assign sg_html = settings.pdp_size_guide_html -%}
+  {%- if sg_kind == 'bottoms' -%}{%- assign sg_html = settings.pdp_size_guide_html_bottoms -%}{%- endif -%}
+  {%- if sg_kind == 'shoes' -%}{%- assign sg_html = settings.pdp_size_guide_html_shoes -%}{%- endif -%}
+  {%- comment -%} A textarea added after a store installed stays blank until the merchant saves the group (HANDOVER 3.9f), so each table carries a Liquid-side default. Without this the new tables would silently serve the tops chart - waist and hip measurements replaced by chest ones - which is worse than no size guide at all. {%- endcomment -%}
+  {%- capture sg_default_bottoms -%}<table><tr><th>Size</th><th>Vòng eo (cm)</th><th>Vòng mông (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>{%- endcapture -%}
+  {%- capture sg_default_shoes -%}<table><tr><th>Size (EU)</th><th>Chiều dài bàn chân (cm)</th></tr><tr><td>35</td><td>22,0–22,4</td></tr><tr><td>36</td><td>22,5–22,9</td></tr><tr><td>37</td><td>23,0–23,4</td></tr><tr><td>38</td><td>23,5–23,9</td></tr><tr><td>39</td><td>24,0–24,4</td></tr><tr><td>40</td><td>24,5–24,9</td></tr><tr><td>41</td><td>25,0–25,4</td></tr><tr><td>42</td><td>25,5–26,0</td></tr></table>{%- endcapture -%}
+  {%- if sg_html == blank and sg_kind == 'bottoms' -%}{%- assign sg_html = sg_default_bottoms -%}{%- endif -%}
+  {%- if sg_html == blank and sg_kind == 'shoes' -%}{%- assign sg_html = sg_default_shoes -%}{%- endif -%}
+  {%- if sg_html == blank -%}{%- assign sg_html = settings.pdp_size_guide_html -%}{%- endif -%}
+  <div class="pdp-modal" data-size-guide hidden>
+    <div class="pdp-modal__overlay" data-size-guide-close></div>
+    <div class="pdp-modal__panel" role="dialog" aria-modal="true" aria-label="Hướng dẫn chọn size">
+      <div class="pdp-modal__head">
+        <strong>Hướng dẫn chọn size</strong>
+        <button type="button" class="tap-target" data-size-guide-close aria-label="Đóng hướng dẫn chọn size">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pdp-modal__body rte">{{ sg_html }}</div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- comment -%} ---------------- Lightbox / zoom ---------------- {%- endcomment -%}
+{%- unless settings.pdp_zoom_enable == false -%}
+  {%- if product.images.size > 0 -%}
+    <div class="pdp-lightbox" data-lightbox hidden>
+      <div class="pdp-lightbox__overlay" data-lightbox-close></div>
+      <div class="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Ảnh sản phẩm">
+        <button type="button" class="pdp-lightbox__close" data-lightbox-close aria-label="Đóng ảnh">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+        {%- if product.images.size > 1 -%}
+          <button type="button" class="pdp-lightbox__nav pdp-lightbox__nav--prev" data-lightbox-prev aria-label="Ảnh trước">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="pdp-lightbox__nav pdp-lightbox__nav--next" data-lightbox-next aria-label="Ảnh sau">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        {%- endif -%}
+        <div class="pdp-lightbox__stage" data-lightbox-stage>
+          <img data-lightbox-img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ product.title | escape }}">
+        </div>
+        {%- if product.images.size > 1 -%}
+          <span class="pdp-lightbox__counter"><span data-lightbox-current>1</span> / {{ product.images.size }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endunless -%}
+
+{%- comment -%} ---------------- Mobile sticky ATC bar ---------------- {%- endcomment -%}
+{%- if settings.pdp_sticky_atc_enable != false -%}
+  <div class="pdp-sticky" data-sticky-atc hidden>
+    <div class="pdp-sticky__info">
+      <span class="pdp-sticky__title">{{ product.title }}</span>
+      <span class="pdp-sticky__price" data-sticky-price>{{ current_variant.price | money }}</span>
+    </div>
+    <button type="button" class="btn btn--accent pdp-sticky__btn" data-sticky-add {% unless current_variant.available %}disabled{% endunless %}>
+      Thêm vào giỏ
+    </button>
+  </div>
+{%- endif -%}
+
+<script type="application/json" data-variant-json>
+  [
+    {%- for variant in product.variants -%}
+    {%- capture v_sku -%}{{ variant.sku }}{%- endcapture -%}
+    {%- if v_sku contains 'object Object' -%}{%- assign v_sku = '' -%}{%- endif -%}
+    {
+      "id": {{ variant.id }},
+      "available": {% if variant.available %}true{% else %}false{% endif %},
+      "price": {{ variant.price | default: 0 }},
+      "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+      "sku": {{ v_sku | json }},
+      "inventory_quantity": {{ variant.inventory_quantity | default: 0 }},
+      "inventory_management": {{ variant.inventory_management | json }},
+      "options": [{{ variant.option1 | json }}, {{ variant.option2 | json }}, {{ variant.option3 | json }}],
+      "image": {% if variant.image %}{{ variant.image | img_url: 'grande' | json }}{% else %}null{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>
+<script>
+  (function () {
+    'use strict';
+    var root = document.querySelector('[data-product]');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+
+    var variants = [];
+    try {
+      variants = JSON.parse(document.querySelector('[data-variant-json]').textContent);
+    } catch (err) { /* no variants — leave the native form fallback */ }
+
+    var form = root.querySelector('[data-product-form]');
+    var variantInput = root.querySelector('[data-variant-id]');
+    var qtyInput = root.querySelector('[data-qty-input]');
+    var priceEl = root.querySelector('[data-price]');
+    var compareEl = root.querySelector('[data-compare]');
+    var saveEl = root.querySelector('[data-save]');
+    var skuEl = root.querySelector('[data-sku]');
+    var availEl = root.querySelector('[data-availability]');
+    var atcBtn = root.querySelector('[data-atc]');
+    var buyNowBtn = root.querySelector('[data-buy-now]');
+    var stickyBar = document.querySelector('[data-sticky-atc]');
+    var stickyPrice = document.querySelector('[data-sticky-price]');
+    var stickyAdd = document.querySelector('[data-sticky-add]');
+    var scarcityEl = root.querySelector('[data-scarcity]');
+    var scarcityCount = root.querySelector('[data-scarcity-count]');
+    var scarcityMax = scarcityEl ? parseInt(scarcityEl.getAttribute('data-scarcity-max'), 10) || 5 : 5;
+    var bisEl = root.querySelector('[data-bis]');
+    var bisBody = root.querySelector('[data-bis-body]');
+    var bisBase = bisBody ? bisBody.value : '';
+
+    /* ---- Gallery ---- */
+    var track = root.querySelector('[data-gallery-track]');
+    var slides = root.querySelectorAll('[data-slide]');
+    var thumbs = root.querySelectorAll('[data-thumb]');
+    var counter = root.querySelector('[data-gallery-current]');
+    var desktop = window.matchMedia('(min-width: 1024px)');
+
+    function goTo(index) {
+      index = Math.max(0, Math.min(index, slides.length - 1));
+      if (desktop.matches) {
+        slides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === index); });
+      } else if (track) {
+        track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+      }
+      thumbs.forEach(function (thumb, i) { thumb.classList.toggle('is-active', i === index); });
+      if (counter) counter.textContent = index + 1;
+    }
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        goTo(parseInt(thumb.getAttribute('data-thumb'), 10));
+      });
+    });
+    if (track) {
+      var galleryTicking = false;
+      track.addEventListener('scroll', function () {
+        if (desktop.matches || galleryTicking) return;
+        galleryTicking = true;
+        window.requestAnimationFrame(function () {
+          var i = Math.round(track.scrollLeft / track.clientWidth);
+          if (counter) counter.textContent = i + 1;
+          thumbs.forEach(function (thumb, t) { thumb.classList.toggle('is-active', t === i); });
+          galleryTicking = false;
+        });
+      }, { passive: true });
+    }
+    function goToImage(url) {
+      if (!url) return;
+      for (var i = 0; i < slides.length; i++) {
+        if (slides[i].getAttribute('data-image-url') === url) { goTo(i); return; }
+      }
+    }
+
+    /* ---- Lightbox / zoom ---- */
+    var lightbox = document.querySelector('[data-lightbox]');
+    if (lightbox && slides.length) {
+      var lbImg = lightbox.querySelector('[data-lightbox-img]');
+      var lbCounter = lightbox.querySelector('[data-lightbox-current]');
+      var lbStage = lightbox.querySelector('[data-lightbox-stage]');
+      var lbIndex = 0;
+      var lbOpener = null;
+
+      function lbShow(index) {
+        lbIndex = (index + slides.length) % slides.length;
+        var slide = slides[lbIndex];
+        // The 2048 file can weigh megabytes, so it only loads once zoomed in.
+        lbStage.classList.remove('is-zoomed');
+        lbImg.src = slide.getAttribute('data-zoom-url') || slide.getAttribute('data-image-url');
+        if (lbCounter) lbCounter.textContent = lbIndex + 1;
+      }
+      function lbOpen(index) {
+        lbOpener = document.activeElement;
+        lbShow(index);
+        lightbox.hidden = false;
+        document.documentElement.classList.add('no-scroll');
+        var close = lightbox.querySelector('[data-lightbox-close]');
+        if (close) close.focus();
+      }
+      function lbClose() {
+        lightbox.hidden = true;
+        lbStage.classList.remove('is-zoomed');
+        document.documentElement.classList.remove('no-scroll');
+        if (lbOpener && lbOpener.focus) lbOpener.focus();
+      }
+
+      function currentSlideIndex() {
+        if (desktop.matches) {
+          for (var i = 0; i < slides.length; i++) {
+            if (slides[i].classList.contains('is-active')) return i;
+          }
+          return 0;
+        }
+        return track ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+      }
+
+      root.querySelectorAll('[data-lightbox-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () { lbOpen(currentSlideIndex()); });
+      });
+      slides.forEach(function (slide, i) {
+        var image = slide.querySelector('img');
+        if (image) image.addEventListener('click', function () { lbOpen(i); });
+      });
+      lightbox.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
+        el.addEventListener('click', lbClose);
+      });
+      var lbPrev = lightbox.querySelector('[data-lightbox-prev]');
+      var lbNext = lightbox.querySelector('[data-lightbox-next]');
+      if (lbPrev) lbPrev.addEventListener('click', function () { lbShow(lbIndex - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { lbShow(lbIndex + 1); });
+
+      /* Click to magnify: swap in the full-resolution file and pan from the
+         point that was clicked. Clicking again returns to fit. */
+      lbStage.addEventListener('click', function (event) {
+        if (event.target !== lbImg) return;
+        var zoomed = lbStage.classList.toggle('is-zoomed');
+        if (!zoomed) {
+          lbImg.style.transformOrigin = '';
+          return;
+        }
+        var hi = slides[lbIndex].getAttribute('data-zoom-hi');
+        if (hi) lbImg.src = hi;
+        var box = lbImg.getBoundingClientRect();
+        var x = ((event.clientX - box.left) / box.width) * 100;
+        var y = ((event.clientY - box.top) / box.height) * 100;
+        lbImg.style.transformOrigin = x + '% ' + y + '%';
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') lbClose();
+        else if (event.key === 'ArrowLeft') lbShow(lbIndex - 1);
+        else if (event.key === 'ArrowRight') lbShow(lbIndex + 1);
+        else if (event.key === 'Tab') {
+          // Keep focus inside the dialog while it is open.
+          var focusable = lightbox.querySelectorAll('button');
+          if (!focusable.length) return;
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+
+    /* ---- Variant matching ---- */
+    function selectedOptions() {
+      var values = [];
+      root.querySelectorAll('[data-option-index]').forEach(function (fieldset) {
+        var checked = fieldset.querySelector('input:checked');
+        values[parseInt(fieldset.getAttribute('data-option-index'), 10) - 1] = checked ? checked.value : null;
+      });
+      return values;
+    }
+    function findVariant() {
+      var selected = selectedOptions();
+      if (!selected.length) return variants[0] || null;
+      for (var i = 0; i < variants.length; i++) {
+        var match = true;
+        for (var o = 0; o < selected.length; o++) {
+          if (selected[o] !== null && variants[i].options[o] !== selected[o]) { match = false; break; }
+        }
+        if (match) return variants[i];
+      }
+      return null;
+    }
+    /* Grey out option values that lead to no purchasable variant given the
+       other current selections, so a shopper sees "het hang" before the
+       click - the same treatment the quick-view modal already has. */
+    function optionValueAvailable(optIndex, value) {
+      var selected = selectedOptions();
+      for (var i = 0; i < variants.length; i++) {
+        var v = variants[i];
+        if (!v.available || v.options[optIndex - 1] !== value) continue;
+        var ok = true;
+        for (var o = 0; o < selected.length; o++) {
+          if (o === optIndex - 1 || selected[o] === null) continue;
+          if (v.options[o] !== selected[o]) { ok = false; break; }
+        }
+        if (ok) return true;
+      }
+      return false;
+    }
+    function updateOptionStates() {
+      if (!variants.length) return;
+      root.querySelectorAll('[data-option-index]').forEach(function (fieldset) {
+        var idx = parseInt(fieldset.getAttribute('data-option-index'), 10);
+        fieldset.querySelectorAll('.pdp__option-input').forEach(function (input) {
+          var label = fieldset.querySelector('label[for="' + input.id + '"]');
+          if (label) label.classList.toggle('is-unavailable', !optionValueAvailable(idx, input.value));
+        });
+      });
+    }
+    function updateUI(variant) {
+      var available = !!(variant && variant.available);
+      if (variantInput && variant) variantInput.value = variant.id;
+      if (priceEl && variant) priceEl.textContent = theme.formatMoney(variant.price);
+      if (stickyPrice && variant) stickyPrice.textContent = theme.formatMoney(variant.price);
+      var onSale = variant && variant.compare_at_price > variant.price;
+      if (compareEl) {
+        compareEl.hidden = !onSale;
+        if (onSale) compareEl.textContent = theme.formatMoney(variant.compare_at_price);
+      }
+      if (priceEl) priceEl.classList.toggle('price--sale', !!onSale);
+      if (saveEl) {
+        saveEl.hidden = !onSale;
+        if (onSale) {
+          saveEl.textContent = 'Giảm ' + Math.round(((variant.compare_at_price - variant.price) / variant.compare_at_price) * 100) + '%';
+        }
+      }
+      if (skuEl) skuEl.textContent = (variant && typeof variant.sku === 'string' && variant.sku) || '—';
+      if (availEl) {
+        availEl.textContent = variant ? (available ? 'Còn hàng' : 'Hết hàng') : 'Không có sẵn';
+        availEl.classList.toggle('is-soldout', !available);
+      }
+      [atcBtn, buyNowBtn, stickyAdd].forEach(function (btn) {
+        if (btn) btn.disabled = !available;
+      });
+      if (atcBtn) atcBtn.textContent = variant ? (available ? 'Thêm vào giỏ' : 'Hết hàng') : 'Không có sẵn';
+      if (variant && variant.image) goToImage(variant.image);
+      if (variant && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('variant', variant.id);
+        window.history.replaceState({}, '', url.toString());
+      }
+      root.querySelectorAll('[data-option-index]').forEach(function (fieldset) {
+        var checked = fieldset.querySelector('input:checked');
+        var label = fieldset.querySelector('[data-selected-value]');
+        if (checked && label) label.textContent = checked.value;
+      });
+      if (scarcityEl) {
+        var stock = variant ? variant.inventory_quantity : 0;
+        var lowStock = !!(variant && variant.available && variant.inventory_management && stock > 0 && stock <= scarcityMax);
+        scarcityEl.hidden = !lowStock;
+        if (lowStock && scarcityCount) scarcityCount.textContent = stock;
+      }
+      /* Stock is the only thing that opens this block. Anything else and an
+         in-stock product ends up announcing that it is sold out. */
+      if (bisEl) bisEl.hidden = !variant || variant.available;
+      if (bisBody && variant) {
+        var bisOpts = (variant.options || []).filter(Boolean).join(' / ');
+        bisBody.value = bisOpts && bisOpts !== 'Default Title' ? bisBase + ' — ' + bisOpts : bisBase;
+      }
+    }
+    root.querySelectorAll('.pdp__option-input').forEach(function (input) {
+      input.addEventListener('change', function () {
+        updateUI(findVariant());
+        updateOptionStates();
+      });
+    });
+    updateOptionStates();
+
+    /* ---- Quantity ---- */
+    function stepQty(delta) {
+      if (!qtyInput) return;
+      qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) + delta);
+    }
+    root.querySelectorAll('[data-qty-minus]').forEach(function (btn) {
+      btn.addEventListener('click', function () { stepQty(-1); });
+    });
+    root.querySelectorAll('[data-qty-plus]').forEach(function (btn) {
+      btn.addEventListener('click', function () { stepQty(1); });
+    });
+
+    /* ---- Thêm vào giỏ / Buy now ---- */
+    function currentQty() { return Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1); }
+    function addToCart(button) {
+      var id = variantInput ? variantInput.value : null;
+      if (!id) return Promise.reject();
+      if (button) { button.disabled = true; button.classList.add('is-loading'); }
+      return theme.cart.add(id, currentQty()).then(function (cart) {
+        if (button) { button.disabled = false; button.classList.remove('is-loading'); }
+        return cart;
+      }, function (err) {
+        if (button) { button.disabled = false; button.classList.remove('is-loading'); }
+        window.alert((err && (err.description || err.message)) || 'Không thể thêm vào giỏ hàng.');
+        return Promise.reject(err);
+      });
+    }
+    if (form) {
+      form.addEventListener('submit', function (event) {
+        if (!window.theme || !theme.cart) return; // native fallback
+        event.preventDefault();
+        addToCart(atcBtn).then(function () {
+          document.dispatchEvent(new CustomEvent('cart:open'));
+        }).catch(function () {});
+      });
+    }
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener('click', function () {
+        addToCart(buyNowBtn).then(function () {
+          window.location.href = '/checkout';
+        }).catch(function () {});
+      });
+    }
+    if (stickyAdd) {
+      stickyAdd.addEventListener('click', function () {
+        addToCart(stickyAdd).then(function () {
+          document.dispatchEvent(new CustomEvent('cart:open'));
+        }).catch(function () {});
+      });
+    }
+
+    /* ---- Sticky bar visibility ---- */
+    if (stickyBar && form && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        stickyBar.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
+      }, { threshold: 0 });
+      observer.observe(form);
+    }
+
+    /* ---- Hướng dẫn chọn size modal ---- */
+    var modal = document.querySelector('[data-size-guide]');
+    if (modal) {
+      var sgOpener = null;
+      function sgOpen() {
+        sgOpener = document.activeElement;
+        modal.hidden = false;
+        document.documentElement.classList.add('no-scroll');
+        var sgClose = modal.querySelector('button[data-size-guide-close]');
+        if (sgClose) sgClose.focus();
+      }
+      function sgShut() {
+        modal.hidden = true;
+        document.documentElement.classList.remove('no-scroll');
+        if (sgOpener && sgOpener.focus) sgOpener.focus();
+      }
+      root.querySelectorAll('[data-size-guide-open]').forEach(function (btn) {
+        btn.addEventListener('click', sgOpen);
+      });
+      modal.querySelectorAll('[data-size-guide-close]').forEach(function (el) {
+        el.addEventListener('click', sgShut);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (modal.hidden) return;
+        if (event.key === 'Escape') { sgShut(); return; }
+        if (event.key !== 'Tab') return;
+        var focusable = modal.querySelectorAll('button, a[href]');
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    /* ---- Thường được mua cùng ---- */
+    var fbt = root.querySelector('[data-fbt]');
+    if (fbt) {
+      var fbtTotal = fbt.querySelector('[data-fbt-total]');
+      var basePriceAttr = function () {
+        var v = findVariant() || variants[0];
+        return v ? v.price : 0;
+      };
+      function updateFbtTotal() {
+        // theme.js is deferred, so this can fire before formatMoney exists;
+        // the DOMContentLoaded call below then does the real work.
+        if (!window.theme || typeof theme.formatMoney !== 'function') return;
+        var total = basePriceAttr();
+        fbt.querySelectorAll('[data-fbt-item]:checked').forEach(function (box) {
+          total += parseInt(box.getAttribute('data-price'), 10) || 0;
+        });
+        if (fbtTotal) fbtTotal.textContent = theme.formatMoney(total);
+      }
+      fbt.querySelectorAll('[data-fbt-item]').forEach(function (box) {
+        box.addEventListener('change', updateFbtTotal);
+      });
+      document.addEventListener('DOMContentLoaded', updateFbtTotal);
+      window.setTimeout(updateFbtTotal, 0);
+
+      var fbtAdd = fbt.querySelector('[data-fbt-add]');
+      if (fbtAdd) {
+        fbtAdd.addEventListener('click', function () {
+          fbtAdd.disabled = true;
+          fbtAdd.classList.add('is-loading');
+          var chain = theme.cart.add(variantInput.value, 1);
+          fbt.querySelectorAll('[data-fbt-item]:checked').forEach(function (box) {
+            chain = chain.then(function () {
+              return theme.cart.add(box.getAttribute('data-variant'), 1);
+            });
+          });
+          chain.then(function () {
+            document.dispatchEvent(new CustomEvent('cart:open'));
+          }).catch(function (err) {
+            window.alert((err && (err.description || err.message)) || 'Không thể thêm vào giỏ hàng.');
+          }).then(function () {
+            fbtAdd.disabled = false;
+            fbtAdd.classList.remove('is-loading');
+          });
+        });
+      }
+    }
+  })();
+</script>
+
+{%- comment -%}
+  Facebook comments, asked for by checklist section 4. Off by default: the
+  plugin pulls Facebook's SDK, which is the single heaviest third party a
+  storefront can load, and the checklist gates review on a PageSpeed score of
+  80. A merchant who wants it turns it on in Theme Settings, and it loads
+  asynchronously even then. The App ID is optional — the plugin renders
+  without one, but moderation tools need it.
+{%- endcomment -%}
+{%- if settings.pdp_fb_comments -%}
+  <section class="page-container section-pad pdp__fb-comments">
+    <h2 class="section-title pdp__section-title">Bình luận</h2>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v19.0{% if settings.fb_app_id != blank %}&appId={{ settings.fb_app_id }}{% endif %}"></script>
+    <div class="fb-comments"
+         data-href="{{ shop.url }}{{ product.url }}"
+         data-width="100%"
+         data-numposts="{{ settings.pdp_fb_comments_count | default: '5' }}"
+         data-lazy="true"></div>
+  </section>
+{%- endif -%}

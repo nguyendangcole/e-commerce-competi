@@ -1,0 +1,36 @@
+{% comment %}
+  templates/list-collections.liquid — all collections index, at /collections.
+  A collection with no cover image borrows its first product's image, and the
+  list is paginated — both asked for by checklist section 9.
+{% endcomment %}
+{% paginate collections by 24 %}
+<section class="page-container section-pad">
+  <h1 class="section-title" style="margin-bottom: 2rem;">Bộ sưu tập</h1>
+
+  <div class="collection-list">
+    {%- for collection in collections -%}
+      <a class="collection-list__item" href="{{ collection.url }}">
+        <span class="collection-list__media">
+          {%- if collection.image -%}
+            <img src="{{ collection.image | img_url: 'grande' }}" width="600" height="750" alt="{{ collection.title | escape }}" loading="lazy" decoding="async">
+          {%- elsif collection.products.first.featured_image -%}
+            <img src="{{ collection.products.first.featured_image | img_url: 'grande' }}" width="600" height="750" alt="{{ collection.title | escape }}" loading="lazy" decoding="async">
+          {%- else -%}
+            <span class="collection-list__placeholder">{% include 'placeholder-mark' %}</span>
+          {%- endif -%}
+        </span>
+        <span class="collection-list__info">
+          <span class="collection-list__title">{{ collection.title }}</span>
+          <span class="collection-list__count">{{ collection.products_count }} sản phẩm</span>
+        </span>
+      </a>
+    {%- else -%}
+      <p class="blog-empty">Chưa có bộ sưu tập nào.</p>
+    {%- endfor -%}
+  </div>
+
+  {%- if paginate.pages > 1 -%}
+    <div class="pagination">{{ paginate | default_pagination }}</div>
+  {%- endif -%}
+</section>
+{% endpaginate %}

@@ -1,0 +1,2579 @@
+[
+  {
+    "name": "Chung",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Ảnh logo",
+        "info": "Nên dùng PNG nền trong suốt. Hiển thị theo chiều rộng tối đa bên dưới."
+      },
+      {
+        "type": "select",
+        "id": "logo_max_width",
+        "label": "Chiều rộng tối đa của logo",
+        "default": "140",
+        "options": [
+          {
+            "value": "100",
+            "label": "100 px"
+          },
+          {
+            "value": "120",
+            "label": "120 px"
+          },
+          {
+            "value": "140",
+            "label": "140 px"
+          },
+          {
+            "value": "160",
+            "label": "160 px"
+          },
+          {
+            "value": "180",
+            "label": "180 px"
+          },
+          {
+            "value": "220",
+            "label": "220 px"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "show_logo",
+        "label": "Hiện ảnh logo",
+        "default": true,
+        "info": "Bỏ chọn để hiển thị tên cửa hàng bằng chữ thay cho ảnh logo."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Nên dùng PNG 32 x 32 px."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "label": "Hiện nút lên đầu trang",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "home_order",
+        "label": "Thứ tự khối trang chủ",
+        "default": "hero,usp,cats,promos,ptabs,showcase,stl,brands,blog,sgal,newsletter",
+        "info": "Danh sách các khối trang chủ, cách nhau bằng dấu phẩy. Đổi thứ tự để sắp xếp lại trang, xoá một từ khoá để ẩn khối đó. Từ khoá: hero (slider), usp (cam kết), cats (danh mục), promos (banner), ptabs (tab sản phẩm), showcase (bộ sưu tập nổi bật), stl (mua trọn set), brands (thương hiệu), blog (bài viết), sgal (mạng xã hội), newsletter (đăng ký nhận tin)."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_scroll_animation",
+        "label": "Hiệu ứng xuất hiện khi cuộn",
+        "default": true,
+        "info": "Các khối mờ dần đi lên khi lọt vào màn hình. Tự động tắt với khách đã bật chế độ giảm chuyển động."
+      }
+    ]
+  },
+  {
+    "name": "Màu sắc",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Nền",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Chữ chính",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Viền nhạt",
+        "default": "#E5E7EB"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Màu nhấn / nhãn giảm giá",
+        "default": "#E11D48"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Nền phụ (dải xen kẽ)",
+        "default": "#F6F5F2",
+        "info": "Dùng cho các khối xen kẽ trên trang chủ để trang không bị phẳng một màu."
+      }
+    ]
+  },
+  {
+    "name": "Kiểu chữ",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Phông chữ tiêu đề",
+        "default": "Inter",
+        "options": [
+          {
+            "value": "Inter",
+            "label": "Inter"
+          },
+          {
+            "value": "Plus Jakarta Sans",
+            "label": "Plus Jakarta Sans"
+          },
+          {
+            "value": "Montserrat",
+            "label": "Montserrat"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Phông chữ nội dung",
+        "default": "Inter",
+        "options": [
+          {
+            "value": "Inter",
+            "label": "Inter"
+          },
+          {
+            "value": "Plus Jakarta Sans",
+            "label": "Plus Jakarta Sans"
+          },
+          {
+            "value": "Montserrat",
+            "label": "Montserrat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Thanh thông báo",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_announcement",
+        "label": "Hiện thanh thông báo",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_1",
+        "label": "Thông báo 1",
+        "default": "Miễn phí vận chuyển cho đơn hàng từ 500.000₫"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_2",
+        "label": "Thông báo 2",
+        "default": "Nhập mã SALE10 để giảm 10% cho đơn hàng đầu tiên"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_3",
+        "label": "Thông báo 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_autoscroll",
+        "label": "Tự động cuộn thông báo (ticker)",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "announcement_speed",
+        "label": "Tốc độ cuộn",
+        "default": "normal",
+        "options": [
+          {
+            "value": "slow",
+            "label": "Chậm"
+          },
+          {
+            "value": "normal",
+            "label": "Vừa"
+          },
+          {
+            "value": "fast",
+            "label": "Nhanh"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg",
+        "label": "Màu nền",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "announcement_text_color",
+        "label": "Màu chữ",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "main_menu",
+        "label": "Menu chính",
+        "default": "main-menu",
+        "info": "Mục menu có hai cấp con sẽ tự động hiển thị dạng mega menu toàn màn hình; một cấp hiển thị dạng dropdown đơn giản."
+      },
+      {
+        "type": "select",
+        "id": "logo_position",
+        "label": "Vị trí logo trên desktop",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Trái"
+          },
+          {
+            "value": "center",
+            "label": "Giữa"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_header",
+        "label": "Ghim header khi cuộn",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_header_shrink",
+        "label": "Thu gọn header khi cuộn",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_search",
+        "label": "Hiện tìm kiếm",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "search_predictive",
+        "label": "Gợi ý khi đang gõ",
+        "info": "Hiện sản phẩm phù hợp ngay trong ô tìm kiếm.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_account",
+        "label": "Hiện biểu tượng tài khoản",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_wishlist",
+        "label": "Hiện biểu tượng yêu thích",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "wishlist_url",
+        "label": "Liên kết trang yêu thích",
+        "default": "/pages/wishlist"
+      },
+      {
+        "type": "checkbox",
+        "id": "mega_promo_enable",
+        "label": "Hiện thẻ quảng bá trong mega menu",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "mega_promo_image",
+        "label": "Ảnh thẻ quảng bá",
+        "info": "Nên dùng ảnh dọc 3:4, ví dụ 600 x 800 px."
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_heading",
+        "label": "Tiêu đề thẻ quảng bá",
+        "default": "Bộ sưu tập mùa mới"
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_text",
+        "label": "Mô tả thẻ quảng bá",
+        "default": "Thiết kế tối giản, đường nét tinh tế"
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_link",
+        "label": "Liên kết thẻ quảng bá",
+        "default": "/collections/all"
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_button",
+        "label": "Nhãn nút thẻ quảng bá",
+        "default": "Mua ngay"
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_header_hide",
+        "label": "Ẩn header khi cuộn xuống",
+        "default": false,
+        "info": "Header trượt lên khi cuộn xuống và hiện lại ngay khi cuộn lên, nhường màn hình cho sản phẩm."
+      }
+    ]
+  },
+  {
+    "name": "Slider trang chủ",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "hero_enable",
+        "label": "Hiện slider trên trang chủ",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "hero_desktop_ratio",
+        "label": "Tỷ lệ khung hình desktop",
+        "default": "16 / 7",
+        "options": [
+          {
+            "value": "16 / 9",
+            "label": "16:9"
+          },
+          {
+            "value": "16 / 7",
+            "label": "Rộng (16:7)"
+          },
+          {
+            "value": "21 / 9",
+            "label": "Siêu rộng (21:9)"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hero_autoplay",
+        "label": "Tự động chạy",
+        "default": "6",
+        "options": [
+          {
+            "value": "0",
+            "label": "Tắt"
+          },
+          {
+            "value": "4",
+            "label": "Mỗi 4 giây"
+          },
+          {
+            "value": "6",
+            "label": "Mỗi 6 giây"
+          },
+          {
+            "value": "8",
+            "label": "Mỗi 8 giây"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_slide1_enable",
+        "label": "Slide 1 — hiện slide này",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide1_image",
+        "label": "Slide 1 — ảnh desktop",
+        "info": "Nên dùng ảnh 2048 x 900 px (16:7)."
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide1_image_mobile",
+        "label": "Slide 1 — ảnh mobile",
+        "info": "Ảnh dọc 4:5, ví dụ 1080 x 1350 px."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide1_subheading",
+        "label": "Slide 1 — tiêu đề phụ",
+        "default": "Bộ sưu tập mới"
+      },
+      {
+        "type": "text",
+        "id": "hero_slide1_heading",
+        "label": "Slide 1 — tiêu đề",
+        "default": "Phong cách tối giản mỗi ngày",
+        "info": "Để trống tiêu đề và cả hai ảnh để ẩn slide này."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide1_button_label",
+        "label": "Slide 1 — nhãn nút",
+        "default": "Mua ngay"
+      },
+      {
+        "type": "text",
+        "id": "hero_slide1_button_link",
+        "label": "Slide 1 — liên kết nút",
+        "default": "/collections/all"
+      },
+      {
+        "type": "select",
+        "id": "hero_slide1_text_position",
+        "label": "Slide 1 — vị trí chữ (desktop)",
+        "default": "middle-left",
+        "options": [
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ],
+        "info": "Chọn góc để chữ không đè lên chủ thể trong ảnh."
+      },
+      {
+        "type": "select",
+        "id": "hero_slide1_text_position_mobile",
+        "label": "Slide 1 — vị trí chữ (mobile)",
+        "default": "auto",
+        "info": "Ảnh mobile cắt dọc 4:5 nên chủ thể nằm khác chỗ so với desktop. \"Tự động\" giữ chữ ở đáy màn hình.",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Tự động (đáy màn hình)"
+          },
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hero_slide1_text_scheme",
+        "label": "Slide 1 — màu chữ",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Sáng (cho ảnh tối)"
+          },
+          {
+            "value": "dark",
+            "label": "Tối (cho ảnh sáng)"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_slide2_enable",
+        "label": "Slide 2 — hiện slide này",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide2_image",
+        "label": "Slide 2 — ảnh desktop",
+        "info": "Nên dùng ảnh 2048 x 900 px (16:7)."
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide2_image_mobile",
+        "label": "Slide 2 — ảnh mobile",
+        "info": "Ảnh dọc 4:5, ví dụ 1080 x 1350 px."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide2_subheading",
+        "label": "Slide 2 — tiêu đề phụ",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hero_slide2_heading",
+        "label": "Slide 2 — tiêu đề",
+        "default": "",
+        "info": "Để trống tiêu đề và cả hai ảnh để ẩn slide này."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide2_button_label",
+        "label": "Slide 2 — nhãn nút",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hero_slide2_button_link",
+        "label": "Slide 2 — liên kết nút",
+        "default": "/collections/all"
+      },
+      {
+        "type": "select",
+        "id": "hero_slide2_text_position",
+        "label": "Slide 2 — vị trí chữ (desktop)",
+        "default": "middle-left",
+        "options": [
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ],
+        "info": "Chọn góc để chữ không đè lên chủ thể trong ảnh."
+      },
+      {
+        "type": "select",
+        "id": "hero_slide2_text_position_mobile",
+        "label": "Slide 2 — vị trí chữ (mobile)",
+        "default": "auto",
+        "info": "Ảnh mobile cắt dọc 4:5 nên chủ thể nằm khác chỗ so với desktop. \"Tự động\" giữ chữ ở đáy màn hình.",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Tự động (đáy màn hình)"
+          },
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hero_slide2_text_scheme",
+        "label": "Slide 2 — màu chữ",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Sáng (cho ảnh tối)"
+          },
+          {
+            "value": "dark",
+            "label": "Tối (cho ảnh sáng)"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_slide3_enable",
+        "label": "Slide 3 — hiện slide này",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide3_image",
+        "label": "Slide 3 — ảnh desktop",
+        "info": "Nên dùng ảnh 2048 x 900 px (16:7)."
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_slide3_image_mobile",
+        "label": "Slide 3 — ảnh mobile",
+        "info": "Ảnh dọc 4:5, ví dụ 1080 x 1350 px."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide3_subheading",
+        "label": "Slide 3 — tiêu đề phụ",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hero_slide3_heading",
+        "label": "Slide 3 — tiêu đề",
+        "default": "",
+        "info": "Để trống tiêu đề và cả hai ảnh để ẩn slide này."
+      },
+      {
+        "type": "text",
+        "id": "hero_slide3_button_label",
+        "label": "Slide 3 — nhãn nút",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "hero_slide3_button_link",
+        "label": "Slide 3 — liên kết nút",
+        "default": "/collections/all"
+      },
+      {
+        "type": "select",
+        "id": "hero_slide3_text_position",
+        "label": "Slide 3 — vị trí chữ (desktop)",
+        "default": "middle-left",
+        "options": [
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ],
+        "info": "Chọn góc để chữ không đè lên chủ thể trong ảnh."
+      },
+      {
+        "type": "select",
+        "id": "hero_slide3_text_position_mobile",
+        "label": "Slide 3 — vị trí chữ (mobile)",
+        "default": "auto",
+        "info": "Ảnh mobile cắt dọc 4:5 nên chủ thể nằm khác chỗ so với desktop. \"Tự động\" giữ chữ ở đáy màn hình.",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Tự động (đáy màn hình)"
+          },
+          {
+            "value": "top-left",
+            "label": "Trên — trái"
+          },
+          {
+            "value": "top-center",
+            "label": "Trên — giữa"
+          },
+          {
+            "value": "top-right",
+            "label": "Trên — phải"
+          },
+          {
+            "value": "middle-left",
+            "label": "Giữa — trái"
+          },
+          {
+            "value": "middle-center",
+            "label": "Giữa — giữa"
+          },
+          {
+            "value": "middle-right",
+            "label": "Giữa — phải"
+          },
+          {
+            "value": "bottom-left",
+            "label": "Dưới — trái"
+          },
+          {
+            "value": "bottom-center",
+            "label": "Dưới — giữa"
+          },
+          {
+            "value": "bottom-right",
+            "label": "Dưới — phải"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "hero_slide3_text_scheme",
+        "label": "Slide 3 — màu chữ",
+        "default": "light",
+        "options": [
+          {
+            "value": "light",
+            "label": "Sáng (cho ảnh tối)"
+          },
+          {
+            "value": "dark",
+            "label": "Tối (cho ảnh sáng)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Danh mục nổi bật",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cats_enable",
+        "label": "Hiện khối danh mục nổi bật",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cats_title",
+        "label": "Tiêu đề",
+        "default": "Mua sắm theo danh mục"
+      },
+      {
+        "type": "select",
+        "id": "cats_shape",
+        "label": "Kiểu ô",
+        "default": "circle",
+        "options": [
+          {
+            "value": "circle",
+            "label": "Tròn"
+          },
+          {
+            "value": "rounded",
+            "label": "Vuông bo góc"
+          }
+        ]
+      },
+      {
+        "type": "collection",
+        "id": "cat1_collection",
+        "label": "Ô 1 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat1_image",
+        "label": "Ô 1 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat1_label",
+        "label": "Ô 1 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "collection",
+        "id": "cat2_collection",
+        "label": "Ô 2 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat2_image",
+        "label": "Ô 2 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat2_label",
+        "label": "Ô 2 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "collection",
+        "id": "cat3_collection",
+        "label": "Ô 3 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat3_image",
+        "label": "Ô 3 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat3_label",
+        "label": "Ô 3 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "collection",
+        "id": "cat4_collection",
+        "label": "Ô 4 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat4_image",
+        "label": "Ô 4 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat4_label",
+        "label": "Ô 4 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "collection",
+        "id": "cat5_collection",
+        "label": "Ô 5 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat5_image",
+        "label": "Ô 5 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat5_label",
+        "label": "Ô 5 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "collection",
+        "id": "cat6_collection",
+        "label": "Ô 6 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat6_image",
+        "label": "Ô 6 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "cat6_label",
+        "label": "Ô 6 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "text",
+        "id": "cats_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc. Ví dụ: MUA SẮM THEO PHONG CÁCH."
+      }
+    ]
+  },
+  {
+    "name": "Banner khuyến mãi",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "promos_enable",
+        "label": "Hiện khối banner khuyến mãi",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "promos_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "text",
+        "id": "promos_title",
+        "label": "Tiêu đề khối",
+        "info": "Không bắt buộc — để trống thì chỉ hiện các banner."
+      },
+      {
+        "type": "select",
+        "id": "promos_layout",
+        "label": "Bố cục",
+        "default": "mosaic",
+        "options": [
+          {
+            "value": "mosaic",
+            "label": "Ghép (1 lớn + 2 nhỏ)"
+          },
+          {
+            "value": "three",
+            "label": "3 ô bằng nhau"
+          },
+          {
+            "value": "two",
+            "label": "2 ô bằng nhau"
+          }
+        ]
+      },
+      {
+        "type": "image_picker",
+        "id": "promo1_image",
+        "label": "Banner 1 — ảnh máy tính",
+        "info": "Để trống cả ảnh và tiêu đề để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được điền."
+      },
+      {
+        "type": "image_picker",
+        "id": "promo1_image_mobile",
+        "label": "Banner 1 — ảnh điện thoại",
+        "info": "Không bắt buộc. Mặc định dùng ảnh máy tính."
+      },
+      {
+        "type": "text",
+        "id": "promo1_eyebrow",
+        "label": "Banner 1 — chữ nhỏ"
+      },
+      {
+        "type": "text",
+        "id": "promo1_heading",
+        "label": "Banner 1 — tiêu đề"
+      },
+      {
+        "type": "text",
+        "id": "promo1_link_label",
+        "label": "Banner 1 — chữ trên nút",
+        "info": "Mặc định: Khám phá."
+      },
+      {
+        "type": "text",
+        "id": "promo1_link",
+        "label": "Banner 1 — liên kết"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo2_image",
+        "label": "Banner 2 — ảnh máy tính",
+        "info": "Để trống cả ảnh và tiêu đề để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được điền."
+      },
+      {
+        "type": "image_picker",
+        "id": "promo2_image_mobile",
+        "label": "Banner 2 — ảnh điện thoại",
+        "info": "Không bắt buộc. Mặc định dùng ảnh máy tính."
+      },
+      {
+        "type": "text",
+        "id": "promo2_eyebrow",
+        "label": "Banner 2 — chữ nhỏ"
+      },
+      {
+        "type": "text",
+        "id": "promo2_heading",
+        "label": "Banner 2 — tiêu đề"
+      },
+      {
+        "type": "text",
+        "id": "promo2_link_label",
+        "label": "Banner 2 — chữ trên nút",
+        "info": "Mặc định: Khám phá."
+      },
+      {
+        "type": "text",
+        "id": "promo2_link",
+        "label": "Banner 2 — liên kết"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo3_image",
+        "label": "Banner 3 — ảnh máy tính",
+        "info": "Để trống cả ảnh và tiêu đề để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được điền."
+      },
+      {
+        "type": "image_picker",
+        "id": "promo3_image_mobile",
+        "label": "Banner 3 — ảnh điện thoại",
+        "info": "Không bắt buộc. Mặc định dùng ảnh máy tính."
+      },
+      {
+        "type": "text",
+        "id": "promo3_eyebrow",
+        "label": "Banner 3 — chữ nhỏ"
+      },
+      {
+        "type": "text",
+        "id": "promo3_heading",
+        "label": "Banner 3 — tiêu đề"
+      },
+      {
+        "type": "text",
+        "id": "promo3_link_label",
+        "label": "Banner 3 — chữ trên nút",
+        "info": "Mặc định: Khám phá."
+      },
+      {
+        "type": "text",
+        "id": "promo3_link",
+        "label": "Banner 3 — liên kết"
+      }
+    ]
+  },
+  {
+    "name": "Tab sản phẩm",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "ptabs_enable",
+        "label": "Hiện khối tab sản phẩm",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "ptabs_title",
+        "label": "Tiêu đề",
+        "default": "Sản phẩm của chúng tôi"
+      },
+      {
+        "type": "select",
+        "id": "ptabs_products_limit",
+        "label": "Số sản phẩm mỗi tab",
+        "default": "8",
+        "options": [
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "8",
+            "label": "8"
+          },
+          {
+            "value": "12",
+            "label": "12"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "ptabs_tab1_label",
+        "label": "Nhãn tab 1",
+        "default": "Hàng mới về"
+      },
+      {
+        "type": "collection",
+        "id": "ptabs_tab1_collection",
+        "label": "Bộ sưu tập tab 1"
+      },
+      {
+        "type": "text",
+        "id": "ptabs_tab2_label",
+        "label": "Nhãn tab 2",
+        "default": "Bán chạy"
+      },
+      {
+        "type": "collection",
+        "id": "ptabs_tab2_collection",
+        "label": "Bộ sưu tập tab 2"
+      },
+      {
+        "type": "text",
+        "id": "ptabs_tab3_label",
+        "label": "Nhãn tab 3",
+        "default": "Đang giảm giá"
+      },
+      {
+        "type": "collection",
+        "id": "ptabs_tab3_collection",
+        "label": "Bộ sưu tập tab 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "ptabs_countdown_enable",
+        "label": "Hiện đếm ngược flash sale",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "ptabs_countdown_label",
+        "label": "Nhãn đếm ngược",
+        "default": "Flash sale kết thúc sau"
+      },
+      {
+        "type": "text",
+        "id": "ptabs_countdown_end",
+        "label": "Thời điểm kết thúc đếm ngược",
+        "info": "Định dạng: YYYY-MM-DD HH:MM (giờ địa phương của khách), ví dụ 2026-12-31 23:59"
+      },
+      {
+        "type": "text",
+        "id": "ptabs_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc. Ví dụ: BÁN CHẠY TRONG TUẦN."
+      },
+      {
+        "type": "select",
+        "id": "ptabs_layout",
+        "label": "Kiểu hiển thị",
+        "default": "grid",
+        "options": [
+          {
+            "value": "grid",
+            "label": "Lưới"
+          },
+          {
+            "value": "rail",
+            "label": "Trượt ngang (có mũi tên)"
+          }
+        ],
+        "info": "Lưới hiển thị tất cả cùng lúc; trượt ngang giữ mỗi tab gọn trong một màn hình."
+      }
+    ]
+  },
+  {
+    "name": "Bộ sưu tập nổi bật",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_enable",
+        "label": "Hiện khối bộ sưu tập nổi bật",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "show_background",
+        "label": "Ảnh nền",
+        "info": "Không bắt buộc. Ảnh nền tối phía sau các ô. Để trống sẽ dùng nền màu chữ của giao diện."
+      },
+      {
+        "type": "text",
+        "id": "show_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "text",
+        "id": "show_title",
+        "label": "Tiêu đề",
+        "default": "Bộ sưu tập nổi bật"
+      },
+      {
+        "type": "text",
+        "id": "show_subtitle",
+        "label": "Mô tả ngắn",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "collection",
+        "id": "show1_collection",
+        "label": "Ô 1 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được chọn."
+      },
+      {
+        "type": "image_picker",
+        "id": "show1_image",
+        "label": "Ô 1 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "show1_label",
+        "label": "Ô 1 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "text",
+        "id": "show1_sub",
+        "label": "Ô 1 — dòng phụ",
+        "info": "Không bắt buộc. Ví dụ: 24 sản phẩm."
+      },
+      {
+        "type": "collection",
+        "id": "show2_collection",
+        "label": "Ô 2 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được chọn."
+      },
+      {
+        "type": "image_picker",
+        "id": "show2_image",
+        "label": "Ô 2 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "show2_label",
+        "label": "Ô 2 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "text",
+        "id": "show2_sub",
+        "label": "Ô 2 — dòng phụ",
+        "info": "Không bắt buộc. Ví dụ: 24 sản phẩm."
+      },
+      {
+        "type": "collection",
+        "id": "show3_collection",
+        "label": "Ô 3 — bộ sưu tập",
+        "info": "Để trống để ẩn ô này. Cả khối sẽ ẩn nếu không ô nào được chọn."
+      },
+      {
+        "type": "image_picker",
+        "id": "show3_image",
+        "label": "Ô 3 — ảnh",
+        "info": "Không bắt buộc. Mặc định dùng ảnh bộ sưu tập, sau đó đến sản phẩm đầu tiên."
+      },
+      {
+        "type": "text",
+        "id": "show3_label",
+        "label": "Ô 3 — nhãn",
+        "info": "Không bắt buộc. Mặc định dùng tên bộ sưu tập."
+      },
+      {
+        "type": "text",
+        "id": "show3_sub",
+        "label": "Ô 3 — dòng phụ",
+        "info": "Không bắt buộc. Ví dụ: 24 sản phẩm."
+      }
+    ]
+  },
+  {
+    "name": "Mua trọn set",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "stl_enable",
+        "label": "Hiện khối mua trọn set",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "stl_title",
+        "label": "Tiêu đề",
+        "default": "Mua trọn set"
+      },
+      {
+        "type": "text",
+        "id": "stl_subtitle",
+        "label": "Tiêu đề phụ",
+        "default": "Chạm vào pin để mua từng món"
+      },
+      {
+        "type": "image_picker",
+        "id": "stl_image",
+        "label": "Ảnh lifestyle",
+        "info": "21:10 trên desktop, cắt còn 4:5 trên mobile. Rộng 2048 px."
+      },
+      {
+        "type": "product",
+        "id": "stl_pin1_product",
+        "label": "Pin 1 — sản phẩm",
+        "info": "Để trống để ẩn pin này."
+      },
+      {
+        "type": "text",
+        "id": "stl_pin1_x",
+        "label": "Pin 1 — vị trí ngang (%)",
+        "default": "50",
+        "info": "0 = mép trái, 100 = mép phải"
+      },
+      {
+        "type": "text",
+        "id": "stl_pin1_y",
+        "label": "Pin 1 — vị trí dọc (%)",
+        "default": "50",
+        "info": "0 = mép trên, 100 = mép dưới"
+      },
+      {
+        "type": "product",
+        "id": "stl_pin2_product",
+        "label": "Pin 2 — sản phẩm",
+        "info": "Để trống để ẩn pin này."
+      },
+      {
+        "type": "text",
+        "id": "stl_pin2_x",
+        "label": "Pin 2 — vị trí ngang (%)",
+        "default": "50",
+        "info": "0 = mép trái, 100 = mép phải"
+      },
+      {
+        "type": "text",
+        "id": "stl_pin2_y",
+        "label": "Pin 2 — vị trí dọc (%)",
+        "default": "50",
+        "info": "0 = mép trên, 100 = mép dưới"
+      },
+      {
+        "type": "product",
+        "id": "stl_pin3_product",
+        "label": "Pin 3 — sản phẩm",
+        "info": "Để trống để ẩn pin này."
+      },
+      {
+        "type": "text",
+        "id": "stl_pin3_x",
+        "label": "Pin 3 — vị trí ngang (%)",
+        "default": "50",
+        "info": "0 = mép trái, 100 = mép phải"
+      },
+      {
+        "type": "text",
+        "id": "stl_pin3_y",
+        "label": "Pin 3 — vị trí dọc (%)",
+        "default": "50",
+        "info": "0 = mép trên, 100 = mép dưới"
+      },
+      {
+        "type": "product",
+        "id": "stl_pin4_product",
+        "label": "Pin 4 — sản phẩm",
+        "info": "Để trống để ẩn pin này."
+      },
+      {
+        "type": "text",
+        "id": "stl_pin4_x",
+        "label": "Pin 4 — vị trí ngang (%)",
+        "default": "50",
+        "info": "0 = mép trái, 100 = mép phải"
+      },
+      {
+        "type": "text",
+        "id": "stl_pin4_y",
+        "label": "Pin 4 — vị trí dọc (%)",
+        "default": "50",
+        "info": "0 = mép trên, 100 = mép dưới"
+      },
+      {
+        "type": "text",
+        "id": "stl_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      }
+    ]
+  },
+  {
+    "name": "Thương hiệu",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "brands_enable",
+        "label": "Hiện dải logo thương hiệu",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "brands_title",
+        "label": "Tiêu đề nhỏ",
+        "info": "Không bắt buộc. Ví dụ: THƯƠNG HIỆU ĐỒNG HÀNH."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand1_image",
+        "label": "Logo 1",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand1_link",
+        "label": "Logo 1 — liên kết",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand2_image",
+        "label": "Logo 2",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand2_link",
+        "label": "Logo 2 — liên kết",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand3_image",
+        "label": "Logo 3",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand3_link",
+        "label": "Logo 3 — liên kết",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand4_image",
+        "label": "Logo 4",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand4_link",
+        "label": "Logo 4 — liên kết",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand5_image",
+        "label": "Logo 5",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand5_link",
+        "label": "Logo 5 — liên kết",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "image_picker",
+        "id": "brand6_image",
+        "label": "Logo 6",
+        "info": "Nên dùng PNG nền trong suốt. Cả khối sẽ ẩn nếu không có logo nào."
+      },
+      {
+        "type": "text",
+        "id": "brand6_link",
+        "label": "Logo 6 — liên kết",
+        "info": "Không bắt buộc."
+      }
+    ]
+  },
+  {
+    "name": "Cam kết cửa hàng (USP)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "usp_enable",
+        "label": "Hiện khối cam kết cửa hàng",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "usp1_icon",
+        "label": "Khối 1 — biểu tượng",
+        "default": "return",
+        "options": [
+          {
+            "value": "return",
+            "label": "Đổi trả hàng"
+          },
+          {
+            "value": "shipping",
+            "label": "Xe giao hàng"
+          },
+          {
+            "value": "authentic",
+            "label": "Huy hiệu chính hãng"
+          },
+          {
+            "value": "support",
+            "label": "Tai nghe hỗ trợ"
+          },
+          {
+            "value": "size",
+            "label": "Thước đo size"
+          },
+          {
+            "value": "quality",
+            "label": "Ngôi sao chất lượng"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "usp1_title",
+        "label": "Khối 1 — tiêu đề",
+        "default": "Đổi trả trong 7 ngày",
+        "info": "Để trống để ẩn khối này."
+      },
+      {
+        "type": "text",
+        "id": "usp1_text",
+        "label": "Khối 1 — nội dung",
+        "default": "Đổi hàng dễ dàng, nhanh chóng"
+      },
+      {
+        "type": "select",
+        "id": "usp2_icon",
+        "label": "Khối 2 — biểu tượng",
+        "default": "shipping",
+        "options": [
+          {
+            "value": "return",
+            "label": "Đổi trả hàng"
+          },
+          {
+            "value": "shipping",
+            "label": "Xe giao hàng"
+          },
+          {
+            "value": "authentic",
+            "label": "Huy hiệu chính hãng"
+          },
+          {
+            "value": "support",
+            "label": "Tai nghe hỗ trợ"
+          },
+          {
+            "value": "size",
+            "label": "Thước đo size"
+          },
+          {
+            "value": "quality",
+            "label": "Ngôi sao chất lượng"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "usp2_title",
+        "label": "Khối 2 — tiêu đề",
+        "default": "Giao hàng hỏa tốc",
+        "info": "Để trống để ẩn khối này."
+      },
+      {
+        "type": "text",
+        "id": "usp2_text",
+        "label": "Khối 2 — nội dung",
+        "default": "Vận chuyển nhanh toàn quốc"
+      },
+      {
+        "type": "select",
+        "id": "usp3_icon",
+        "label": "Khối 3 — biểu tượng",
+        "default": "authentic",
+        "options": [
+          {
+            "value": "return",
+            "label": "Đổi trả hàng"
+          },
+          {
+            "value": "shipping",
+            "label": "Xe giao hàng"
+          },
+          {
+            "value": "authentic",
+            "label": "Huy hiệu chính hãng"
+          },
+          {
+            "value": "support",
+            "label": "Tai nghe hỗ trợ"
+          },
+          {
+            "value": "size",
+            "label": "Thước đo size"
+          },
+          {
+            "value": "quality",
+            "label": "Ngôi sao chất lượng"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "usp3_title",
+        "label": "Khối 3 — tiêu đề",
+        "default": "Sản phẩm chính hãng 100%",
+        "info": "Để trống để ẩn khối này."
+      },
+      {
+        "type": "text",
+        "id": "usp3_text",
+        "label": "Khối 3 — nội dung",
+        "default": "Chất lượng đáng tin cậy"
+      },
+      {
+        "type": "select",
+        "id": "usp4_icon",
+        "label": "Khối 4 — biểu tượng",
+        "default": "support",
+        "options": [
+          {
+            "value": "return",
+            "label": "Đổi trả hàng"
+          },
+          {
+            "value": "shipping",
+            "label": "Xe giao hàng"
+          },
+          {
+            "value": "authentic",
+            "label": "Huy hiệu chính hãng"
+          },
+          {
+            "value": "support",
+            "label": "Tai nghe hỗ trợ"
+          },
+          {
+            "value": "size",
+            "label": "Thước đo size"
+          },
+          {
+            "value": "quality",
+            "label": "Ngôi sao chất lượng"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "usp4_title",
+        "label": "Khối 4 — tiêu đề",
+        "default": "Hỗ trợ 24/7",
+        "info": "Để trống để ẩn khối này."
+      },
+      {
+        "type": "text",
+        "id": "usp4_text",
+        "label": "Khối 4 — nội dung",
+        "default": "Luôn sẵn sàng phục vụ bạn"
+      }
+    ]
+  },
+  {
+    "name": "Bài viết trang chủ",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "blogt_enable",
+        "label": "Hiện khối bài viết trên trang chủ",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "blogt_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "text",
+        "id": "blogt_title",
+        "label": "Tiêu đề",
+        "default": "Tin tức & phong cách"
+      },
+      {
+        "type": "text",
+        "id": "blogt_blog",
+        "label": "Mã blog (handle)",
+        "default": "news",
+        "info": "Lấy trong địa chỉ trang blog, ví dụ /blogs/news thì điền news. Nếu để trống, giao diện tự thử news rồi tin-tuc. Khối sẽ ẩn khi chưa có bài viết nào."
+      },
+      {
+        "type": "select",
+        "id": "blogt_count",
+        "label": "Số bài hiển thị",
+        "default": "3",
+        "options": [
+          {
+            "value": "3",
+            "label": "3 bài"
+          },
+          {
+            "value": "4",
+            "label": "4 bài"
+          },
+          {
+            "value": "6",
+            "label": "6 bài"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Thư viện mạng xã hội",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sgal_enable",
+        "label": "Hiện thư viện mạng xã hội",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sgal_title",
+        "label": "Tiêu đề",
+        "default": "Theo dõi chúng tôi trên Instagram"
+      },
+      {
+        "type": "text",
+        "id": "sgal_handle_text",
+        "label": "Tên tài khoản hiển thị",
+        "default": "@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "sgal_handle_link",
+        "label": "Liên kết tài khoản",
+        "info": "Mặc định dùng liên kết Instagram trong mục Mạng xã hội."
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post1_image",
+        "label": "Bài 1 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post1_link",
+        "label": "Bài 1 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post1_caption",
+        "label": "Bài 1 — chú thích"
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post2_image",
+        "label": "Bài 2 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post2_link",
+        "label": "Bài 2 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post2_caption",
+        "label": "Bài 2 — chú thích"
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post3_image",
+        "label": "Bài 3 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post3_link",
+        "label": "Bài 3 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post3_caption",
+        "label": "Bài 3 — chú thích"
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post4_image",
+        "label": "Bài 4 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post4_link",
+        "label": "Bài 4 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post4_caption",
+        "label": "Bài 4 — chú thích"
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post5_image",
+        "label": "Bài 5 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post5_link",
+        "label": "Bài 5 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post5_caption",
+        "label": "Bài 5 — chú thích"
+      },
+      {
+        "type": "image_picker",
+        "id": "sgal_post6_image",
+        "label": "Bài 6 — ảnh",
+        "info": "Ảnh vuông 1:1, ví dụ 800 x 800 px. Để trống để ẩn."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post6_link",
+        "label": "Bài 6 — liên kết",
+        "info": "Liên kết sản phẩm được gắn (/products/handle) hoặc liên kết bài đăng mạng xã hội."
+      },
+      {
+        "type": "text",
+        "id": "sgal_post6_caption",
+        "label": "Bài 6 — chú thích"
+      },
+      {
+        "type": "text",
+        "id": "sgal_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      }
+    ]
+  },
+  {
+    "name": "Dải đăng ký nhận tin",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "nlb_enable",
+        "label": "Hiện dải đăng ký trên trang chủ",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "nlb_background",
+        "label": "Ảnh nền",
+        "info": "Không bắt buộc. Ảnh sẽ được phủ lớp tối để chữ luôn đọc được."
+      },
+      {
+        "type": "text",
+        "id": "nlb_eyebrow",
+        "label": "Chữ nhỏ phía trên tiêu đề",
+        "info": "Không bắt buộc."
+      },
+      {
+        "type": "text",
+        "id": "nlb_title",
+        "label": "Tiêu đề",
+        "default": "Đăng ký nhận tin"
+      },
+      {
+        "type": "text",
+        "id": "nlb_text",
+        "label": "Mô tả",
+        "default": "Nhận thông tin bộ sưu tập mới và ưu đãi dành riêng cho người đăng ký."
+      },
+      {
+        "type": "text",
+        "id": "nlb_button",
+        "label": "Chữ trên nút",
+        "default": "Đăng ký"
+      },
+      {
+        "type": "text",
+        "id": "nlb_note",
+        "label": "Ghi chú nhỏ bên dưới",
+        "info": "Không bắt buộc. Ví dụ: Bạn có thể huỷ đăng ký bất cứ lúc nào."
+      }
+    ]
+  },
+  {
+    "name": "Thẻ sản phẩm",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_secondary_image",
+        "label": "Hiện ảnh thứ hai khi di chuột",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_color_swatches",
+        "label": "Hiện mẫu màu",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount_badge",
+        "label": "Hiện nhãn phần trăm giảm giá",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_add",
+        "label": "Hiện nút thêm nhanh vào giỏ",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_view",
+        "label": "Hiện nút xem nhanh",
+        "info": "Mở cửa sổ xem nhanh với ảnh, giá và phân loại sản phẩm.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Trang sản phẩm",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pdp_show_vendor",
+        "label": "Hiện thương hiệu",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_show_sku",
+        "label": "Hiện SKU",
+        "default": true,
+        "info": "Dòng \"SKU: …\" nằm cạnh tình trạng còn hàng trên trang sản phẩm, và đổi theo phân loại khách đang chọn. Tắt chỉ ẩn dòng này với khách xem; mã SKU vẫn được khai báo trong dữ liệu có cấu trúc để công cụ tìm kiếm đọc được."
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_sticky_atc_enable",
+        "label": "Thanh thêm vào giỏ cố định (mobile)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_size_guide_enable",
+        "label": "Bật hộp thoại hướng dẫn chọn size",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_size_guide_html",
+        "label": "Bảng size — Áo & Đầm (mặc định)",
+        "info": "Cho phép HTML. Dùng cho mọi sản phẩm không khớp hai bảng dưới; gắn tag size-guide-ao để buộc dùng bảng này.",
+        "default": "<table><tr><th>Size</th><th>Vòng ngực (cm)</th><th>Vòng eo (cm)</th><th>Chiều cao (cm)</th><th>Cân nặng (kg)</th></tr><tr><td>S</td><td>84–88</td><td>68–72</td><td>160–168</td><td>50–58</td></tr><tr><td>M</td><td>88–94</td><td>72–78</td><td>166–173</td><td>58–66</td></tr><tr><td>L</td><td>94–100</td><td>78–84</td><td>170–178</td><td>66–75</td></tr><tr><td>XL</td><td>100–106</td><td>84–92</td><td>175–184</td><td>75–85</td></tr></table>"
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_size_guide_html_bottoms",
+        "label": "Bảng size — Quần & Chân váy",
+        "info": "Tự áp dụng khi loại sản phẩm chứa Quần, Jean hoặc Chân váy; gắn tag size-guide-quan để buộc dùng bảng này.",
+        "default": "<table><tr><th>Size</th><th>Vòng eo (cm)</th><th>Vòng mông (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>"
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_size_guide_html_shoes",
+        "label": "Bảng size — Giày dép",
+        "info": "Tự áp dụng khi loại sản phẩm chứa Giày, Dép, Sandal, Sneaker hoặc Boot; gắn tag size-guide-giay để buộc dùng bảng này.",
+        "default": "<table><tr><th>Size (EU)</th><th>Chiều dài bàn chân (cm)</th></tr><tr><td>35</td><td>22,0–22,4</td></tr><tr><td>36</td><td>22,5–22,9</td></tr><tr><td>37</td><td>23,0–23,4</td></tr><tr><td>38</td><td>23,5–23,9</td></tr><tr><td>39</td><td>24,0–24,4</td></tr><tr><td>40</td><td>24,5–24,9</td></tr><tr><td>41</td><td>25,0–25,4</td></tr><tr><td>42</td><td>25,5–26,0</td></tr></table>"
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_scarcity_enable",
+        "label": "Hiện cảnh báo sắp hết hàng",
+        "default": true,
+        "info": "Hiện \"Chỉ còn X sản phẩm\" khi tồn kho của phân loại đang chọn xuống thấp. Chỉ áp dụng với sản phẩm có quản lý tồn kho."
+      },
+      {
+        "type": "select",
+        "id": "pdp_scarcity_threshold",
+        "label": "Ngưỡng cảnh báo sắp hết",
+        "default": "5",
+        "options": [
+          {
+            "value": "3",
+            "label": "Còn 3 trở xuống"
+          },
+          {
+            "value": "5",
+            "label": "Còn 5 trở xuống"
+          },
+          {
+            "value": "10",
+            "label": "Còn 10 trở xuống"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_bis_enable",
+        "label": "Hiện đăng ký \"Thông báo khi có hàng\"",
+        "default": true,
+        "info": "Khi phân loại đang chọn hết hàng, khách để lại email và yêu cầu được gửi về hộp thư liên hệ của cửa hàng. Khi bật, form nhận tin ở chân trang tự ẩn trên trang sản phẩm — mỗi trang chỉ một form."
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_material_text",
+        "label": "Chất liệu & Form dáng",
+        "default": "100% cotton cao cấp, định lượng 220gsm.\nForm regular — đúng với size thường mặc."
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_care_text",
+        "label": "Hướng dẫn bảo quản",
+        "default": "Giặt máy với nước lạnh cùng đồ tối màu tương tự.\nKhông dùng chất tẩy. Sấy và ủi ở nhiệt độ thấp."
+      },
+      {
+        "type": "textarea",
+        "id": "pdp_shipping_text",
+        "label": "Vận chuyển & Đổi trả",
+        "default": "Giao hàng toàn quốc trong 2–4 ngày làm việc.\nMiễn phí đổi trả trong 7 ngày với sản phẩm chưa qua sử dụng."
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_fbt_enable",
+        "label": "Hiện \"Thường được mua cùng\"",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "pdp_fbt_title",
+        "label": "Tiêu đề \"Thường được mua cùng\"",
+        "default": "Thường được mua cùng"
+      },
+      {
+        "type": "collection",
+        "id": "pdp_fbt_collection",
+        "label": "Bộ sưu tập nguồn cho \"Mua cùng\"",
+        "info": "2 sản phẩm còn hàng đầu tiên (không tính sản phẩm hiện tại) được gợi ý mua kèm."
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_related_enable",
+        "label": "Hiện \"Có thể bạn sẽ thích\"",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pdp_related_title",
+        "label": "Tiêu đề sản phẩm liên quan",
+        "default": "Có thể bạn sẽ thích"
+      },
+      {
+        "type": "collection",
+        "id": "pdp_related_collection",
+        "label": "Bộ sưu tập sản phẩm liên quan",
+        "info": "Không bắt buộc. Mặc định dùng bộ sưu tập đầu tiên của sản phẩm."
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_zoom_enable",
+        "label": "Bật phóng to ảnh (lightbox)",
+        "info": "Nhấp vào ảnh sản phẩm để xem toàn màn hình; nhấp lần nữa để phóng to.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_share_enable",
+        "label": "Hiện nút chia sẻ",
+        "info": "Facebook, Pinterest, Zalo và sao chép liên kết.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_recently_enable",
+        "label": "Hiện \"Sản phẩm đã xem\"",
+        "default": true,
+        "info": "Danh sách lưu trong trình duyệt của khách, không cần cài ứng dụng và không lưu trên máy chủ."
+      },
+      {
+        "type": "text",
+        "id": "pdp_recently_title",
+        "label": "Tiêu đề \"Sản phẩm đã xem\"",
+        "default": "Sản phẩm đã xem"
+      },
+      {
+        "type": "checkbox",
+        "id": "pdp_fb_comments",
+        "label": "Hiện bình luận Facebook",
+        "default": false,
+        "info": "Tắt mặc định: plugin của Facebook tải thêm khoảng 200 KB và làm giảm điểm Google PageSpeed."
+      },
+      {
+        "type": "select",
+        "id": "pdp_fb_comments_count",
+        "label": "Số bình luận hiển thị",
+        "default": "5",
+        "options": [
+          {
+            "value": "5",
+            "label": "5"
+          },
+          {
+            "value": "10",
+            "label": "10"
+          },
+          {
+            "value": "20",
+            "label": "20"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "fb_app_id",
+        "label": "Facebook App ID",
+        "info": "Không bắt buộc. Nhập App ID để quản trị và duyệt bình luận trong Facebook."
+      }
+    ]
+  },
+  {
+    "name": "Trang bộ sưu tập",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "coll_show_sort",
+        "label": "Hiện bộ sắp xếp sản phẩm",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "coll_products_per_page",
+        "label": "Số sản phẩm mỗi trang",
+        "default": "24",
+        "options": [
+          {
+            "value": "12",
+            "label": "12"
+          },
+          {
+            "value": "24",
+            "label": "24"
+          },
+          {
+            "value": "36",
+            "label": "36"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "coll_pagination_type",
+        "label": "Phân trang",
+        "default": "load_more",
+        "options": [
+          {
+            "value": "numbered",
+            "label": "Số trang"
+          },
+          {
+            "value": "load_more",
+            "label": "Nút xem thêm"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "coll_show_filters",
+        "label": "Hiện bộ lọc",
+        "default": true,
+        "info": "Nhóm tag theo tiền tố: size-*, color-* (hoặc mau-*), brand-*; còn lại nằm trong mục Khác."
+      },
+      {
+        "type": "checkbox",
+        "id": "coll_show_price_filter",
+        "label": "Hiện bộ lọc giá",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "coll_show_banner",
+        "label": "Hiện ảnh bìa bộ sưu tập",
+        "default": true,
+        "info": "Dùng ảnh của bộ sưu tập làm banner đầu trang. Bộ sưu tập chưa có ảnh sẽ hiện tiêu đề như bình thường."
+      },
+      {
+        "type": "link_list",
+        "id": "coll_category_menu",
+        "label": "Menu danh mục",
+        "info": "Dải danh mục hiện ngay dưới tiêu đề để khách chuyển nhanh giữa các danh mục. Nên tạo một menu riêng chỉ chứa các bộ sưu tập. Để trống thì giao diện tự liệt kê các bộ sưu tập đang có sản phẩm."
+      }
+    ]
+  },
+  {
+    "name": "Giỏ hàng nhanh",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Mở giỏ hàng nhanh thay vì trang giỏ hàng",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_bar",
+        "label": "Hiện thanh tiến độ miễn phí vận chuyển",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold",
+        "label": "Ngưỡng miễn phí vận chuyển",
+        "default": "500000",
+        "info": "Chỉ nhập số, theo đơn vị tiền của cửa hàng (ví dụ 500000)."
+      }
+    ]
+  },
+  {
+    "name": "Popup khuyến mãi",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "popup_enable",
+        "label": "Bật popup",
+        "info": "Mặc định tắt. Popup chỉ hiện một lần cho tới khi hết số ngày ghi nhớ bên dưới.",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "popup_delay",
+        "label": "Hiện sau (giây)",
+        "options": [
+          {
+            "value": "0",
+            "label": "Ngay lập tức"
+          },
+          {
+            "value": "3",
+            "label": "3 giây"
+          },
+          {
+            "value": "5",
+            "label": "5 giây"
+          },
+          {
+            "value": "10",
+            "label": "10 giây"
+          },
+          {
+            "value": "20",
+            "label": "20 giây"
+          }
+        ],
+        "default": "5"
+      },
+      {
+        "type": "select",
+        "id": "popup_dismiss_days",
+        "label": "Ghi nhớ khi đóng (ngày)",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 ngày"
+          },
+          {
+            "value": "7",
+            "label": "7 ngày"
+          },
+          {
+            "value": "14",
+            "label": "14 ngày"
+          },
+          {
+            "value": "30",
+            "label": "30 ngày"
+          }
+        ],
+        "default": "7"
+      },
+      {
+        "type": "image_picker",
+        "id": "popup_image",
+        "label": "Ảnh",
+        "info": "Ảnh vuông cho kết quả tốt nhất. Để trống nếu chỉ muốn chữ."
+      },
+      {
+        "type": "text",
+        "id": "popup_heading",
+        "label": "Tiêu đề",
+        "default": "Giảm 10% cho đơn đầu tiên"
+      },
+      {
+        "type": "text",
+        "id": "popup_text",
+        "label": "Mô tả",
+        "default": "Đăng ký nhận tin để không bỏ lỡ bộ sưu tập mới và ưu đãi riêng."
+      },
+      {
+        "type": "checkbox",
+        "id": "popup_newsletter",
+        "label": "Hiện ô đăng ký email",
+        "info": "Tắt để hiển thị một nút bấm thay cho biểu mẫu.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "popup_button_label",
+        "label": "Nhãn nút",
+        "default": "Đăng ký"
+      },
+      {
+        "type": "text",
+        "id": "popup_button_link",
+        "label": "Liên kết nút",
+        "info": "Chỉ dùng khi tắt ô đăng ký email.",
+        "default": "/collections/all"
+      }
+    ]
+  },
+  {
+    "name": "Trang liên hệ",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "contact_intro",
+        "label": "Đoạn mở đầu",
+        "info": "Hiện phía trên biểu mẫu. Áp dụng cho trang dùng mẫu page.contact.",
+        "default": "Có câu hỏi về đơn hàng, size hay chính sách đổi trả? Gửi tin nhắn cho chúng tôi, đội ngũ hỗ trợ sẽ phản hồi trong giờ làm việc."
+      },
+      {
+        "type": "text",
+        "id": "contact_map_src",
+        "label": "Địa chỉ nhúng bản đồ",
+        "info": "Dán phần src trong mã nhúng của Google Maps (bắt đầu bằng https://www.google.com/maps/embed). Để trống để ẩn bản đồ."
+      }
+    ]
+  },
+  {
+    "name": "Chân trang",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "footer_about_text",
+        "label": "Giới thiệu ngắn",
+        "default": "Trang phục tối giản cho mỗi ngày — thiết kế chỉn chu, bền đẹp theo thời gian."
+      },
+      {
+        "type": "text",
+        "id": "footer_address",
+        "label": "Địa chỉ showroom",
+        "default": "123 Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh"
+      },
+      {
+        "type": "text",
+        "id": "footer_hotline",
+        "label": "Hotline",
+        "default": "1900 1234"
+      },
+      {
+        "type": "text",
+        "id": "footer_email",
+        "label": "Email hỗ trợ",
+        "default": "hello@yourstore.com"
+      },
+      {
+        "type": "text",
+        "id": "footer_title_policy",
+        "label": "Tiêu đề cột chính sách",
+        "default": "Chính sách"
+      },
+      {
+        "type": "text",
+        "id": "footer_title_quick",
+        "label": "Tiêu đề cột liên kết nhanh",
+        "default": "Liên kết nhanh"
+      },
+      {
+        "type": "text",
+        "id": "footer_title_newsletter",
+        "label": "Tiêu đề cột đăng ký nhận tin",
+        "default": "Kết nối với chúng tôi"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_text",
+        "label": "Nội dung đăng ký nhận tin",
+        "default": "Đăng ký để nhận thông tin sớm nhất về sản phẩm mới và ưu đãi thành viên."
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_policy",
+        "label": "Menu liên kết chính sách"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_quick",
+        "label": "Menu liên kết nhanh"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_newsletter_enable",
+        "label": "Hiện đăng ký nhận tin",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_payment_enable",
+        "label": "Hiện phương thức thanh toán",
+        "info": "Biểu tượng chung cho thẻ, ví điện tử, chuyển khoản và COD.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "copyright_owner",
+        "label": "Tên chủ sở hữu bản quyền",
+        "info": "Hiển thị trong dòng “© Bản quyền thuộc về …. Cung cấp bởi Haravan.”. Để trống sẽ dùng tên cửa hàng."
+      },
+      {
+        "type": "text",
+        "id": "copyright_owner_link",
+        "label": "Liên kết website chủ sở hữu",
+        "info": "Không bắt buộc. Nếu nhập, tên chủ sở hữu sẽ được gắn liên kết."
+      }
+    ]
+  },
+  {
+    "name": "Nút liên hệ nổi",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cb_enable",
+        "label": "Hiện nút liên hệ nổi",
+        "default": true,
+        "info": "Bong bóng liên hệ ở góc dưới bên trái màn hình. Tự ẩn khi chưa điền kênh nào."
+      },
+      {
+        "type": "text",
+        "id": "cb_zalo",
+        "label": "Zalo",
+        "info": "Số điện thoại Zalo (ví dụ 0901234567) hoặc liên kết zalo.me đầy đủ."
+      },
+      {
+        "type": "text",
+        "id": "cb_messenger",
+        "label": "Messenger",
+        "info": "Liên kết m.me của trang Facebook, ví dụ https://m.me/tencuahang."
+      },
+      {
+        "type": "text",
+        "id": "cb_hotline",
+        "label": "Số hotline",
+        "info": "Để trống để dùng số Hotline đã khai ở nhóm Chân trang."
+      }
+    ]
+  },
+  {
+    "name": "Mạng xã hội",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Liên kết Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Liên kết Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "Liên kết TikTok"
+      }
+    ]
+  }
+]

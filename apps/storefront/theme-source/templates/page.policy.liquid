@@ -1,0 +1,22 @@
+{%- comment -%}
+  templates/page.policy.liquid — long-form policy and terms pages.
+  Assign it in the admin: Trang → chọn trang → Mẫu: page.policy.
+  Suits chính sách bảo mật, chính sách đổi trả, điều khoản dịch vụ.
+
+  A narrow measure for readability, plus a contents list that theme.js builds
+  from the headings the merchant actually wrote — no configuration, and it
+  disappears on a page with fewer than three headings.
+{%- endcomment -%}
+
+<article class="policy page-container section-pad">
+  <header class="policy__head">
+    <h1 class="section-title">{{ page.title }}</h1>
+  </header>
+  <div class="policy__layout">
+    <nav class="policy__toc" data-policy-toc aria-label="Nội dung trang" hidden>
+      <p class="policy__toc-title">Nội dung</p>
+      <ul data-policy-toc-list></ul>
+    </nav>
+    <div class="policy__body rte" data-policy-body>{{ page.content }}</div>
+  </div>
+</article>

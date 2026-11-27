@@ -1,0 +1,85 @@
+{%- comment -%}
+  snippets/recently-viewed.liquid — "Sản phẩm đã xem".
+
+  The list lives in the browser (localStorage, written by theme.recentlyViewed
+  in assets/theme.js), so it needs no app, no account and no server storage —
+  the same approach as the wishlist.
+
+  Two details worth keeping. theme.recentlyViewed.record() returns the list as
+  it stood BEFORE this visit, so the product being looked at right now never
+  appears in its own rail. And the section starts hidden and only unhides once
+  at least one product has actually been fetched, so a first-time visitor sees
+  no empty heading.
+
+  assets/theme.js loads at the end of body, so this waits for DOMContentLoaded
+  before touching theme.*.
+{%- endcomment -%}
+{%- unless settings.pdp_recently_enable == false -%}
+  <section class="pdp__recent" data-recently-viewed data-handle="{{ product.handle }}" hidden>
+    <h2 class="section-title pdp__section-title">{{ settings.pdp_recently_title | default: 'Sản phẩm đã xem' }}</h2>
+    <div class="rail" data-rail>
+      <div class="pdp__related-track" data-rail-track data-recent-track></div>
+      <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="Sản phẩm trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
+      <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="Sản phẩm tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+      var root = document.querySelector('[data-recently-viewed]');
+      if (!root || !window.theme || !theme.recentlyViewed) return;
+      var track = root.querySelector('[data-recent-track]');
+      var handle = root.getAttribute('data-handle');
+
+      /* Returns the list as it was before this page view, so the product on
+         screen is never offered back to the visitor. */
+      var previous = theme.recentlyViewed.record(handle).filter(function (h) {
+        return h && h !== handle;
+      }).slice(0, 8);
+      if (!previous.length) return;
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function cardHtml(product) {
+        var url = '/products/' + product.handle;
+        var image = product.featured_image || (product.images && product.images[0]) || '';
+        if (image) image = theme.imageSize(image, 'grande');
+        var onSale = product.compare_at_price && product.compare_at_price > product.price;
+        var price = '<span class="price' + (onSale ? ' price--sale' : '') + '">' + theme.formatMoney(product.price) + '</span>';
+        if (onSale) price += ' <s class="price--compare">' + theme.formatMoney(product.compare_at_price) + '</s>';
+        return (
+          '<div class="pdp__related-item">' +
+            '<article class="product-card" data-product-card>' +
+              '<div class="product-card__media">' +
+                '<a class="product-card__media-link" href="' + url + '" aria-label="' + escapeHtml(product.title) + '" tabindex="-1">' +
+                  (image ? '<img class="product-card__img" src="' + image + '" width="600" height="800" alt="' + escapeHtml(product.title) + '" loading="lazy" decoding="async">' : '') +
+                '</a>' +
+              '</div>' +
+              '<div class="product-card__info">' +
+                '<h3 class="product-card__title"><a href="' + url + '">' + escapeHtml(product.title) + '</a></h3>' +
+                '<div class="product-card__prices">' + price + '</div>' +
+              '</div>' +
+            '</article>' +
+          '</div>'
+        );
+      }
+
+      Promise.all(previous.map(function (h) {
+        return fetch('/products/' + encodeURIComponent(h) + '.js')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .catch(function () { return null; });
+      })).then(function (products) {
+        var html = products.filter(Boolean).map(cardHtml).join('');
+        if (!html) return;
+        track.innerHTML = html;
+        root.hidden = false;
+        /* The rail measured itself while this section was still hidden. */
+        document.dispatchEvent(new CustomEvent('rail:refresh'));
+      });
+    });
+  </script>
+{%- endunless -%}

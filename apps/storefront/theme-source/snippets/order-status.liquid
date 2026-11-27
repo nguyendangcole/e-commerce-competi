@@ -1,0 +1,29 @@
+{%- comment -%}
+  snippets/order-status.liquid — Haravan's raw order statuses in Vietnamese.
+  Params: os_kind ('financial' or 'fulfillment'), os_value (the raw status).
+  Pass both on every call — an include shares scope. An unknown value prints
+  as-is rather than hiding information.
+{%- endcomment -%}
+{%- assign os_v = os_value | downcase -%}
+{%- if os_kind == 'financial' -%}
+  {%- case os_v -%}
+    {%- when 'pending' -%}Chờ thanh toán
+    {%- when 'authorized' -%}Đã ủy quyền
+    {%- when 'paid' -%}Đã thanh toán
+    {%- when 'partially_paid' -%}Thanh toán một phần
+    {%- when 'refunded' -%}Đã hoàn tiền
+    {%- when 'partially_refunded' -%}Hoàn tiền một phần
+    {%- when 'voided' -%}Đã hủy
+    {%- when '' -%}—
+    {%- else -%}{{ os_value }}
+  {%- endcase -%}
+{%- else -%}
+  {%- case os_v -%}
+    {%- when 'fulfilled' -%}Đã giao hàng
+    {%- when 'partial' -%}Giao một phần
+    {%- when 'restocked' -%}Đã hoàn kho
+    {%- when 'unfulfilled' -%}Chưa giao hàng
+    {%- when '' -%}Chưa giao hàng
+    {%- else -%}{{ os_value }}
+  {%- endcase -%}
+{%- endif -%}

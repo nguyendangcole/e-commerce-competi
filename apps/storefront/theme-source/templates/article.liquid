@@ -1,0 +1,111 @@
+{% comment %}
+  templates/article.liquid — single blog post.
+
+  Carries everything the Themes Store checklist asks of an article page:
+  publish date (published_at, never created_at), author, the post's tags
+  linked to their tag listings, the comment thread, a comment form that
+  reports success and failure, and previous/next navigation.
+
+  ONE FORM PER PAGE: the comment form below is the article template's single
+  Liquid form, so the footer newsletter stands down here — see
+  snippets/footer.liquid for why a second form on a Haravan page silently
+  fails.
+{% endcomment %}
+<article class="page-container section-pad article" style="max-width: 780px;">
+
+  <p class="article__meta">
+    <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>
+    {%- if article.author != blank %} · <span class="article__author">{{ article.author }}</span>{% endif -%}
+    {%- if blog.comments_enabled? %} · <a href="#ArticleComments">{{ article.comments_count }} bình luận</a>{% endif -%}
+  </p>
+
+  <h1 class="section-title" style="margin-bottom: 1.5rem;">{{ article.title }}</h1>
+
+  {%- if article.image -%}
+    <img class="article__cover" src="{{ article.image | img_url: '1024x1024' }}" srcset="{% include 'image-srcset', srcset_image: article.image, srcset_ratio_w: 16, srcset_ratio_h: 10 %}" sizes="(min-width: 820px) 780px, 100vw" width="1024" height="640" alt="{{ article.title | escape }}" fetchpriority="high" decoding="async">
+  {%- endif -%}
+
+  <div class="rte">{{ article.content }}</div>
+
+  {%- if article.tags.size > 0 -%}
+    <ul class="article__tags" aria-label="Thẻ bài viết">
+      {%- for tag in article.tags -%}
+        <li><a class="article__tag" href="{{ blog.url }}/tagged/{{ tag | url_param_escape }}">{{ tag | strip }}</a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- capture art_share_url -%}{{ shop.url }}{{ article.url }}{%- endcapture -%}
+  {%- capture art_share_image -%}{% if article.image %}https:{{ article.image | img_url: '1024x1024' }}{% endif %}{%- endcapture -%}
+  {% include 'share-buttons', share_url: art_share_url, share_title: article.title, share_image: art_share_image %}
+
+  {%- comment -%} Haravan returns these as a URL on some plans and as an article object on others, so read .url first and fall back to the value itself. {%- endcomment -%}
+  {%- assign prev_url = blog.previous_article.url | default: blog.previous_article -%}
+  {%- assign next_url = blog.next_article.url | default: blog.next_article -%}
+  {%- if prev_url != blank or next_url != blank -%}
+    <nav class="article__nav" aria-label="Điều hướng bài viết">
+      {%- if prev_url != blank -%}
+        <a class="article__nav-link" href="{{ prev_url }}" rel="prev">← Bài trước</a>
+      {%- else -%}<span></span>{%- endif -%}
+      {%- if next_url != blank -%}
+        <a class="article__nav-link article__nav-link--next" href="{{ next_url }}" rel="next">Bài sau →</a>
+      {%- endif -%}
+    </nav>
+  {%- endif -%}
+
+  {%- if blog.comments_enabled? -%}
+    <section class="article__comments" id="ArticleComments">
+      <h2 class="section-title article__comments-title">Bình luận ({{ article.comments_count }})</h2>
+
+      {%- if article.comments_count > 0 -%}
+        <ul class="comment-list">
+          {%- for comment in article.comments -%}
+            <li class="comment">
+              <p class="comment__head">
+                <span class="comment__author">{{ comment.author }}</span>
+                <time class="comment__date" datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | date: '%d/%m/%Y' }}</time>
+              </p>
+              <div class="comment__body rte">{{ comment.content }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {% form 'new_comment', article %}
+        {%- if form.posted_successfully? -%}
+          <p class="form-success">
+            {%- if blog.moderated? -%}
+              Cảm ơn bạn! Bình luận sẽ hiển thị sau khi được duyệt.
+            {%- else -%}
+              Cảm ơn bạn đã bình luận!
+            {%- endif -%}
+          </p>
+        {%- else -%}
+          {%- if form.errors -%}
+            <p class="form-errors">Không gửi được bình luận. Vui lòng kiểm tra lại tên, email và nội dung.</p>
+          {%- endif -%}
+          <h3 class="comment-form__title">Để lại bình luận</h3>
+          <div class="comment-form">
+            <div class="comment-form__row">
+              <label class="comment-form__label" for="CommentAuthor">Họ và tên</label>
+              <input class="input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" required autocomplete="name">
+            </div>
+            <div class="comment-form__row">
+              <label class="comment-form__label" for="CommentEmail">Email</label>
+              <input class="input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" required autocomplete="email">
+            </div>
+            <div class="comment-form__row comment-form__row--full">
+              <label class="comment-form__label" for="CommentBody">Nội dung</label>
+              <textarea class="input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+            </div>
+            <div class="comment-form__row comment-form__row--full">
+              <button type="submit" class="btn btn--primary">Gửi bình luận</button>
+            </div>
+          </div>
+        {%- endif -%}
+      {% endform %}
+    </section>
+  {%- endif -%}
+
+  <p style="margin-top: 2.5rem;"><a class="section-link" href="{{ blog.url }}">← Quay lại {{ blog.title }}</a></p>
+</article>

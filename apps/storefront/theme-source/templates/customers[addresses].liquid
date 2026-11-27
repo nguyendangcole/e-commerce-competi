@@ -1,0 +1,177 @@
+{% comment %} templates/customers[addresses].liquid — required by Haravan. {% endcomment %}
+<section class="page-container section-pad" data-addresses>
+  <div class="account-head">
+    <div>
+      <h1 class="section-title">Sổ địa chỉ</h1>
+      <p class="account-sub">{{ customer.name }}</p>
+    </div>
+    <a class="btn btn--secondary" href="/account">Về trang tài khoản</a>
+  </div>
+
+  <button type="button" class="btn btn--primary" data-address-new>Thêm địa chỉ mới</button>
+
+  {%- comment -%} ---- Địa chỉ mới form ---- {%- endcomment -%}
+  <div class="account-card" data-address-form-new hidden style="margin-top: 1.25rem;">
+    <h2 class="account-h2" style="margin-top: 0;">Địa chỉ mới</h2>
+    {% form 'customer_address', customer.new_address %}
+      <div class="field-row">
+        <div class="field">
+          <label for="NewFirstName">Tên</label>
+          <input class="input" type="text" name="address[first_name]" id="NewFirstName" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="NewLastName">Họ</label>
+          <input class="input" type="text" name="address[last_name]" id="NewLastName" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="field">
+        <label for="NewAddress1">Địa chỉ</label>
+        <input class="input" type="text" name="address[address1]" id="NewAddress1" autocomplete="address-line1">
+      </div>
+      <div class="field">
+        <label for="NewAddress2">Căn hộ, tòa nhà, v.v.</label>
+        <input class="input" type="text" name="address[address2]" id="NewAddress2" autocomplete="address-line2">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="NewCity">Thành phố</label>
+          <input class="input" type="text" name="address[city]" id="NewCity" autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label for="NewProvince">Tỉnh/Thành</label>
+          <input class="input" type="text" name="address[province]" id="NewProvince" autocomplete="address-level1">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="NewZip">Mã bưu điện</label>
+          <input class="input" type="text" name="address[zip]" id="NewZip" autocomplete="postal-code">
+        </div>
+        <div class="field">
+          <label for="NewPhone">Số điện thoại</label>
+          <input class="input" type="tel" name="address[phone]" id="NewPhone" autocomplete="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label for="NewCountry">Quốc gia</label>
+        <input class="input" type="text" name="address[country]" id="NewCountry" value="Vietnam" autocomplete="country-name">
+      </div>
+      <div class="account-card__actions">
+        <button type="submit" class="btn btn--primary">Lưu địa chỉ</button>
+        <button type="button" class="btn btn--secondary" data-address-cancel>Hủy</button>
+      </div>
+    {% endform %}
+  </div>
+
+  {%- comment -%} ---- Existing addresses ---- {%- endcomment -%}
+  <h2 class="account-h2">Địa chỉ đã lưu</h2>
+  {%- if customer.addresses.size > 0 -%}
+    {%- for address in customer.addresses -%}
+      <div class="account-card">
+        {%- if address == customer.default_address -%}
+          <span class="badge badge--new">Mặc định</span>
+        {%- endif -%}
+        <p class="account-address" style="margin-top: .5rem;">
+          {{ address.first_name }} {{ address.last_name }}<br>
+          {{ address.address1 }}{% if address.address2 != blank %}, {{ address.address2 }}{% endif %}<br>
+          {{ address.city }}{% if address.province != blank %}, {{ address.province }}{% endif %}
+          {%- if address.zip != blank %} {{ address.zip }}{% endif %}<br>
+          {{ address.country }}
+          {%- if address.phone != blank %}<br>{{ address.phone }}{% endif %}
+        </p>
+        <div class="account-card__actions">
+          <button type="button" class="btn btn--secondary" data-address-edit="{{ address.id }}">Sửa</button>
+          <a class="btn btn--secondary" href="/account/addresses/{{ address.id }}?_method=delete" data-confirm-delete>Xóa</a>
+        </div>
+
+        <div data-address-form="{{ address.id }}" hidden style="margin-top: 1rem;">
+          {% form 'customer_address', address %}
+            <div class="field-row">
+              <div class="field">
+                <label for="FirstName-{{ address.id }}">Tên</label>
+                <input class="input" type="text" name="address[first_name]" id="FirstName-{{ address.id }}" value="{{ address.first_name }}">
+              </div>
+              <div class="field">
+                <label for="LastName-{{ address.id }}">Họ</label>
+                <input class="input" type="text" name="address[last_name]" id="LastName-{{ address.id }}" value="{{ address.last_name }}">
+              </div>
+            </div>
+            <div class="field">
+              <label for="Address1-{{ address.id }}">Địa chỉ</label>
+              <input class="input" type="text" name="address[address1]" id="Address1-{{ address.id }}" value="{{ address.address1 }}">
+            </div>
+            <div class="field">
+              <label for="Address2-{{ address.id }}">Căn hộ, tòa nhà, v.v.</label>
+              <input class="input" type="text" name="address[address2]" id="Address2-{{ address.id }}" value="{{ address.address2 }}">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="City-{{ address.id }}">Thành phố</label>
+                <input class="input" type="text" name="address[city]" id="City-{{ address.id }}" value="{{ address.city }}">
+              </div>
+              <div class="field">
+                <label for="Province-{{ address.id }}">Tỉnh/Thành</label>
+                <input class="input" type="text" name="address[province]" id="Province-{{ address.id }}" value="{{ address.province }}">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="Zip-{{ address.id }}">Mã bưu điện</label>
+                <input class="input" type="text" name="address[zip]" id="Zip-{{ address.id }}" value="{{ address.zip }}">
+              </div>
+              <div class="field">
+                <label for="Phone-{{ address.id }}">Số điện thoại</label>
+                <input class="input" type="tel" name="address[phone]" id="Phone-{{ address.id }}" value="{{ address.phone }}">
+              </div>
+            </div>
+            <div class="field">
+              <label for="Country-{{ address.id }}">Quốc gia</label>
+              <input class="input" type="text" name="address[country]" id="Country-{{ address.id }}" value="{{ address.country }}">
+            </div>
+            <div class="account-card__actions">
+              <button type="submit" class="btn btn--primary">Cập nhật địa chỉ</button>
+              <button type="button" class="btn btn--secondary" data-address-cancel>Hủy</button>
+            </div>
+          {% endform %}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- else -%}
+    <p class="account-empty">Bạn chưa lưu địa chỉ nào.</p>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    'use strict';
+    var root = document.querySelector('[data-addresses]');
+    if (!root) return;
+
+    var newForm = root.querySelector('[data-address-form-new]');
+    var newBtn = root.querySelector('[data-address-new]');
+    if (newBtn && newForm) {
+      newBtn.addEventListener('click', function () { newForm.hidden = !newForm.hidden; });
+    }
+
+    root.querySelectorAll('[data-address-edit]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-address-edit');
+        var form = root.querySelector('[data-address-form="' + id + '"]');
+        if (form) form.hidden = !form.hidden;
+      });
+    });
+
+    root.querySelectorAll('[data-address-cancel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('[data-address-form], [data-address-form-new]');
+        if (box) box.hidden = true;
+      });
+    });
+
+    root.querySelectorAll('[data-confirm-delete]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (!window.confirm('Xóa địa chỉ này?')) event.preventDefault();
+      });
+    });
+  })();
+</script>

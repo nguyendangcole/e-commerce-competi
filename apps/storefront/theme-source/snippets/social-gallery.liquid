@@ -1,0 +1,39 @@
+{% comment %}
+  snippets/social-gallery.liquid — Instagram / TikTok UGC grid.
+  Each tile links to a tagged product (or the social post).
+{% endcomment %}
+
+{%- comment -%} Skipped entirely when no post image is set, so a fresh install never shows a heading and a handle over an empty grid. {%- endcomment -%}
+{%- assign sgal_count = 0 -%}
+{%- if settings.sgal_post1_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if settings.sgal_post2_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if settings.sgal_post3_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if settings.sgal_post4_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if settings.sgal_post5_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if settings.sgal_post6_image -%}{%- assign sgal_count = sgal_count | plus: 1 -%}{%- endif -%}
+{%- if sgal_count > 0 -%}
+<section class="section-pad">
+  <div class="page-container">
+    <div class="section-head section-head--center" data-reveal>
+      {%- if settings.sgal_eyebrow != blank -%}
+        <p class="section-eyebrow">{{ settings.sgal_eyebrow }}</p>
+      {%- endif -%}
+      {%- if settings.sgal_title != blank -%}
+        <h2 class="section-title">{{ settings.sgal_title }}</h2>
+      {%- endif -%}
+      {%- if settings.sgal_handle_text != blank -%}
+        <a class="sgal__handle" href="{{ settings.sgal_handle_link | default: settings.social_instagram | default: '#' }}" target="_blank" rel="noopener nofollow">{{ settings.sgal_handle_text }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="sgal__grid" data-reveal-list>
+      {% include 'social-tile', tile_image: settings.sgal_post1_image, tile_link: settings.sgal_post1_link, tile_caption: settings.sgal_post1_caption %}
+      {% include 'social-tile', tile_image: settings.sgal_post2_image, tile_link: settings.sgal_post2_link, tile_caption: settings.sgal_post2_caption %}
+      {% include 'social-tile', tile_image: settings.sgal_post3_image, tile_link: settings.sgal_post3_link, tile_caption: settings.sgal_post3_caption %}
+      {% include 'social-tile', tile_image: settings.sgal_post4_image, tile_link: settings.sgal_post4_link, tile_caption: settings.sgal_post4_caption %}
+      {% include 'social-tile', tile_image: settings.sgal_post5_image, tile_link: settings.sgal_post5_link, tile_caption: settings.sgal_post5_caption %}
+      {% include 'social-tile', tile_image: settings.sgal_post6_image, tile_link: settings.sgal_post6_link, tile_caption: settings.sgal_post6_caption %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

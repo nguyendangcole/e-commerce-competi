@@ -1,0 +1,41 @@
+{
+  "name": "aura-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aura Fashion storefront — a standalone Next.js port of the Aura Fashion Haravan theme.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "tsc --noEmit",
+    "seed:build": "node scripts/build-seed.mjs",
+    "seed:build:moda": "node scripts/build-moda-seed.mjs",
+    "images:upload:yody": "node scripts/upload-yody-images.mjs",
+    "banners:build:yody": "node scripts/build-yody-banners.mjs",
+    "seed:build:yody": "node scripts/build-yody-seed.mjs",
+    "seed:supabase": "node scripts/seed-supabase.mjs"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "next": "^15.5.26",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.6.1",
+    "csv-parse": "^7.0.3",
+    "postcss": "^8.5.28",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  }
+}

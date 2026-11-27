@@ -1,0 +1,113 @@
+{%- comment -%}
+  snippets/fb-open-graph-tags.liquid — robots, description, Open Graph and
+  Twitter Card, emitted from the head.
+
+  Named for the Haravan Themes Store SEO checklist, which asks the head to
+  include a snippet called fb-open-graph-tags and names the og: tags it
+  expects to find inside: og:title, og:type, og:description, og:image,
+  og:url, og:site_name. All six are below.
+
+  Haravan sends no social meta of its own, so without this every link shared to
+  Facebook, Zalo or Messenger previews as a blank card.
+
+  Two Haravan specifics:
+    - the img_url filter returns a protocol-relative URL and Facebook needs an
+      absolute one, hence the https: prefix on every image;
+    - prices are stored in subunits, so og:price divides by 100.
+
+  The page type is detected from the objects Haravan populates rather than from
+  the template name, so alternate templates such as page.wishlist inherit the
+  right type automatically. Order matters: an article page also has a blog.
+{%- endcomment -%}
+
+{%- assign meta_type = 'website' -%}
+{%- assign meta_title = page_title -%}
+{%- assign meta_desc = page_description -%}
+{%- assign meta_image = '' -%}
+{%- assign meta_image_alt = shop.name -%}
+
+{%- if product != blank -%}
+  {%- assign meta_type = 'product' -%}
+  {%- assign meta_title = product.title -%}
+  {%- assign meta_image = product.featured_image -%}
+  {%- assign meta_image_alt = product.title -%}
+  {%- if meta_desc == blank -%}{%- assign meta_desc = product.description | strip_html | strip_newlines | truncate: 200 -%}{%- endif -%}
+{%- elsif article != blank -%}
+  {%- assign meta_type = 'article' -%}
+  {%- assign meta_title = article.title -%}
+  {%- assign meta_image = article.image -%}
+  {%- assign meta_image_alt = article.title -%}
+  {%- if meta_desc == blank -%}{%- assign meta_desc = article.excerpt_or_content | strip_html | strip_newlines | truncate: 200 -%}{%- endif -%}
+{%- elsif collection != blank -%}
+  {%- assign meta_title = collection.title -%}
+  {%- if collection.handle == 'all' -%}{%- assign meta_title = 'Tất cả sản phẩm' -%}{%- endif -%}
+  {%- assign meta_image = collection.image | default: collection.products.first.featured_image -%}
+  {%- assign meta_image_alt = collection.title -%}
+  {%- if meta_desc == blank -%}{%- assign meta_desc = collection.description | strip_html | strip_newlines | truncate: 200 -%}{%- endif -%}
+{%- elsif page != blank -%}
+  {%- assign meta_title = page.title -%}
+  {%- if meta_desc == blank -%}{%- assign meta_desc = page.content | strip_html | strip_newlines | truncate: 200 -%}{%- endif -%}
+{%- elsif blog != blank -%}
+  {%- assign meta_title = blog.title -%}
+{%- endif -%}
+
+{%- if template contains 'list-collections' -%}{%- assign meta_title = 'Bộ sưu tập' -%}{%- endif -%}
+{%- if meta_image == blank -%}{%- assign meta_image = settings.logo -%}{%- endif -%}
+{%- if meta_title == blank -%}{%- assign meta_title = shop.name -%}{%- endif -%}
+{%- comment -%} Haravan leaves page_description empty on the home page and shop.description is always blank, so fall back to the merchant's own About blurb rather than shipping no description at all. {%- endcomment -%}
+{%- if meta_desc == blank -%}{%- assign meta_desc = shop.description -%}{%- endif -%}
+{%- if meta_desc == blank -%}{%- assign meta_desc = settings.footer_about_text | strip_html | strip_newlines | truncate: 200 -%}{%- endif -%}
+{%- if meta_image != blank -%}{%- capture meta_image_url -%}https:{{ meta_image | img_url: '1024x1024' }}{%- endcapture -%}{%- endif -%}
+
+{%- comment -%}
+  Robots and revisit-after are on the SEO checklist. index,follow is the value
+  it asks for; the routes below are excluded because a search result page, a
+  cart or a logged-in account page indexed by Google is a duplicate-content
+  problem, not a win — they still say follow, so link equity passes through.
+{%- endcomment -%}
+{%- assign robots_value = 'index,follow' -%}
+{%- if template contains 'search' or template contains 'cart' or template contains 'customers' or template contains 'gift_card' or template contains '404' -%}
+  {%- assign robots_value = 'noindex,follow' -%}
+{%- endif %}
+<meta name="robots" content="{{ robots_value }}" />
+<meta name="revisit-after" content="1 day" />
+{%- if meta_desc != blank %}
+<meta name="description" content="{{ meta_desc | escape }}">
+{%- endif %}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:type" content="{{ meta_type }}">
+{%- comment -%} On the search page meta_title is page_title, which Haravan hands over with the shopper's term ALREADY encoded, so a plain escape would print &amp;#193;o in the card. The quotes around the term are real characters and still have to be escaped - Haravan has no escape_once (probed live: the filter is unknown and passes the value through untouched, which breaks the attribute) - so escape runs first and the numeric entities are put back afterwards. {%- endcomment -%}
+<meta property="og:title" content="{{ meta_title | escape | replace: '&amp;#', '&#' }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="vi_VN">
+{%- if meta_desc != blank %}
+<meta property="og:description" content="{{ meta_desc | escape }}">
+{%- endif %}
+{%- if meta_image != blank %}
+<meta property="og:image" content="{{ meta_image_url }}">
+<meta property="og:image:secure_url" content="{{ meta_image_url }}">
+<meta property="og:image:alt" content="{{ meta_image_alt | escape }}">
+{%- endif %}
+{%- if meta_type == 'product' %}
+<meta property="product:price:amount" content="{{ product.price | divided_by: 100 | round }}">
+<meta property="product:price:currency" content="{{ shop.currency | default: 'VND' }}">
+<meta property="product:availability" content="{% if product.available %}in stock{% else %}out of stock{% endif %}">
+{%- if product.vendor != blank %}
+<meta property="product:brand" content="{{ product.vendor | escape }}">
+{%- endif %}
+{%- endif %}
+{%- if meta_type == 'article' %}
+<meta property="article:published_time" content="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}">
+{%- if article.author != blank %}
+<meta property="article:author" content="{{ article.author | escape }}">
+{%- endif %}
+{%- endif %}
+
+<meta name="twitter:card" content="{% if meta_image != blank %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ meta_title | escape | replace: '&amp;#', '&#' }}">
+{%- if meta_desc != blank %}
+<meta name="twitter:description" content="{{ meta_desc | escape }}">
+{%- endif %}
+{%- if meta_image != blank %}
+<meta name="twitter:image" content="{{ meta_image_url }}">
+{%- endif %}

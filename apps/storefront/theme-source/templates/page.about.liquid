@@ -1,0 +1,12 @@
+{%- comment -%}
+  templates/page.about.liquid — brand story page.
+  Assign it in the admin: Trang → chọn trang → Mẫu: page.about.
+  Rich text on a readable measure, followed by the store's USP row so the
+  page closes on the same promises the homepage makes.
+{%- endcomment -%}
+
+<article class="about page-container section-pad">
+  <h1 class="section-title about__title">{{ page.title }}</h1>
+  <div class="about__body rte">{{ page.content }}</div>
+</article>
+{% include 'usp-icons' %}

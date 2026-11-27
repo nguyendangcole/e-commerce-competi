@@ -1,0 +1,165 @@
+{% comment %}
+  templates/cart.liquid — fallback cart page (the drawer cart is primary).
+  With theme.js available the steppers, per-row removal, note and the
+  free-shipping bar all work over Ajax, exactly like the drawer; without
+  JavaScript the classic form still posts to /cart.
+{% endcomment %}
+{%- comment -%} The merchant enters the threshold in đồng; cart.total_price is in subunits, so scale the setting up to match (see HANDOVER § 3.8). {%- endcomment -%}
+{%- assign fs_threshold = settings.free_shipping_threshold | plus: 0 | times: 100 -%}
+<section class="page-container section-pad cart-page" data-cart-page>
+  <h1 class="section-title">Giỏ hàng của bạn</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-page__empty">
+      <p>Giỏ hàng của bạn đang trống.</p>
+      <a class="btn btn--primary" href="/collections/all">Tiếp tục mua sắm</a>
+    </div>
+  {%- else -%}
+    {%- if settings.enable_free_shipping_bar != false and fs_threshold > 0 -%}
+      {%- assign fs_remaining = fs_threshold | minus: cart.total_price -%}
+      {%- assign fs_pct = cart.total_price | times: 100 | divided_by: fs_threshold | round -%}
+      {%- if fs_pct > 100 -%}{%- assign fs_pct = 100 -%}{%- endif -%}
+      <div class="cart-page__shipping" data-shipping-bar data-threshold="{{ fs_threshold }}">
+        <p class="cart-page__shipping-msg" data-shipping-msg>
+          {%- if fs_remaining > 0 -%}
+            Mua thêm <strong>{{ fs_remaining | money }}</strong> để được <strong>Miễn phí vận chuyển</strong>
+          {%- else -%}
+            🎉 Bạn đã được <strong>Miễn phí vận chuyển</strong>
+          {%- endif -%}
+        </p>
+        <div class="cart-page__shipping-track">
+          <span class="cart-page__shipping-fill" data-shipping-fill style="width: {{ fs_pct }}%"></span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <form action="/cart" method="post">
+      <div class="cart-page__items">
+        {%- for item in cart.items -%}
+          <div class="cart-page__row" data-cart-row data-id="{{ item.variant_id | default: item.id }}">
+            <a href="{{ item.url }}" class="cart-page__media">
+              <img src="{{ item.image | img_url: 'compact' }}" width="72" height="96" alt="{{ item.product.title | escape }}" loading="lazy" decoding="async">
+            </a>
+            <div class="cart-page__info">
+              <a class="cart-page__name" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.variant.title contains 'Default' -%}
+                <p class="cart-page__variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <span class="cart-page__unit">{{ item.price | money }}</span>
+            </div>
+            <div class="qty cart-page__stepper">
+              <button type="button" class="qty__btn" data-row-minus aria-label="Giảm số lượng" hidden>&minus;</button>
+              <input class="qty__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-row-qty aria-label="Số lượng cho {{ item.product.title | escape }}">
+              <button type="button" class="qty__btn" data-row-plus aria-label="Tăng số lượng" hidden>+</button>
+            </div>
+            <span class="cart-page__line" data-row-total>{{ item.line_price | money }}</span>
+            <button type="button" class="cart-page__remove" data-row-remove aria-label="Xóa {{ item.product.title | escape }}" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="cart-page__foot">
+        <textarea class="input cart-page__note" name="note" rows="3" placeholder="Ghi chú đơn hàng (không bắt buộc)" data-cart-page-note aria-label="Ghi chú đơn hàng">{{ cart.note }}</textarea>
+        <div class="cart-page__summary">
+          <p class="cart-page__total"><span>Tạm tính</span><strong data-cart-page-subtotal>{{ cart.total_price | money }}</strong></p>
+          <p class="cart-page__hint">Phí vận chuyển &amp; thuế được tính khi thanh toán.</p>
+          <div class="cart-page__actions">
+            <button type="submit" name="update" class="btn btn--secondary" data-cart-update>Cập nhật giỏ hàng</button>
+            <button type="submit" name="checkout" class="btn btn--accent">Thanh toán</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+<script>
+  (function () {
+    'use strict';
+    /* theme.js is deferred, so theme.cart does not exist while this parses. */
+    document.addEventListener('DOMContentLoaded', function () {
+      var root = document.querySelector('[data-cart-page]');
+      if (!root || root.dataset.initialized || !window.theme || !theme.cart) return;
+      root.dataset.initialized = 'true';
+
+      /* JS is on: steppers and per-row removal take over, the manual update button retires. */
+      root.querySelectorAll('[data-row-minus], [data-row-plus], [data-row-remove]').forEach(function (btn) {
+        btn.hidden = false;
+      });
+      var updateBtn = root.querySelector('[data-cart-update]');
+      if (updateBtn) updateBtn.hidden = true;
+
+      var busy = false;
+      function change(id, qty) {
+        if (busy) return;
+        busy = true;
+        root.classList.add('is-updating');
+        theme.cart.change(id, Math.max(0, qty)).catch(function () {}).then(function () {
+          busy = false;
+          root.classList.remove('is-updating');
+        });
+      }
+
+      root.addEventListener('click', function (event) {
+        var minus = event.target.closest('[data-row-minus]');
+        var plus = event.target.closest('[data-row-plus]');
+        var remove = event.target.closest('[data-row-remove]');
+        var btn = minus || plus || remove;
+        if (!btn) return;
+        var row = btn.closest('[data-cart-row]');
+        if (!row) return;
+        var input = row.querySelector('[data-row-qty]');
+        var qty = parseInt(input && input.value, 10) || 0;
+        change(row.getAttribute('data-id'), remove ? 0 : plus ? qty + 1 : qty - 1);
+      });
+      root.addEventListener('change', function (event) {
+        var input = event.target.closest('[data-row-qty]');
+        if (!input) return;
+        var row = input.closest('[data-cart-row]');
+        if (row) change(row.getAttribute('data-id'), parseInt(input.value, 10) || 0);
+      });
+
+      var noteEl = root.querySelector('[data-cart-page-note]');
+      if (noteEl) {
+        noteEl.addEventListener('change', function () {
+          theme.cart.update({ note: noteEl.value });
+        });
+      }
+
+      var subtotalEl = root.querySelector('[data-cart-page-subtotal]');
+      var bar = root.querySelector('[data-shipping-bar]');
+      document.addEventListener('cart:updated', function (event) {
+        var cart = event.detail;
+        if (!cart || !cart.items) return;
+        /* The empty state and the item list are different layouts - let the server render it. */
+        if (cart.item_count === 0) { window.location.reload(); return; }
+        var byId = {};
+        cart.items.forEach(function (item) {
+          byId[String(item.variant_id || item.id)] = item;
+        });
+        root.querySelectorAll('[data-cart-row]').forEach(function (row) {
+          var item = byId[row.getAttribute('data-id')];
+          if (!item) { row.remove(); return; }
+          var input = row.querySelector('[data-row-qty]');
+          if (input && document.activeElement !== input) input.value = item.quantity;
+          var total = row.querySelector('[data-row-total]');
+          if (total) total.textContent = theme.formatMoney(item.line_price);
+        });
+        if (subtotalEl) subtotalEl.textContent = theme.formatMoney(cart.total_price);
+        if (bar) {
+          var threshold = parseInt(bar.getAttribute('data-threshold'), 10) || 0;
+          var msg = bar.querySelector('[data-shipping-msg]');
+          var fill = bar.querySelector('[data-shipping-fill]');
+          var pct = threshold > 0 ? Math.min(100, Math.round((cart.total_price / threshold) * 100)) : 0;
+          if (fill) fill.style.width = pct + '%';
+          if (msg) {
+            msg.innerHTML = cart.total_price >= threshold
+              ? '🎉 Bạn đã được <strong>Miễn phí vận chuyển</strong>'
+              : 'Mua thêm <strong>' + theme.formatMoney(threshold - cart.total_price) + '</strong> để được <strong>Miễn phí vận chuyển</strong>';
+          }
+        }
+      });
+    });
+  })();
+</script>

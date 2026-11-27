@@ -1,0 +1,42 @@
+{%- comment -%}
+  snippets/lcp-preload.liquid — asks for the largest contentful paint's image
+  from the head, so its download starts with the HTML instead of after the
+  stylesheet and the markup that references it have both arrived.
+
+  PageSpeed measured the homepage hero at 10.1s and the product image at 20.4s
+  on a throttled phone: both were discovered late and then queued behind the
+  lazy images further down the page. A preload moves them to the front.
+
+  The srcset, sizes and media here must mirror the picture element they belong
+  to exactly, or the browser downloads a candidate it never uses and warns in
+  the console. Anything changed in hero-slide.liquid or main-product.liquid's
+  gallery has to be mirrored here.
+
+  CAUTION: never write Liquid tag syntax (curly-brace-percent) inside a comment
+  block — Haravan parses comment contents, and an invalid tag there breaks the
+  file with an inline ThemeSyntaxError at the include site.
+{%- endcomment -%}
+
+{%- if template contains 'index' -%}
+  {%- comment -%} Only worth it while the hero is genuinely the first thing painted: the merchant can reorder or drop it from the homepage block order. {%- endcomment -%}
+  {%- assign lcp_order_default = 'hero,usp,cats,promos,ptabs,showcase,stl,brands,blog,sgal,newsletter' -%}
+  {%- assign lcp_order = settings.home_order | default: lcp_order_default | split: ',' -%}
+  {%- assign lcp_first = lcp_order[0] | strip | downcase -%}
+  {%- if lcp_first == 'hero' and settings.hero_enable != false and settings.hero_slide1_enable != false -%}
+    {%- assign lcp_mobile = settings.hero_slide1_image_mobile -%}
+    {%- assign lcp_source = settings.hero_slide1_image | default: lcp_mobile -%}
+    {%- if lcp_source -%}
+      {%- if lcp_mobile -%}
+        <link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="{% include 'image-srcset', srcset_image: lcp_mobile, srcset_ratio_w: 4, srcset_ratio_h: 5 %}" imagesizes="100vw" fetchpriority="high">
+        <link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="{% include 'image-srcset', srcset_image: lcp_source, srcset_ratio_w: 16, srcset_ratio_h: 7 %}, {{ lcp_source | img_url: '2048x2048' }} 2048w" imagesizes="100vw" fetchpriority="high">
+      {%- else -%}
+        <link rel="preload" as="image" imagesrcset="{% include 'image-srcset', srcset_image: lcp_source, srcset_ratio_w: 16, srcset_ratio_h: 7 %}, {{ lcp_source | img_url: '2048x2048' }} 2048w" imagesizes="100vw" fetchpriority="high">
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- elsif template contains 'product' -%}
+  {%- assign lcp_pdp = product.images.first -%}
+  {%- if lcp_pdp -%}
+    <link rel="preload" as="image" imagesrcset="{% include 'image-srcset', srcset_image: lcp_pdp, srcset_ratio_w: 3, srcset_ratio_h: 4 %}" imagesizes="(min-width: 1024px) 52vw, 100vw" fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}

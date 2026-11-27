@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  {%- comment -%} Haravan titles the collection index "Collections" in English whatever the storefront language, so that one route is named here. {%- endcomment -%}
+  {%- assign doc_title = page_title -%}
+  {%- if template contains 'list-collections' -%}{%- assign doc_title = 'Bộ sưu tập' -%}{%- endif -%}
+  <title>{% if template contains 'index' %}{{ shop.name }}{% else %}{{ doc_title }}{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – Trang {{ current_page }}{% endif %}{% unless doc_title contains shop.name %} — {{ shop.name }}{% endunless %}{% endif %}</title>
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if settings.favicon %}<link rel="shortcut icon" href="{{ settings.favicon | img_url: 'icon' }}" type="image/png" />{% endif %}
+
+  {%- assign font_heading = settings.font_heading | default: 'Inter' -%}
+  {%- assign font_body = settings.font_body | default: 'Inter' -%}
+  {%- comment -%} Theme assets and product images all come from this origin, so open the connection early. No crossorigin attribute: these are loaded without CORS, and a crossorigin preconnect would warm a connection the real requests cannot reuse. {%- endcomment -%}
+  <link rel="preconnect" href="https://cdn.hstatic.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- comment -%} The font stylesheet blocked first paint for nearly a second. Loading it as print and promoting it on load makes it non-blocking; display=swap already accepted a fallback-font flash, so nothing changes visually. {%- endcomment -%}
+  {%- capture google_fonts_url -%}https://fonts.googleapis.com/css2?family={{ font_heading | replace: ' ', '+' }}:wght@400;500;600;700{% if font_body != font_heading %}&family={{ font_body | replace: ' ', '+' }}:wght@400;500;600{% endif %}&display=swap{%- endcapture -%}
+  <link href="{{ google_fonts_url }}" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link href="{{ google_fonts_url }}" rel="stylesheet"></noscript>
+
+  {%- comment -%} Ahead of the stylesheet: the LCP image should be in flight before the browser has anything else to do. {%- endcomment -%}
+  {% include 'lcp-preload' %}
+
+  {%- comment -%} Design tokens — every rule in theme.css reads these variables {%- endcomment -%}
+  <style>
+    :root {
+      --color-bg: {{ settings.color_background | default: '#FFFFFF' }};
+      --color-text: {{ settings.color_text | default: '#111111' }};
+      --color-border: {{ settings.color_border | default: '#E5E7EB' }};
+      --color-surface: {{ settings.color_surface | default: '#F6F5F2' }};
+      --color-accent: {{ settings.color_accent | default: '#E11D48' }};
+      --font-heading: '{{ font_heading }}', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: '{{ font_body }}', 'Helvetica Neue', Arial, sans-serif;
+      --hero-ratio-desktop: {{ settings.hero_desktop_ratio | default: '16 / 7' }};
+    }
+  </style>
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} Scroll reveal opts in from here, not from the deferred script: the class has to exist before first paint or the sections would flash in at full opacity and then hide. Without JavaScript, and for anyone who asked for reduced motion, the class never lands and nothing is ever hidden. It is also skipped on a back or forward navigation — the visitor has already seen this page, and on a history load the browser paints from cache long before the deferred script runs, so replaying the entrance would blank the restored scroll position for half a second and then fade it back in. {%- endcomment -%}
+  {%- unless settings.enable_scroll_animation == false -%}
+    <script>(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}var back=false;try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];back=n?n.type==='back_forward':!!(performance.navigation&&performance.navigation.type===2);}catch(e){}if(!back){document.documentElement.classList.add('reveal-ready');}})();</script>
+  {%- endunless -%}
+  {% include 'fb-open-graph-tags' %}
+  {% include 'structured-data' %}
+  {%- comment -%} Last in the head on purpose. On a product page Haravan's content_for_header emits a span itemscope block, and a span is not allowed in the head — the parser closes the head and opens the body there and then. Everything printed after it is therefore parsed as body content, so the theme's own meta tags go above it. {%- endcomment -%}
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template | replace: '.', '-' }}">
+  <a class="skip-link" href="#MainContent">Chuyển đến nội dung chính</a>
+
+  {% include 'header' %}
+
+  <main id="MainContent" role="main">
+    {% include 'breadcrumbs' %}
+    {{ content_for_layout }}
+  </main>
+
+  {% include 'footer' %}
+  {% include 'drawer-cart' %}
+  {% unless settings.show_quick_view == false %}{% include 'quick-view' %}{% endunless %}
+  {% include 'promo-popup' %}
+
+  {% include 'contact-bubble' %}
+
+  {%- unless settings.show_back_to_top == false -%}
+    <button type="button" class="to-top" data-to-top aria-label="Lên đầu trang" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  {%- endunless -%}
+
+  <script>
+    window.theme = window.theme || {};
+    window.theme.settings = {
+      moneyFormat: {{ shop.money_format | json }},
+      freeShippingThreshold: (parseInt('{{ settings.free_shipping_threshold | default: '0' }}', 10) || 0) * 100,
+      freeShippingBarEnabled: {% if settings.enable_free_shipping_bar != false %}true{% else %}false{% endif %},
+      cartDrawerEnabled: {% if settings.enable_cart_drawer != false %}true{% else %}false{% endif %}
+    };
+  </script>
+  {%- comment -%} Deferred rather than parser-blocking: it cost 1.7s of first paint on mobile. Deferred scripts still run before DOMContentLoaded, so snippets that wait for that event still find theme.* ready. {%- endcomment -%}
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+  {%- comment -%}
+    Required by the Haravan Themes Store checklist, section A: a theme must load
+    these platform scripts. They sit last in the body so they never block first
+    paint — nothing in this theme calls them, the variant picker and the cart
+    are both native.
+
+    jQuery comes first because api.jquery.js is a jQuery plugin and the platform
+    does not inject jQuery itself: without this line it throws
+    "jQuery is not defined" on every page. This is Haravan's own copy, served
+    from the same shared origin as the other two.
+  {%- endcomment -%}
+  {{ 'jquery.min.js' | haravan_asset_url | script_tag }}
+  {{ 'option_selection.js' | haravan_asset_url | script_tag }}
+  {{ 'api.jquery.js' | haravan_asset_url | script_tag }}
+</body>
+</html>

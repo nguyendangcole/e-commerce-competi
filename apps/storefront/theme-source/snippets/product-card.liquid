@@ -1,0 +1,170 @@
+{%- comment -%}
+  snippets/product-card.liquid — shared product card.
+  Usage: include 'product-card' with params product: product, card_eager: false.
+
+  card_eager marks a card as above the fold: its image loads eagerly at high
+  priority instead of lazily. The first row of a collection grid is that page's
+  largest contentful paint, and lazy-loading it costs seconds on a phone.
+  Pass it on EVERY call — an include shares scope, so an omitted value silently
+  inherits the previous caller's.
+
+  Features (toggled from Theme Settings → Product cards):
+    - Secondary image on hover, loading="lazy"
+    - Badges: -X% / New (tag "new") / Bán chạy (tag "best-seller") / Sold Out
+    - Color swatches that swap the thumbnail to that variant's image
+    - Vendor, title, price + compare-at price
+    - Quick add (single-variant) or "Chọn phân loại" link
+  data-price powers the client-side price filter on collection pages, and
+  data-tags the collection sidebar's multi-group filtering.
+{%- endcomment -%}
+
+{%- assign card_product = product -%}
+{%- assign card_is_eager = false -%}
+{%- if card_eager -%}{%- assign card_is_eager = true -%}{%- endif -%}
+{%- capture tag_str -%},{{ card_product.tags | join: ',' | downcase }},{%- endcapture -%}
+
+{%- assign on_sale = false -%}
+{%- if card_product.compare_at_price > card_product.price -%}
+  {%- assign on_sale = true -%}
+  {%- comment -%} Haravan's divided_by returns a float, so round for the badge. {%- endcomment -%}
+  {%- assign discount_pct = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price | round -%}
+{%- endif -%}
+
+{%- comment -%} Detect the color option {%- endcomment -%}
+{%- assign color_index = 0 -%}
+{%- for option in card_product.options -%}
+  {%- assign opt_down = option | downcase -%}
+  {%- if opt_down contains 'color' or opt_down contains 'colour' or opt_down contains 'màu' -%}
+    {%- assign color_index = forloop.index -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Handleized so the list matches the slugs the collection filters use; it is what narrows the merged grid when two filter groups are both holding several values. {%- endcomment -%}
+{%- comment -%} The separator is appended to the value, not typed as template whitespace: the endfor's whitespace control would eat a literal space and run every tag into the next. {%- endcomment -%}
+{%- capture card_tag_slugs -%}{%- for t in card_product.tags -%}{{ t | handleize | append: ' ' }}{%- endfor -%}{%- endcapture -%}
+<article class="product-card" data-product-card data-price="{{ card_product.price }}" data-tags="{{ card_tag_slugs | strip }}">
+  <div class="product-card__media">
+    <a class="product-card__media-link" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}" tabindex="-1">
+      {%- if card_product.featured_image -%}
+        <img class="product-card__img"
+             data-primary-image
+             src="{{ card_product.featured_image | img_url: 'grande' }}"
+             srcset="{% include 'image-srcset', srcset_image: card_product.featured_image, srcset_ratio_w: 3, srcset_ratio_h: 4 %}"
+             sizes="(min-width: 1024px) 25vw, 50vw"
+             width="600"
+             height="800"
+             alt="{{ card_product.title | escape }}"
+             decoding="async"
+             {% if card_is_eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        {%- if settings.show_secondary_image != false and card_product.images[1] -%}
+          <img class="product-card__img product-card__img--secondary"
+               src="{{ card_product.images[1] | img_url: 'grande' }}"
+               srcset="{% include 'image-srcset', srcset_image: card_product.images[1], srcset_ratio_w: 3, srcset_ratio_h: 4 %}"
+               sizes="(min-width: 1024px) 25vw, 50vw"
+               width="600"
+               height="800"
+               alt="{{ card_product.images[1].alt | default: card_product.title | escape }}"
+               loading="lazy"
+               fetchpriority="low"
+               decoding="async"
+               aria-hidden="true">
+        {%- endif -%}
+      {%- else -%}
+        <span class="product-card__placeholder" aria-hidden="true">{% include 'placeholder-mark' %}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="product-card__badges">
+      {%- if card_product.available == false -%}
+        <span class="badge badge--soldout">Hết hàng</span>
+      {%- elsif settings.show_discount_badge != false and on_sale and discount_pct > 0 -%}
+        <span class="badge badge--sale">-{{ discount_pct }}%</span>
+      {%- endif -%}
+      {%- if tag_str contains ',new,' -%}
+        <span class="badge badge--new">Mới</span>
+      {%- endif -%}
+      {%- if tag_str contains ',best-seller,' or tag_str contains ',best seller,' -%}
+        <span class="badge badge--best">Bán chạy</span>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.show_wishlist != false -%}
+      <button type="button"
+              class="product-card__wishlist"
+              data-wishlist-toggle="{{ card_product.handle }}"
+              aria-label="Yêu thích {{ card_product.title | escape }}"
+              aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+      </button>
+    {%- endif -%}
+
+    {%- comment -%} Default on: the setting is absent until settings_data is refreshed, and only an explicit false hides it. {%- endcomment -%}
+    {%- unless settings.show_quick_view == false -%}
+      <button type="button"
+              class="product-card__qv"
+              data-quick-view="{{ card_product.handle }}"
+              aria-label="Xem nhanh {{ card_product.title | escape }}">Xem nhanh</button>
+    {%- endunless -%}
+
+    {%- if settings.show_quick_add != false and card_product.available -%}
+      {%- if card_product.variants.size == 1 -%}
+        <button type="button"
+                class="product-card__quick"
+                data-quick-add="{{ card_product.variants.first.id }}"
+                aria-label="Thêm {{ card_product.title | escape }} vào giỏ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Thêm vào giỏ
+        </button>
+      {%- else -%}
+        <a class="product-card__quick" href="{{ card_product.url }}">Chọn phân loại</a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__info">
+    {%- if card_product.vendor != blank -%}
+      <span class="product-card__vendor">{{ card_product.vendor }}</span>
+    {%- endif -%}
+    <h3 class="product-card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h3>
+    <div class="product-card__prices">
+      <span class="price{% if on_sale %} price--sale{% endif %}">{{ card_product.price | money }}</span>
+      {%- if on_sale -%}
+        <s class="price--compare">{{ card_product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.show_color_swatches != false and color_index > 0 -%}
+      {%- assign seen_colors = ',' -%}
+      {%- assign swatch_shown = 0 -%}
+      {%- capture swatch_extra -%}{%- endcapture -%}
+      <div class="product-card__swatches" role="group" aria-label="Màu sắc có sẵn">
+        {%- for variant in card_product.variants -%}
+          {%- case color_index -%}
+            {%- when 1 -%}{%- assign cval = variant.option1 -%}
+            {%- when 2 -%}{%- assign cval = variant.option2 -%}
+            {%- else -%}{%- assign cval = variant.option3 -%}
+          {%- endcase -%}
+          {%- capture ckey -%},{{ cval }},{%- endcapture -%}
+          {%- unless seen_colors contains ckey -%}
+            {%- assign seen_colors = seen_colors | append: cval | append: ',' -%}
+            {%- assign swatch_shown = swatch_shown | plus: 1 -%}
+            {%- if swatch_shown <= 4 -%}
+              <button type="button"
+                      class="swatch"
+                      data-swatch
+                      {% if variant.image %}data-image="{{ variant.image | img_url: 'grande' }}"{% endif %}
+                      style="background-color: {% include 'swatch-color', color_name: cval %};"
+                      title="{{ cval | escape }}"
+                      aria-label="Màu: {{ cval | escape }}"></button>
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+        {%- if swatch_shown > 4 -%}
+          <span class="swatch-count">+{{ swatch_shown | minus: 4 }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

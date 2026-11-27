@@ -1,0 +1,101 @@
+/* Checkout — not part of the Haravan theme (Haravan hosted checkout). Built on
+   the theme's classes (.field, .input, .btn, .account-*, .cart-page__*); only
+   the layout and the option rows live here, on the theme's CSS variables. */
+
+.checkout-header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.checkout-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+.checkout-header__logo { color: var(--color-text); text-decoration: none; display: inline-flex; align-items: center; }
+.checkout-header__logo img { display: block; height: auto; }
+
+.checkout .section-title { margin-bottom: 1.5rem; }
+.checkout__grid { display: grid; gap: 2rem; }
+.checkout__summary { order: -1; }
+@media (min-width: 1024px) {
+  .checkout__grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 3rem; align-items: start; }
+  .checkout__summary { order: 0; position: sticky; top: 1.5rem; }
+}
+
+.checkout__section { border: 0; margin: 0 0 0.5rem; padding: 0; min-width: 0; }
+.checkout__section > legend { padding: 0; margin-top: 0; }
+.checkout__section + .checkout__section > legend,
+.checkout__main > .field > label.account-h2 { margin-top: 1.5rem; }
+.checkout__main .field [aria-invalid='true'] { border-color: var(--color-accent); }
+
+.checkout__options { display: grid; gap: 0.5rem; }
+.checkout__option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.checkout__option:has(input:checked) { border-color: var(--color-text); }
+.checkout__option input { accent-color: var(--color-text); width: 18px; height: 18px; flex-shrink: 0; margin: 0; }
+.checkout__option-body { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; }
+.checkout__option-hint { font-size: 0.8rem; opacity: 0.6; }
+
+.checkout__submit { margin-top: 1.5rem; }
+
+.checkout__summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.checkout__summary .account-h2 { margin-top: 0; }
+.checkout__items { list-style: none; margin: 0; padding: 0; }
+.checkout__items .cart-page__row { padding: 0.75rem 0; }
+.checkout__items .cart-page__row:first-child { padding-top: 0; }
+.checkout__media { position: relative; overflow: visible; }
+.checkout__media img { border-radius: 6px; }
+.checkout__qty {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.45rem;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.checkout__totals { margin: 1rem 0 0; display: grid; gap: 0.5rem; font-size: 0.9rem; }
+.checkout__totals div { display: flex; justify-content: space-between; gap: 1rem; }
+.checkout__totals dt, .checkout__totals dd { margin: 0; }
+.checkout__totals dt { opacity: 0.7; }
+.checkout__grand {
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.checkout__grand dt { opacity: 1; }
+
+.checkout__done { max-width: 880px; }
+.checkout__panel {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.checkout__panel .account-h2 { margin-top: 0; }
+.checkout__panel p { margin: 0 0 0.5rem; }
+.checkout__panel p:last-child { margin-bottom: 0; }
+.checkout__actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.checkout__stock { color: var(--color-accent); opacity: 1; }

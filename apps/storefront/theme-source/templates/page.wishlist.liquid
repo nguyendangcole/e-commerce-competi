@@ -1,0 +1,20 @@
+{%- comment -%}
+  templates/page.wishlist.liquid — the wishlist page.
+
+  Merchant setup: create a page with handle "wishlist" and assign it this
+  template ("page.wishlist"). That gives the wishlist a real 200 URL.
+  Until then the theme still serves it: templates/404.liquid renders the
+  same grid when the requested path matches the configured wishlist URL.
+
+  All the behaviour lives in snippets/wishlist-grid.liquid.
+{%- endcomment -%}
+
+<div class="page-container section-pad wishlist-page">
+  <h1 class="section-title">{{ page.title | default: 'Danh sách yêu thích' }}</h1>
+
+  {%- if page.content != blank -%}
+    <div class="rte wishlist-page__intro">{{ page.content }}</div>
+  {%- endif -%}
+
+  {% include 'wishlist-grid', wishlist_active: true %}
+</div>
