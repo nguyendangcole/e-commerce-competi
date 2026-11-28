@@ -321,7 +321,7 @@ export const articles = [
     author: 'MODA Studio',
     image_url: article('chatgpt_image_aug_30__2026_at_01_05_26_am_200f533870164fe1b9ebed2097f94ad0'),
     tags: ['Trends', 'Colour'],
-    published_at: '2026-09-24T02:00:00Z',
+    published_at: '2026-11-28T02:00:00Z',
     excerpt: 'Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix.',
     content:
       '<p>Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix. Here is how to wear it without starting your wardrobe from scratch.</p>' +
@@ -336,7 +336,7 @@ export const articles = [
     author: 'MODA Studio',
     image_url: article('chatgpt_image_aug_30__2026_at_01_08_19_am_b382e89f8a10417fa52cc095626b96ca'),
     tags: ['Styling', 'Minimalism'],
-    published_at: '2026-09-17T02:00:00Z',
+    published_at: '2026-11-26T02:00:00Z',
     excerpt: 'Fewer, better things: ten pieces that add up to more than thirty outfits a month.',
     content:
       '<p>Fewer, better things: ten pieces that add up to more than thirty outfits a month.</p>' +
@@ -351,7 +351,7 @@ export const articles = [
     author: 'Lena Bao',
     image_url: article('chatgpt_image_aug_30__2026_at_01_09_30_am_407bbe27f9984e2280aa08614da719b0'),
     tags: ['Fabric care'],
-    published_at: '2026-09-10T02:00:00Z',
+    published_at: '2026-11-24T02:00:00Z',
     excerpt: 'Natural fibres reward a little attention. A few simple habits keep them looking new for years.',
     content:
       '<p>Natural fibres reward a little attention. A few simple habits keep them looking new for years.</p>' +
@@ -366,7 +366,7 @@ export const articles = [
     author: 'MODA Studio',
     image_url: article('chatgpt_image_aug_30__2026_at_01_10_40_am_ef1fa2dac8724470a38aaa0818168dbe'),
     tags: ['Styling', 'Workwear'],
-    published_at: '2026-09-03T02:00:00Z',
+    published_at: '2026-11-22T02:00:00Z',
     excerpt: 'A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.',
     content:
       '<p>A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.</p>' +
