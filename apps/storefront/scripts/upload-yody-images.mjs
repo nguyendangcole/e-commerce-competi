@@ -22,8 +22,12 @@
  * Re-running skips the photos already listed in yody-images.json, so an
  * interrupted run continues where it stopped. --force uploads everything again.
  *
+ * --local writes the same files to public/yody/w1000/… and public/yody/w480/…
+ * instead (git-ignored), with site-relative URLs, so the YODY catalogue runs on
+ * one machine with no Supabase project: CATALOG_SEED=yody in .env.local.
+ *
  * Run: npm run images:upload:yody -- --src "<folder holding ảnh studio and ảnh model>"
- *      [--sets studio,model] [--concurrency 6] [--limit 20] [--force]
+ *      [--local] [--sets studio,model] [--concurrency 6] [--limit 20] [--force]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +56,7 @@ const sets = (argValue('--sets') || 'studio,model').split(',').map((s) => s.trim
 const concurrency = Math.max(1, Number(argValue('--concurrency')) || 6);
 const limit = Number(argValue('--limit')) || Infinity;
 const force = process.argv.includes('--force');
+const local = process.argv.includes('--local');
 
 const BUCKET = 'product-images';
 const PREFIX = 'yody';
@@ -62,8 +67,8 @@ const WIDTHS = [
 const manifestFile = path.join(root, 'data/seed/yody-images.json');
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (in .env.local) first.');
+if (!local && (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY)) {
+  console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (in .env.local) first, or pass --local.');
   process.exit(1);
 }
 if (!src || !fs.existsSync(src)) {
@@ -102,9 +107,12 @@ for (const set of sets) {
   }
 }
 
-const manifest = fs.existsSync(manifestFile) && !force
-  ? JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
-  : { bucket: BUCKET, prefix: PREFIX, widths: WIDTHS.map((w) => w.width), photos: {} };
+const target = local ? 'local' : 'supabase';
+const previous = fs.existsSync(manifestFile) && !force ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : null;
+// A manifest from the other target lists URLs this run does not write: start over.
+const manifest = previous && (previous.target ?? 'supabase') === target
+  ? previous
+  : { target, bucket: local ? null : BUCKET, prefix: PREFIX, widths: WIDTHS.map((w) => w.width), photos: {} };
 const done = new Set(Object.values(manifest.photos).flat().map((p) => `${p.set}/${p.sku}/${p.file}`));
 const pending = jobs.filter((j) => !done.has(`${j.set}/${j.sku}/${j.file}`));
 const todo = pending.slice(0, limit);
@@ -113,9 +121,10 @@ console.log(
     `${pending.length} to go${todo.length < pending.length ? ` (this run: ${todo.length})` : ''}.`
 );
 
-const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const db = local ? null : createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 
 async function ensureBucket() {
+  if (local) return;
   const { data } = await db.storage.getBucket(BUCKET);
   if (data) {
     if (!data.public) await db.storage.updateBucket(BUCKET, { public: true });
@@ -131,14 +140,21 @@ async function ensureBucket() {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Stores one file and returns its public URL. */
 async function put(objectPath, body) {
+  if (local) {
+    const to = path.join(root, 'public', objectPath);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, body);
+    return `/${objectPath}`;
+  }
   for (let attempt = 1; ; attempt++) {
     const { error } = await db.storage.from(BUCKET).upload(objectPath, body, {
       contentType: 'image/webp',
       cacheControl: '31536000', // a year: the object path changes if the photo does
       upsert: true,
     });
-    if (!error) return;
+    if (!error) return db.storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;
     if (attempt >= 4) throw new Error(`${objectPath}: ${error.message}`);
     await sleep(1000 * 2 ** attempt);
   }
@@ -165,9 +181,9 @@ async function work(job) {
       .webp({ quality: w.quality })
       .toBuffer();
     const objectPath = `${PREFIX}/${w.dir}/${job.sku}/${job.set}/${job.file}.webp`;
-    await put(objectPath, body);
+    const url = await put(objectPath, body);
     record.bytes += body.length;
-    if (w.dir === 'w1000') record.src = db.storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;
+    if (w.dir === 'w1000') record.src = url;
   }
   (manifest.photos[job.sku] ??= []).push(record);
   uploaded++;
@@ -200,7 +216,7 @@ async function run() {
   const totalMb = all.reduce((s, p) => s + p.bytes, 0) / 1e6;
   console.log(
     `done: ${uploaded} uploaded this run; ${all.length} photos for ${Object.keys(manifest.photos).length} SKUs in ` +
-      `${BUCKET}/${PREFIX} (${totalMb.toFixed(0)} MB) — ${path.relative(root, manifestFile)}`
+      `${local ? `public/${PREFIX}` : `${BUCKET}/${PREFIX}`} (${totalMb.toFixed(0)} MB) — ${path.relative(root, manifestFile)}`
   );
   if (failed.length) {
     console.error(`${failed.length} failed (run again to retry):\n  ${failed.slice(0, 20).join('\n  ')}`);

@@ -20,6 +20,10 @@
  * background, blog cards 16:10. The model photos are 3:4 portraits on a light
  * studio background, so wide slots set two or three of them side by side.
  *
+ * --local reads the photos from public/yody/w1000 and writes the images to
+ * public/yody/site (both made by `images:upload:yody -- --local`), for a
+ * catalogue with no Supabase project.
+ *
  * Run: npm run banners:build:yody   (then seed:build:yody and seed:supabase)
  */
 import crypto from 'node:crypto';
@@ -38,14 +42,18 @@ for (const file of ['.env.local', '.env']) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
+const local = process.argv.includes('--local');
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (in .env.local) first.');
+if (!local && (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY)) {
+  console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (in .env.local) first, or pass --local.');
   process.exit(1);
 }
 const BUCKET = 'product-images';
-const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const db = local ? null : createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const photoUrl = (p) => db.storage.from(BUCKET).getPublicUrl(`yody/w1000/${p}`).data.publicUrl;
+const readLocal = (p) => fs.promises.readFile(path.join(root, 'public/yody/w1000', p)).catch(() => {
+  throw new Error(`${p}: not in public/yody/w1000 (run images:upload:yody -- --local first)`);
+});
 
 // ---------------------------------------------------------------------------
 // Image helpers. A "photo" is <SKU>/<set>/<file>.webp under yody/w1000.
@@ -55,7 +63,7 @@ async function photo(p) {
   if (!cache.has(p)) {
     cache.set(
       p,
-      fetch(photoUrl(p)).then(async (r) => {
+      local ? readLocal(p) : fetch(photoUrl(p)).then(async (r) => {
         if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
         return Buffer.from(await r.arrayBuffer());
       })
@@ -278,6 +286,14 @@ for (const [name, build] of Object.entries(slots)) {
   // The hash is in the name: a rebuilt image gets a new URL, so year-long caching is safe.
   const hash = crypto.createHash('sha1').update(body).digest('hex').slice(0, 10);
   const objectPath = `yody/site/${name}-${hash}.webp`;
+  if (local) {
+    const to = path.join(root, 'public', objectPath);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, body);
+    urls[name] = `/${objectPath}`;
+    console.log(`${name}: ${(body.length / 1000).toFixed(0)} KB`);
+    continue;
+  }
   const { error } = await db.storage.from(BUCKET).upload(objectPath, body, { contentType: 'image/webp', cacheControl: '31536000', upsert: true });
   if (error) throw new Error(`${objectPath}: ${error.message}`);
   urls[name] = db.storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;

@@ -17,3 +17,8 @@ public/catalog/
 data/seed/tables.yody.json
 data/seed/yody-images.json
 data/seed/yody-banners.json
+# … and its photos when built with --local (no Supabase)
+public/yody/
+# AI fitting room: MediaPipe bundle, WASM and models for /try-on, filled by
+# npm run tryon:vendor (scripts/vendor-mediapipe.mjs)
+public/vendor/mediapipe/

@@ -65,13 +65,50 @@ docker compose up -d
 
 ## 4. Khai báo theo Thể lệ Cuộc thi
 
-### Tài sản có sẵn (Điều 12.5 & Điều 28.1)
-* Nền tảng lõi Backend (`backend/`), module AI (`ai/rag/`, `ai/multimodal/`, `ai/recommendation/`, `ai/vision/`) và giao diện storefront nền (`apps/storefront/`) được sử dụng làm nền tảng kỹ thuật ban đầu.
-* Các tính năng mới, luồng trải nghiệm người dùng và dữ liệu/cấu hình phục vụ bài toán cuộc thi được phát triển và tích hợp bổ sung trong thời gian diễn ra cuộc thi.
+### 4.1 Tài sản có sẵn (Điều 12.5, Điều 28.1)
 
-### Nguồn dữ liệu & Giấy phép (Điều 12.4 & Điều 28.3)
-* **Dữ liệu sản phẩm & chính sách:** Dữ liệu mẫu mở (`catalog_sample_10.csv` và tài liệu chính sách giả lập `data/knowledge/so_tay_chinh_sach_moda_store.md`), không chứa dữ liệu cá nhân của người dùng thật.
-* **Thư viện & Mô hình mã nguồn mở:** Tuân thủ giấy phép của từng thư viện/mô hình sử dụng (FastAPI, Next.js, Qdrant, MediaPipe, CLIP, Grounding DINO, SAM2, v.v.).
+**Mốc phân chia:** commit `06f961b` (29/11/2026), gắn tag `tai-san-co-san`. Toàn bộ mã nguồn tính đến mốc này là **Tài sản có sẵn**: các thành viên nhóm làm trước cuộc thi và chỉ dùng làm nền kỹ thuật.
 
-### Công cụ AI hỗ trợ phát triển (Điều 28.4)
-* *(Cập nhật danh sách công cụ AI đã dùng khi nộp bài: ví dụ LLM APIs, công cụ hỗ trợ lập trình, tạo ảnh mẫu nếu có).*
+Lịch sử git của kho này bắt đầu từ 25/11/2026 vì mã nguồn được chuyển sang một kho mới. Ngày của các commit đầu tiên vì thế không phải thời điểm phát triển những phần dưới đây.
+
+| Thành phần | Thư mục | Nguồn gốc |
+|---|---|---|
+| Backend API (FastAPI): chat, tìm kiếm, tra cứu chính sách, định tuyến câu hỏi | `backend/` | Đồ án môn học của các thành viên nhóm, khoảng 09–11/2026 |
+| RAG trên tài liệu: chia đoạn, embedding, tìm kiếm lai BM25 + vector, reranker, bộ nhớ hội thoại | `ai/rag/`, `ingestion/`, `database/` | Đồ án môn học |
+| Tìm sản phẩm bằng văn bản hoặc ảnh, phát hiện và cắt vùng trang phục | `ai/multimodal/`, `ai/vision/` | Đồ án môn học |
+| Gợi ý phối đồ | `ai/recommendation/` | Đồ án môn học |
+| Script nạp dữ liệu, đánh giá và kiểm thử | `scripts/`, `evaluation/`, `tests/` | Đồ án môn học |
+| Storefront Next.js và theme cửa hàng: trang sản phẩm, giỏ hàng, trợ lý chat, các công cụ tra đơn, đổi trả, chọn size, phân tích màu | `apps/storefront/` | Thành viên nhóm tự viết từ khoảng 08/2026 (dự án cá nhân, chưa công bố ở đâu) |
+| Sổ tay chính sách của cửa hàng giả lập "MODA" | `data/knowledge/` | Nhóm tự soạn |
+
+Ngày trong dữ liệu mẫu (đơn hàng, bài viết, sổ tay chính sách) được đặt lại sang 11/2026 để demo chạy đúng thời hạn đổi trả. Đó không phải thời điểm phát triển.
+
+### 4.2 Phần làm trong cuộc thi
+
+Gồm mọi thay đổi sau mốc `tai-san-co-san` (xem bằng `git diff tai-san-co-san..HEAD`):
+
+* **Bàn làm việc chung giữa AI và nhân viên:** hội thoại lưu trên server, mỗi hội thoại có đúng một chủ (AI trợ lý, nhân viên hoặc mồi nhử). Nhân viên nhận chat và trả lại cho AI; khi người đã nhận, AI không nói với khách nữa.
+* **Xác minh với chính chủ:** đối chiếu tin nhắn đáng ngờ với đơn hàng, kênh chính thức và chính sách thật của cửa hàng.
+* **Mồi nhử:** AI đóng vai nạn nhân để thu thập tài khoản nhận tiền và đường link lừa đảo. Nhân viên duyệt trước khi đưa vào danh sách cảnh báo.
+* **Bộ dữ liệu demo** do nhóm tự thiết kế.
+
+### 4.3 Nguồn dữ liệu (Điều 12.4)
+
+| Dữ liệu | Dùng cho | Có trong bản demo và mã nguồn nộp |
+|---|---|---|
+| Bộ dữ liệu demo: sản phẩm, ảnh, đơn hàng, tin nhắn mẫu | Bản demo | Có. Nhóm tự tạo, không chứa dữ liệu cá nhân thật |
+| Sổ tay chính sách "MODA" | Tra cứu chính sách, xác minh | Có. Nhóm tự soạn cho cửa hàng giả lập |
+| Dữ liệu sản phẩm Yody, Sobie | Thử nghiệm và đánh giá nội bộ | Không |
+| Catalogue thử nghiệm cũ (`apps/storefront/data/seed/tables.json`, `catalog_sample_10.csv`) | Thử nghiệm nội bộ | Không. Đã thay bằng bộ dữ liệu demo |
+
+### 4.4 Thư viện và mô hình mã nguồn mở (Điều 28.3)
+
+* **Frontend:** Next.js, React, Tailwind CSS, sharp, qrcode, Supabase JS (tùy chọn), MediaPipe Tasks Vision (phân tích màu ngay trong trình duyệt).
+* **Backend:** FastAPI, Pydantic, Uvicorn, PyTorch, Hugging Face Transformers, OpenCLIP, Qdrant, Redis, pypdf.
+* **Mô hình:** Marqo-FashionSigLIP (embedding sản phẩm), multilingual-e5-base (embedding tài liệu), bge-reranker-v2-m3 (reranker), Qwen3-1.7B (sinh câu trả lời), Grounding DINO và SAM 2 (phát hiện, cắt vùng trang phục).
+
+Nhóm tuân thủ giấy phép của từng thư viện và mô hình.
+
+### 4.5 Công cụ AI hỗ trợ phát triển (Điều 28.4)
+
+* **Claude Code** (Anthropic): hỗ trợ viết mã, viết tài liệu và rà soát.
