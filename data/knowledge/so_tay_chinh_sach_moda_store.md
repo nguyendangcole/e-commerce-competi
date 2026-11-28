@@ -1,16 +1,16 @@
 ---
-doc_id: moda-policy-v1
+doc_id: moda-policy-v1.1
 title: Sổ tay chính sách & dịch vụ khách hàng MODA Store
 source: so_tay_chinh_sach_cua_hang.pdf
 doc_type: policy
 language: vi
-version: "1.0"
-effective_date: "2026-10-01"
+version: "1.1"
+effective_date: "2026-11-29"
 ---
 
 # Sổ tay chính sách & dịch vụ khách hàng — MODA Store
 
-Phiên bản 1.0 — Áp dụng từ 01/10/2026.
+Phiên bản 1.1 — Cập nhật và áp dụng từ 29/11/2026.
 Giờ mở cửa: 09:00 – 21:30 tất cả các ngày trong tuần.
 Hotline: 1900 0000 (08:30 – 21:00). Email: cskh@modastore.vn.
 Website: www.modastore.vn · Zalo OA "MODA Store".
