@@ -52,7 +52,7 @@ export interface AssistantCard {
 }
 
 /** Tools the client can start from a chip (public/assistant-tools.js). */
-export type ToolName = 'colour' | 'size' | 'order' | 'request' | 'contact';
+export type ToolName = 'colour' | 'size' | 'order' | 'request' | 'contact' | 'verify';
 
 /** The shopper's style profile, as sent by the client (checked field by field). */
 export interface Profile {
@@ -111,6 +111,10 @@ export interface AssistantReply {
   notice: string | null;
   /** Tools offered as chips under the reply. */
   tools: ToolName[];
+  /** Rich parts drawn by public/assistant-tools.js (registerBlock), e.g. the verdict of a message check. */
+  blocks?: { type: string; data: unknown }[];
+  /** false: a block shows the text itself, so the chat draws no bubble for it. */
+  bubble?: boolean;
 }
 
 export interface HistoryItem {

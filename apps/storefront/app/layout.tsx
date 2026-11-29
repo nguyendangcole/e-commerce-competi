@@ -54,8 +54,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+        {/* No automatic tap-to-call: a scammer's number quoted in the chat must not become a link (explicit tel: links still work). */}
+        <meta name="format-detection" content="telephone=no" />
         {settings.favicon ? <link rel="shortcut icon" href={settings.favicon} type="image/png" /> : null}
-        <link rel="preconnect" href="https://cdn.hstatic.net" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

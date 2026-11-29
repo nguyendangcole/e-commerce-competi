@@ -59,6 +59,8 @@ function templateFor(path: string): string {
   if (path === '/search') return 'search';
   if (path === '/assistant') return 'page.assistant';
   if (path === '/kiosk') return 'kiosk';
+  if (path === '/staff') return 'staff';
+  if (path === '/mo-phong') return 'mo-phong';
   if (path.startsWith('/checkout')) return 'checkout';
   if (/^\/blogs\/[^/]+\/?$/.test(path) || /^\/blogs\/[^/]+\/tagged\//.test(path)) return 'blog';
   if (path.startsWith('/blogs/')) return 'article';

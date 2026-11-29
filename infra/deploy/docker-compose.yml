@@ -1,0 +1,43 @@
+# Contest deploy: the storefront behind Caddy, which gets the HTTPS
+# certificate by itself. Steps are in README.md next to this file.
+#
+#   cp .env.example .env    # then fill it in
+#   docker compose up -d --build
+name: moda-contest
+
+services:
+  storefront:
+    build:
+      context: ../../apps/storefront
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:?Set SITE_DOMAIN in infra/deploy/.env}
+    env_file: .env
+    environment:
+      NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
+      CONVERSATIONS_DB: /app/.data/conversations.db
+    volumes:
+      - storefront-data:/app/.data
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - storefront
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  storefront-data:
+  caddy-data:
+  caddy-config:

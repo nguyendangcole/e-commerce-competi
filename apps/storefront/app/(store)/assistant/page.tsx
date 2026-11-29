@@ -63,6 +63,12 @@ const ICONS: Record<string, ReactNode> = {
       <circle cx="17" cy="17.5" r="1.8" />
     </svg>
   ),
+  verify: (
+    <svg {...icon}>
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  ),
   contact: (
     <svg {...icon}>
       <path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5Z" />
@@ -79,6 +85,7 @@ const STYLE_TOOLS: Entry[] = [
 ];
 
 const HELP: Entry[] = [
+  { key: 'verify', title: 'Kiểm tra tin nhắn lạ', text: 'Có thật từ shop gửi không?', attrs: { 'data-assistant-tool': 'verify' } },
   { key: 'order', title: 'Track my order', text: 'Status and delivery', attrs: { 'data-assistant-tool': 'order' } },
   { key: 'request', title: 'Returns & exchanges', text: 'Start a request', attrs: { 'data-assistant-tool': 'request' } },
   { key: 'shipping', title: 'Shipping', text: 'Delivery times and costs', attrs: { 'data-assistant-ask': 'How long does shipping take?' } },

@@ -1,0 +1,21 @@
+/* /mo-phong — the decoy simulation channel (app/mo-phong/page.tsx). Builds on staff.css (.sd). */
+.mp-main { display: grid; gap: 1rem; width: min(760px, 100%); margin: 0 auto; padding: 1rem; flex: 1; min-height: 0; grid-template-rows: auto 1fr; }
+.mp-disclosure { padding: 0.75rem 1rem; border: 1px solid #f0c36d; border-radius: 10px; background: var(--sd-warn-soft); color: #5c3b06; font-size: 13px; }
+.mp-chat { display: flex; flex-direction: column; min-height: 60vh; border: 1px solid var(--sd-line); border-radius: 12px; background: var(--sd-panel); overflow: hidden; }
+.mp-chat__head { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--sd-line); }
+.mp-avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fde68a; color: #78350f; font-weight: 700; }
+.mp-chat__title { font-size: 1rem; }
+.mp-chat__status { color: var(--sd-muted); font-size: 12px; }
+.mp-chat__status.is-staff { color: var(--sd-accent); font-weight: 600; }
+.mp-log { min-height: 240px; }
+/* Here the visitor is the scammer: their messages on the right, cô Tư's on the left. */
+.mp .sd-msg--scammer { align-self: flex-end; align-items: flex-end; }
+.mp .sd-msg--scammer .sd-msg__body { background: #1f2937; color: #fff; }
+.mp .sd-msg--decoy { align-self: flex-start; align-items: flex-start; }
+.mp .sd-msg--decoy .sd-msg__body { background: #fef3c7; }
+.mp-typing .sd-msg__body { color: var(--sd-muted); font-style: italic; }
+.mp-openers { display: grid; gap: 0.4rem; padding: 0 1rem 0.75rem; }
+.mp-openers[hidden] { display: none; }
+.mp-openers__lead { color: var(--sd-muted); font-size: 13px; }
+.mp-opener { padding: 0.5rem 0.75rem; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg); color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.mp-opener:hover { border-color: var(--sd-text); }

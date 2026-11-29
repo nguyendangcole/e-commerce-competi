@@ -63,7 +63,7 @@
   var STORE_KEY = 'moda:assistant';
   var UI_KEY = 'moda:assistant:ui';
   var PROFILE_KEY = 'moda:profile';
-  var TOOLS = ['colour', 'size', 'order', 'request', 'contact'];
+  var TOOLS = ['colour', 'size', 'order', 'request', 'contact', 'verify'];
   var MAX_KEPT = 40;
   var HISTORY_SENT = 6;
   var MAX_CHARS = 500;
@@ -133,6 +133,18 @@
   if (!Array.isArray(history)) history = [];
   var sessionId = readJSON('sessionStorage', STORE_KEY + ':session', null);
   if (typeof sessionId !== 'string') sessionId = null;
+  /*
+   * The server-side conversation (lib/conversations): its id, who owns it now
+   * (assistant | staff) and the last stored message id this page has shown.
+   * While a staff member owns it the AI stays silent and their messages arrive
+   * by polling GET /api/conversations/<id>. The kiosk has none.
+   */
+  var CONV_KEY = STORE_KEY + ':conversation';
+  var conversation = kiosk ? null : readJSON('sessionStorage', CONV_KEY, null);
+  if (!conversation || typeof conversation.id !== 'string') conversation = null;
+  var lastServerId = conversation && typeof conversation.lastId === 'number' ? conversation.lastId : 0;
+  var pollTimer = null;
+  var polling = false;
   var ui = readJSON('localStorage', UI_KEY, {});
   if (!ui || typeof ui !== 'object') ui = {};
 
@@ -258,6 +270,12 @@
     a.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.5 14.2 9 21 11.5l-6.8 2.5L12 20.5 9.8 14 3 11.5 9.8 9 12 2.5Z"/></svg>';
     return a;
   }
+  /* A staff member's initial instead of the assistant's sparkle. */
+  function staffAvatar(name) {
+    var a = el('span', 'assistant-msg__avatar assistant-msg__avatar--staff', String(name || 'N').charAt(0).toUpperCase());
+    a.setAttribute('aria-hidden', 'true');
+    return a;
+  }
 
   function actionButton(label, icon, onClick) {
     var b = el('button', 'assistant-msg__action');
@@ -336,7 +354,7 @@
     return item;
   }
 
-  var TOOL_LABELS = { colour: 'Find my colours', size: 'Find my size', order: 'Track my order', request: 'Start a return', contact: 'Message our team' };
+  var TOOL_LABELS = { colour: 'Find my colours', size: 'Find my size', order: 'Track my order', request: 'Start a return', contact: 'Message our team', verify: 'Kiểm tra tin nhắn lạ' };
 
   function isLastUser(m) {
     for (var i = history.length - 1; i >= 0; i--) if (history[i].role === 'user') return history[i] === m;
@@ -383,7 +401,11 @@
       if (entry.pause) { try { entry.pause(); } catch (e) {} }
     });
   }
-  onGlobal(document, 'visibilitychange', function () { if (document.hidden) pauseTools(); });
+  onGlobal(document, 'visibilitychange', function () {
+    if (document.hidden) pauseTools();
+    // Polling waits while the tab is hidden; catch up as soon as it is shown again.
+    else schedulePoll(true);
+  });
 
   function dropToolNode(id) {
     var entry = toolNodes[id];
@@ -467,10 +489,13 @@
       sys.setAttribute('data-id', m.id);
       return sys;
     }
-    var row = el('div', 'assistant-msg assistant-msg--' + (m.role === 'user' ? 'user' : 'bot'));
+    var isStaff = m.role === 'staff';
+    var row = el('div', 'assistant-msg assistant-msg--' + (m.role === 'user' ? 'user' : 'bot') + (isStaff ? ' assistant-msg--staff' : ''));
     row.setAttribute('data-id', m.id);
-    if (m.role !== 'user') row.appendChild(avatar());
+    if (isStaff) row.appendChild(staffAvatar(m.author));
+    else if (m.role !== 'user') row.appendChild(avatar());
     var content = el('div', 'assistant-msg__content');
+    if (isStaff) content.appendChild(el('span', 'assistant-msg__author', (m.author || 'Nhân viên') + ' · Nhân viên MODA'));
 
     if (m.image) {
       var thumb = safeImage(m.image.thumb);
@@ -483,7 +508,9 @@
         content.appendChild(el('span', 'assistant-system', 'Photo: ' + (m.image.name || 'photo')));
       }
     }
-    if (m.text || m.role !== 'user') {
+    // bubble: false: a block draws the text itself (the verdict card of a message check).
+    var bare = m.bubble === false && !m.error && (m.blocks || []).some(function (b) { return b && blockRenderers[b.type]; });
+    if ((m.text || m.role !== 'user') && !bare) {
       var bubble = el('div', 'assistant-msg__bubble' + (m.error ? ' is-error' : ''));
       if (m.error) bubble.appendChild(svg(ICON_ALERT, 16));
       if (m.role === 'user') bubble.appendChild(el('span', null, m.text));
@@ -633,7 +660,13 @@
   function setStatus() {
     var offline = navigator.onLine === false;
     root.classList.toggle('is-offline', offline);
-    statusText.textContent = offline ? labels.offline : busy ? labels.thinking : labels.online;
+    var withStaff = conversation && conversation.owner === 'staff';
+    root.classList.toggle('is-with-staff', !!withStaff);
+    statusText.textContent = offline
+      ? labels.offline
+      : withStaff
+        ? 'Nhân viên ' + (conversation.staff || '') + ' đang hỗ trợ bạn'
+        : busy ? labels.thinking : conversation && conversation.waitingHuman ? 'Đang chờ nhân viên · trợ lý AI vẫn trả lời' : labels.online;
   }
   onGlobal(window, 'online', function () { setStatus(); sync(); });
   onGlobal(window, 'offline', function () { setStatus(); sync(); });
@@ -735,7 +768,7 @@
       window.fetch('/api/assistant?stream=1', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
-        body: JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined }),
+        body: JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, conversation_id: conversation ? conversation.id : undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined }),
         signal: controller ? controller.signal : undefined
       }).then(function (res) {
         var ct = res.headers.get('content-type') || '';
@@ -749,7 +782,7 @@
         if (ct.indexOf('text/event-stream') < 0 || !res.body) {
           return res.json().then(function (data) {
             if (data && typeof data.reply === 'string') {
-              addReply(data);
+              takeReply(data);
               finish();
               markUnread();
             } else {
@@ -794,9 +827,15 @@
           } else if (evt === 'done' && payload && typeof payload.reply === 'string') {
             handledDone = true;
             removeStreamRow();
-            addReply(payload);
+            takeReply(payload);
             finish();
             markUnread();
+          } else if (evt === 'dropped' && payload) {
+            // A staff member took over while the AI was writing: its half-written reply goes away.
+            handledDone = true;
+            removeStreamRow();
+            takeReply(payload);
+            finish();
           }
         }
 
@@ -852,6 +891,7 @@
       if (opts.photo.color) bodyData.append('image_color', opts.photo.color);
       bodyData.append('history', JSON.stringify(payloadHistory));
       if (sessionId) bodyData.append('session_id', sessionId);
+      if (conversation) bodyData.append('conversation_id', conversation.id);
       if (profileForServer()) bodyData.append('profile', JSON.stringify(profileForServer()));
       if (attachment && attachment.state === 'uploading') {
         req.upload.onprogress = function (e) {
@@ -861,7 +901,7 @@
       }
     } else {
       req.setRequestHeader('Content-Type', 'application/json');
-      bodyData = JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, similar: opts.similar || undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined });
+      bodyData = JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, conversation_id: conversation ? conversation.id : undefined, similar: opts.similar || undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined });
     }
 
     req.onload = function () {
@@ -870,7 +910,7 @@
       if (req.status === 200 && data && typeof data.reply === 'string') {
         if (attachment && attachment.state === 'uploading') clearAttachment(true);
         try {
-          addReply(data);
+          takeReply(data);
         } finally {
           finish();
           markUnread();
@@ -924,6 +964,7 @@
       blocks: Array.isArray(data.blocks) ? data.blocks : [],
       turn: data.turn || null
     };
+    if (data.bubble === false) reply.bubble = false;
     // A tool's answer has no question of its own to resend.
     if (fromTool) reply.fromTool = true;
     append(reply);
@@ -931,6 +972,156 @@
     announce('Assistant: ' + reply.text + (n ? ' ' + n + (n === 1 ? ' product' : ' products') + ' listed.' : ''));
     markUnread();
     return reply;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Server-side conversation: hand-over to a staff member               */
+  /* ------------------------------------------------------------------ */
+  var POLL_WITH_STAFF_MS = 2500;
+  var POLL_IDLE_MS = 15000;
+
+  /* A reply from /api/assistant: the conversation it belongs to, then the reply itself
+     unless the AI had to stay silent because a person owns the conversation. */
+  function takeReply(data) {
+    // The poll cursor (lastServerId) is moved by the poll alone: a staff message can be
+    // older than this reply's own message ids, and skipping past it would lose it.
+    if (data.conversation) rememberConversation(data.conversation);
+    if (data.handed_over) {
+      setStatus();
+      return null;
+    }
+    return addReply(data);
+  }
+
+  function saveConversation() {
+    if (!conversation) {
+      try { window.sessionStorage.removeItem(CONV_KEY); } catch (e) {}
+      return;
+    }
+    conversation.lastId = lastServerId;
+    writeJSON('sessionStorage', CONV_KEY, conversation);
+  }
+  /* "lan" → "Lan" for the shopper. */
+  function staffName(name) {
+    var n = String(name || '').trim();
+    return n ? n.charAt(0).toUpperCase() + n.slice(1) : '';
+  }
+
+  /* Who owns the conversation now. Tells the shopper when a person joins or hands back. */
+  function rememberConversation(c) {
+    if (kiosk || !c || typeof c.id !== 'string') return;
+    var before = conversation && conversation.id === c.id ? conversation : null;
+    if (!before) lastServerId = 0;
+    conversation = { id: c.id, owner: c.owner, staff: staffName(c.staff) || null, waitingHuman: !!c.waitingHuman, version: c.version, lastId: lastServerId };
+    var wasStaff = before && before.owner === 'staff';
+    if (c.owner === 'staff' && !wasStaff) {
+      append({ id: uid(), role: 'system', text: 'Nhân viên ' + staffName(c.staff) + ' đã vào hỗ trợ bạn. Trợ lý AI tạm dừng.' });
+      announce('Nhân viên ' + staffName(c.staff) + ' đã vào hỗ trợ bạn.');
+      markUnread();
+    } else if (wasStaff && c.owner !== 'staff') {
+      append({ id: uid(), role: 'system', text: 'Nhân viên đã chuyển lại cho trợ lý AI.' });
+    }
+    saveConversation();
+    setStatus();
+    schedulePoll();
+  }
+
+  /* Polls while a person is involved (fast) or the chat is open (slowly), so staff messages arrive. */
+  function schedulePoll(soon) {
+    window.clearTimeout(pollTimer);
+    pollTimer = null;
+    if (kiosk || !conversation) return;
+    var withPeople = conversation.owner === 'staff' || conversation.waitingHuman;
+    if (!withPeople && !isOpen()) return;
+    pollTimer = window.setTimeout(poll, soon ? 300 : withPeople ? POLL_WITH_STAFF_MS : POLL_IDLE_MS);
+  }
+  function poll() {
+    pollTimer = null;
+    if (!root.isConnected || !conversation) return;
+    if (polling || document.hidden) return schedulePoll();
+    polling = true;
+    var id = conversation.id;
+    window.fetch('/api/conversations/' + encodeURIComponent(id) + '?after=' + lastServerId, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404 && conversation && conversation.id === id) {
+          // The conversation is gone on the server: the next message starts a new one.
+          conversation = null;
+          lastServerId = 0;
+          saveConversation();
+          setStatus();
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
+      .then(function (data) {
+        if (!data || !conversation || conversation.id !== id) return;
+        rememberConversation(data.conversation);
+        var fresh = 0;
+        (data.messages || []).forEach(function (m) {
+          if (typeof m.id !== 'number' || m.id <= lastServerId) return;
+          lastServerId = m.id;
+          // The shopper's own messages and the AI's replies already came with /api/assistant.
+          if (m.role !== 'staff') return;
+          append({ id: 's' + m.id, role: 'staff', text: String(m.body || ''), author: staffName(m.author) || null });
+          announce((staffName(m.author) || 'Nhân viên') + ': ' + m.body);
+          fresh++;
+        });
+        saveConversation();
+        if (fresh) markUnread();
+      })
+      .catch(function () {})
+      .then(function () {
+        polling = false;
+        schedulePoll();
+      });
+  }
+
+  function ensureConversation() {
+    if (conversation) return Promise.resolve(conversation.id);
+    return window.fetch('/api/conversations', { method: 'POST', headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('create failed')); })
+      .then(function (data) {
+        rememberConversation(data.conversation);
+        return data.conversation.id;
+      });
+  }
+
+  /* "Talk to a person": flags the conversation for the staff console; the AI keeps answering meanwhile.
+     reason: why (the header button, or the verdict card of a message check). */
+  function askForHuman(reason) {
+    if (kiosk) return;
+    if (conversation && conversation.owner === 'staff') {
+      announce('Nhân viên ' + (conversation.staff || '') + ' đang hỗ trợ bạn.');
+      return;
+    }
+    var wasWaiting = !!(conversation && conversation.waitingHuman);
+    ensureConversation()
+      .then(function (id) {
+        return window.fetch('/api/conversations/' + encodeURIComponent(id) + '/human', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ reason: reason || 'button' })
+        });
+      })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('request failed')); })
+      .then(function (data) {
+        rememberConversation(data.conversation);
+        if (!wasWaiting && data.conversation.owner !== 'staff') {
+          append({ id: uid(), role: 'system', text: 'Đã báo nhân viên, bạn chờ một chút nhé. Trong lúc chờ, trợ lý AI vẫn trả lời bạn.' });
+        }
+        schedulePoll(true);
+      })
+      .catch(function () {
+        append({ id: uid(), role: 'system', text: 'Chưa kết nối được với nhân viên. Bạn thử lại sau ít phút nhé.' });
+      });
+  }
+  var humanBtn = q('[data-assistant-human]');
+  if (humanBtn) {
+    if (kiosk) humanBtn.hidden = true;
+    else humanBtn.addEventListener('click', function () {
+      open({ focus: false });
+      askForHuman();
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -1134,6 +1325,12 @@
     history = [];
     sessionId = null;
     try { window.sessionStorage.removeItem(STORE_KEY + ':session'); } catch (e) {}
+    // A new chat is a new server-side conversation.
+    conversation = null;
+    lastServerId = 0;
+    saveConversation();
+    window.clearTimeout(pollTimer);
+    setStatus();
     sentPhotos = {};
     editing = null;
     Object.keys(toolNodes).forEach(dropToolNode);
@@ -1512,6 +1709,7 @@
       renderHistory();
       clearUnread();
       setModal(mode() === 'sheet');
+      schedulePoll(true);
     }
     if (opts.focus !== false) window.setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
   }
@@ -1662,6 +1860,15 @@
     removeTool: removeTool,
     /* Adds a reply shaped like /api/assistant's (text, products, links, followups, tools, notice). */
     addReply: function (data) { return addReply(data, true); },
+    /* "Gặp nhân viên" from a card: flags the conversation for staff (reason: e.g. "verify:scam"). */
+    requestHuman: function (reason) { open({ focus: false }); askForHuman(reason); },
+    /* The server-side conversation, created if needed (null on the kiosk or when it fails). */
+    conversationId: function () {
+      if (kiosk) return Promise.resolve(null);
+      return ensureConversation().catch(function () { return null; });
+    },
+    /* A person is handling the chat, or the shopper already asked for one. */
+    humanState: function () { return !conversation ? null : conversation.owner === 'staff' ? 'staff' : conversation.waitingHuman ? 'waiting' : null; },
     /* A one-line note in the conversation. */
     addNote: function (text) { append({ id: uid(), role: 'system', text: String(text) }); },
     ask: function (text) { open(); ask(text); },
@@ -1715,6 +1922,8 @@
     }
     setStatus();
     grow();
+    // Back on a page mid-conversation: catch up with what staff wrote meanwhile.
+    schedulePoll(true);
     // /assistant?tool=size (links in emails, QR codes) starts the tool once per tab, so a reload
     // doesn't start it again. (Next's router puts the URL back, so the parameter can't simply be removed.)
     var tool = null;

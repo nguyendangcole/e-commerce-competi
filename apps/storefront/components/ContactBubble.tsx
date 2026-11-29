@@ -19,6 +19,7 @@ import { dflt, telDigits } from './chrome/liquid';
 
 const SUGGESTIONS = ['Outfit for the office', 'A dress for a party', 'Sneakers under 1.5m', 'Shipping & returns'];
 const TOOL_CHIPS: [string, string][] = [
+  ['verify', 'Kiểm tra tin nhắn lạ'],
   ['size', 'Find my size'],
   ['colour', 'Find my colours'],
   ['order', 'Track my order'],
@@ -93,6 +94,14 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
               </p>
             </div>
             <div className="assistant__tools">
+              {kiosk ? null : (
+                <button type="button" className="assistant__icon-btn assistant__human-btn" data-assistant-human="" aria-label="Gặp nhân viên" title="Gặp nhân viên">
+                  <svg {...icon}>
+                    <circle cx="12" cy="8" r="3.5" />
+                    <path d="M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5" />
+                  </svg>
+                </button>
+              )}
               <button type="button" className="assistant__icon-btn" data-assistant-reset="" aria-label="Start a new chat" title="New chat">
                 <svg {...icon}>
                   <path d="M12 20h9" />

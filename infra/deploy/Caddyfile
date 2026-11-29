@@ -1,0 +1,6 @@
+# Caddy gets and renews the Let's Encrypt certificate for SITE_DOMAIN.
+# With SITE_DOMAIN=localhost it uses its own local certificate (for testing).
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy storefront:3000
+}

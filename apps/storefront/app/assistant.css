@@ -1177,3 +1177,91 @@ textarea.assistant-field__input { resize: vertical; line-height: 1.45; }
   .assistant__spinner,
   .assistant-chip__thumb::after { animation-duration: 2.4s; }
 }
+
+/* A staff member writing in the chat (lib/conversations: the conversation was handed over). */
+.assistant-msg__avatar--staff {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.assistant-msg__author {
+  font-size: 0.7rem;
+  color: var(--as-muted);
+  margin: 0 0 -0.35rem 0.15rem;
+}
+.assistant-msg--staff .assistant-msg__bubble {
+  background: #eaf1ff;
+  border: 1px solid #cddcfb;
+}
+.assistant.is-with-staff .assistant__status-dot { background: #1d4ed8; }
+
+/* "Kiểm tra tin nhắn lạ": the verdict of a message check (public/assistant-tools.js, lib/verify). */
+.assistant-verdict {
+  --v-ink: #475467;
+  --v-soft: #F2F4F7;
+  --v-line: #D0D5DD;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--v-line);
+  border-left: 4px solid var(--v-ink);
+  border-radius: 12px;
+  background: var(--color-bg);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.assistant-verdict.is-scam { --v-ink: #B42318; --v-soft: #FEF3F2; --v-line: #FECDCA; }
+.assistant-verdict.is-suspicious { --v-ink: #B54708; --v-soft: #FFFAEB; --v-line: #FEDF89; }
+.assistant-verdict.is-consistent { --v-ink: #067647; --v-soft: #ECFDF3; --v-line: #ABEFC6; }
+.assistant-verdict__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: -0.9rem -0.9rem 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0 11px 0 0;
+  background: var(--v-soft);
+  color: var(--v-ink);
+}
+.assistant-verdict__titles { display: grid; gap: 0.1rem; min-width: 0; }
+.assistant-verdict__label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.assistant-verdict__headline { margin: 0; color: var(--color-text); font-weight: 600; font-size: 0.875rem; }
+.assistant-verdict p { margin: 0; overflow-wrap: anywhere; }
+.assistant-verdict__section { display: grid; gap: 0.4rem; }
+.assistant-verdict__heading { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--as-muted); }
+.assistant-verdict__findings,
+.assistant-verdict__advice { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.assistant-verdict__finding { display: flex; align-items: flex-start; gap: 0.5rem; }
+.assistant-verdict__finding > .assistant-tool__icon { margin-top: 2px; }
+.assistant-verdict__finding.is-danger > .assistant-tool__icon { color: #B42318; }
+.assistant-verdict__finding.is-warning > .assistant-tool__icon { color: #B54708; }
+.assistant-verdict__finding.is-ok > .assistant-tool__icon { color: #067647; }
+.assistant-verdict__finding.is-info > .assistant-tool__icon { color: var(--as-muted); }
+.assistant-verdict__finding-text { display: grid; gap: 0.15rem; min-width: 0; }
+.assistant-verdict__quote { color: var(--as-muted); font-style: italic; }
+.assistant-verdict__basis { color: var(--as-muted); font-size: 0.72rem; }
+.assistant-verdict__advice { padding-left: 1.1rem; list-style: disc; gap: 0.25rem; }
+.assistant-verdict__claims { border-top: 1px solid var(--color-border); padding-top: 0.6rem; }
+.assistant-verdict__claims summary { cursor: pointer; font-weight: 600; }
+.assistant-verdict__claims[open] summary { margin-bottom: 0.5rem; }
+.assistant-verdict__message {
+  max-height: 9rem;
+  overflow: auto;
+  margin-bottom: 0.5rem !important;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--color-surface, #F2F4F7);
+  white-space: pre-wrap;
+}
+.assistant-verdict__facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 0.75rem; margin: 0 0 0.5rem; }
+.assistant-verdict__facts dt { color: var(--as-muted); }
+.assistant-verdict__facts dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-verdict__fine { color: var(--as-muted); font-size: 0.72rem; }
+.assistant-verdict__actions .assistant-link:disabled { opacity: 0.6; cursor: default; }

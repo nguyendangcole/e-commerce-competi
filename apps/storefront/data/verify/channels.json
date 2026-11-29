@@ -1,0 +1,20 @@
+{
+  "about": "Official channels for 'Xác minh với chính chủ' (lib/verify/rules.ts), on top of the shop settings (name, phone, email) and the deployed site's domain (NEXT_PUBLIC_SITE_URL), which are added automatically. These come from the policy handbook data/knowledge/so_tay_chinh_sach_moda_store.md (header and §11). A link, phone or account that is not listed here or in the settings is reported as not the shop's. bankAccounts: the accounts the shop takes payment into; empty means the shop publishes none, so any account in a message is a stranger's. The account below is the demo shop's company account shown at checkout (checkout_bank_details in data/seed/tables.json); it is fictional (a 0000… number) and should also go into the handbook.",
+  "domains": [
+    "modastore.vn"
+  ],
+  "phones": [
+    "1900 0000"
+  ],
+  "emails": [
+    "cskh@modastore.vn"
+  ],
+  "pages": [],
+  "bankAccounts": [
+    {
+      "number": "000020261234",
+      "bank": "Vietcombank",
+      "holder": "CONG TY TNHH MODA FASHION"
+    }
+  ]
+}

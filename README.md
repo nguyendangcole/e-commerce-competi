@@ -80,6 +80,7 @@ Lịch sử git của kho này bắt đầu từ 25/11/2026 vì mã nguồn đư
 | Script nạp dữ liệu, đánh giá và kiểm thử | `scripts/`, `evaluation/`, `tests/` | Đồ án môn học |
 | Storefront Next.js và theme cửa hàng: trang sản phẩm, giỏ hàng, trợ lý chat, các công cụ tra đơn, đổi trả, chọn size, phân tích màu | `apps/storefront/` | Thành viên nhóm tự viết từ khoảng 08/2026 (dự án cá nhân, chưa công bố ở đâu) |
 | Sổ tay chính sách của cửa hàng giả lập "MODA" | `data/knowledge/` | Nhóm tự soạn |
+| Catalogue của cửa hàng "MODA": 23 sản phẩm, ảnh sản phẩm, banner và ảnh bài viết (49 ảnh, tạo bằng công cụ AI tạo ảnh khoảng 08/2026) | `apps/storefront/data/seed/tables.json`, `apps/storefront/public/demo/img/` | Thành viên nhóm tự làm trước cuộc thi. Trong cuộc thi chỉ chuyển ảnh từ CDN cũ về tự host (WebP) |
 
 Ngày trong dữ liệu mẫu (đơn hàng, bài viết, sổ tay chính sách) được đặt lại sang 11/2026 để demo chạy đúng thời hạn đổi trả. Đó không phải thời điểm phát triển.
 
@@ -90,16 +91,17 @@ Gồm mọi thay đổi sau mốc `tai-san-co-san` (xem bằng `git diff tai-san
 * **Bàn làm việc chung giữa AI và nhân viên:** hội thoại lưu trên server, mỗi hội thoại có đúng một chủ (AI trợ lý, nhân viên hoặc mồi nhử). Nhân viên nhận chat và trả lại cho AI; khi người đã nhận, AI không nói với khách nữa.
 * **Xác minh với chính chủ:** đối chiếu tin nhắn đáng ngờ với đơn hàng, kênh chính thức và chính sách thật của cửa hàng.
 * **Mồi nhử:** AI đóng vai nạn nhân để thu thập tài khoản nhận tiền và đường link lừa đảo. Nhân viên duyệt trước khi đưa vào danh sách cảnh báo.
-* **Bộ dữ liệu demo** do nhóm tự thiết kế.
+* **Bộ dữ liệu demo** do nhóm tự thiết kế: hai khách hàng hư cấu và 16 đơn hàng mẫu khớp với các tin nhắn mẫu (`apps/storefront/scripts/seed-demo.mjs`), tin nhắn lừa đảo và tin thật tự soạn (`apps/storefront/public/demo/tin-nhan-mau.json`), tài khoản ngân hàng công ty giả lập của cửa hàng.
 
 ### 4.3 Nguồn dữ liệu (Điều 12.4)
 
 | Dữ liệu | Dùng cho | Có trong bản demo và mã nguồn nộp |
 |---|---|---|
-| Bộ dữ liệu demo: sản phẩm, ảnh, đơn hàng, tin nhắn mẫu | Bản demo | Có. Nhóm tự tạo, không chứa dữ liệu cá nhân thật |
+| Bộ dữ liệu demo: khách hàng, đơn hàng, tin nhắn mẫu, tài khoản ngân hàng của cửa hàng | Bản demo | Có. Nhóm tự tạo trong cuộc thi. Người, email (`example.com`), số điện thoại (đầu số 012x đã thu hồi) và số tài khoản (bắt đầu bằng 0000) đều hư cấu |
+| Catalogue và ảnh sản phẩm "MODA" (`apps/storefront/data/seed/tables.json`, `apps/storefront/public/demo/img/`) | Bản demo | Có. Tài sản có sẵn (mục 4.1) |
 | Sổ tay chính sách "MODA" | Tra cứu chính sách, xác minh | Có. Nhóm tự soạn cho cửa hàng giả lập |
 | Dữ liệu sản phẩm Yody, Sobie | Thử nghiệm và đánh giá nội bộ | Không |
-| Catalogue thử nghiệm cũ (`apps/storefront/data/seed/tables.json`, `catalog_sample_10.csv`) | Thử nghiệm nội bộ | Không. Đã thay bằng bộ dữ liệu demo |
+| `catalog_sample_10.csv` | Thử nghiệm nội bộ | Không |
 
 ### 4.4 Thư viện và mô hình mã nguồn mở (Điều 28.3)
 

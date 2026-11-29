@@ -5,7 +5,10 @@
  *
  * Runs after public/assistant.js and plugs into it through
  * window.modaAssistant (registerTool, registerBlock, startTool, finishTool,
- * addReply …). Talks to POST /api/assistant/tools/<tool>.
+ * addReply …). Talks to POST /api/assistant/tools/<tool>, and to
+ * POST /api/verify for "Kiểm tra tin nhắn lạ" (Xác minh với chính chủ,
+ * lib/verify): the tool card and the `verdict` block it shares with a
+ * message pasted straight into the chat (app/api/assistant/route.ts).
  *
  * Colour match analyses the face in the browser with MediaPipe Face
  * Landmarker (loaded from jsDelivr only when the shopper starts it). Photos
@@ -73,6 +76,7 @@
     order: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>',
     request: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     contact: '<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5Z"/>',
+    verify: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/>',
     close: '<path d="M6 18 18 6M6 6l12 12"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>'
   };
@@ -1173,6 +1177,245 @@
         api.addReply({ reply: r.data.reply });
       });
     });
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Kiểm tra tin nhắn lạ ("Xác minh với chính chủ", lib/verify)         */
+  /* ------------------------------------------------------------------ */
+  var VERIFY_MAX = 3000;
+  var SHIELD = '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z"/>';
+  var VERDICT_ICONS = {
+    scam: SHIELD + '<path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/>',
+    suspicious: '<path d="M10.3 4.2 2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/>',
+    consistent: SHIELD + '<path d="m9 12 2 2 4-4"/>',
+    unknown: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.3-2.4 3.6M12 17h.01"/>'
+  };
+  var LEVEL_ICONS = {
+    danger: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+    warning: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',
+    ok: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+  };
+  /* Read out before each finding: the colour and icon alone say nothing to a screen reader. */
+  var LEVEL_NAMES = { danger: 'Nguy hiểm', warning: 'Cảnh báo', ok: 'Khớp', info: 'Lưu ý' };
+  var TOPIC_NAMES = { refund: 'Hoàn tiền', order_problem: 'Đơn hàng gặp sự cố', delivery: 'Giao hàng', payment: 'Thanh toán', prize: 'Trúng thưởng, quà tặng', account: 'Tài khoản' };
+  var REQUEST_NAMES = { otp: 'Đọc mã OTP', transfer: 'Chuyển tiền', credentials: 'Mật khẩu, thông tin thẻ', install_app: 'Cài ứng dụng' };
+  /* Which verdict cards have "what I read" open, so a re-render keeps it open. */
+  var claimsOpen = {};
+
+  var samplesPromise = null;
+  function samples() {
+    samplesPromise = samplesPromise || fetch('/demo/tin-nhan-mau.json', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && Array.isArray(d.messages) ? d.messages.filter(function (m) { return m && typeof m.text === 'string' && typeof m.label === 'string'; }) : []; })
+      .catch(function () { return []; });
+    return samplesPromise;
+  }
+
+  function postVerify(payload, signal) {
+    return fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload),
+      signal: signal
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        return { ok: res.ok && !!(data && data.verdict), status: res.status, data: data || {} };
+      });
+    }, function (err) {
+      if (err && err.name === 'AbortError') return { ok: false, aborted: true, data: {} };
+      var offline = navigator.onLine === false;
+      return { ok: false, status: 0, data: { error: { code: 'network', message: offline ? 'Bạn đang offline. Kiểm tra kết nối rồi thử lại nhé.' : 'Chưa kết nối được với shop, bạn thử lại nhé.' } } };
+    });
+  }
+
+  /* "0912345678" → "0912 345 678", "19001234" → "1900 1234". */
+  function phoneText(p) {
+    var d = String(p || '');
+    if (/^1[89]00\d{4}$/.test(d)) return d.slice(0, 4) + ' ' + d.slice(4);
+    if (/^0\d{9}$/.test(d)) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
+    return d;
+  }
+
+  api.registerTool('verify', function (m, node) {
+    var ctx = m.context || {};
+    var body = scaffold(node, m, 'Kiểm tra tin nhắn lạ', 'verify');
+    body.appendChild(el('p', 'assistant-tool__lead', 'Dán nguyên văn tin nhắn, email hay lời nhắn bạn nhận được, hoặc kể lại cuộc gọi. Mình đối chiếu với đơn hàng của bạn, kênh liên hệ chính thức và chính sách của shop.'));
+    var f = el('form', 'assistant-tool__form');
+    f.noValidate = true;
+    var text = field('message', 'Nội dung tin nhắn', { multiline: true, rows: 6, max: VERIFY_MAX, value: ctx.text || '', placeholder: 'Ví dụ: Đơn #1003 của quý khách bị lỗi, bấm link để nhận hoàn tiền…' });
+    f.appendChild(text.wrap);
+    // The demo's sample messages (public/demo/tin-nhan-mau.json), when the site has them: for judges trying it.
+    samples().then(function (list) {
+      if (!list.length || !f.isConnected) return;
+      var pick = field('sample', 'Hoặc thử với tin mẫu (dữ liệu demo)', { options: [['', 'Chọn một tin mẫu…']].concat(list.map(function (m, i) { return [String(i), m.label]; })) });
+      pick.input.addEventListener('change', function () {
+        var m = list[Number(pick.input.value)];
+        if (!m) return;
+        text.input.value = m.text;
+        setFieldError(text.input, null);
+        text.input.focus();
+      });
+      f.insertBefore(pick.wrap, text.wrap.nextSibling);
+    });
+    var row = actions();
+    var submit = primary('Kiểm tra');
+    row.appendChild(submit);
+    f.appendChild(row);
+    f.appendChild(el('p', 'assistant-tool__hint', 'Trong lúc chờ kết quả, đừng bấm link hay gọi vào số trong tin nhắn.'));
+    var errorNode = formError(f);
+    body.appendChild(f);
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    // Ctrl/⌘ + Enter sends; Enter alone is a new line, as in the pasted message.
+    text.input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+        e.preventDefault();
+        if (!submit.disabled) f.requestSubmit ? f.requestSubmit() : submit.click();
+      }
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorNode.hidden = true;
+      var message = text.input.value.trim();
+      if (!message) {
+        setFieldError(text.input, 'Dán nội dung tin nhắn cần kiểm tra.');
+        text.input.focus();
+        return;
+      }
+      busy(submit, true, 'Đang đối chiếu…');
+      text.input.readOnly = true;
+      // The chat's conversation, so staff who take it see what was checked.
+      api.conversationId()
+        .then(function (cid) { return postVerify({ message: message, conversation_id: cid || undefined }, controller && controller.signal); })
+        .then(function (r) {
+          if (r.aborted) return;
+          busy(submit, false);
+          text.input.readOnly = false;
+          if (!r.ok) {
+            var err = r.data.error || {};
+            if (err.code === 'empty' || err.code === 'too_long') err.field = 'message';
+            return showError(f, errorNode, err);
+          }
+          api.finishTool(m.id, 'Đã kiểm tra một tin nhắn · ' + (r.data.label || ''));
+          api.addReply({ reply: (r.data.explanation && r.data.explanation.text) || r.data.headline, blocks: [{ type: 'verdict', data: r.data }], bubble: false });
+        });
+    });
+    // Closed before the answer came: drop it.
+    return { destroy: function () { if (controller) controller.abort(); } };
+  });
+
+  /*
+   * The verdict of a message check: the label and headline, the explanation,
+   * the evidence (each finding with the words it is about and what it rests
+   * on), what to do, and what was read from the message.
+   * Everything is plain text: a scam link or number in a quote never becomes
+   * a link (and app/layout.tsx turns off phone-number detection).
+   */
+  api.registerBlock('verdict', function (v, m) {
+    var code = VERDICT_ICONS[v.verdict] ? v.verdict : 'unknown';
+    var findings = Array.isArray(v.findings) ? v.findings : [];
+    var wrap = el('section', 'assistant-verdict is-' + code);
+    wrap.setAttribute('aria-label', 'Kết quả kiểm tra tin nhắn: ' + (v.label || ''));
+
+    var head = el('div', 'assistant-verdict__head');
+    head.appendChild(icon(VERDICT_ICONS[code], 22));
+    var titles = el('div', 'assistant-verdict__titles');
+    titles.appendChild(el('span', 'assistant-verdict__label', v.label || ''));
+    titles.appendChild(el('p', 'assistant-verdict__headline', v.headline || ''));
+    head.appendChild(titles);
+    wrap.appendChild(head);
+
+    // The template explanation only strings the findings together: the lists below already say it.
+    var explanation = v.explanation && v.explanation.source === 'llm' ? String(v.explanation.text || '') : '';
+    if (explanation) wrap.appendChild(el('p', 'assistant-verdict__explain', explanation));
+
+    if (findings.length) {
+      var evidence = el('div', 'assistant-verdict__section');
+      evidence.appendChild(el('h4', 'assistant-verdict__heading', 'Bằng chứng'));
+      var list = el('ul', 'assistant-verdict__findings');
+      findings.forEach(function (f) {
+        var level = LEVEL_ICONS[f.level] ? f.level : 'info';
+        var li = el('li', 'assistant-verdict__finding is-' + level);
+        li.appendChild(icon(LEVEL_ICONS[level], 16));
+        var textBox = el('div', 'assistant-verdict__finding-text');
+        var line = el('p');
+        line.appendChild(el('span', 'visually-hidden', LEVEL_NAMES[level] + ': '));
+        line.appendChild(document.createTextNode(String(f.text || '')));
+        textBox.appendChild(line);
+        if (f.quote && String(f.text || '').indexOf(f.quote) < 0) textBox.appendChild(el('p', 'assistant-verdict__quote', 'Trong tin: “' + f.quote + '”'));
+        if (f.basis) textBox.appendChild(el('p', 'assistant-verdict__basis', 'Căn cứ: ' + f.basis));
+        li.appendChild(textBox);
+        list.appendChild(li);
+      });
+      evidence.appendChild(list);
+      wrap.appendChild(evidence);
+    }
+
+    if (Array.isArray(v.advice) && v.advice.length) {
+      var todo = el('div', 'assistant-verdict__section');
+      todo.appendChild(el('h4', 'assistant-verdict__heading', 'Bạn nên làm gì'));
+      var steps = el('ul', 'assistant-verdict__advice');
+      v.advice.forEach(function (a) { steps.appendChild(el('li', null, String(a))); });
+      todo.appendChild(steps);
+      wrap.appendChild(todo);
+    }
+
+    var c = v.claims || {};
+    var rows = [];
+    if (c.claimedSender) rows.push(['Tự nhận là', c.claimedSender]);
+    if (TOPIC_NAMES[c.topic]) rows.push(['Nói về', TOPIC_NAMES[c.topic]]);
+    if (c.orderNumbers && c.orderNumbers.length) rows.push(['Mã đơn', c.orderNumbers.map(function (n) { return '#' + n; }).join(', ')]);
+    if (c.amounts && c.amounts.length) rows.push(['Số tiền', c.amounts.map(function (a) { return a.text; }).join(', ')]);
+    if (c.links && c.links.length) rows.push(['Link', c.links.map(function (l) { return l.text; }).join(', ')]);
+    if (c.phones && c.phones.length) rows.push(['Số điện thoại', c.phones.map(phoneText).join(', ')]);
+    if (c.bankAccounts && c.bankAccounts.length) rows.push(['Số tài khoản', c.bankAccounts.map(function (a) { return [a.number, a.bank, a.holder].filter(Boolean).join(' · '); }).join(', ')]);
+    var asked = Object.keys(c.requests || {}).filter(function (k) { return c.requests[k] && REQUEST_NAMES[k]; }).map(function (k) { return REQUEST_NAMES[k]; });
+    if (asked.length) rows.push(['Yêu cầu bạn', asked.join(', ')]);
+    if (c.urgency) rows.push(['Hối thúc', '“' + c.urgency + '”']);
+    if (rows.length || v.message) {
+      var details = el('details', 'assistant-verdict__claims');
+      if (claimsOpen[m.id]) details.open = true;
+      details.addEventListener('toggle', function () { claimsOpen[m.id] = details.open; });
+      details.appendChild(el('summary', null, 'Những gì mình đọc được từ tin nhắn'));
+      if (v.message) details.appendChild(el('p', 'assistant-verdict__message', v.message));
+      if (rows.length) {
+        var dl = el('dl', 'assistant-verdict__facts');
+        rows.forEach(function (r) {
+          dl.appendChild(el('dt', null, r[0]));
+          dl.appendChild(el('dd', null, r[1]));
+        });
+        details.appendChild(dl);
+      }
+      details.appendChild(el('p', 'assistant-verdict__fine', v.source === 'llm'
+        ? 'AI đọc tin nhắn; mỗi giá trị đều được dò lại trong nguyên văn, không có thì bỏ.'
+        : 'AI đang bận, nên mình đọc tin nhắn bằng quy tắc có sẵn.'));
+      wrap.appendChild(details);
+    }
+
+    var row = el('div', 'assistant-links assistant-verdict__actions');
+    if ((code === 'scam' || code === 'suspicious') && !api.kiosk) {
+      var human = api.humanState();
+      var talk = button(human === 'staff' ? 'Nhân viên đang hỗ trợ bạn' : human === 'waiting' ? 'Đã báo nhân viên' : 'Gặp nhân viên', 'assistant-link assistant-link--strong', function () {
+        api.requestHuman('verify:' + code);
+      });
+      if (human) talk.disabled = true;
+      row.appendChild(talk);
+    }
+    if (findings.some(function (f) { return f.rule === 'order_unverified'; }) && !api.kiosk) {
+      var signIn = el('a', 'assistant-link', 'Đăng nhập để đối chiếu đơn');
+      signIn.href = '/account/login';
+      row.appendChild(signIn);
+    }
+    var again = button('Kiểm tra tin khác', 'assistant-link');
+    again.setAttribute('data-assistant-tool', 'verify');
+    row.appendChild(again);
+    wrap.appendChild(row);
+
+    wrap.appendChild(el('p', 'assistant-verdict__fine', 'Kết luận do quy tắc cố định đưa ra, từ hồ sơ đơn hàng, kênh liên hệ chính thức và chính sách của shop, không phải do AI đoán.' +
+      (explanation ? ' AI chỉ viết lại lời giải thích.' : '')));
+    return wrap;
   });
 
   renderProfile();

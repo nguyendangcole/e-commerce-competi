@@ -187,57 +187,57 @@
         "footer_payment_enable": true,
         "cb_enable": true,
         "logo": null,
-        "hero_slide1_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_29__2026_at_11_36_46_pm_b20c92ea4c0444eeb78aa34e92a6f394.png",
-        "hero_slide1_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_59_13_am_fa7d3f7832874c96be8e7cf5e968a1b6.png",
-        "hero_slide2_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_47_51_am_5444dfb0a6434f0ca3c95ca211d5ece2.png",
-        "hero_slide2_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_55_53_am_1edc7a842eb54fe992635dc52c030812.png",
-        "hero_slide3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_49_01_am_2d81bb789f724119b3ded25c9eeb20c7.png",
-        "hero_slide3_image_mobile": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_57_35_am_b7e3b5b722864d2da9807b6671045cd8.png",
+        "hero_slide1_image": "/demo/img/theme/hero-slide1-image.webp",
+        "hero_slide1_image_mobile": "/demo/img/theme/hero-slide1-image-mobile.webp",
+        "hero_slide2_image": "/demo/img/theme/hero-slide2-image.webp",
+        "hero_slide2_image_mobile": "/demo/img/theme/hero-slide2-image-mobile.webp",
+        "hero_slide3_image": "/demo/img/theme/hero-slide3-image.webp",
+        "hero_slide3_image_mobile": "/demo/img/theme/hero-slide3-image-mobile.webp",
         "cat1_collection": "womens-tops",
-        "cat1_image": "https://cdn.hstatic.net/files/200001193703/file/7_9d259e8c31f342f7b74748a6eb0fd0a3.png",
+        "cat1_image": "/demo/img/theme/cat1-image.webp",
         "cat1_label": "Tops",
         "cat2_collection": "womens-bottoms",
-        "cat2_image": "https://cdn.hstatic.net/files/200001193703/file/8_2f792f6e77f24707a52143515b650203.png",
+        "cat2_image": "/demo/img/theme/cat2-image.webp",
         "cat2_label": "Trousers",
         "cat3_collection": "dresses-skirts",
-        "cat3_image": "https://cdn.hstatic.net/files/200001193703/file/9_217703ae6ec540a5b2e2cd7e9bde1213.png",
+        "cat3_image": "/demo/img/theme/cat3-image.webp",
         "cat3_label": "Dresses & Skirts",
         "cat4_collection": "accessories",
-        "cat4_image": "https://cdn.hstatic.net/files/200001193703/file/10_dce4d3f7fda04d1ca7e112d5d757a005.png",
+        "cat4_image": "/demo/img/theme/cat4-image.webp",
         "cat4_label": "Accessories",
         "promos_eyebrow": "New collection",
         "promos_title": "Autumn Offers",
-        "promo1_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_29__2026_at_11_42_53_pm_0d7c23b18c8e4aeeae75946a366315d5.png",
+        "promo1_image": "/demo/img/theme/promo1-image.webp",
         "promo1_link": "/collections/all",
         "promo1_link_label": "Explore",
-        "promo2_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_01_20_am_cc88ae98e5fc46b1a62b6915d4f2958c.png",
+        "promo2_image": "/demo/img/theme/promo2-image.webp",
         "promo2_link": "/collections/all",
         "promo2_link_label": "Explore",
-        "promo3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_01_54_am_e98d1285c13d4f16b6d1699b80b0f1a7.png",
+        "promo3_image": "/demo/img/theme/promo3-image.webp",
         "promo3_link": "/collections/all",
         "promo3_link_label": "Explore",
         "ptabs_tab1_collection": "new-arrivals",
         "ptabs_tab2_collection": "best-sellers",
         "ptabs_tab3_collection": "sale",
-        "show_background": "https://cdn.hstatic.net/files/200001193703/file/17_027cf9be38c4409aa1745b7b1b46594f.png",
+        "show_background": "/demo/img/theme/show-background.webp",
         "show1_collection": "womens-tops",
-        "show1_image": "https://cdn.hstatic.net/files/200001193703/file/7_9d259e8c31f342f7b74748a6eb0fd0a3.png",
+        "show1_image": "/demo/img/theme/cat1-image.webp",
         "show2_collection": "womens-bottoms",
-        "show2_image": "https://cdn.hstatic.net/files/200001193703/file/8_2f792f6e77f24707a52143515b650203.png",
+        "show2_image": "/demo/img/theme/cat2-image.webp",
         "show3_collection": "dresses-skirts",
-        "show3_image": "https://cdn.hstatic.net/files/200001193703/file/9_217703ae6ec540a5b2e2cd7e9bde1213.png",
-        "stl_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_06_27_am_9ed55411a8fc46c5949daaa6784b3572.png",
+        "show3_image": "/demo/img/theme/cat3-image.webp",
+        "stl_image": "/demo/img/theme/stl-image.webp",
         "stl_pin1_product": "leather-tote-bag",
         "stl_pin2_product": "tailored-trousers-camel",
         "stl_pin3_product": "tailored-blazer-charcoal",
         "sgal_handle_link": "https://www.instagram.com/",
-        "sgal_post1_image": "https://cdn.hstatic.net/files/200001193703/file/11_468099c69cff4eb2a0e34de695b263a5.png",
-        "sgal_post2_image": "https://cdn.hstatic.net/files/200001193703/file/12_6eb8f5d1bf7b428f9ffadbf4d449c863.png",
-        "sgal_post3_image": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_32_14_am_9a24522476494e118656065a3da2728d.png",
-        "sgal_post4_image": "https://cdn.hstatic.net/files/200001193703/file/15_1af80b1f0d3240eb8a8e9e8f39905d87.png",
-        "sgal_post5_image": "https://cdn.hstatic.net/files/200001193703/file/13_c94c15962daf48f39026f52ef330dd72.png",
-        "sgal_post6_image": "https://cdn.hstatic.net/files/200001193703/file/17_cbdece3257314cc0948090d27939887d.png",
-        "nlb_background": "https://cdn.hstatic.net/files/200001193703/file/gpt_image_aug_30__2026_at_12_36_48_am_6f51780eaaea442b8a974f67aa0ebdbf.png",
+        "sgal_post1_image": "/demo/img/theme/sgal-post1-image.webp",
+        "sgal_post2_image": "/demo/img/theme/sgal-post2-image.webp",
+        "sgal_post3_image": "/demo/img/theme/sgal-post3-image.webp",
+        "sgal_post4_image": "/demo/img/theme/sgal-post4-image.webp",
+        "sgal_post5_image": "/demo/img/theme/sgal-post5-image.webp",
+        "sgal_post6_image": "/demo/img/theme/sgal-post6-image.webp",
+        "nlb_background": "/demo/img/theme/nlb-background.webp",
         "social_facebook": "https://www.facebook.com/",
         "social_instagram": "https://www.instagram.com/",
         "social_tiktok": "https://www.tiktok.com/",
@@ -246,7 +246,7 @@
         "footer_menu_policy": "policies",
         "footer_menu_quick": "quick-links",
         "coll_category_menu": "categories",
-        "checkout_bank_details": "Bank: Vietcombank\nAccount name: MODA Fashion Co., Ltd\nAccount number: 0123 456 789\nReference: your order number"
+        "checkout_bank_details": "Bank: Vietcombank\nAccount name: CONG TY TNHH MODA FASHION\nAccount number: 0000 2026 1234\nReference: your order number\nMODA only takes payment into this company account, never into a personal one."
       }
     }
   ],
@@ -854,161 +854,161 @@
     {
       "id": 5001,
       "product_id": 1001,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_24_16_am.png",
+      "src": "/demo/img/w1000/products/womens-cotton-basic-tee.webp",
       "alt": "Women's Cotton Basic Tee — Black",
       "position": 1
     },
     {
       "id": 5002,
       "product_id": 1002,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_27_15_am.png",
+      "src": "/demo/img/w1000/products/silk-long-sleeve-shirt.webp",
       "alt": "Silk Long-Sleeve Shirt — Cream",
       "position": 1
     },
     {
       "id": 5003,
       "product_id": 1003,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_28_17_am.png",
+      "src": "/demo/img/w1000/products/relaxed-fit-blazer.webp",
       "alt": "Relaxed-Fit Blazer — Black",
       "position": 1
     },
     {
       "id": 5004,
       "product_id": 1004,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_29_00_am.png",
+      "src": "/demo/img/w1000/products/classic-trench-coat.webp",
       "alt": "Classic Trench Coat — Beige",
       "position": 1
     },
     {
       "id": 5005,
       "product_id": 1005,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_30_38_am.png",
+      "src": "/demo/img/w1000/products/crew-neck-sweater.webp",
       "alt": "Crew-Neck Sweater — Yellow",
       "position": 1
     },
     {
       "id": 5006,
       "product_id": 1006,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_32_10_am.png",
+      "src": "/demo/img/w1000/products/silk-straight-dress.webp",
       "alt": "Silk Straight-Cut Dress — Black",
       "position": 1
     },
     {
       "id": 5007,
       "product_id": 1007,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_33_47_am.png",
+      "src": "/demo/img/w1000/products/white-maxi-dress.webp",
       "alt": "White Maxi Dress — White",
       "position": 1
     },
     {
       "id": 5008,
       "product_id": 1008,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_34_27_am.png",
+      "src": "/demo/img/w1000/products/pleated-midi-skirt.webp",
       "alt": "Pleated Midi Skirt — Black",
       "position": 1
     },
     {
       "id": 5009,
       "product_id": 1009,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_35_42_am.png",
+      "src": "/demo/img/w1000/products/tailored-office-dress.webp",
       "alt": "Tailored Office Dress — Navy",
       "position": 1
     },
     {
       "id": 5010,
       "product_id": 1010,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_51_56_am.png",
+      "src": "/demo/img/w1000/products/mens-straight-leg-trousers.webp",
       "alt": "Men's Straight-Leg Trousers — Black",
       "position": 1
     },
     {
       "id": 5011,
       "product_id": 1011,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_38_49_am.png",
+      "src": "/demo/img/w1000/products/mens-long-sleeve-shirt.webp",
       "alt": "Men's Long-Sleeve Shirt — White",
       "position": 1
     },
     {
       "id": 5012,
       "product_id": 1012,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_39_59_am.png",
+      "src": "/demo/img/w1000/products/mens-tailored-blazer.webp",
       "alt": "Men's Tailored Blazer — Gray",
       "position": 1
     },
     {
       "id": 5013,
       "product_id": 1013,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_41_22_am.png",
+      "src": "/demo/img/w1000/products/mens-slim-fit-jeans.webp",
       "alt": "Men's Slim-Fit Jeans — Denim",
       "position": 1
     },
     {
       "id": 5014,
       "product_id": 1014,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_37_25_am.png",
+      "src": "/demo/img/w1000/products/womens-wide-leg-trousers.webp",
       "alt": "Women's Wide-Leg Trousers — Black",
       "position": 1
     },
     {
       "id": 5015,
       "product_id": 1015,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_42_05_am.png",
+      "src": "/demo/img/w1000/products/leather-tote-bag.webp",
       "alt": "Leather Tote Bag — Brown",
       "position": 1
     },
     {
       "id": 5016,
       "product_id": 1016,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_43_47_am.png",
+      "src": "/demo/img/w1000/products/structured-top-handle-bag.webp",
       "alt": "Structured Top-Handle Bag — Cream",
       "position": 1
     },
     {
       "id": 5017,
       "product_id": 1017,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_44_37_am.png",
+      "src": "/demo/img/w1000/products/white-leather-sneakers.webp",
       "alt": "White Leather Sneakers — White",
       "position": 1
     },
     {
       "id": 5018,
       "product_id": 1018,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_46_18_am.png",
+      "src": "/demo/img/w1000/products/oversized-silk-shirt-cream.webp",
       "alt": "Oversized Silk Shirt in Cream — Cream",
       "position": 1
     },
     {
       "id": 5019,
       "product_id": 1019,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_47_05_am.png",
+      "src": "/demo/img/w1000/products/tailored-trousers-camel.webp",
       "alt": "Tailored Trousers in Camel — Camel",
       "position": 1
     },
     {
       "id": 5020,
       "product_id": 1020,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_47_48_am.png",
+      "src": "/demo/img/w1000/products/tailored-blazer-charcoal.webp",
       "alt": "Tailored Blazer in Charcoal — Charcoal",
       "position": 1
     },
     {
       "id": 5021,
       "product_id": 1021,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_48_35_am.png",
+      "src": "/demo/img/w1000/products/premium-white-crew-tee.webp",
       "alt": "Premium White Crew-Neck Tee — White",
       "position": 1
     },
     {
       "id": 5022,
       "product_id": 1022,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_49_15_am.png",
+      "src": "/demo/img/w1000/products/cream-satin-slip-dress.webp",
       "alt": "Cream Satin Slip Dress — Cream",
       "position": 1
     },
     {
       "id": 5023,
       "product_id": 1023,
-      "src": "https://cdn.hstatic.net/files/200001193703/file/chatgpt_image_aug_30__2026_at_01_50_07_am.png",
+      "src": "/demo/img/w1000/products/leather-loafers-brown.webp",
       "alt": "Minimal Leather Loafers in Brown — Brown",
       "position": 1
     }
@@ -3166,7 +3166,7 @@
       "handle": "autumn-winter-colour-trends",
       "title": "The colours defining autumn and winter",
       "author": "MODA Studio",
-      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_05_26_am_200f533870164fe1b9ebed2097f94ad0.png",
+      "image_url": "/demo/img/w1000/articles/autumn-winter-colour-trends.webp",
       "published_at": "2026-11-28T02:00:00Z",
       "excerpt": "Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix.",
       "content": "<p>Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix. Here is how to wear it without starting your wardrobe from scratch.</p><p><strong>Camel as the new neutral</strong></p><p>A pair of camel trousers or a camel coat works the way black used to: it goes with almost everything, but feels softer.</p><p><strong>Tone on tone</strong></p><p>Layer cream, beige and brown in one outfit. Different textures, like silk against wool, keep it from looking flat.</p><p><strong>One deep accent</strong></p><p>Anchor light colours with a single dark piece, such as a charcoal blazer or brown leather loafers.</p>"
@@ -3182,7 +3182,7 @@
       "handle": "capsule-wardrobe-10-pieces",
       "title": "Capsule wardrobe: 10 pieces that never date",
       "author": "MODA Studio",
-      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_08_19_am_b382e89f8a10417fa52cc095626b96ca.png",
+      "image_url": "/demo/img/w1000/articles/capsule-wardrobe-10-pieces.webp",
       "published_at": "2026-11-26T02:00:00Z",
       "excerpt": "Fewer, better things: ten pieces that add up to more than thirty outfits a month.",
       "content": "<p>Fewer, better things: ten pieces that add up to more than thirty outfits a month.</p><p><strong>The foundation</strong></p><p>Two basic tees, one silk shirt and one crew-neck sweater.</p><p><strong>The statement layers</strong></p><p>One blazer, one trench coat and one slip dress.</p><p><strong>The finishing touches</strong></p><p>One pair of tailored trousers, one midi skirt and one pair of leather shoes.</p>"
@@ -3197,7 +3197,7 @@
       "handle": "caring-for-silk-and-wool",
       "title": "How to care for silk and wool",
       "author": "Lena Bao",
-      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_09_30_am_407bbe27f9984e2280aa08614da719b0.png",
+      "image_url": "/demo/img/w1000/articles/caring-for-silk-and-wool.webp",
       "published_at": "2026-11-24T02:00:00Z",
       "excerpt": "Natural fibres reward a little attention. A few simple habits keep them looking new for years.",
       "content": "<p>Natural fibres reward a little attention. A few simple habits keep them looking new for years.</p><p><strong>Wash less, air more</strong></p><p>Silk and wool rarely need washing after every wear. Hang them by an open window overnight instead.</p><p><strong>Cold water, gentle hands</strong></p><p>Hand wash in cold water with a mild detergent, then press out the water in a towel. Never wring.</p><p><strong>Store them flat</strong></p><p>Fold knitwear rather than hanging it, and keep silk away from direct sunlight.</p>"
@@ -3213,7 +3213,7 @@
       "handle": "5-ways-to-style-a-blazer",
       "title": "5 ways to style a blazer for work and beyond",
       "author": "MODA Studio",
-      "image_url": "https://cdn.hstatic.net/files/200001193703/article/chatgpt_image_aug_30__2026_at_01_10_40_am_ef1fa2dac8724470a38aaa0818168dbe.png",
+      "image_url": "/demo/img/w1000/articles/5-ways-to-style-a-blazer.webp",
       "published_at": "2026-11-22T02:00:00Z",
       "excerpt": "A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.",
       "content": "<p>A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.</p><p><strong>1. With a basic tee</strong></p><p>The safest formula: a white tee, straight-leg trousers and loafers.</p><p><strong>2. Over a slip dress</strong></p><p>A blazer over silk balances soft and sharp.</p><p><strong>3. With jeans</strong></p><p>Just right for a relaxed Friday at the office.</p><p><strong>4. As a suit</strong></p><p>Match it with trousers in the same fabric for meetings that matter.</p><p><strong>5. Belted</strong></p><p>Add a slim belt at the waist to turn a boxy blazer into a sharper silhouette.</p>"

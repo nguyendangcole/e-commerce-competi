@@ -1,0 +1,26 @@
+# Build output and dependencies are made inside the image.
+node_modules
+.next
+.next-*
+tsconfig.tsbuildinfo
+
+# Runtime state and secrets never go into the image.
+.data
+.env
+.env.*
+!.env.example
+
+# Test-only data: Yody/Sobie photos and seeds stay off the deployed site.
+public/yody
+public/vendor
+data/seed/tables.yody.json
+data/seed/yody-images.json
+data/seed/yody-banners.json
+data/seed/tables.moda.json
+
+# Not needed to run the site.
+tests
+Dockerfile
+.dockerignore
+*.log
+.DS_Store
