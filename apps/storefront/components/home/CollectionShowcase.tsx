@@ -21,7 +21,7 @@ export default async function CollectionShowcase() {
       <div className="showcase__inner page-container">
         <div className="section-head section-head--center section-head--invert" data-reveal="">
           {!isBlank(settings.show_eyebrow) ? <p className="section-eyebrow">{settings.show_eyebrow}</p> : null}
-          <h2 className="section-title">{settings.show_title || 'Featured collections'}</h2>
+          <h2 className="section-title">{settings.show_title || 'Bộ sưu tập nổi bật'}</h2>
           {!isBlank(settings.show_subtitle) ? <p className="section-sub">{settings.show_subtitle}</p> : null}
         </div>
         <div className={`showcase__grid showcase__grid--${count}`}>

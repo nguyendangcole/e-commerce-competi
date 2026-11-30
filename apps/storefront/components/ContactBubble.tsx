@@ -12,17 +12,18 @@ import { dflt, telDigits } from './chrome/liquid';
  * This component renders the markup only; public/assistant.js runs it (React
  * never hydrates the body — see components/StaticBody), and
  * public/assistant-tools.js adds the tool cards. The layout modes (panel,
- * expanded, docked, phone sheet), photo search and keyboard model are
+ * expanded, docked, phone sheet) and keyboard model are
  * specified in docs/ASSISTANT-UX.md; the /assistant page (`embedded`), tools
  * and style profile in docs/ASSISTANT-WORKSPACE.md.
  */
 
-const SUGGESTIONS = ['Outfit for the office', 'A dress for a party', 'Sneakers under 1.5m', 'Shipping & returns'];
+const SUGGESTIONS = ['Đồ đi làm cho nữ', 'Đầm đi tiệc', 'Giày dưới 1,5 triệu', 'Phí ship và đổi trả'];
+/** Shown before SUGGESTIONS: the message check comes first. */
 const TOOL_CHIPS: [string, string][] = [
   ['verify', 'Kiểm tra tin nhắn lạ'],
-  ['size', 'Find my size'],
-  ['colour', 'Find my colours'],
-  ['order', 'Track my order'],
+  ['order', 'Tra cứu đơn hàng'],
+  ['size', 'Tính size'],
+  ['colour', 'Tìm màu hợp da'],
 ];
 
 const Sparkle = ({ size }: { size: number }) => (
@@ -46,7 +47,7 @@ export interface KioskChatCopy {
 /**
  * `embedded`: the /assistant page — the same chat, always open, in the page instead of over it.
  * `kiosk`: the same, on the in-store kiosk (/kiosk): its own copy and prompts (public/kiosk.js),
- * no photo search, no channel links (docs/architecture/rfid_self_scan_kiosk.md § 7.3).
+ * no channel links (docs/architecture/rfid_self_scan_kiosk.md § 7.3).
  */
 export default async function ContactBubble({ embedded = false, kiosk = null }: { embedded?: boolean; kiosk?: KioskChatCopy | null }) {
   const [settings, shop] = await Promise.all([getSettings(), getShop()]);
@@ -58,7 +59,7 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
   const messenger = settings.cb_messenger as string | null | undefined;
   const zaloHref = zalo && zalo.includes('zalo.me') ? zalo : `https://zalo.me/${telDigits(zalo ?? '')}`;
   const hasChannels = !kiosk && (!isBlank(zalo) || !isBlank(messenger) || !isBlank(hotline));
-  const name = kiosk ? kiosk.title : `${shop.name} Assistant`;
+  const name = kiosk ? kiosk.title : `Trợ lý AI ${shop.name}`;
 
   return (
     <>
@@ -78,7 +79,7 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
           aria-modal={embedded ? undefined : 'false'}
           aria-labelledby="AssistantTitle"
           aria-hidden={embedded ? undefined : 'true'}
-          lang={kiosk ? kiosk.lang : 'en'}
+          lang={kiosk ? kiosk.lang : 'vi'}
         >
           <header className="assistant__head">
             <span className="assistant__avatar">
@@ -90,7 +91,7 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
               </h2>
               <p className="assistant__status" data-assistant-status="" role="status">
                 <span className="assistant__status-dot" aria-hidden="true" />
-                <span data-assistant-status-text="">{kiosk ? kiosk.status : 'Online · replies instantly'}</span>
+                <span data-assistant-status-text="">{kiosk ? kiosk.status : 'Đang trực tuyến · trả lời ngay'}</span>
               </p>
             </div>
             <div className="assistant__tools">
@@ -102,7 +103,7 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
                   </svg>
                 </button>
               )}
-              <button type="button" className="assistant__icon-btn" data-assistant-reset="" aria-label="Start a new chat" title="New chat">
+              <button type="button" className="assistant__icon-btn" data-assistant-reset="" aria-label="Bắt đầu cuộc trò chuyện mới" title="Trò chuyện mới">
                 <svg {...icon}>
                   <path d="M12 20h9" />
                   <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -110,13 +111,13 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
               </button>
               {embedded ? null : (
                 <>
-                  <a className="assistant__icon-btn" href="/assistant" data-assistant-fullpage="" aria-label="Open the assistant in a full page" title="Open full page">
+                  <a className="assistant__icon-btn" href="/assistant" data-assistant-fullpage="" aria-label="Mở trợ lý toàn trang" title="Mở toàn trang">
                     <svg {...icon}>
                       <path d="M14 4h6v6M20 4l-8 8" />
                       <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" />
                     </svg>
                   </a>
-                  <button type="button" className="assistant__icon-btn assistant__only-wide" data-assistant-expand="" aria-pressed="false" aria-label="Expand chat" title="Expand">
+                  <button type="button" className="assistant__icon-btn assistant__only-wide" data-assistant-expand="" aria-pressed="false" aria-label="Phóng to khung chat" title="Phóng to">
                     <svg {...icon} className="assistant__icon-expand">
                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                     </svg>
@@ -124,13 +125,13 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
                       <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
                     </svg>
                   </button>
-                  <button type="button" className="assistant__icon-btn assistant__only-dock" data-assistant-dock="" aria-pressed="false" aria-label="Dock chat to the side" title="Dock to the side">
+                  <button type="button" className="assistant__icon-btn assistant__only-dock" data-assistant-dock="" aria-pressed="false" aria-label="Ghim khung chat sang bên" title="Ghim sang bên">
                     <svg {...icon}>
                       <rect x="3" y="4" width="18" height="16" rx="2" />
                       <path d="M15 4v16" />
                     </svg>
                   </button>
-                  <button type="button" className="assistant__icon-btn" data-assistant-close="" aria-label="Close chat" title="Close">
+                  <button type="button" className="assistant__icon-btn" data-assistant-close="" aria-label="Đóng khung chat" title="Đóng">
                     <svg {...icon}>
                       <path d="M6 18 18 6M6 6l12 12" />
                     </svg>
@@ -144,26 +145,26 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
           {embedded ? null : <p className="assistant__profile" data-assistant-profile-line="" hidden />}
 
           <div className="assistant__body" data-assistant-body="">
-            <div className="assistant__log" data-assistant-log="" role="log" aria-label="Conversation">
+            <div className="assistant__log" data-assistant-log="" role="log" aria-label="Cuộc trò chuyện">
               <div className="assistant-msg assistant-msg--bot" data-welcome="">
                 <span className="assistant-msg__avatar">
                   <Sparkle size={14} />
                 </span>
                 <div className="assistant-msg__content">
                   <div className="assistant-msg__bubble" data-assistant-welcome="">
-                    {kiosk ? kiosk.welcome : <>Hi! I’m your {shop.name} shopping assistant. Tell me what you’re looking for — an occasion, a colour or a budget — or send a photo of something you like, and I’ll find pieces for you. I can also work out your size, find the colours that suit you, track an order or start a return.</>}
+                    {kiosk ? kiosk.welcome : <>Chào bạn, mình là trợ lý AI của {shop.name}. Nhận được tin nhắn lạ tự xưng là shop? Dán vào đây, mình đối chiếu với đơn hàng, kênh chính thức và chính sách của shop. Cần người thật thì nhắn "gặp nhân viên", nhân viên sẽ vào khung chat này. Mình cũng tư vấn chọn đồ, tính size, tra đơn và đổi trả.</>}
                   </div>
                 </div>
               </div>
               <div className="assistant__chips" data-assistant-chips="">
-                {kiosk ? null : SUGGESTIONS.map((s) => (
-                  <button key={s} type="button" className="assistant__chip" data-assistant-prompt={s}>
-                    {s}
-                  </button>
-                ))}
                 {kiosk ? null : TOOL_CHIPS.map(([tool, label]) => (
                   <button key={tool} type="button" className="assistant__chip assistant__chip--tool" data-assistant-tool={tool}>
                     {label}
+                  </button>
+                ))}
+                {kiosk ? null : SUGGESTIONS.map((s) => (
+                  <button key={s} type="button" className="assistant__chip" data-assistant-prompt={s}>
+                    {s}
                   </button>
                 ))}
               </div>
@@ -173,32 +174,25 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
               <svg {...icon} width={16} height={16}>
                 <path d="M12 5v14M6 13l6 6 6-6" />
               </svg>
-              <span data-assistant-jump-text="">New messages</span>
+              <span data-assistant-jump-text="">Tin nhắn mới</span>
             </button>
 
             <div className="assistant__composer">
-              <div className="assistant__tray" data-assistant-tray="" hidden />
               <form className="assistant__form" data-assistant-form="" noValidate>
-                <input type="file" className="visually-hidden" data-assistant-file="" accept="image/jpeg,image/png,image/webp" tabIndex={-1} aria-hidden="true" />
-                <button type="button" className="assistant__attach" data-assistant-attach="" aria-label="Attach a photo" title="Attach a photo">
-                  <svg {...icon}>
-                    <path d="m21.4 11.6-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8" />
-                  </svg>
-                </button>
                 <label className="visually-hidden" htmlFor="AssistantInput">
-                  Message
+                  Tin nhắn
                 </label>
                 <textarea
                   id="AssistantInput"
                   className="assistant__input"
                   data-assistant-input=""
                   rows={1}
-                  placeholder={kiosk ? kiosk.placeholder : 'Ask about styles, sizes or orders…'}
+                  placeholder={kiosk ? kiosk.placeholder : 'Hỏi về mẫu, size hay đơn hàng…'}
                   autoComplete="off"
                   enterKeyHint="send"
                   aria-describedby="AssistantHint"
                 />
-                <button type="submit" className="assistant__send" data-assistant-send="" aria-label="Send message" disabled>
+                <button type="submit" className="assistant__send" data-assistant-send="" aria-label="Gửi tin nhắn" disabled>
                   <svg {...icon} strokeWidth={2} className="assistant__send-icon">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
@@ -207,24 +201,12 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
               </form>
               <p className="assistant__hint" id="AssistantHint" data-assistant-hint="" />
             </div>
-
-            <div className="assistant__drop" data-assistant-drop="" hidden>
-              <div className="assistant__drop-inner">
-                <svg {...icon} width={28} height={28}>
-                  <path d="M12 16V4M7 9l5-5 5 5" />
-                  <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
-                </svg>
-                <p data-assistant-drop-text="" aria-live="polite">
-                  Drop a photo to find similar styles
-                </p>
-              </div>
-            </div>
           </div>
 
           <footer className="assistant__foot">
             {hasChannels ? (
               <div className="assistant__channels">
-                <span>Prefer a person?</span>
+                <span>Muốn nói chuyện với người?</span>
                 {!isBlank(zalo) ? (
                   <a className="assistant__channel" href={zaloHref} target="_blank" rel="noopener nofollow">
                     Zalo
@@ -237,14 +219,23 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
                 ) : null}
                 {!isBlank(hotline) ? (
                   <a className="assistant__channel" href={`tel:${telDigits(hotline as string)}`}>
-                    Call {hotline}
+                    Gọi {hotline}
                   </a>
                 ) : null}
               </div>
             ) : null}
             <p className="assistant__disclaimer" data-assistant-disclaimer="">
-              {kiosk ? kiosk.disclaimer : 'Automated assistant — answers can be imperfect; product pages have the final details.'}
+              {kiosk ? kiosk.disclaimer : 'Trợ lý AI có thể nhầm. Giá và tồn kho chính xác nhất ở trang sản phẩm.'}
             </p>
+            {/* What the chat is sent to (the Gemini free tier may use inputs to improve Google's products). One line: the full
+                sentence on the /assistant page, a shorter one in the 420px bubble. Not on the kiosk, which has its own copy. */}
+            {kiosk ? null : (
+              <p className="assistant__privacy" data-assistant-privacy="">
+                {embedded
+                  ? 'Tin bạn gõ hoặc dán vào khung chat được gửi tới AI (Google Gemini) để xử lý. Đừng gửi OTP, mật khẩu hay số thẻ.'
+                  : 'Tin chat được gửi tới Google Gemini. Đừng gửi OTP, mật khẩu, số thẻ.'}
+              </p>
+            )}
           </footer>
 
           {/* Finished replies are announced here once; the log itself is not a live region. */}
@@ -258,7 +249,7 @@ export default async function ContactBubble({ embedded = false, kiosk = null }: 
             data-assistant-toggle=""
             aria-expanded="false"
             aria-controls="AssistantPanel"
-            aria-label={`Chat with the ${name}`}
+            aria-label={`Trò chuyện với ${name}`}
             aria-keyshortcuts="Control+K Meta+K"
           >
             <svg className="contact-fab__icon-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

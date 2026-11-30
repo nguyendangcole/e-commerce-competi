@@ -22,17 +22,17 @@ export default async function PageContact({ page }: { page: Page }) {
         <div className="contact__form-col">
           <LiquidForm type="contact" id="contact_form">
             {form.posted_successfully ? (
-              <p className="form-success">Thanks for reaching out. We’ll get back to you as soon as we can.</p>
+              <p className="form-success">Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi bạn sớm nhất có thể.</p>
             ) : (
               <>
-                {form.errors.length ? <p className="form-errors">Please check your details and try again.</p> : null}
+                {form.errors.length ? <p className="form-errors">Vui lòng kiểm tra lại thông tin và thử lại.</p> : null}
                 <div className="contact__row">
                   <label className="contact__field">
-                    <span className="contact__label">Full name</span>
+                    <span className="contact__label">Họ và tên</span>
                     <input className="input" type="text" name="contact[name]" required autoComplete="name" />
                   </label>
                   <label className="contact__field">
-                    <span className="contact__label">Phone</span>
+                    <span className="contact__label">Số điện thoại</span>
                     <input className="input" type="tel" name="contact[phone]" autoComplete="tel" />
                   </label>
                 </div>
@@ -41,10 +41,10 @@ export default async function PageContact({ page }: { page: Page }) {
                   <input className="input" type="email" name="contact[email]" required autoComplete="email" />
                 </label>
                 <label className="contact__field">
-                  <span className="contact__label">Message</span>
+                  <span className="contact__label">Nội dung</span>
                   <textarea className="input contact__textarea" name="contact[body]" rows={6} required></textarea>
                 </label>
-                <button type="submit" className="btn btn--primary">Send message</button>
+                <button type="submit" className="btn btn--primary">Gửi tin nhắn</button>
               </>
             )}
           </LiquidForm>
@@ -77,7 +77,7 @@ export default async function PageContact({ page }: { page: Page }) {
 
       {!isBlank(settings.contact_map_src) ? (
         <div className="contact__map">
-          <iframe src={settings.contact_map_src} title="Store map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
+          <iframe src={settings.contact_map_src} title="Bản đồ cửa hàng" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen></iframe>
         </div>
       ) : null}
     </section>

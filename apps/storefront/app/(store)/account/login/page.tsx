@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
  * inline script below turns into the recover view.
  */
 export async function generateMetadata() {
-  return pageMetadata('Sign in');
+  return pageMetadata('Đăng nhập');
 }
 
 const SCRIPT = `
@@ -41,38 +41,38 @@ export default async function LoginPage() {
     <>
       <section className="page-container section-pad account-narrow">
         <div data-login-view="">
-          <h1 className="section-title">Sign in</h1>
+          <h1 className="section-title">Đăng nhập</h1>
           <LiquidForm type="customer_login" id="customer_login">
-            {login.errors.length ? <div className="form-errors">Incorrect email or password. Please try again.</div> : null}
+            {login.errors.length ? <div className="form-errors">Email hoặc mật khẩu chưa đúng. Bạn thử lại nhé.</div> : null}
             <div className="field">
               <label htmlFor="LoginEmail">Email</label>
               <input className="input" type="email" name="customer[email]" id="LoginEmail" autoComplete="email" required />
             </div>
             <div className="field">
-              <label htmlFor="LoginPassword">Password</label>
+              <label htmlFor="LoginPassword">Mật khẩu</label>
               <input className="input" type="password" name="customer[password]" id="LoginPassword" autoComplete="current-password" required />
             </div>
-            <button type="submit" className="btn btn--primary btn--full">Sign in</button>
+            <button type="submit" className="btn btn--primary btn--full">Đăng nhập</button>
             <div className="account-links">
-              <button type="button" className="account-link" data-show-recover="">Forgot your password?</button>
-              <a className="account-link" href="/account/register">Create account</a>
+              <button type="button" className="account-link" data-show-recover="">Quên mật khẩu?</button>
+              <a className="account-link" href="/account/register">Tạo tài khoản</a>
             </div>
           </LiquidForm>
         </div>
 
         <div data-recover-view="" hidden>
-          <h1 className="section-title">Reset your password</h1>
-          <p className="account-note">We’ll email you a link to reset your password.</p>
+          <h1 className="section-title">Đặt lại mật khẩu</h1>
+          <p className="account-note">Chúng tôi sẽ gửi link đặt lại mật khẩu qua email cho bạn.</p>
           <LiquidForm type="recover_customer_password" id="recover_customer_password">
-            {recover.posted_successfully ? <div className="form-success">Check your email for a link to reset your password.</div> : null}
-            {recover.errors.length ? <div className="form-errors">Please enter a valid email address.</div> : null}
+            {recover.posted_successfully ? <div className="form-success">Bạn kiểm tra hộp thư để nhận link đặt lại mật khẩu nhé.</div> : null}
+            {recover.errors.length ? <div className="form-errors">Vui lòng nhập email hợp lệ.</div> : null}
             <div className="field">
               <label htmlFor="RecoverEmail">Email</label>
               <input className="input" type="email" name="email" id="RecoverEmail" autoComplete="email" required />
             </div>
-            <button type="submit" className="btn btn--primary btn--full">Send reset link</button>
+            <button type="submit" className="btn btn--primary btn--full">Gửi link đặt lại</button>
             <div className="account-links">
-              <button type="button" className="account-link" data-show-login="">Back to sign in</button>
+              <button type="button" className="account-link" data-show-login="">Quay lại đăng nhập</button>
             </div>
           </LiquidForm>
         </div>

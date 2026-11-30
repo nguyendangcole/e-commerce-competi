@@ -10,7 +10,7 @@ export default function DefaultPagination({ paginate }: { paginate: Paginate }) 
   if (paginate.previous) {
     parts.push(
       <span key="prev" className="prev">
-        <a href={paginate.previous.url} title="">« Previous</a>
+        <a href={paginate.previous.url} title="">« Trước</a>
       </span>
     );
   }
@@ -30,7 +30,7 @@ export default function DefaultPagination({ paginate }: { paginate: Paginate }) 
   if (paginate.next) {
     parts.push(
       <span key="next" className="next">
-        <a href={paginate.next.url} title="">Next »</a>
+        <a href={paginate.next.url} title="">Sau »</a>
       </span>
     );
   }

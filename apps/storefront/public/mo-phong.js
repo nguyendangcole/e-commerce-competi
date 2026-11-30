@@ -3,7 +3,7 @@
  * visitor writes as a scammer, the decoy AI answers as "cô Tư" (lib/decoy).
  *
  *   POST /api/decoy              a new session (with the first message)
- *   POST /api/decoy/<id>         a message → the reply
+ *   POST /api/decoy/<id>         a message → the reply (1 to 3 messages, shown one by one)
  *   GET  /api/decoy/<id>?after=  every 3 s: replies written by a staff member who took over
  *
  * The session id is the URL hash, so the staff console's link opens the same
@@ -41,7 +41,35 @@
     hint.textContent = text || '';
     hint.classList.toggle('is-error', !!isError);
   }
-  function sync() { send.disabled = busy || !input.value.trim(); }
+  function sync() {
+    send.disabled = busy || !input.value.trim();
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+    Array.prototype.forEach.call(openers.querySelectorAll('[data-mp-opener]'), function (b) { b.disabled = busy; });
+  }
+
+  // "Phiên hiện tại" in the guide: the label the staff console shows, and a link to it there.
+  var sessionState = $('[data-mp-session-state]');
+  var sessionLabel = $('[data-mp-session-label]');
+  var sessionLink = $('[data-mp-session-link]');
+  function showSession() {
+    if (!sessionLabel) return;
+    sessionLabel.textContent = '';
+    if (!id) {
+      sessionState.textContent = 'Chưa bắt đầu';
+      sessionState.className = 'sd-pill';
+      sessionLabel.textContent = 'Gửi tin nhắn đầu tiên để tạo một phiên.';
+      sessionLink.hidden = true;
+      return;
+    }
+    sessionState.textContent = 'Đang diễn ra';
+    sessionState.className = 'sd-pill is-ok';
+    sessionLabel.appendChild(document.createTextNode('Trên bàn làm việc, phiên này là '));
+    sessionLabel.appendChild(el('strong', null, 'Mồi nhử #' + id.replace(/-/g, '').slice(0, 4).toUpperCase()));
+    sessionLabel.appendChild(document.createTextNode(' trong nhóm “Mồi nhử đang chạy”.'));
+    sessionLink.href = '/staff#' + encodeURIComponent(id);
+    sessionLink.hidden = false;
+  }
 
   function call(method, url, body) {
     return window.fetch(url, {
@@ -66,15 +94,23 @@
     return t ? new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
   }
 
+  // The last message shown, so a run from one side within 5 minutes shares one header.
+  var lastShown = null;
+
   function add(list) {
     var added = false;
     (list || []).forEach(function (m) {
       if (!m || typeof m.id !== 'number' || m.id <= lastId) return;
       lastId = m.id;
-      var li = el('li', 'sd-msg sd-msg--' + (m.role === 'scammer' ? 'scammer' : 'decoy'));
-      li.appendChild(el('span', 'sd-msg__meta', (m.role === 'scammer' ? 'Bạn (vai kẻ gian)' : 'cô Tư') + ' · ' + clock(m.createdAt)));
+      var role = m.role === 'scammer' ? 'scammer' : 'decoy';
+      var t = Date.parse(m.createdAt) || 0;
+      var cont = lastShown && lastShown.role === role && t - lastShown.t < 5 * 60000;
+      var li = el('li', 'sd-msg sd-msg--' + role + (cont ? ' is-cont' : ''));
+      if (cont) li.title = clock(m.createdAt);
+      else li.appendChild(el('span', 'sd-msg__meta', (role === 'scammer' ? 'Bạn (vai kẻ gian)' : 'cô Tư') + ' · ' + clock(m.createdAt)));
       li.appendChild(el('div', 'sd-msg__body', m.body));
       log.insertBefore(li, typing && typing.parentNode ? typing : null);
+      lastShown = { role: role, t: t };
       added = true;
     });
     if (added) log.scrollTop = log.scrollHeight;
@@ -91,13 +127,40 @@
   function showTyping(on) {
     if (on && !typing) {
       typing = el('li', 'sd-msg sd-msg--decoy mp-typing');
-      typing.appendChild(el('div', 'sd-msg__body', 'cô Tư đang gõ…'));
+      var dots = el('div', 'sd-msg__body');
+      dots.appendChild(el('span', 'visually-hidden', 'cô Tư đang gõ…'));
+      for (var i = 0; i < 3; i++) dots.appendChild(el('span', 'mp-typing__dot'));
+      typing.appendChild(dots);
       log.appendChild(typing);
       log.scrollTop = log.scrollHeight;
     } else if (!on && typing) {
       if (typing.parentNode) typing.parentNode.removeChild(typing);
       typing = null;
     }
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { window.setTimeout(resolve, ms); });
+  }
+
+  // cô Tư's messages one at a time, "đang gõ…" in between, the way a person sends them.
+  function reveal(list) {
+    var hers = [];
+    var others = [];
+    (list || []).forEach(function (m) { (m && m.role === 'decoy' ? hers : others).push(m); });
+    add(others);
+    var chain = Promise.resolve();
+    hers.forEach(function (m, i) {
+      chain = chain.then(function () {
+        if (i === 0) return add([m]); // the server took its time already
+        showTyping(true);
+        return wait(Math.min(2600, 700 + 45 * String(m.body || '').length)).then(function () {
+          showTyping(false);
+          add([m]);
+        });
+      });
+    });
+    return chain.then(function () { showTyping(false); });
   }
 
   function poll() {
@@ -113,6 +176,7 @@
         if (err.status === 404) {
           setHint('Không tìm thấy phiên này. Bấm “Phiên mới” để bắt đầu.', true);
           id = null;
+          showSession();
         }
       })
       .then(schedule);
@@ -130,7 +194,7 @@
     setHint('');
     openers.hidden = true;
     // Show the message at once; the server's copy (with its id) replaces it.
-    var pending = el('li', 'sd-msg sd-msg--scammer');
+    var pending = el('li', 'sd-msg sd-msg--scammer is-pending');
     pending.appendChild(el('span', 'sd-msg__meta', 'Bạn (vai kẻ gian) · đang gửi'));
     pending.appendChild(el('div', 'sd-msg__body', text));
     log.appendChild(pending);
@@ -141,21 +205,23 @@
     request
       .then(function (data) {
         if (pending.parentNode) pending.parentNode.removeChild(pending);
-        showTyping(false);
         if (!id && data.conversation) {
           id = data.conversation.id;
           window.history.replaceState(null, '', '#' + id);
+          showSession();
         }
         showConversation(data.conversation);
-        add(data.messages);
         input.value = '';
         if (data.handed_over) setHint('Nhân viên đang trả lời thay cô Tư, tin trả lời sẽ hiện ở đây.');
+        showTyping(false);
+        return reveal(data.messages); // still busy meanwhile, so the poll does not show them all at once
       })
       .catch(function (err) {
         if (pending.parentNode) pending.parentNode.removeChild(pending);
         showTyping(false);
         input.value = text;
-        setHint(err.message || 'Chưa gửi được, bạn thử lại nhé.', true);
+        // No status: the request never reached the server ("Failed to fetch").
+        setHint(err.status && err.message ? err.message : 'Không kết nối được máy chủ, bạn thử lại nhé.', true);
       })
       .then(function () {
         busy = false;
@@ -185,11 +251,13 @@
     window.clearTimeout(pollTimer);
     id = null;
     lastId = 0;
+    lastShown = null;
     log.textContent = '';
     openers.hidden = false;
     setHint('');
     showConversation({ owner: 'decoy' });
     window.history.replaceState(null, '', window.location.pathname);
+    showSession();
     input.focus();
   });
   window.addEventListener('hashchange', function () {
@@ -197,11 +265,14 @@
     if (next === id) return;
     id = next;
     lastId = 0;
+    lastShown = null;
     log.textContent = '';
+    showSession();
     poll();
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
 
   sync();
+  showSession();
   if (id) poll();
 })();

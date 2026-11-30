@@ -1,6 +1,7 @@
 import 'server-only';
 import { NextResponse, type NextRequest } from 'next/server';
 import { kioskAuthorized, kioskEnabled } from '@/lib/kiosk';
+import { publicOrigin } from '@/lib/origin';
 import { clientIp, rateLimited } from '@/lib/rate-limit';
 import { isKioskLang, KIOSK_DEFAULT_LANG, type KioskLang } from '@/lib/kiosk-i18n';
 
@@ -27,7 +28,5 @@ export function langOf(v: unknown): KioskLang {
 
 /** The origin the kiosk reached us on (a LAN address on the tablet), for QR links a phone can open. */
 export function originOf(req: NextRequest): string {
-  const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
-  const proto = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
-  return host ? `${proto}://${host}` : req.nextUrl.origin;
+  return publicOrigin(req);
 }

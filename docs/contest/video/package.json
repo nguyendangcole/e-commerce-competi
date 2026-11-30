@@ -1,0 +1,20 @@
+{
+  "name": "moda-demo-video",
+  "private": true,
+  "description": "Records the real MODA product in headless Chrome and builds the contest demo video (MP4 ≤ 3:00) with Vietnamese voice-over and captions. Internal tool: not part of the submission zip.",
+  "type": "module",
+  "scripts": {
+    "tts": "node tts.mjs",
+    "record": "node record.mjs",
+    "build": "node build.mjs",
+    "make": "node make.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "ffmpeg-static": "5.3.0",
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.106",
+    "playwright-core": "1.65.1"
+  }
+}

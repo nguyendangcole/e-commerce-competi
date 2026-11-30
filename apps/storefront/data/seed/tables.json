@@ -4,13 +4,13 @@
       "key": "shop",
       "value": {
         "name": "MODA",
-        "description": "Minimal everyday clothing: considered design, made to last.",
+        "description": "Thời trang tối giản hằng ngày: thiết kế chỉn chu, bền đẹp theo thời gian.",
         "email": "hello@moda.store",
         "phone": "1900 1234",
-        "address": "123 Nguyen Trai St, District 1, Ho Chi Minh City",
+        "address": "123 Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh",
         "currency": "VND",
-        "money_format": "{{amount}}₫",
-        "money_with_currency_format": "{{amount}}₫ VND"
+        "money_format": "{{amount_no_decimals_with_comma_separator}}₫",
+        "money_with_currency_format": "{{amount_no_decimals_with_comma_separator}}₫ VND"
       }
     },
     {
@@ -29,8 +29,8 @@
         "font_heading": "Inter",
         "font_body": "Inter",
         "show_announcement": true,
-        "announcement_text_1": "Free shipping on orders from 500,000₫",
-        "announcement_text_2": "Use code SALE10 for 10% off your first order",
+        "announcement_text_1": "Miễn phí giao hàng cho đơn từ 500.000₫",
+        "announcement_text_2": "Dùng mã SALE10 giảm 10% cho đơn đầu tiên",
         "announcement_autoscroll": true,
         "announcement_speed": "normal",
         "announcement_bg": "#111111",
@@ -45,57 +45,57 @@
         "show_wishlist": true,
         "wishlist_url": "/pages/wishlist",
         "mega_promo_enable": false,
-        "mega_promo_heading": "The new season collection",
-        "mega_promo_text": "Minimal design, refined details",
+        "mega_promo_heading": "Bộ sưu tập mùa mới",
+        "mega_promo_text": "Thiết kế tối giản, chi tiết tinh tế",
         "mega_promo_link": "/collections/all",
-        "mega_promo_button": "Shop now",
+        "mega_promo_button": "Mua ngay",
         "sticky_header_hide": false,
         "hero_enable": true,
         "hero_desktop_ratio": "16 / 7",
         "hero_autoplay": "6",
         "hero_slide1_enable": true,
-        "hero_slide1_subheading": "New collection",
-        "hero_slide1_heading": "Everyday minimal style",
-        "hero_slide1_button_label": "Shop now",
+        "hero_slide1_subheading": "Bộ sưu tập mới",
+        "hero_slide1_heading": "Phong cách tối giản mỗi ngày",
+        "hero_slide1_button_label": "Mua ngay",
         "hero_slide1_button_link": "/collections/new-arrivals",
         "hero_slide1_text_position": "middle-left",
         "hero_slide1_text_position_mobile": "middle-left",
         "hero_slide1_text_scheme": "light",
         "hero_slide2_enable": true,
-        "hero_slide2_subheading": "New season designs",
-        "hero_slide2_heading": "Elegance in every movement",
-        "hero_slide2_button_label": "Explore now",
+        "hero_slide2_subheading": "Thiết kế mùa mới",
+        "hero_slide2_heading": "Thanh lịch trong từng chuyển động",
+        "hero_slide2_button_label": "Khám phá ngay",
         "hero_slide2_button_link": "/collections/all",
         "hero_slide2_text_position": "middle-left",
         "hero_slide2_text_position_mobile": "bottom-left",
         "hero_slide2_text_scheme": "light",
         "hero_slide3_enable": true,
-        "hero_slide3_subheading": "Workwear edit",
-        "hero_slide3_heading": "Define your modern style",
-        "hero_slide3_button_label": "Shop the collection",
+        "hero_slide3_subheading": "Tuyển chọn đồ công sở",
+        "hero_slide3_heading": "Định hình phong cách hiện đại của bạn",
+        "hero_slide3_button_label": "Xem bộ sưu tập",
         "hero_slide3_button_link": "/collections/all",
         "hero_slide3_text_position": "middle-left",
         "hero_slide3_text_position_mobile": "middle-left",
         "hero_slide3_text_scheme": "light",
         "cats_enable": true,
-        "cats_title": "Shop by category",
+        "cats_title": "Mua theo danh mục",
         "cats_shape": "rounded",
         "promos_enable": true,
         "promos_layout": "mosaic",
         "ptabs_enable": true,
-        "ptabs_title": "Our products",
+        "ptabs_title": "Sản phẩm của MODA",
         "ptabs_products_limit": "8",
-        "ptabs_tab1_label": "New arrivals",
-        "ptabs_tab2_label": "Best sellers",
-        "ptabs_tab3_label": "On sale",
+        "ptabs_tab1_label": "Hàng mới về",
+        "ptabs_tab2_label": "Bán chạy",
+        "ptabs_tab3_label": "Đang giảm giá",
         "ptabs_countdown_enable": false,
-        "ptabs_countdown_label": "Flash sale ends in",
+        "ptabs_countdown_label": "Flash sale kết thúc sau",
         "ptabs_layout": "grid",
         "show_enable": true,
-        "show_title": "Featured collections",
+        "show_title": "Bộ sưu tập nổi bật",
         "stl_enable": true,
-        "stl_title": "Shop the look",
-        "stl_subtitle": "Tap a pin to shop each piece",
+        "stl_title": "Mua trọn set đồ",
+        "stl_subtitle": "Chạm vào từng điểm để xem và mua từng món",
         "stl_pin1_x": "54.5",
         "stl_pin1_y": "45",
         "stl_pin2_x": "47",
@@ -107,28 +107,28 @@
         "brands_enable": true,
         "usp_enable": true,
         "usp1_icon": "return",
-        "usp1_title": "7-day returns",
-        "usp1_text": "Quick, easy exchanges",
+        "usp1_title": "Đổi trả trong 7 ngày",
+        "usp1_text": "Đổi hàng nhanh chóng, dễ dàng",
         "usp2_icon": "shipping",
-        "usp2_title": "Express delivery",
-        "usp2_text": "Fast shipping nationwide",
+        "usp2_title": "Giao hàng nhanh",
+        "usp2_text": "Giao tận nơi trên toàn quốc",
         "usp3_icon": "authentic",
-        "usp3_title": "100% authentic",
-        "usp3_text": "Quality you can trust",
+        "usp3_title": "100% chính hãng",
+        "usp3_text": "Chất lượng đáng tin cậy",
         "usp4_icon": "support",
-        "usp4_title": "24/7 support",
-        "usp4_text": "Always here to help",
+        "usp4_title": "Hỗ trợ 24/7",
+        "usp4_text": "Luôn sẵn sàng giúp bạn",
         "blogt_enable": true,
-        "blogt_title": "Journal & style",
+        "blogt_title": "Tạp chí & phong cách",
         "blogt_blog": "news",
         "blogt_count": "3",
         "sgal_enable": true,
-        "sgal_title": "Follow us on Instagram",
+        "sgal_title": "Theo dõi MODA trên Instagram",
         "sgal_handle_text": "@moda.store",
         "nlb_enable": true,
-        "nlb_title": "Join our newsletter",
-        "nlb_text": "Be the first to hear about new collections and subscriber-only offers.",
-        "nlb_button": "Subscribe",
+        "nlb_title": "Đăng ký nhận bản tin",
+        "nlb_text": "Nhận tin sớm nhất về bộ sưu tập mới và ưu đãi chỉ dành cho người đăng ký.",
+        "nlb_button": "Đăng ký",
         "show_secondary_image": true,
         "show_color_swatches": true,
         "show_discount_badge": true,
@@ -138,23 +138,23 @@
         "pdp_show_sku": false,
         "pdp_sticky_atc_enable": true,
         "pdp_size_guide_enable": true,
-        "pdp_size_guide_html": "<table><tr><th>Size</th><th>Chest (cm)</th><th>Waist (cm)</th><th>Height (cm)</th><th>Weight (kg)</th></tr><tr><td>S</td><td>84–88</td><td>68–72</td><td>160–168</td><td>50–58</td></tr><tr><td>M</td><td>88–94</td><td>72–78</td><td>166–173</td><td>58–66</td></tr><tr><td>L</td><td>94–100</td><td>78–84</td><td>170–178</td><td>66–75</td></tr><tr><td>XL</td><td>100–106</td><td>84–92</td><td>175–184</td><td>75–85</td></tr></table>",
-        "pdp_size_guide_html_bottoms": "<table><tr><th>Size</th><th>Waist (cm)</th><th>Hips (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>",
-        "pdp_size_guide_html_shoes": "<table><tr><th>Size (EU)</th><th>Foot length (cm)</th></tr><tr><td>35</td><td>22.0–22.4</td></tr><tr><td>36</td><td>22.5–22.9</td></tr><tr><td>37</td><td>23.0–23.4</td></tr><tr><td>38</td><td>23.5–23.9</td></tr><tr><td>39</td><td>24.0–24.4</td></tr><tr><td>40</td><td>24.5–24.9</td></tr><tr><td>41</td><td>25.0–25.4</td></tr><tr><td>42</td><td>25.5–26.0</td></tr></table>",
+        "pdp_size_guide_html": "<table><tr><th>Size</th><th>Vòng ngực (cm)</th><th>Vòng eo (cm)</th><th>Chiều cao (cm)</th><th>Cân nặng (kg)</th></tr><tr><td>S</td><td>84–88</td><td>68–72</td><td>160–168</td><td>50–58</td></tr><tr><td>M</td><td>88–94</td><td>72–78</td><td>166–173</td><td>58–66</td></tr><tr><td>L</td><td>94–100</td><td>78–84</td><td>170–178</td><td>66–75</td></tr><tr><td>XL</td><td>100–106</td><td>84–92</td><td>175–184</td><td>75–85</td></tr></table>",
+        "pdp_size_guide_html_bottoms": "<table><tr><th>Size</th><th>Vòng eo (cm)</th><th>Vòng mông (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>",
+        "pdp_size_guide_html_shoes": "<table><tr><th>Size (EU)</th><th>Chiều dài bàn chân (cm)</th></tr><tr><td>35</td><td>22.0–22.4</td></tr><tr><td>36</td><td>22.5–22.9</td></tr><tr><td>37</td><td>23.0–23.4</td></tr><tr><td>38</td><td>23.5–23.9</td></tr><tr><td>39</td><td>24.0–24.4</td></tr><tr><td>40</td><td>24.5–24.9</td></tr><tr><td>41</td><td>25.0–25.4</td></tr><tr><td>42</td><td>25.5–26.0</td></tr></table>",
         "pdp_scarcity_enable": true,
         "pdp_scarcity_threshold": "5",
         "pdp_bis_enable": true,
-        "pdp_material_text": "Premium 100% cotton, 220gsm.\nRegular fit: take your usual size.",
-        "pdp_care_text": "Machine wash cold with similar dark colours.\nDo not bleach. Tumble dry and iron on low heat.",
-        "pdp_shipping_text": "Nationwide delivery in 2–4 business days.\nFree returns within 7 days on unworn items.",
+        "pdp_material_text": "Chất liệu 100% cotton cao cấp, 220gsm.\nDáng regular: bạn chọn đúng size thường mặc.",
+        "pdp_care_text": "Giặt máy bằng nước lạnh, chung với đồ cùng tông tối màu.\nKhông dùng chất tẩy. Sấy và ủi ở nhiệt độ thấp.",
+        "pdp_shipping_text": "Giao hàng toàn quốc trong 2–4 ngày làm việc.\nMiễn phí đổi trả trong 7 ngày với sản phẩm chưa qua sử dụng.",
         "pdp_fbt_enable": false,
-        "pdp_fbt_title": "Frequently bought together",
+        "pdp_fbt_title": "Thường được mua cùng",
         "pdp_related_enable": true,
-        "pdp_related_title": "You may also like",
+        "pdp_related_title": "Có thể bạn sẽ thích",
         "pdp_zoom_enable": true,
         "pdp_share_enable": true,
         "pdp_recently_enable": true,
-        "pdp_recently_title": "Recently viewed",
+        "pdp_recently_title": "Sản phẩm đã xem",
         "pdp_fb_comments": false,
         "pdp_fb_comments_count": "5",
         "coll_show_sort": true,
@@ -169,20 +169,20 @@
         "popup_enable": false,
         "popup_delay": "5",
         "popup_dismiss_days": "7",
-        "popup_heading": "10% off your first order",
-        "popup_text": "Join our newsletter so you never miss a new collection or a members-only offer.",
+        "popup_heading": "Giảm 10% cho đơn đầu tiên",
+        "popup_text": "Đăng ký nhận bản tin để không bỏ lỡ bộ sưu tập mới hay ưu đãi dành riêng cho thành viên.",
         "popup_newsletter": true,
-        "popup_button_label": "Subscribe",
+        "popup_button_label": "Đăng ký",
         "popup_button_link": "/collections/all",
-        "contact_intro": "Questions about an order, sizing or returns? Send us a message and our team will reply within one business day.",
-        "footer_about_text": "Minimal everyday clothing: considered design, made to last.",
-        "footer_address": "123 Nguyen Trai St, District 1, Ho Chi Minh City",
+        "contact_intro": "Bạn cần hỏi về đơn hàng, size hay đổi trả? Gửi tin nhắn cho MODA, đội ngũ của chúng tôi sẽ phản hồi trong vòng một ngày làm việc.",
+        "footer_about_text": "Thời trang tối giản hằng ngày: thiết kế chỉn chu, bền đẹp theo thời gian.",
+        "footer_address": "123 Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh",
         "footer_hotline": "1900 1234",
         "footer_email": "hello@moda.store",
-        "footer_title_policy": "Policies",
-        "footer_title_quick": "Quick links",
-        "footer_title_newsletter": "Stay connected",
-        "footer_newsletter_text": "Sign up for early news on new arrivals and member offers.",
+        "footer_title_policy": "Chính sách",
+        "footer_title_quick": "Liên kết nhanh",
+        "footer_title_newsletter": "Kết nối với MODA",
+        "footer_newsletter_text": "Đăng ký để sớm nhận tin hàng mới về và ưu đãi thành viên.",
         "footer_newsletter_enable": true,
         "footer_payment_enable": true,
         "cb_enable": true,
@@ -195,27 +195,27 @@
         "hero_slide3_image_mobile": "/demo/img/theme/hero-slide3-image-mobile.webp",
         "cat1_collection": "womens-tops",
         "cat1_image": "/demo/img/theme/cat1-image.webp",
-        "cat1_label": "Tops",
+        "cat1_label": "Áo",
         "cat2_collection": "womens-bottoms",
         "cat2_image": "/demo/img/theme/cat2-image.webp",
-        "cat2_label": "Trousers",
+        "cat2_label": "Quần",
         "cat3_collection": "dresses-skirts",
         "cat3_image": "/demo/img/theme/cat3-image.webp",
-        "cat3_label": "Dresses & Skirts",
+        "cat3_label": "Đầm & Chân váy",
         "cat4_collection": "accessories",
         "cat4_image": "/demo/img/theme/cat4-image.webp",
-        "cat4_label": "Accessories",
-        "promos_eyebrow": "New collection",
-        "promos_title": "Autumn Offers",
+        "cat4_label": "Phụ kiện",
+        "promos_eyebrow": "Bộ sưu tập mới",
+        "promos_title": "Ưu đãi mùa thu",
         "promo1_image": "/demo/img/theme/promo1-image.webp",
         "promo1_link": "/collections/all",
-        "promo1_link_label": "Explore",
+        "promo1_link_label": "Khám phá",
         "promo2_image": "/demo/img/theme/promo2-image.webp",
         "promo2_link": "/collections/all",
-        "promo2_link_label": "Explore",
+        "promo2_link_label": "Khám phá",
         "promo3_image": "/demo/img/theme/promo3-image.webp",
         "promo3_link": "/collections/all",
-        "promo3_link_label": "Explore",
+        "promo3_link_label": "Khám phá",
         "ptabs_tab1_collection": "new-arrivals",
         "ptabs_tab2_collection": "best-sellers",
         "ptabs_tab3_collection": "sale",
@@ -246,7 +246,7 @@
         "footer_menu_policy": "policies",
         "footer_menu_quick": "quick-links",
         "coll_category_menu": "categories",
-        "checkout_bank_details": "Bank: Vietcombank\nAccount name: CONG TY TNHH MODA FASHION\nAccount number: 0000 2026 1234\nReference: your order number\nMODA only takes payment into this company account, never into a personal one."
+        "checkout_bank_details": "Ngân hàng: Vietcombank\nChủ tài khoản: CONG TY TNHH MODA FASHION\nSố tài khoản: 0000 2026 1234\nNội dung chuyển khoản: mã đơn hàng của bạn\nMODA chỉ nhận thanh toán vào tài khoản công ty này, không bao giờ qua tài khoản cá nhân."
       }
     }
   ],
@@ -254,9 +254,9 @@
     {
       "id": 1001,
       "handle": "womens-cotton-basic-tee",
-      "title": "Women's Cotton Basic Tee",
-      "description": "<p>A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.</p><ul><li>100% cotton, 220gsm</li><li>Regular fit that keeps its shape wash after wash</li><li>Double-stitched neckline and hem</li></ul>",
-      "summary": "A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.",
+      "title": "Áo thun cotton basic nữ",
+      "description": "<p>Áo thun 100% cotton mềm mại, dáng regular thoải mái, phối với chân váy hay quần âu đều đẹp.</p><ul><li>100% cotton, 220gsm</li><li>Dáng regular giữ form sau nhiều lần giặt</li><li>Viền cổ và gấu áo may kép chắc chắn</li></ul>",
+      "summary": "Áo thun 100% cotton mềm mại, dáng regular thoải mái, phối với chân váy hay quần âu đều đẹp.",
       "vendor": "MODA Studio",
       "product_type": "T-shirt",
       "tags": [
@@ -270,20 +270,20 @@
         "t-shirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Women's Cotton Basic Tee | MODA Studio",
-      "seo_description": "A soft 100% cotton tee with an easy regular fit that works with skirts and tailored trousers alike.",
+      "seo_title": "Áo thun cotton basic nữ | MODA Studio",
+      "seo_description": "Áo thun 100% cotton mềm mại, dáng regular thoải mái, phối với chân váy hay quần âu đều đẹp.",
       "published": true,
       "created_at": "2026-11-28T12:00:00.000Z"
     },
     {
       "id": 1002,
       "handle": "silk-long-sleeve-shirt",
-      "title": "Silk Long-Sleeve Shirt",
-      "description": "<p>A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.</p><ul><li>Premium silk-feel fabric that resists creasing</li><li>Long sleeves with buttoned cuffs and self-covered buttons</li><li>Holds its shape through machine washing</li></ul>",
-      "summary": "A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.",
+      "title": "Áo sơ mi lụa tay dài",
+      "description": "<p>Sơ mi lụa mềm rủ với cổ đức cổ điển, đủ chỉn chu cho công sở lẫn bữa tối sau giờ làm.</p><ul><li>Vải mềm như lụa cao cấp, hạn chế nhăn</li><li>Tay dài, măng sét cài cúc, cúc bọc cùng vải</li><li>Giặt máy vẫn giữ form</li></ul>",
+      "summary": "Sơ mi lụa mềm rủ với cổ đức cổ điển, đủ chỉn chu cho công sở lẫn bữa tối sau giờ làm.",
       "vendor": "MODA Studio",
       "product_type": "Shirt",
       "tags": [
@@ -296,20 +296,20 @@
         "shirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Silk Long-Sleeve Shirt | MODA Studio",
-      "seo_description": "A fluid silky shirt with a classic point collar, polished enough for the office and dinner after.",
+      "seo_title": "Áo sơ mi lụa tay dài | MODA Studio",
+      "seo_description": "Sơ mi lụa mềm rủ với cổ đức cổ điển, đủ chỉn chu cho công sở lẫn bữa tối sau giờ làm.",
       "published": true,
       "created_at": "2026-11-28T11:00:00.000Z"
     },
     {
       "id": 1003,
       "handle": "relaxed-fit-blazer",
-      "title": "Relaxed-Fit Blazer",
-      "description": "<p>A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.</p><ul><li>Woven suiting with a touch of stretch</li><li>Front lining and two flap pockets</li><li>Oversized fit that flatters the arms</li></ul>",
-      "summary": "A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.",
+      "title": "Áo blazer dáng suông",
+      "description": "<p>Blazer một cúc dáng suông, vai trễ mềm mại. Khoác ngoài áo thun hay sơ mi đều hợp.</p><ul><li>Vải may vest dệt thoi, co giãn nhẹ</li><li>Có lót thân trước và hai túi nắp</li><li>Dáng oversize giúp bắp tay trông thon gọn hơn</li></ul>",
+      "summary": "Blazer một cúc dáng suông, vai trễ mềm mại. Khoác ngoài áo thun hay sơ mi đều hợp.",
       "vendor": "Lena Bao",
       "product_type": "Blazer",
       "tags": [
@@ -324,20 +324,20 @@
         "outerwear"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Relaxed-Fit Blazer | Lena Bao",
-      "seo_description": "A single-button blazer with a relaxed cut and soft dropped shoulders. Throw it over a tee or a shirt.",
+      "seo_title": "Áo blazer dáng suông | Lena Bao",
+      "seo_description": "Blazer một cúc dáng suông, vai trễ mềm mại. Khoác ngoài áo thun hay sơ mi đều hợp.",
       "published": true,
       "created_at": "2026-11-28T10:00:00.000Z"
     },
     {
       "id": 1004,
       "handle": "classic-trench-coat",
-      "title": "Classic Trench Coat",
-      "description": "<p>A double-breasted trench that falls below the knee, with a tie belt to define the waist.</p><ul><li>Dense gabardine that blocks the wind</li><li>Double-breasted front, shoulder yoke and removable belt</li><li>Below-the-knee length with a back vent</li></ul>",
-      "summary": "A double-breasted trench that falls below the knee, with a tie belt to define the waist.",
+      "title": "Áo khoác trench cổ điển",
+      "description": "<p>Áo trench hai hàng cúc dài qua gối, kèm đai buộc giúp tôn eo.</p><ul><li>Vải gabardine dày dặn, chắn gió tốt</li><li>Hai hàng cúc, cầu vai và đai có thể tháo rời</li><li>Dài qua gối, xẻ tà sau</li></ul>",
+      "summary": "Áo trench hai hàng cúc dài qua gối, kèm đai buộc giúp tôn eo.",
       "vendor": "Lena Bao",
       "product_type": "Coat",
       "tags": [
@@ -351,20 +351,20 @@
         "outerwear"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Classic Trench Coat | Lena Bao",
-      "seo_description": "A double-breasted trench that falls below the knee, with a tie belt to define the waist.",
+      "seo_title": "Áo khoác trench cổ điển | Lena Bao",
+      "seo_description": "Áo trench hai hàng cúc dài qua gối, kèm đai buộc giúp tôn eo.",
       "published": true,
       "created_at": "2026-11-28T09:00:00.000Z"
     },
     {
       "id": 1005,
       "handle": "crew-neck-sweater",
-      "title": "Crew-Neck Sweater",
-      "description": "<p>A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.</p><ul><li>Wool-blend yarn that never itches</li><li>Fine knit with firm ribbed collar and hem</li><li>Regular fit, hits just below the waist</li></ul>",
-      "summary": "A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.",
+      "title": "Áo len cổ tròn",
+      "description": "<p>Áo len cổ tròn mềm mại màu vàng ấm, giúp set đồ ngày lạnh thêm tươi tắn.</p><ul><li>Sợi len pha, không gây ngứa</li><li>Len đan mịn, bo gân ở cổ và gấu chắc chắn</li><li>Dáng regular, dài vừa qua eo</li></ul>",
+      "summary": "Áo len cổ tròn mềm mại màu vàng ấm, giúp set đồ ngày lạnh thêm tươi tắn.",
       "vendor": "Cocoon",
       "product_type": "Sweater",
       "tags": [
@@ -376,20 +376,20 @@
         "sweater"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Crew-Neck Sweater | Cocoon",
-      "seo_description": "A soft crew-neck knit in a warm yellow that brightens cold-weather outfits.",
+      "seo_title": "Áo len cổ tròn | Cocoon",
+      "seo_description": "Áo len cổ tròn mềm mại màu vàng ấm, giúp set đồ ngày lạnh thêm tươi tắn.",
       "published": true,
       "created_at": "2026-11-28T08:00:00.000Z"
     },
     {
       "id": 1006,
       "handle": "silk-straight-dress",
-      "title": "Silk Straight-Cut Dress",
-      "description": "<p>A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.</p><ul><li>Premium satin with a soft sheen</li><li>Adjustable shoulder straps</li><li>Straight cut with a small back slit</li></ul>",
-      "summary": "A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.",
+      "title": "Đầm lụa dáng suông",
+      "description": "<p>Đầm lụa hai dây cổ V, dáng suông dài quá bắp chân, bay nhẹ theo từng bước đi.</p><ul><li>Vải satin cao cấp, ánh bóng nhẹ</li><li>Dây vai điều chỉnh được</li><li>Dáng suông, xẻ tà nhỏ phía sau</li></ul>",
+      "summary": "Đầm lụa hai dây cổ V, dáng suông dài quá bắp chân, bay nhẹ theo từng bước đi.",
       "vendor": "Cocoon",
       "product_type": "Dress",
       "tags": [
@@ -402,20 +402,20 @@
         "dress"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Silk Straight-Cut Dress | Cocoon",
-      "seo_description": "A V-neck silk slip with a straight silhouette that falls past the calf and moves with every step.",
+      "seo_title": "Đầm lụa dáng suông | Cocoon",
+      "seo_description": "Đầm lụa hai dây cổ V, dáng suông dài quá bắp chân, bay nhẹ theo từng bước đi.",
       "published": true,
       "created_at": "2026-11-28T07:00:00.000Z"
     },
     {
       "id": 1007,
       "handle": "white-maxi-dress",
-      "title": "White Maxi Dress",
-      "description": "<p>A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.</p><ul><li>Breathable cotton-linen blend</li><li>Smocked back bodice for a close fit</li><li>Softly flared skirt that reaches the ankle</li></ul>",
-      "summary": "A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.",
+      "title": "Đầm maxi trắng",
+      "description": "<p>Đầm maxi trắng bản dây to, chân váy xòe nhẹ, hợp cho những chuyến đi biển và chụp ảnh.</p><ul><li>Vải cotton pha linen thoáng mát</li><li>Thân sau nhún chun, ôm vừa vặn</li><li>Chân váy xòe nhẹ, dài chấm mắt cá</li></ul>",
+      "summary": "Đầm maxi trắng bản dây to, chân váy xòe nhẹ, hợp cho những chuyến đi biển và chụp ảnh.",
       "vendor": "Cocoon",
       "product_type": "Dress",
       "tags": [
@@ -428,20 +428,20 @@
         "dress"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "White Maxi Dress | Cocoon",
-      "seo_description": "A white maxi with wide straps and a softly flared skirt, made for beach trips and photos.",
+      "seo_title": "Đầm maxi trắng | Cocoon",
+      "seo_description": "Đầm maxi trắng bản dây to, chân váy xòe nhẹ, hợp cho những chuyến đi biển và chụp ảnh.",
       "published": true,
       "created_at": "2026-11-28T06:00:00.000Z"
     },
     {
       "id": 1008,
       "handle": "pleated-midi-skirt",
-      "title": "Pleated Midi Skirt",
-      "description": "<p>A crisp pleated midi skirt with a stretch waistband, falling just below the calf.</p><ul><li>Heat-set pleats that stay sharp</li><li>Wide elastic waistband, comfortable all day</li><li>Fully lined</li></ul>",
-      "summary": "A crisp pleated midi skirt with a stretch waistband, falling just below the calf.",
+      "title": "Chân váy midi xếp ly",
+      "description": "<p>Chân váy midi xếp ly sắc nét, cạp chun co giãn, dài qua bắp chân một chút.</p><ul><li>Ly ép nhiệt, giữ nếp lâu</li><li>Cạp chun bản to, thoải mái cả ngày</li><li>Có lót toàn bộ</li></ul>",
+      "summary": "Chân váy midi xếp ly sắc nét, cạp chun co giãn, dài qua bắp chân một chút.",
       "vendor": "MODA Studio",
       "product_type": "Skirt",
       "tags": [
@@ -454,20 +454,20 @@
         "skirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Pleated Midi Skirt | MODA Studio",
-      "seo_description": "A crisp pleated midi skirt with a stretch waistband, falling just below the calf.",
+      "seo_title": "Chân váy midi xếp ly | MODA Studio",
+      "seo_description": "Chân váy midi xếp ly sắc nét, cạp chun co giãn, dài qua bắp chân một chút.",
       "published": true,
       "created_at": "2026-11-28T05:00:00.000Z"
     },
     {
       "id": 1009,
       "handle": "tailored-office-dress",
-      "title": "Tailored Office Dress",
-      "description": "<p>A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.</p><ul><li>Soft suiting fabric that keeps its shape</li><li>Waist darts and a concealed back zip</li><li>Knee length, right for work and evening events</li></ul>",
-      "summary": "A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.",
+      "title": "Đầm công sở đứng form",
+      "description": "<p>Đầm chữ A cổ V, tay lỡ, eo chiết nhẹ, đồng hành cùng bạn suốt tuần làm việc.</p><ul><li>Vải may vest mềm, giữ form tốt</li><li>Chiết ly eo, khóa kéo ẩn sau lưng</li><li>Dài ngang gối, hợp đi làm lẫn dự tiệc tối</li></ul>",
+      "summary": "Đầm chữ A cổ V, tay lỡ, eo chiết nhẹ, đồng hành cùng bạn suốt tuần làm việc.",
       "vendor": "Lena Bao",
       "product_type": "Dress",
       "tags": [
@@ -479,20 +479,20 @@
         "dress"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Tailored Office Dress | Lena Bao",
-      "seo_description": "A V-neck A-line dress with elbow sleeves and a gently shaped waist, made for the workweek.",
+      "seo_title": "Đầm công sở đứng form | Lena Bao",
+      "seo_description": "Đầm chữ A cổ V, tay lỡ, eo chiết nhẹ, đồng hành cùng bạn suốt tuần làm việc.",
       "published": true,
       "created_at": "2026-11-28T04:00:00.000Z"
     },
     {
       "id": 1010,
       "handle": "mens-straight-leg-trousers",
-      "title": "Men's Straight-Leg Trousers",
-      "description": "<p>Straight-leg trousers with a pressed center crease and a clean line for the office.</p><ul><li>Suiting fabric with a touch of stretch</li><li>Single front pleat and a grip-lined waistband</li><li>Straight leg, neither slim nor wide</li></ul>",
-      "summary": "Straight-leg trousers with a pressed center crease and a clean line for the office.",
+      "title": "Quần âu nam ống đứng",
+      "description": "<p>Quần âu ống đứng với nếp ly là sắc chính giữa, đường nét gọn gàng cho dân công sở.</p><ul><li>Vải may âu co giãn nhẹ</li><li>Một ly trước, cạp có lót chống tuột áo</li><li>Ống đứng, không bó cũng không rộng</li></ul>",
+      "summary": "Quần âu ống đứng với nếp ly là sắc chính giữa, đường nét gọn gàng cho dân công sở.",
       "vendor": "MOD Menswear",
       "product_type": "Trousers",
       "tags": [
@@ -505,20 +505,20 @@
         "trousers"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Men's Straight-Leg Trousers | MOD Menswear",
-      "seo_description": "Straight-leg trousers with a pressed center crease and a clean line for the office.",
+      "seo_title": "Quần âu nam ống đứng | MOD Menswear",
+      "seo_description": "Quần âu ống đứng với nếp ly là sắc chính giữa, đường nét gọn gàng cho dân công sở.",
       "published": true,
       "created_at": "2026-11-28T03:00:00.000Z"
     },
     {
       "id": 1011,
       "handle": "mens-long-sleeve-shirt",
-      "title": "Men's Long-Sleeve Shirt",
-      "description": "<p>A crisp white long-sleeve shirt with a structured point collar, made to wear all year.</p><ul><li>Easy-iron, crease-resistant cotton blend</li><li>Interlined collar that holds its shape</li><li>Slim-regular fit, never tight</li></ul>",
-      "summary": "A crisp white long-sleeve shirt with a structured point collar, made to wear all year.",
+      "title": "Áo sơ mi nam tay dài",
+      "description": "<p>Sơ mi trắng tay dài phẳng phiu, cổ đức đứng form, mặc được quanh năm.</p><ul><li>Vải cotton pha, dễ ủi, chống nhăn</li><li>Cổ áo có lót dựng, luôn đứng form</li><li>Dáng slim-regular, không bó sát</li></ul>",
+      "summary": "Sơ mi trắng tay dài phẳng phiu, cổ đức đứng form, mặc được quanh năm.",
       "vendor": "MOD Menswear",
       "product_type": "Shirt",
       "tags": [
@@ -531,20 +531,20 @@
         "shirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Men's Long-Sleeve Shirt | MOD Menswear",
-      "seo_description": "A crisp white long-sleeve shirt with a structured point collar, made to wear all year.",
+      "seo_title": "Áo sơ mi nam tay dài | MOD Menswear",
+      "seo_description": "Sơ mi trắng tay dài phẳng phiu, cổ đức đứng form, mặc được quanh năm.",
       "published": true,
       "created_at": "2026-11-28T02:00:00.000Z"
     },
     {
       "id": 1012,
       "handle": "mens-tailored-blazer",
-      "title": "Men's Tailored Blazer",
-      "description": "<p>A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.</p><ul><li>Premium crease-resistant suiting</li><li>Fully lined with a double back vent</li><li>Lightly structured shoulders</li></ul>",
-      "summary": "A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.",
+      "title": "Áo blazer nam đứng form",
+      "description": "<p>Blazer xám hai cúc, vai dựng nhẹ, khoác ngoài áo thun hay sơ mi đều chỉn chu.</p><ul><li>Vải may vest cao cấp, chống nhăn</li><li>Lót toàn bộ, xẻ hai tà sau</li><li>Vai dựng nhẹ</li></ul>",
+      "summary": "Blazer xám hai cúc, vai dựng nhẹ, khoác ngoài áo thun hay sơ mi đều chỉn chu.",
       "vendor": "MOD Menswear",
       "product_type": "Blazer",
       "tags": [
@@ -558,20 +558,20 @@
         "outerwear"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Men's Tailored Blazer | MOD Menswear",
-      "seo_description": "A two-button gray blazer with lightly structured shoulders that looks sharp over a tee or a shirt.",
+      "seo_title": "Áo blazer nam đứng form | MOD Menswear",
+      "seo_description": "Blazer xám hai cúc, vai dựng nhẹ, khoác ngoài áo thun hay sơ mi đều chỉn chu.",
       "published": true,
       "created_at": "2026-11-28T01:00:00.000Z"
     },
     {
       "id": 1013,
       "handle": "mens-slim-fit-jeans",
-      "title": "Men's Slim-Fit Jeans",
-      "description": "<p>Dark-wash slim-fit jeans with just enough stretch to move freely.</p><ul><li>Denim with a touch of spandex</li><li>Dark wash that resists fading</li><li>Slim fit with a slightly tapered leg</li></ul>",
-      "summary": "Dark-wash slim-fit jeans with just enough stretch to move freely.",
+      "title": "Quần jeans nam slim-fit",
+      "description": "<p>Quần jeans slim-fit màu wash đậm, co giãn vừa đủ để vận động thoải mái.</p><ul><li>Vải denim pha chút spandex</li><li>Màu wash đậm, hạn chế phai</li><li>Dáng slim, ống côn nhẹ</li></ul>",
+      "summary": "Quần jeans slim-fit màu wash đậm, co giãn vừa đủ để vận động thoải mái.",
       "vendor": "MOD Menswear",
       "product_type": "Jeans",
       "tags": [
@@ -584,20 +584,20 @@
         "jeans"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Men's Slim-Fit Jeans | MOD Menswear",
-      "seo_description": "Dark-wash slim-fit jeans with just enough stretch to move freely.",
+      "seo_title": "Quần jeans nam slim-fit | MOD Menswear",
+      "seo_description": "Quần jeans slim-fit màu wash đậm, co giãn vừa đủ để vận động thoải mái.",
       "published": true,
       "created_at": "2026-11-28T00:00:00.000Z"
     },
     {
       "id": 1014,
       "handle": "womens-wide-leg-trousers",
-      "title": "Women's Wide-Leg Trousers",
-      "description": "<p>High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.</p><ul><li>Fluid suiting that holds a crease</li><li>High waist with an elastic back</li><li>Wide leg that reaches the top of the foot</li></ul>",
-      "summary": "High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.",
+      "title": "Quần ống rộng nữ",
+      "description": "<p>Quần ống rộng cạp cao, dài chạm mu bàn chân giúp đôi chân trông dài hơn.</p><ul><li>Vải may âu mềm rủ, giữ nếp ly</li><li>Cạp cao, chun phía sau</li><li>Ống rộng dài chạm mu bàn chân</li></ul>",
+      "summary": "Quần ống rộng cạp cao, dài chạm mu bàn chân giúp đôi chân trông dài hơn.",
       "vendor": "MODA Studio",
       "product_type": "Trousers",
       "tags": [
@@ -610,20 +610,20 @@
         "trousers"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Women's Wide-Leg Trousers | MODA Studio",
-      "seo_description": "High-waisted wide-leg trousers that skim the top of the foot to lengthen the leg.",
+      "seo_title": "Quần ống rộng nữ | MODA Studio",
+      "seo_description": "Quần ống rộng cạp cao, dài chạm mu bàn chân giúp đôi chân trông dài hơn.",
       "published": true,
       "created_at": "2026-11-27T23:00:00.000Z"
     },
     {
       "id": 1015,
       "handle": "leather-tote-bag",
-      "title": "Leather Tote Bag",
-      "description": "<p>A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.</p><ul><li>Genuine cowhide that develops a rich patina</li><li>Roomy interior fits a 14-inch laptop</li><li>Flat shoulder straps and an inner zip pocket</li></ul>",
-      "summary": "A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.",
+      "title": "Túi tote da",
+      "description": "<p>Túi tote da thật, vừa laptop 14 inch, quai đeo vai êm ái.</p><ul><li>Da bò thật, càng dùng càng lên màu đẹp</li><li>Ngăn chính rộng, vừa laptop 14 inch</li><li>Quai đeo vai bản dẹt, có túi khóa kéo bên trong</li></ul>",
+      "summary": "Túi tote da thật, vừa laptop 14 inch, quai đeo vai êm ái.",
       "vendor": "Cocoon",
       "product_type": "Bag",
       "tags": [
@@ -634,19 +634,19 @@
         "bag"
       ],
       "options": [
-        "Color"
+        "Màu sắc"
       ],
-      "seo_title": "Leather Tote Bag | Cocoon",
-      "seo_description": "A genuine leather tote with room for a 14-inch laptop and comfortable shoulder straps.",
+      "seo_title": "Túi tote da | Cocoon",
+      "seo_description": "Túi tote da thật, vừa laptop 14 inch, quai đeo vai êm ái.",
       "published": true,
       "created_at": "2026-11-27T22:00:00.000Z"
     },
     {
       "id": 1016,
       "handle": "structured-top-handle-bag",
-      "title": "Structured Top-Handle Bag",
-      "description": "<p>A cream box bag with a firm shape and a detachable crossbody strap.</p><ul><li>Premium PU leather, smooth and easy to wipe clean</li><li>Rigid box shape that never slumps</li><li>Detachable crossbody strap included</li></ul>",
-      "summary": "A cream box bag with a firm shape and a detachable crossbody strap.",
+      "title": "Túi xách tay dáng hộp",
+      "description": "<p>Túi hộp màu kem đứng form, kèm dây đeo chéo có thể tháo rời.</p><ul><li>Da PU cao cấp, bề mặt mịn, dễ lau chùi</li><li>Dáng hộp cứng cáp, không bị xẹp</li><li>Kèm dây đeo chéo tháo rời</li></ul>",
+      "summary": "Túi hộp màu kem đứng form, kèm dây đeo chéo có thể tháo rời.",
       "vendor": "Cocoon",
       "product_type": "Bag",
       "tags": [
@@ -655,19 +655,19 @@
         "bag"
       ],
       "options": [
-        "Color"
+        "Màu sắc"
       ],
-      "seo_title": "Structured Top-Handle Bag | Cocoon",
-      "seo_description": "A cream box bag with a firm shape and a detachable crossbody strap.",
+      "seo_title": "Túi xách tay dáng hộp | Cocoon",
+      "seo_description": "Túi hộp màu kem đứng form, kèm dây đeo chéo có thể tháo rời.",
       "published": true,
       "created_at": "2026-11-27T21:00:00.000Z"
     },
     {
       "id": 1017,
       "handle": "white-leather-sneakers",
-      "title": "White Leather Sneakers",
-      "description": "<p>Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.</p><ul><li>Soft leather upper, easy to clean</li><li>Molded rubber sole with good grip</li><li>Clean design that goes with everything</li></ul>",
-      "summary": "Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.",
+      "title": "Giày sneaker da trắng",
+      "description": "<p>Sneaker trắng tối giản, thân da mềm, đế cao su êm chân để mang cả ngày.</p><ul><li>Thân giày da mềm, dễ vệ sinh</li><li>Đế cao su đúc, bám tốt</li><li>Thiết kế tối giản, dễ phối với mọi trang phục</li></ul>",
+      "summary": "Sneaker trắng tối giản, thân da mềm, đế cao su êm chân để mang cả ngày.",
       "vendor": "Urban Line",
       "product_type": "Shoes",
       "tags": [
@@ -681,20 +681,20 @@
         "shoes"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "White Leather Sneakers | Urban Line",
-      "seo_description": "Minimal white sneakers with a soft leather upper and a cushioned rubber sole for all-day wear.",
+      "seo_title": "Giày sneaker da trắng | Urban Line",
+      "seo_description": "Sneaker trắng tối giản, thân da mềm, đế cao su êm chân để mang cả ngày.",
       "published": true,
       "created_at": "2026-11-27T20:00:00.000Z"
     },
     {
       "id": 1018,
       "handle": "oversized-silk-shirt-cream",
-      "title": "Oversized Silk Shirt in Cream",
-      "description": "<p>An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.</p><ul><li>Soft satin with a natural sheen</li><li>Oversized fit, dropped shoulders, soft puff sleeves</li><li>Neutral cream that pairs with anything</li></ul>",
-      "summary": "An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.",
+      "title": "Áo sơ mi lụa oversize màu kem",
+      "description": "<p>Sơ mi lụa oversize màu kem, tay phồng nhẹ. Mặc buông hay sơ vin đều đẹp.</p><ul><li>Satin mềm, ánh bóng tự nhiên</li><li>Dáng oversize, vai trễ, tay phồng nhẹ</li><li>Màu kem trung tính, dễ phối với mọi món đồ</li></ul>",
+      "summary": "Sơ mi lụa oversize màu kem, tay phồng nhẹ. Mặc buông hay sơ vin đều đẹp.",
       "vendor": "MODA Studio",
       "product_type": "Shirt",
       "tags": [
@@ -707,20 +707,20 @@
         "shirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Oversized Silk Shirt in Cream | MODA Studio",
-      "seo_description": "An oversized cream silk shirt with softly puffed sleeves. Wear it loose or tucked in.",
+      "seo_title": "Áo sơ mi lụa oversize màu kem | MODA Studio",
+      "seo_description": "Sơ mi lụa oversize màu kem, tay phồng nhẹ. Mặc buông hay sơ vin đều đẹp.",
       "published": true,
       "created_at": "2026-11-27T19:00:00.000Z"
     },
     {
       "id": 1019,
       "handle": "tailored-trousers-camel",
-      "title": "Tailored Trousers in Camel",
-      "description": "<p>Camel tailored trousers with a high waist, wide leg and sharp pressed crease.</p><ul><li>Heat-pressed crease that stays sharp</li><li>High waist with belt loops</li><li>Warm camel for autumn and winter</li></ul>",
-      "summary": "Camel tailored trousers with a high waist, wide leg and sharp pressed crease.",
+      "title": "Quần âu nâu camel",
+      "description": "<p>Quần âu màu camel cạp cao, ống rộng, nếp ly là sắc nét.</p><ul><li>Nếp ly ép nhiệt, luôn sắc nét</li><li>Cạp cao, có đỉa luồn thắt lưng</li><li>Màu camel ấm áp cho mùa thu đông</li></ul>",
+      "summary": "Quần âu màu camel cạp cao, ống rộng, nếp ly là sắc nét.",
       "vendor": "Lena Bao",
       "product_type": "Trousers",
       "tags": [
@@ -733,20 +733,20 @@
         "trousers"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Tailored Trousers in Camel | Lena Bao",
-      "seo_description": "Camel tailored trousers with a high waist, wide leg and sharp pressed crease.",
+      "seo_title": "Quần âu nâu camel | Lena Bao",
+      "seo_description": "Quần âu màu camel cạp cao, ống rộng, nếp ly là sắc nét.",
       "published": true,
       "created_at": "2026-11-27T18:00:00.000Z"
     },
     {
       "id": 1020,
       "handle": "tailored-blazer-charcoal",
-      "title": "Tailored Blazer in Charcoal",
-      "description": "<p>A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.</p><ul><li>Wool-blend suiting that keeps its shape</li><li>Medium lapels, single-breasted</li><li>Matching trousers available in the same fabric</li></ul>",
-      "summary": "A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.",
+      "title": "Áo blazer xám than",
+      "description": "<p>Blazer xám than đứng form, ve áo bản vừa. Phối cùng quần đồng bộ thành bộ suit hoàn chỉnh.</p><ul><li>Vải may vest pha len, giữ form tốt</li><li>Ve áo bản vừa, một hàng cúc</li><li>Có quần đồng bộ cùng chất vải</li></ul>",
+      "summary": "Blazer xám than đứng form, ve áo bản vừa. Phối cùng quần đồng bộ thành bộ suit hoàn chỉnh.",
       "vendor": "Lena Bao",
       "product_type": "Blazer",
       "tags": [
@@ -761,20 +761,20 @@
         "outerwear"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Tailored Blazer in Charcoal | Lena Bao",
-      "seo_description": "A charcoal tailored blazer with medium lapels. Pair it with matching trousers for a full suit.",
+      "seo_title": "Áo blazer xám than | Lena Bao",
+      "seo_description": "Blazer xám than đứng form, ve áo bản vừa. Phối cùng quần đồng bộ thành bộ suit hoàn chỉnh.",
       "published": true,
       "created_at": "2026-11-27T17:00:00.000Z"
     },
     {
       "id": 1021,
       "handle": "premium-white-crew-tee",
-      "title": "Premium White Crew-Neck Tee",
-      "description": "<p>A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.</p><ul><li>240gsm compact cotton, opaque and substantial</li><li>Separately knitted collar that does not stretch out</li><li>Regular fit, on its own or as a layer</li></ul>",
-      "summary": "A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.",
+      "title": "Áo thun cổ tròn trắng cao cấp",
+      "description": "<p>Áo thun cổ tròn trắng, vải dày dặn không lộ, cổ áo luôn giữ form.</p><ul><li>Cotton compact 240gsm, dày dặn, không lộ</li><li>Bo cổ dệt riêng, không bị bai giãn</li><li>Dáng regular, mặc riêng hay layer đều đẹp</li></ul>",
+      "summary": "Áo thun cổ tròn trắng, vải dày dặn không lộ, cổ áo luôn giữ form.",
       "vendor": "MOD Menswear",
       "product_type": "T-shirt",
       "tags": [
@@ -788,20 +788,20 @@
         "t-shirt"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Premium White Crew-Neck Tee | MOD Menswear",
-      "seo_description": "A heavyweight white crew-neck tee that is never see-through and keeps its collar shape.",
+      "seo_title": "Áo thun cổ tròn trắng cao cấp | MOD Menswear",
+      "seo_description": "Áo thun cổ tròn trắng, vải dày dặn không lộ, cổ áo luôn giữ form.",
       "published": true,
       "created_at": "2026-11-27T16:00:00.000Z"
     },
     {
       "id": 1022,
       "handle": "cream-satin-slip-dress",
-      "title": "Cream Satin Slip Dress",
-      "description": "<p>A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.</p><ul><li>Bias-cut satin that drapes with the body</li><li>Soft cowl neck and adjustable straps</li><li>Cream with a soft sheen, made for evenings</li></ul>",
-      "summary": "A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.",
+      "title": "Đầm hai dây satin màu kem",
+      "description": "<p>Đầm hai dây satin màu kem, cổ đổ mềm mại, ôm nhẹ theo dáng người.</p><ul><li>Satin cắt canh xéo, rủ mềm theo dáng người</li><li>Cổ đổ mềm, dây vai điều chỉnh được</li><li>Màu kem ánh bóng nhẹ, hợp cho những buổi tối</li></ul>",
+      "summary": "Đầm hai dây satin màu kem, cổ đổ mềm mại, ôm nhẹ theo dáng người.",
       "vendor": "Cocoon",
       "product_type": "Dress",
       "tags": [
@@ -814,20 +814,20 @@
         "dress"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Cream Satin Slip Dress | Cocoon",
-      "seo_description": "A cream satin slip dress with a soft cowl neck and a gently body-skimming fit.",
+      "seo_title": "Đầm hai dây satin màu kem | Cocoon",
+      "seo_description": "Đầm hai dây satin màu kem, cổ đổ mềm mại, ôm nhẹ theo dáng người.",
       "published": true,
       "created_at": "2026-11-27T15:00:00.000Z"
     },
     {
       "id": 1023,
       "handle": "leather-loafers-brown",
-      "title": "Minimal Leather Loafers in Brown",
-      "description": "<p>Dark brown leather loafers with a clean, unadorned design and a soft leather lining.</p><ul><li>Genuine cowhide with a stitched sole</li><li>Soft, breathable leather lining</li><li>Non-slip rubber sole, 2.5cm heel</li></ul>",
-      "summary": "Dark brown leather loafers with a clean, unadorned design and a soft leather lining.",
+      "title": "Giày loafer da nâu tối giản",
+      "description": "<p>Giày loafer da màu nâu đậm, thiết kế tối giản không chi tiết thừa, lót da mềm.</p><ul><li>Da bò thật, đế khâu chắc chắn</li><li>Lót da mềm, thoáng khí</li><li>Đế cao su chống trơn, gót cao 2,5cm</li></ul>",
+      "summary": "Giày loafer da màu nâu đậm, thiết kế tối giản không chi tiết thừa, lót da mềm.",
       "vendor": "Urban Line",
       "product_type": "Shoes",
       "tags": [
@@ -841,11 +841,11 @@
         "shoes"
       ],
       "options": [
-        "Color",
+        "Màu sắc",
         "Size"
       ],
-      "seo_title": "Minimal Leather Loafers in Brown | Urban Line",
-      "seo_description": "Dark brown leather loafers with a clean, unadorned design and a soft leather lining.",
+      "seo_title": "Giày loafer da nâu tối giản | Urban Line",
+      "seo_description": "Giày loafer da màu nâu đậm, thiết kế tối giản không chi tiết thừa, lót da mềm.",
       "published": true,
       "created_at": "2026-11-27T14:00:00.000Z"
     }
@@ -855,161 +855,161 @@
       "id": 5001,
       "product_id": 1001,
       "src": "/demo/img/w1000/products/womens-cotton-basic-tee.webp",
-      "alt": "Women's Cotton Basic Tee — Black",
+      "alt": "Áo thun cotton basic nữ — Đen",
       "position": 1
     },
     {
       "id": 5002,
       "product_id": 1002,
       "src": "/demo/img/w1000/products/silk-long-sleeve-shirt.webp",
-      "alt": "Silk Long-Sleeve Shirt — Cream",
+      "alt": "Áo sơ mi lụa tay dài — Kem",
       "position": 1
     },
     {
       "id": 5003,
       "product_id": 1003,
       "src": "/demo/img/w1000/products/relaxed-fit-blazer.webp",
-      "alt": "Relaxed-Fit Blazer — Black",
+      "alt": "Áo blazer dáng suông — Đen",
       "position": 1
     },
     {
       "id": 5004,
       "product_id": 1004,
       "src": "/demo/img/w1000/products/classic-trench-coat.webp",
-      "alt": "Classic Trench Coat — Beige",
+      "alt": "Áo khoác trench cổ điển — Be",
       "position": 1
     },
     {
       "id": 5005,
       "product_id": 1005,
       "src": "/demo/img/w1000/products/crew-neck-sweater.webp",
-      "alt": "Crew-Neck Sweater — Yellow",
+      "alt": "Áo len cổ tròn — Vàng",
       "position": 1
     },
     {
       "id": 5006,
       "product_id": 1006,
       "src": "/demo/img/w1000/products/silk-straight-dress.webp",
-      "alt": "Silk Straight-Cut Dress — Black",
+      "alt": "Đầm lụa dáng suông — Đen",
       "position": 1
     },
     {
       "id": 5007,
       "product_id": 1007,
       "src": "/demo/img/w1000/products/white-maxi-dress.webp",
-      "alt": "White Maxi Dress — White",
+      "alt": "Đầm maxi trắng — Trắng",
       "position": 1
     },
     {
       "id": 5008,
       "product_id": 1008,
       "src": "/demo/img/w1000/products/pleated-midi-skirt.webp",
-      "alt": "Pleated Midi Skirt — Black",
+      "alt": "Chân váy midi xếp ly — Đen",
       "position": 1
     },
     {
       "id": 5009,
       "product_id": 1009,
       "src": "/demo/img/w1000/products/tailored-office-dress.webp",
-      "alt": "Tailored Office Dress — Navy",
+      "alt": "Đầm công sở đứng form — Xanh navy",
       "position": 1
     },
     {
       "id": 5010,
       "product_id": 1010,
       "src": "/demo/img/w1000/products/mens-straight-leg-trousers.webp",
-      "alt": "Men's Straight-Leg Trousers — Black",
+      "alt": "Quần âu nam ống đứng — Đen",
       "position": 1
     },
     {
       "id": 5011,
       "product_id": 1011,
       "src": "/demo/img/w1000/products/mens-long-sleeve-shirt.webp",
-      "alt": "Men's Long-Sleeve Shirt — White",
+      "alt": "Áo sơ mi nam tay dài — Trắng",
       "position": 1
     },
     {
       "id": 5012,
       "product_id": 1012,
       "src": "/demo/img/w1000/products/mens-tailored-blazer.webp",
-      "alt": "Men's Tailored Blazer — Gray",
+      "alt": "Áo blazer nam đứng form — Xám",
       "position": 1
     },
     {
       "id": 5013,
       "product_id": 1013,
       "src": "/demo/img/w1000/products/mens-slim-fit-jeans.webp",
-      "alt": "Men's Slim-Fit Jeans — Denim",
+      "alt": "Quần jeans nam slim-fit — Xanh denim",
       "position": 1
     },
     {
       "id": 5014,
       "product_id": 1014,
       "src": "/demo/img/w1000/products/womens-wide-leg-trousers.webp",
-      "alt": "Women's Wide-Leg Trousers — Black",
+      "alt": "Quần ống rộng nữ — Đen",
       "position": 1
     },
     {
       "id": 5015,
       "product_id": 1015,
       "src": "/demo/img/w1000/products/leather-tote-bag.webp",
-      "alt": "Leather Tote Bag — Brown",
+      "alt": "Túi tote da — Nâu",
       "position": 1
     },
     {
       "id": 5016,
       "product_id": 1016,
       "src": "/demo/img/w1000/products/structured-top-handle-bag.webp",
-      "alt": "Structured Top-Handle Bag — Cream",
+      "alt": "Túi xách tay dáng hộp — Kem",
       "position": 1
     },
     {
       "id": 5017,
       "product_id": 1017,
       "src": "/demo/img/w1000/products/white-leather-sneakers.webp",
-      "alt": "White Leather Sneakers — White",
+      "alt": "Giày sneaker da trắng — Trắng",
       "position": 1
     },
     {
       "id": 5018,
       "product_id": 1018,
       "src": "/demo/img/w1000/products/oversized-silk-shirt-cream.webp",
-      "alt": "Oversized Silk Shirt in Cream — Cream",
+      "alt": "Áo sơ mi lụa oversize màu kem — Kem",
       "position": 1
     },
     {
       "id": 5019,
       "product_id": 1019,
       "src": "/demo/img/w1000/products/tailored-trousers-camel.webp",
-      "alt": "Tailored Trousers in Camel — Camel",
+      "alt": "Quần âu nâu camel — Nâu camel",
       "position": 1
     },
     {
       "id": 5020,
       "product_id": 1020,
       "src": "/demo/img/w1000/products/tailored-blazer-charcoal.webp",
-      "alt": "Tailored Blazer in Charcoal — Charcoal",
+      "alt": "Áo blazer xám than — Xám than",
       "position": 1
     },
     {
       "id": 5021,
       "product_id": 1021,
       "src": "/demo/img/w1000/products/premium-white-crew-tee.webp",
-      "alt": "Premium White Crew-Neck Tee — White",
+      "alt": "Áo thun cổ tròn trắng cao cấp — Trắng",
       "position": 1
     },
     {
       "id": 5022,
       "product_id": 1022,
       "src": "/demo/img/w1000/products/cream-satin-slip-dress.webp",
-      "alt": "Cream Satin Slip Dress — Cream",
+      "alt": "Đầm hai dây satin màu kem — Kem",
       "position": 1
     },
     {
       "id": 5023,
       "product_id": 1023,
       "src": "/demo/img/w1000/products/leather-loafers-brown.webp",
-      "alt": "Minimal Leather Loafers in Brown — Brown",
+      "alt": "Giày loafer da nâu tối giản — Nâu",
       "position": 1
     }
   ],
@@ -1018,7 +1018,7 @@
       "id": 100001,
       "product_id": 1001,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "S",
       "option3": null,
       "sku": "ATN01-DEN-S",
@@ -1036,7 +1036,7 @@
       "id": 100002,
       "product_id": 1001,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "ATN01-DEN-M",
@@ -1054,7 +1054,7 @@
       "id": 100003,
       "product_id": 1001,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "ATN01-DEN-L",
@@ -1072,7 +1072,7 @@
       "id": 100004,
       "product_id": 1002,
       "position": 1,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "S",
       "option3": null,
       "sku": "ASM02-KEM-S",
@@ -1090,7 +1090,7 @@
       "id": 100005,
       "product_id": 1002,
       "position": 2,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "M",
       "option3": null,
       "sku": "ASM02-KEM-M",
@@ -1108,7 +1108,7 @@
       "id": 100006,
       "product_id": 1002,
       "position": 3,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "L",
       "option3": null,
       "sku": "ASM02-KEM-L",
@@ -1126,7 +1126,7 @@
       "id": 100007,
       "product_id": 1003,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "S",
       "option3": null,
       "sku": "BLZ03-DEN-S",
@@ -1144,7 +1144,7 @@
       "id": 100008,
       "product_id": 1003,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "BLZ03-DEN-M",
@@ -1162,7 +1162,7 @@
       "id": 100009,
       "product_id": 1003,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "BLZ03-DEN-L",
@@ -1180,7 +1180,7 @@
       "id": 100010,
       "product_id": 1004,
       "position": 1,
-      "option1": "Beige",
+      "option1": "Be",
       "option2": "S",
       "option3": null,
       "sku": "TRC04-BE-S",
@@ -1198,7 +1198,7 @@
       "id": 100011,
       "product_id": 1004,
       "position": 2,
-      "option1": "Beige",
+      "option1": "Be",
       "option2": "M",
       "option3": null,
       "sku": "TRC04-BE-M",
@@ -1216,7 +1216,7 @@
       "id": 100012,
       "product_id": 1004,
       "position": 3,
-      "option1": "Beige",
+      "option1": "Be",
       "option2": "L",
       "option3": null,
       "sku": "TRC04-BE-L",
@@ -1234,7 +1234,7 @@
       "id": 100013,
       "product_id": 1005,
       "position": 1,
-      "option1": "Yellow",
+      "option1": "Vàng",
       "option2": "S",
       "option3": null,
       "sku": "ALN05-VANG-S",
@@ -1252,7 +1252,7 @@
       "id": 100014,
       "product_id": 1005,
       "position": 2,
-      "option1": "Yellow",
+      "option1": "Vàng",
       "option2": "M",
       "option3": null,
       "sku": "ALN05-VANG-M",
@@ -1270,7 +1270,7 @@
       "id": 100015,
       "product_id": 1005,
       "position": 3,
-      "option1": "Yellow",
+      "option1": "Vàng",
       "option2": "L",
       "option3": null,
       "sku": "ALN05-VANG-L",
@@ -1288,7 +1288,7 @@
       "id": 100016,
       "product_id": 1006,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "S",
       "option3": null,
       "sku": "DLS06-DEN-S",
@@ -1306,7 +1306,7 @@
       "id": 100017,
       "product_id": 1006,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "DLS06-DEN-M",
@@ -1324,7 +1324,7 @@
       "id": 100018,
       "product_id": 1006,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "DLS06-DEN-L",
@@ -1342,7 +1342,7 @@
       "id": 100019,
       "product_id": 1007,
       "position": 1,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "S",
       "option3": null,
       "sku": "DMX07-TRANG-S",
@@ -1360,7 +1360,7 @@
       "id": 100020,
       "product_id": 1007,
       "position": 2,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "M",
       "option3": null,
       "sku": "DMX07-TRANG-M",
@@ -1378,7 +1378,7 @@
       "id": 100021,
       "product_id": 1007,
       "position": 3,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "L",
       "option3": null,
       "sku": "DMX07-TRANG-L",
@@ -1396,7 +1396,7 @@
       "id": 100022,
       "product_id": 1008,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "S",
       "option3": null,
       "sku": "CVM08-DEN-S",
@@ -1414,7 +1414,7 @@
       "id": 100023,
       "product_id": 1008,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "CVM08-DEN-M",
@@ -1432,7 +1432,7 @@
       "id": 100024,
       "product_id": 1008,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "CVM08-DEN-L",
@@ -1450,7 +1450,7 @@
       "id": 100025,
       "product_id": 1009,
       "position": 1,
-      "option1": "Navy",
+      "option1": "Xanh navy",
       "option2": "S",
       "option3": null,
       "sku": "DCS09-NAVY-S",
@@ -1468,7 +1468,7 @@
       "id": 100026,
       "product_id": 1009,
       "position": 2,
-      "option1": "Navy",
+      "option1": "Xanh navy",
       "option2": "M",
       "option3": null,
       "sku": "DCS09-NAVY-M",
@@ -1486,7 +1486,7 @@
       "id": 100027,
       "product_id": 1009,
       "position": 3,
-      "option1": "Navy",
+      "option1": "Xanh navy",
       "option2": "L",
       "option3": null,
       "sku": "DCS09-NAVY-L",
@@ -1504,7 +1504,7 @@
       "id": 100028,
       "product_id": 1010,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "QAN10-DEN-M",
@@ -1522,7 +1522,7 @@
       "id": 100029,
       "product_id": 1010,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "QAN10-DEN-L",
@@ -1540,7 +1540,7 @@
       "id": 100030,
       "product_id": 1010,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "XL",
       "option3": null,
       "sku": "QAN10-DEN-XL",
@@ -1558,7 +1558,7 @@
       "id": 100031,
       "product_id": 1011,
       "position": 1,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "M",
       "option3": null,
       "sku": "ASN11-TRANG-M",
@@ -1576,7 +1576,7 @@
       "id": 100032,
       "product_id": 1011,
       "position": 2,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "L",
       "option3": null,
       "sku": "ASN11-TRANG-L",
@@ -1594,7 +1594,7 @@
       "id": 100033,
       "product_id": 1011,
       "position": 3,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "XL",
       "option3": null,
       "sku": "ASN11-TRANG-XL",
@@ -1612,7 +1612,7 @@
       "id": 100034,
       "product_id": 1012,
       "position": 1,
-      "option1": "Gray",
+      "option1": "Xám",
       "option2": "M",
       "option3": null,
       "sku": "BZN12-XAM-M",
@@ -1630,7 +1630,7 @@
       "id": 100035,
       "product_id": 1012,
       "position": 2,
-      "option1": "Gray",
+      "option1": "Xám",
       "option2": "L",
       "option3": null,
       "sku": "BZN12-XAM-L",
@@ -1648,7 +1648,7 @@
       "id": 100036,
       "product_id": 1012,
       "position": 3,
-      "option1": "Gray",
+      "option1": "Xám",
       "option2": "XL",
       "option3": null,
       "sku": "BZN12-XAM-XL",
@@ -1666,7 +1666,7 @@
       "id": 100037,
       "product_id": 1013,
       "position": 1,
-      "option1": "Denim",
+      "option1": "Xanh denim",
       "option2": "M",
       "option3": null,
       "sku": "QJN13-DENIM-M",
@@ -1684,7 +1684,7 @@
       "id": 100038,
       "product_id": 1013,
       "position": 2,
-      "option1": "Denim",
+      "option1": "Xanh denim",
       "option2": "L",
       "option3": null,
       "sku": "QJN13-DENIM-L",
@@ -1702,7 +1702,7 @@
       "id": 100039,
       "product_id": 1013,
       "position": 3,
-      "option1": "Denim",
+      "option1": "Xanh denim",
       "option2": "XL",
       "option3": null,
       "sku": "QJN13-DENIM-XL",
@@ -1720,7 +1720,7 @@
       "id": 100040,
       "product_id": 1014,
       "position": 1,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "S",
       "option3": null,
       "sku": "QAU14-DEN-S",
@@ -1738,7 +1738,7 @@
       "id": 100041,
       "product_id": 1014,
       "position": 2,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "M",
       "option3": null,
       "sku": "QAU14-DEN-M",
@@ -1756,7 +1756,7 @@
       "id": 100042,
       "product_id": 1014,
       "position": 3,
-      "option1": "Black",
+      "option1": "Đen",
       "option2": "L",
       "option3": null,
       "sku": "QAU14-DEN-L",
@@ -1774,7 +1774,7 @@
       "id": 100043,
       "product_id": 1015,
       "position": 1,
-      "option1": "Brown",
+      "option1": "Nâu",
       "option2": null,
       "option3": null,
       "sku": "TTD15-NAU",
@@ -1792,7 +1792,7 @@
       "id": 100044,
       "product_id": 1016,
       "position": 1,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": null,
       "option3": null,
       "sku": "TXT16-KEM",
@@ -1810,7 +1810,7 @@
       "id": 100045,
       "product_id": 1017,
       "position": 1,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "38",
       "option3": null,
       "sku": "GSN17-TRANG-38",
@@ -1828,7 +1828,7 @@
       "id": 100046,
       "product_id": 1017,
       "position": 2,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "39",
       "option3": null,
       "sku": "GSN17-TRANG-39",
@@ -1846,7 +1846,7 @@
       "id": 100047,
       "product_id": 1017,
       "position": 3,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "40",
       "option3": null,
       "sku": "GSN17-TRANG-40",
@@ -1864,7 +1864,7 @@
       "id": 100048,
       "product_id": 1017,
       "position": 4,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "41",
       "option3": null,
       "sku": "GSN17-TRANG-41",
@@ -1882,7 +1882,7 @@
       "id": 100049,
       "product_id": 1018,
       "position": 1,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "S",
       "option3": null,
       "sku": "ASO18-KEM-S",
@@ -1900,7 +1900,7 @@
       "id": 100050,
       "product_id": 1018,
       "position": 2,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "M",
       "option3": null,
       "sku": "ASO18-KEM-M",
@@ -1918,7 +1918,7 @@
       "id": 100051,
       "product_id": 1018,
       "position": 3,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "L",
       "option3": null,
       "sku": "ASO18-KEM-L",
@@ -1936,7 +1936,7 @@
       "id": 100052,
       "product_id": 1019,
       "position": 1,
-      "option1": "Camel",
+      "option1": "Nâu camel",
       "option2": "S",
       "option3": null,
       "sku": "QAC19-CAMEL-S",
@@ -1954,7 +1954,7 @@
       "id": 100053,
       "product_id": 1019,
       "position": 2,
-      "option1": "Camel",
+      "option1": "Nâu camel",
       "option2": "M",
       "option3": null,
       "sku": "QAC19-CAMEL-M",
@@ -1972,7 +1972,7 @@
       "id": 100054,
       "product_id": 1019,
       "position": 3,
-      "option1": "Camel",
+      "option1": "Nâu camel",
       "option2": "L",
       "option3": null,
       "sku": "QAC19-CAMEL-L",
@@ -1990,7 +1990,7 @@
       "id": 100055,
       "product_id": 1020,
       "position": 1,
-      "option1": "Charcoal",
+      "option1": "Xám than",
       "option2": "S",
       "option3": null,
       "sku": "BMD20-CHARCOAL-S",
@@ -2008,7 +2008,7 @@
       "id": 100056,
       "product_id": 1020,
       "position": 2,
-      "option1": "Charcoal",
+      "option1": "Xám than",
       "option2": "M",
       "option3": null,
       "sku": "BMD20-CHARCOAL-M",
@@ -2026,7 +2026,7 @@
       "id": 100057,
       "product_id": 1020,
       "position": 3,
-      "option1": "Charcoal",
+      "option1": "Xám than",
       "option2": "L",
       "option3": null,
       "sku": "BMD20-CHARCOAL-L",
@@ -2044,7 +2044,7 @@
       "id": 100058,
       "product_id": 1021,
       "position": 1,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "M",
       "option3": null,
       "sku": "ATC21-TRANG-M",
@@ -2062,7 +2062,7 @@
       "id": 100059,
       "product_id": 1021,
       "position": 2,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "L",
       "option3": null,
       "sku": "ATC21-TRANG-L",
@@ -2080,7 +2080,7 @@
       "id": 100060,
       "product_id": 1021,
       "position": 3,
-      "option1": "White",
+      "option1": "Trắng",
       "option2": "XL",
       "option3": null,
       "sku": "ATC21-TRANG-XL",
@@ -2098,7 +2098,7 @@
       "id": 100061,
       "product_id": 1022,
       "position": 1,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "S",
       "option3": null,
       "sku": "DSD22-KEM-S",
@@ -2116,7 +2116,7 @@
       "id": 100062,
       "product_id": 1022,
       "position": 2,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "M",
       "option3": null,
       "sku": "DSD22-KEM-M",
@@ -2134,7 +2134,7 @@
       "id": 100063,
       "product_id": 1022,
       "position": 3,
-      "option1": "Cream",
+      "option1": "Kem",
       "option2": "L",
       "option3": null,
       "sku": "DSD22-KEM-L",
@@ -2152,7 +2152,7 @@
       "id": 100064,
       "product_id": 1023,
       "position": 1,
-      "option1": "Brown",
+      "option1": "Nâu",
       "option2": "39",
       "option3": null,
       "sku": "GLF23-NAU-39",
@@ -2170,7 +2170,7 @@
       "id": 100065,
       "product_id": 1023,
       "position": 2,
-      "option1": "Brown",
+      "option1": "Nâu",
       "option2": "40",
       "option3": null,
       "sku": "GLF23-NAU-40",
@@ -2188,7 +2188,7 @@
       "id": 100066,
       "product_id": 1023,
       "position": 3,
-      "option1": "Brown",
+      "option1": "Nâu",
       "option2": "41",
       "option3": null,
       "sku": "GLF23-NAU-41",
@@ -2206,7 +2206,7 @@
       "id": 100067,
       "product_id": 1023,
       "position": 4,
-      "option1": "Brown",
+      "option1": "Nâu",
       "option2": "42",
       "option3": null,
       "sku": "GLF23-NAU-42",
@@ -2225,8 +2225,8 @@
     {
       "id": 2001,
       "handle": "womens-tops",
-      "title": "Women's Tops",
-      "description": "Tees, silk shirts, knitwear and blazers: the foundation of a minimal wardrobe.",
+      "title": "Áo nữ",
+      "description": "Áo thun, sơ mi lụa, áo len và blazer: nền tảng của một tủ đồ tối giản.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2235,7 +2235,7 @@
     {
       "id": 2002,
       "handle": "frontpage",
-      "title": "Featured",
+      "title": "Nổi bật",
       "description": "",
       "image_url": null,
       "sort_order": "manual",
@@ -2245,8 +2245,8 @@
     {
       "id": 2003,
       "handle": "sale",
-      "title": "Sale",
-      "description": "Limited-time prices on our most-loved pieces.",
+      "title": "Giảm giá",
+      "description": "Giá ưu đãi có hạn cho những món được yêu thích nhất.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2255,8 +2255,8 @@
     {
       "id": 2004,
       "handle": "best-sellers",
-      "title": "Best Sellers",
-      "description": "The pieces everyone is reaching for this season.",
+      "title": "Bán chạy",
+      "description": "Những món được săn đón nhiều nhất mùa này.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2265,8 +2265,8 @@
     {
       "id": 2005,
       "handle": "dresses-skirts",
-      "title": "Dresses & Skirts",
-      "description": "Silk slips, maxis and midi skirts for the workweek and the weekend.",
+      "title": "Đầm & Chân váy",
+      "description": "Đầm lụa hai dây, đầm maxi và chân váy midi cho cả tuần làm việc lẫn cuối tuần.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2275,8 +2275,8 @@
     {
       "id": 2006,
       "handle": "mens",
-      "title": "Men's",
-      "description": "Shirts, blazers, trousers and denim for the modern man.",
+      "title": "Thời trang nam",
+      "description": "Sơ mi, blazer, quần âu và quần jeans cho quý ông hiện đại.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2285,8 +2285,8 @@
     {
       "id": 2007,
       "handle": "womens-bottoms",
-      "title": "Women's Bottoms",
-      "description": "Wide-leg and tailored trousers with a clean, elegant line.",
+      "title": "Quần nữ",
+      "description": "Quần ống rộng và quần âu với đường nét gọn gàng, thanh lịch.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2295,8 +2295,8 @@
     {
       "id": 2008,
       "handle": "accessories",
-      "title": "Bags & Accessories",
-      "description": "Leather bags, sneakers and loafers to finish every outfit.",
+      "title": "Túi & Phụ kiện",
+      "description": "Túi da, sneaker và giày loafer để hoàn thiện mọi set đồ.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": null,
@@ -2304,7 +2304,7 @@
     },
     {
       "id": 2009,
-      "description": "Fresh designs, just landed.",
+      "description": "Những thiết kế mới nhất vừa lên kệ.",
       "image_url": null,
       "sort_order": "manual",
       "rule_tags": [
@@ -2312,7 +2312,7 @@
       ],
       "published": true,
       "handle": "new-arrivals",
-      "title": "New Arrivals"
+      "title": "Hàng mới về"
     }
   ],
   "collection_products": [
@@ -2715,23 +2715,23 @@
   "menus": [
     {
       "handle": "main-menu",
-      "title": "Main menu"
+      "title": "Menu chính"
     },
     {
       "handle": "categories",
-      "title": "Shop by category"
+      "title": "Mua theo danh mục"
     },
     {
       "handle": "policies",
-      "title": "Policies"
+      "title": "Chính sách"
     },
     {
       "handle": "quick-links",
-      "title": "Quick links"
+      "title": "Liên kết nhanh"
     },
     {
       "handle": "footer",
-      "title": "Footer"
+      "title": "Chân trang"
     }
   ],
   "menu_links": [
@@ -2739,7 +2739,7 @@
       "id": 7001,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "New Arrivals",
+      "title": "Hàng mới về",
       "url": "/collections/new-arrivals",
       "position": 1
     },
@@ -2747,7 +2747,7 @@
       "id": 7002,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "Women",
+      "title": "Nữ",
       "url": "/collections/womens-tops",
       "position": 2
     },
@@ -2755,7 +2755,7 @@
       "id": 7003,
       "menu_handle": "main-menu",
       "parent_id": 7002,
-      "title": "Tops",
+      "title": "Áo",
       "url": "/collections/womens-tops",
       "position": 1
     },
@@ -2763,7 +2763,7 @@
       "id": 7004,
       "menu_handle": "main-menu",
       "parent_id": 7003,
-      "title": "T-shirts",
+      "title": "Áo thun",
       "url": "/collections/womens-tops/t-shirt",
       "position": 1
     },
@@ -2771,7 +2771,7 @@
       "id": 7005,
       "menu_handle": "main-menu",
       "parent_id": 7003,
-      "title": "Shirts",
+      "title": "Áo sơ mi",
       "url": "/collections/womens-tops/shirt",
       "position": 2
     },
@@ -2779,7 +2779,7 @@
       "id": 7006,
       "menu_handle": "main-menu",
       "parent_id": 7003,
-      "title": "Knitwear",
+      "title": "Áo len",
       "url": "/collections/womens-tops/sweater",
       "position": 3
     },
@@ -2787,7 +2787,7 @@
       "id": 7007,
       "menu_handle": "main-menu",
       "parent_id": 7003,
-      "title": "Blazers & coats",
+      "title": "Blazer & áo khoác",
       "url": "/collections/womens-tops/outerwear",
       "position": 4
     },
@@ -2795,7 +2795,7 @@
       "id": 7008,
       "menu_handle": "main-menu",
       "parent_id": 7002,
-      "title": "Bottoms",
+      "title": "Quần",
       "url": "/collections/womens-bottoms",
       "position": 2
     },
@@ -2803,7 +2803,7 @@
       "id": 7009,
       "menu_handle": "main-menu",
       "parent_id": 7008,
-      "title": "Trousers",
+      "title": "Quần âu",
       "url": "/collections/womens-bottoms/trousers",
       "position": 1
     },
@@ -2811,7 +2811,7 @@
       "id": 7010,
       "menu_handle": "main-menu",
       "parent_id": 7002,
-      "title": "Dresses & Skirts",
+      "title": "Đầm & Chân váy",
       "url": "/collections/dresses-skirts",
       "position": 3
     },
@@ -2819,7 +2819,7 @@
       "id": 7011,
       "menu_handle": "main-menu",
       "parent_id": 7010,
-      "title": "Dresses",
+      "title": "Đầm",
       "url": "/collections/dresses-skirts/dress",
       "position": 1
     },
@@ -2827,7 +2827,7 @@
       "id": 7012,
       "menu_handle": "main-menu",
       "parent_id": 7010,
-      "title": "Skirts",
+      "title": "Chân váy",
       "url": "/collections/dresses-skirts/skirt",
       "position": 2
     },
@@ -2835,7 +2835,7 @@
       "id": 7013,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "Men",
+      "title": "Nam",
       "url": "/collections/mens",
       "position": 3
     },
@@ -2843,7 +2843,7 @@
       "id": 7014,
       "menu_handle": "main-menu",
       "parent_id": 7013,
-      "title": "Tops",
+      "title": "Áo",
       "url": "/collections/mens",
       "position": 1
     },
@@ -2851,7 +2851,7 @@
       "id": 7015,
       "menu_handle": "main-menu",
       "parent_id": 7014,
-      "title": "T-shirts",
+      "title": "Áo thun",
       "url": "/collections/mens/t-shirt",
       "position": 1
     },
@@ -2859,7 +2859,7 @@
       "id": 7016,
       "menu_handle": "main-menu",
       "parent_id": 7014,
-      "title": "Shirts",
+      "title": "Áo sơ mi",
       "url": "/collections/mens/shirt",
       "position": 2
     },
@@ -2867,7 +2867,7 @@
       "id": 7017,
       "menu_handle": "main-menu",
       "parent_id": 7014,
-      "title": "Blazers",
+      "title": "Áo blazer",
       "url": "/collections/mens/blazer",
       "position": 3
     },
@@ -2875,7 +2875,7 @@
       "id": 7018,
       "menu_handle": "main-menu",
       "parent_id": 7013,
-      "title": "Bottoms",
+      "title": "Quần",
       "url": "/collections/mens",
       "position": 2
     },
@@ -2883,7 +2883,7 @@
       "id": 7019,
       "menu_handle": "main-menu",
       "parent_id": 7018,
-      "title": "Trousers",
+      "title": "Quần âu",
       "url": "/collections/mens/trousers",
       "position": 1
     },
@@ -2891,7 +2891,7 @@
       "id": 7020,
       "menu_handle": "main-menu",
       "parent_id": 7018,
-      "title": "Jeans",
+      "title": "Quần jeans",
       "url": "/collections/mens/jeans",
       "position": 2
     },
@@ -2899,7 +2899,7 @@
       "id": 7021,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "Accessories",
+      "title": "Phụ kiện",
       "url": "/collections/accessories",
       "position": 4
     },
@@ -2907,7 +2907,7 @@
       "id": 7022,
       "menu_handle": "main-menu",
       "parent_id": 7021,
-      "title": "Bags",
+      "title": "Túi xách",
       "url": "/collections/accessories/bag",
       "position": 1
     },
@@ -2915,7 +2915,7 @@
       "id": 7023,
       "menu_handle": "main-menu",
       "parent_id": 7021,
-      "title": "Shoes",
+      "title": "Giày",
       "url": "/collections/accessories/shoes",
       "position": 2
     },
@@ -2923,7 +2923,7 @@
       "id": 7024,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "Sale",
+      "title": "Giảm giá",
       "url": "/collections/sale",
       "position": 5
     },
@@ -2931,7 +2931,7 @@
       "id": 7025,
       "menu_handle": "main-menu",
       "parent_id": null,
-      "title": "Journal",
+      "title": "Tạp chí",
       "url": "/blogs/news",
       "position": 6
     },
@@ -2939,7 +2939,7 @@
       "id": 7026,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "All products",
+      "title": "Tất cả sản phẩm",
       "url": "/collections/all",
       "position": 1
     },
@@ -2947,7 +2947,7 @@
       "id": 7027,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "New Arrivals",
+      "title": "Hàng mới về",
       "url": "/collections/new-arrivals",
       "position": 2
     },
@@ -2955,7 +2955,7 @@
       "id": 7028,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Best Sellers",
+      "title": "Bán chạy",
       "url": "/collections/best-sellers",
       "position": 3
     },
@@ -2963,7 +2963,7 @@
       "id": 7029,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Women's Tops",
+      "title": "Áo nữ",
       "url": "/collections/womens-tops",
       "position": 4
     },
@@ -2971,7 +2971,7 @@
       "id": 7030,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Dresses & Skirts",
+      "title": "Đầm & Chân váy",
       "url": "/collections/dresses-skirts",
       "position": 5
     },
@@ -2979,7 +2979,7 @@
       "id": 7031,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Women's Bottoms",
+      "title": "Quần nữ",
       "url": "/collections/womens-bottoms",
       "position": 6
     },
@@ -2987,7 +2987,7 @@
       "id": 7032,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Men's",
+      "title": "Thời trang nam",
       "url": "/collections/mens",
       "position": 7
     },
@@ -2995,7 +2995,7 @@
       "id": 7033,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Bags & Accessories",
+      "title": "Túi & Phụ kiện",
       "url": "/collections/accessories",
       "position": 8
     },
@@ -3003,7 +3003,7 @@
       "id": 7034,
       "menu_handle": "categories",
       "parent_id": null,
-      "title": "Sale",
+      "title": "Giảm giá",
       "url": "/collections/sale",
       "position": 9
     },
@@ -3011,7 +3011,7 @@
       "id": 7035,
       "menu_handle": "policies",
       "parent_id": null,
-      "title": "Returns & exchanges",
+      "title": "Chính sách đổi trả",
       "url": "/pages/returns-policy",
       "position": 1
     },
@@ -3019,7 +3019,7 @@
       "id": 7036,
       "menu_handle": "policies",
       "parent_id": null,
-      "title": "Privacy policy",
+      "title": "Chính sách bảo mật",
       "url": "/pages/privacy-policy",
       "position": 2
     },
@@ -3027,7 +3027,7 @@
       "id": 7037,
       "menu_handle": "policies",
       "parent_id": null,
-      "title": "Terms of service",
+      "title": "Điều khoản dịch vụ",
       "url": "/pages/terms-of-service",
       "position": 3
     },
@@ -3035,7 +3035,7 @@
       "id": 7038,
       "menu_handle": "quick-links",
       "parent_id": null,
-      "title": "About",
+      "title": "Về chúng tôi",
       "url": "/pages/about-us",
       "position": 1
     },
@@ -3043,7 +3043,7 @@
       "id": 7039,
       "menu_handle": "quick-links",
       "parent_id": null,
-      "title": "All products",
+      "title": "Tất cả sản phẩm",
       "url": "/collections/all",
       "position": 2
     },
@@ -3051,7 +3051,7 @@
       "id": 7040,
       "menu_handle": "quick-links",
       "parent_id": null,
-      "title": "Journal",
+      "title": "Tạp chí",
       "url": "/blogs/news",
       "position": 3
     },
@@ -3059,7 +3059,7 @@
       "id": 7041,
       "menu_handle": "quick-links",
       "parent_id": null,
-      "title": "Contact",
+      "title": "Liên hệ",
       "url": "/pages/contact",
       "position": 4
     },
@@ -3067,7 +3067,7 @@
       "id": 7042,
       "menu_handle": "quick-links",
       "parent_id": null,
-      "title": "Search",
+      "title": "Tìm kiếm",
       "url": "/search",
       "position": 5
     },
@@ -3075,7 +3075,7 @@
       "id": 7043,
       "menu_handle": "footer",
       "parent_id": null,
-      "title": "Search",
+      "title": "Tìm kiếm",
       "url": "/search",
       "position": 1
     },
@@ -3083,7 +3083,7 @@
       "id": 7044,
       "menu_handle": "footer",
       "parent_id": null,
-      "title": "About",
+      "title": "Về chúng tôi",
       "url": "/pages/about-us",
       "position": 2
     },
@@ -3091,7 +3091,7 @@
       "id": 7045,
       "menu_handle": "footer",
       "parent_id": null,
-      "title": "Contact",
+      "title": "Liên hệ",
       "url": "/pages/contact",
       "position": 3
     }
@@ -3102,7 +3102,7 @@
       "published": true,
       "template_suffix": "contact",
       "handle": "contact",
-      "title": "Contact",
+      "title": "Liên hệ",
       "content": ""
     },
     {
@@ -3110,39 +3110,39 @@
       "published": true,
       "template_suffix": "about",
       "handle": "about-us",
-      "title": "About",
-      "content": "<p>MODA started with a simple idea: the best clothes are the ones you wear the most.</p><p>Every piece is cut from natural fabrics, finished with double stitching and designed in shapes that outlast the season, so your wardrobe can hold fewer things, and better ones.</p><p>We work directly with small workshops in Ho Chi Minh City and check every step, from the yarn to the final fold, before an order reaches you.</p>"
+      "title": "Về chúng tôi",
+      "content": "<p>MODA bắt đầu từ một ý tưởng đơn giản: bộ quần áo đẹp nhất là bộ bạn mặc nhiều nhất.</p><p>Mỗi sản phẩm đều được may từ chất liệu tự nhiên, hoàn thiện bằng đường may kép và thiết kế theo những phom dáng không lỗi mốt theo mùa, để tủ đồ của bạn ít món hơn nhưng chất lượng hơn.</p><p>Chúng tôi làm việc trực tiếp với các xưởng may nhỏ tại TP. Hồ Chí Minh và kiểm tra từng công đoạn, từ sợi vải đến nếp gấp cuối cùng, trước khi đơn hàng đến tay bạn.</p>"
     },
     {
       "id": 3003,
       "published": true,
       "template_suffix": "policy",
       "handle": "returns-policy",
-      "title": "Returns & exchanges",
-      "content": "<p><strong>1. Eligibility</strong></p>\n<p>Items must be unworn, unwashed and have all original tags attached.</p>\n<p>Returns and exchanges are accepted within 7 days of delivery.</p>\n<p><strong>2. Exclusions</strong></p>\n<p>Underwear, personal accessories and final-sale items cannot be returned.</p>\n<p><strong>3. How to return</strong></p>\n<p>Contact us on 1900 1234 or at hello@moda.store with your order number.</p>\n<p>Pack the item securely and send it to our store address. We process returns within 2–3 business days.</p>\n<p><strong>4. Refunds</strong></p>\n<p>Refunds are made by bank transfer within 5 business days of receiving the returned item.</p>"
+      "title": "Chính sách đổi trả",
+      "content": "<p><strong>1. Điều kiện đổi trả</strong></p>\n<p>Sản phẩm phải chưa qua sử dụng, chưa giặt và còn nguyên tem mác ban đầu.</p>\n<p>MODA nhận đổi trả trong vòng 7 ngày kể từ ngày giao hàng.</p>\n<p><strong>2. Trường hợp không áp dụng</strong></p>\n<p>Đồ lót, phụ kiện cá nhân và sản phẩm xả kho (final sale) không được đổi trả.</p>\n<p><strong>3. Cách đổi trả</strong></p>\n<p>Liên hệ MODA qua số 1900 1234 hoặc email hello@moda.store kèm mã đơn hàng của bạn.</p>\n<p>Đóng gói sản phẩm cẩn thận và gửi về địa chỉ cửa hàng. Chúng tôi xử lý yêu cầu đổi trả trong 2–3 ngày làm việc.</p>\n<p><strong>4. Hoàn tiền</strong></p>\n<p>MODA hoàn tiền qua chuyển khoản ngân hàng trong vòng 5 ngày làm việc kể từ khi nhận được sản phẩm trả lại.</p>"
     },
     {
       "id": 3004,
       "published": true,
       "template_suffix": "policy",
       "handle": "privacy-policy",
-      "title": "Privacy policy",
-      "content": "<p><strong>1. What we collect</strong></p>\n<p>Your name, email, phone number and delivery address when you place an order or create an account.</p>\n<p><strong>2. How we use it</strong></p>\n<p>To process orders, provide customer care and, if you opt in, send you news and offers.</p>\n<p><strong>3. Keeping it safe</strong></p>\n<p>Passwords are stored as one-way hashes. We never share your details with third parties other than our delivery partners.</p>\n<p><strong>4. Your rights</strong></p>\n<p>You can ask to see, correct or delete your personal data at any time by emailing our support team.</p>"
+      "title": "Chính sách bảo mật",
+      "content": "<p><strong>1. Thông tin chúng tôi thu thập</strong></p>\n<p>Họ tên, email, số điện thoại và địa chỉ giao hàng khi bạn đặt hàng hoặc tạo tài khoản.</p>\n<p><strong>2. Mục đích sử dụng</strong></p>\n<p>Để xử lý đơn hàng, chăm sóc khách hàng và, nếu bạn đồng ý, gửi tin tức cùng ưu đãi.</p>\n<p><strong>3. Bảo vệ thông tin</strong></p>\n<p>Mật khẩu được lưu dưới dạng mã băm một chiều. Chúng tôi không chia sẻ thông tin của bạn với bên thứ ba nào ngoài đối tác giao hàng.</p>\n<p><strong>4. Quyền của bạn</strong></p>\n<p>Bạn có thể yêu cầu xem, chỉnh sửa hoặc xóa dữ liệu cá nhân bất cứ lúc nào bằng cách gửi email cho đội ngũ hỗ trợ.</p>"
     },
     {
       "id": 3005,
       "published": true,
       "template_suffix": "policy",
       "handle": "terms-of-service",
-      "title": "Terms of service",
-      "content": "<p><strong>1. Overview</strong></p>\n<p>By using this website you agree to the terms below.</p>\n<p><strong>2. Prices and payment</strong></p>\n<p>All prices include VAT. We accept cash on delivery (COD) and bank transfer.</p>\n<p><strong>3. Delivery</strong></p>\n<p>We deliver nationwide in 2–4 business days. Shipping is free on orders from 500,000₫.</p>\n<p><strong>4. Changes to these terms</strong></p>\n<p>We may update these terms without notice; the new version applies as soon as it is published.</p>"
+      "title": "Điều khoản dịch vụ",
+      "content": "<p><strong>1. Tổng quan</strong></p>\n<p>Khi sử dụng website này, bạn đồng ý với các điều khoản dưới đây.</p>\n<p><strong>2. Giá và thanh toán</strong></p>\n<p>Tất cả giá đã bao gồm VAT. Chúng tôi nhận thanh toán khi nhận hàng (COD) và chuyển khoản ngân hàng.</p>\n<p><strong>3. Giao hàng</strong></p>\n<p>Chúng tôi giao hàng toàn quốc trong 2–4 ngày làm việc. Miễn phí giao hàng cho đơn từ 500.000₫.</p>\n<p><strong>4. Thay đổi điều khoản</strong></p>\n<p>Chúng tôi có thể cập nhật các điều khoản này mà không cần báo trước; phiên bản mới có hiệu lực ngay khi được đăng tải.</p>"
     },
     {
       "id": 3006,
       "published": true,
       "template_suffix": "wishlist",
       "handle": "wishlist",
-      "title": "Wishlist",
+      "title": "Sản phẩm yêu thích",
       "content": ""
     }
   ],
@@ -3151,7 +3151,7 @@
       "id": 4001,
       "comments_enabled": true,
       "handle": "news",
-      "title": "Journal"
+      "title": "Tạp chí"
     }
   ],
   "articles": [
@@ -3160,63 +3160,63 @@
       "blog_id": 4001,
       "published": true,
       "tags": [
-        "Trends",
-        "Colour"
+        "Xu hướng",
+        "Màu sắc"
       ],
       "handle": "autumn-winter-colour-trends",
-      "title": "The colours defining autumn and winter",
+      "title": "Những gam màu định hình mùa thu đông",
       "author": "MODA Studio",
       "image_url": "/demo/img/w1000/articles/autumn-winter-colour-trends.webp",
       "published_at": "2026-11-28T02:00:00Z",
-      "excerpt": "Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix.",
-      "content": "<p>Camel, chocolate, cream and deep charcoal: this season’s palette is warm, earthy and easy to mix. Here is how to wear it without starting your wardrobe from scratch.</p><p><strong>Camel as the new neutral</strong></p><p>A pair of camel trousers or a camel coat works the way black used to: it goes with almost everything, but feels softer.</p><p><strong>Tone on tone</strong></p><p>Layer cream, beige and brown in one outfit. Different textures, like silk against wool, keep it from looking flat.</p><p><strong>One deep accent</strong></p><p>Anchor light colours with a single dark piece, such as a charcoal blazer or brown leather loafers.</p>"
+      "excerpt": "Nâu camel, nâu chocolate, kem và xám than: bảng màu mùa này ấm áp, mộc mạc và rất dễ phối.",
+      "content": "<p>Nâu camel, nâu chocolate, kem và xám than: bảng màu mùa này ấm áp, mộc mạc và rất dễ phối. Dưới đây là cách diện chúng mà không cần sắm lại cả tủ đồ.</p><p><strong>Camel, gam trung tính mới</strong></p><p>Một chiếc quần hay áo khoác màu camel giờ đóng vai trò như màu đen trước đây: hợp với gần như mọi thứ, nhưng mềm mại hơn.</p><p><strong>Phối tông xuyệt tông</strong></p><p>Kết hợp kem, be và nâu trong cùng một set đồ. Các chất liệu khác nhau, như lụa đặt cạnh len, giúp tổng thể không bị đơn điệu.</p><p><strong>Một điểm nhấn đậm màu</strong></p><p>Cân bằng những gam màu sáng bằng một món đồ tối màu, như blazer xám than hoặc giày loafer da nâu.</p>"
     },
     {
       "id": 4102,
       "blog_id": 4001,
       "published": true,
       "tags": [
-        "Styling",
-        "Minimalism"
+        "Phối đồ",
+        "Tối giản"
       ],
       "handle": "capsule-wardrobe-10-pieces",
-      "title": "Capsule wardrobe: 10 pieces that never date",
+      "title": "Tủ đồ capsule: 10 món không bao giờ lỗi mốt",
       "author": "MODA Studio",
       "image_url": "/demo/img/w1000/articles/capsule-wardrobe-10-pieces.webp",
       "published_at": "2026-11-26T02:00:00Z",
-      "excerpt": "Fewer, better things: ten pieces that add up to more than thirty outfits a month.",
-      "content": "<p>Fewer, better things: ten pieces that add up to more than thirty outfits a month.</p><p><strong>The foundation</strong></p><p>Two basic tees, one silk shirt and one crew-neck sweater.</p><p><strong>The statement layers</strong></p><p>One blazer, one trench coat and one slip dress.</p><p><strong>The finishing touches</strong></p><p>One pair of tailored trousers, one midi skirt and one pair of leather shoes.</p>"
+      "excerpt": "Ít hơn nhưng chất hơn: mười món đồ cho hơn ba mươi set đồ mỗi tháng.",
+      "content": "<p>Ít hơn nhưng chất hơn: mười món đồ cho hơn ba mươi set đồ mỗi tháng.</p><p><strong>Những món nền tảng</strong></p><p>Hai áo thun basic, một sơ mi lụa và một áo len cổ tròn.</p><p><strong>Lớp ngoài tạo điểm nhấn</strong></p><p>Một áo blazer, một áo trench và một đầm hai dây.</p><p><strong>Những món hoàn thiện</strong></p><p>Một quần âu, một chân váy midi và một đôi giày da.</p>"
     },
     {
       "id": 4103,
       "blog_id": 4001,
       "published": true,
       "tags": [
-        "Fabric care"
+        "Bảo quản vải"
       ],
       "handle": "caring-for-silk-and-wool",
-      "title": "How to care for silk and wool",
+      "title": "Cách bảo quản đồ lụa và len",
       "author": "Lena Bao",
       "image_url": "/demo/img/w1000/articles/caring-for-silk-and-wool.webp",
       "published_at": "2026-11-24T02:00:00Z",
-      "excerpt": "Natural fibres reward a little attention. A few simple habits keep them looking new for years.",
-      "content": "<p>Natural fibres reward a little attention. A few simple habits keep them looking new for years.</p><p><strong>Wash less, air more</strong></p><p>Silk and wool rarely need washing after every wear. Hang them by an open window overnight instead.</p><p><strong>Cold water, gentle hands</strong></p><p>Hand wash in cold water with a mild detergent, then press out the water in a towel. Never wring.</p><p><strong>Store them flat</strong></p><p>Fold knitwear rather than hanging it, and keep silk away from direct sunlight.</p>"
+      "excerpt": "Sợi tự nhiên chỉ cần bạn chăm chút một chút. Vài thói quen đơn giản giúp chúng luôn như mới trong nhiều năm.",
+      "content": "<p>Sợi tự nhiên chỉ cần bạn chăm chút một chút. Vài thói quen đơn giản giúp chúng luôn như mới trong nhiều năm.</p><p><strong>Giặt ít, phơi thoáng nhiều</strong></p><p>Đồ lụa và len hiếm khi cần giặt sau mỗi lần mặc. Thay vào đó, hãy treo chúng gần cửa sổ mở qua đêm.</p><p><strong>Nước lạnh, tay nhẹ nhàng</strong></p><p>Giặt tay bằng nước lạnh với chất giặt dịu nhẹ, sau đó cuộn trong khăn để thấm bớt nước. Tuyệt đối không vắt xoắn.</p><p><strong>Gấp phẳng khi cất</strong></p><p>Gấp đồ len thay vì treo, và để đồ lụa tránh ánh nắng trực tiếp.</p>"
     },
     {
       "id": 4104,
       "blog_id": 4001,
       "published": true,
       "tags": [
-        "Styling",
-        "Workwear"
+        "Phối đồ",
+        "Đồ công sở"
       ],
       "handle": "5-ways-to-style-a-blazer",
-      "title": "5 ways to style a blazer for work and beyond",
+      "title": "5 cách phối áo blazer từ công sở đến dạo phố",
       "author": "MODA Studio",
       "image_url": "/demo/img/w1000/articles/5-ways-to-style-a-blazer.webp",
       "published_at": "2026-11-22T02:00:00Z",
-      "excerpt": "A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.",
-      "content": "<p>A relaxed blazer can take you from the meeting room to a weekend brunch. The secret is what you wear under it.</p><p><strong>1. With a basic tee</strong></p><p>The safest formula: a white tee, straight-leg trousers and loafers.</p><p><strong>2. Over a slip dress</strong></p><p>A blazer over silk balances soft and sharp.</p><p><strong>3. With jeans</strong></p><p>Just right for a relaxed Friday at the office.</p><p><strong>4. As a suit</strong></p><p>Match it with trousers in the same fabric for meetings that matter.</p><p><strong>5. Belted</strong></p><p>Add a slim belt at the waist to turn a boxy blazer into a sharper silhouette.</p>"
+      "excerpt": "Một chiếc blazer dáng suông có thể theo bạn từ phòng họp đến buổi brunch cuối tuần. Bí quyết nằm ở món bạn mặc bên trong.",
+      "content": "<p>Một chiếc blazer dáng suông có thể theo bạn từ phòng họp đến buổi brunch cuối tuần. Bí quyết nằm ở món bạn mặc bên trong.</p><p><strong>1. Với áo thun basic</strong></p><p>Công thức an toàn nhất: áo thun trắng, quần ống đứng và giày loafer.</p><p><strong>2. Khoác ngoài đầm hai dây</strong></p><p>Blazer khoác ngoài đầm lụa tạo nên sự cân bằng giữa mềm mại và sắc sảo.</p><p><strong>3. Với quần jeans</strong></p><p>Vừa vặn cho ngày thứ Sáu thoải mái ở văn phòng.</p><p><strong>4. Diện thành bộ suit</strong></p><p>Phối cùng quần đồng chất vải cho những cuộc họp quan trọng.</p><p><strong>5. Thắt đai eo</strong></p><p>Thêm một chiếc thắt lưng bản nhỏ ở eo để chiếc blazer dáng hộp trở nên gọn gàng, tôn dáng hơn.</p>"
     }
   ]
 }

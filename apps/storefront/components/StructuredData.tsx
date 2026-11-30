@@ -78,13 +78,13 @@ export default async function StructuredData({
 
   // Breadcrumb trail — the frontpage collection is skipped, being the first crumb already.
   if (product || collection || article || blog || page) {
-    const collTitle = collection?.handle === 'all' ? 'All products' : collection?.title;
+    const collTitle = collection?.handle === 'all' ? 'Tất cả sản phẩm' : collection?.title;
     const hasColl = !!collection && collection.handle !== 'frontpage';
     const crumb = (position: number, name: unknown, item: string) => ({ '@type': 'ListItem', position, name: name ?? null, item });
-    const items = [crumb(1, 'Home', `${origin}/`)];
+    const items = [crumb(1, 'Trang chủ', `${origin}/`)];
     if (product) {
       if (hasColl) items.push(crumb(2, collTitle, `${origin}${collection!.url}`));
-      else items.push(crumb(2, 'Products', `${origin}/collections/all`));
+      else items.push(crumb(2, 'Sản phẩm', `${origin}/collections/all`));
       items.push(crumb(3, product.title, canonical));
     } else if (article) {
       items.push(crumb(2, blog?.title, `${origin}${blog?.url ?? ''}`), crumb(3, article.title, canonical));

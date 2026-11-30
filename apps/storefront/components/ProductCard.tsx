@@ -85,16 +85,16 @@ export default async function ProductCard({ product, eager = false }: { product:
 
         <div className="product-card__badges">
           {!product.available ? (
-            <span className="badge badge--soldout">Sold out</span>
+            <span className="badge badge--soldout">Hết hàng</span>
           ) : settings.show_discount_badge !== false && onSale && discountPct > 0 ? (
             <span className="badge badge--sale">-{discountPct}%</span>
           ) : null}
-          {tagStr.includes(',new,') ? <span className="badge badge--new">New</span> : null}
-          {tagStr.includes(',best-seller,') || tagStr.includes(',best seller,') ? <span className="badge badge--best">Best seller</span> : null}
+          {tagStr.includes(',new,') ? <span className="badge badge--new">Mới</span> : null}
+          {tagStr.includes(',best-seller,') || tagStr.includes(',best seller,') ? <span className="badge badge--best">Bán chạy</span> : null}
         </div>
 
         {settings.show_wishlist !== false ? (
-          <button type="button" className="product-card__wishlist" data-wishlist-toggle={product.handle} aria-label={`Add ${product.title} to wishlist`} aria-pressed="false">
+          <button type="button" className="product-card__wishlist" data-wishlist-toggle={product.handle} aria-label={`Thêm ${product.title} vào danh sách yêu thích`} aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
@@ -102,22 +102,22 @@ export default async function ProductCard({ product, eager = false }: { product:
         ) : null}
 
         {settings.show_quick_view !== false ? (
-          <button type="button" className="product-card__qv" data-quick-view={product.handle} aria-label={`Quick view ${product.title}`}>
-            Quick view
+          <button type="button" className="product-card__qv" data-quick-view={product.handle} aria-label={`Xem nhanh ${product.title}`}>
+            Xem nhanh
           </button>
         ) : null}
 
         {settings.show_quick_add !== false && product.available ? (
           product.variants.length === 1 ? (
-            <button type="button" className="product-card__quick" data-quick-add={product.variants[0].id} aria-label={`Add ${product.title} to cart`}>
+            <button type="button" className="product-card__quick" data-quick-add={product.variants[0].id} aria-label={`Thêm ${product.title} vào giỏ`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
               </svg>
-              Add to cart
+              Thêm vào giỏ
             </button>
           ) : (
             <a className="product-card__quick" href={product.url}>
-              Choose options
+              Chọn phân loại
             </a>
           )
         ) : null}
@@ -134,7 +134,7 @@ export default async function ProductCard({ product, eager = false }: { product:
         </div>
 
         {settings.show_color_swatches !== false && colorIndex > 0 ? (
-          <div className="product-card__swatches" role="group" aria-label="Available colors">
+          <div className="product-card__swatches" role="group" aria-label="Màu sắc có sẵn">
             {swatches.slice(0, 4).map((s) => (
               <button
                 key={s.value}
@@ -144,7 +144,7 @@ export default async function ProductCard({ product, eager = false }: { product:
                 data-image={s.image ?? undefined}
                 style={{ backgroundColor: swatchColor(s.value) }}
                 title={s.value}
-                aria-label={`Color: ${s.value}`}
+                aria-label={`Màu sắc: ${s.value}`}
               />
             ))}
             {swatches.length > 4 ? <span className="swatch-count">+{swatches.length - 4}</span> : null}

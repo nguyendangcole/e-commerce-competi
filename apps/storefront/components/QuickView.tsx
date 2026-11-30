@@ -95,19 +95,19 @@ const SCRIPT = `
                 '<span class="qv__price' + (onSale ? ' is-sale' : '') + '">' + theme.formatMoney(price) + '</span>' +
                 (onSale ? '<s class="qv__compare">' + theme.formatMoney(compare) + '</s>' : '') +
               '</p>' +
-              '<span class="qv__stock' + (available ? '' : ' is-soldout') + '">' + (available ? 'In stock' : 'Sold out') + '</span>' +
+              '<span class="qv__stock' + (available ? '' : ' is-soldout') + '">' + (available ? 'Còn hàng' : 'Hết hàng') + '</span>' +
               optionsHtml +
               '<div class="qv__actions">' +
                 '<div class="qv__qty">' +
-                  '<button type="button" data-qv-minus aria-label="Decrease quantity">&minus;</button>' +
-                  '<input type="number" min="1" value="1" inputmode="numeric" data-qv-qty aria-label="Quantity">' +
-                  '<button type="button" data-qv-plus aria-label="Increase quantity">+</button>' +
+                  '<button type="button" data-qv-minus aria-label="Giảm số lượng">&minus;</button>' +
+                  '<input type="number" min="1" value="1" inputmode="numeric" data-qv-qty aria-label="Số lượng">' +
+                  '<button type="button" data-qv-plus aria-label="Tăng số lượng">+</button>' +
                 '</div>' +
                 '<button type="button" class="btn btn--primary qv__add" data-qv-add' + (available && variant ? '' : ' disabled') + '>' +
-                  (available && variant ? 'Add to cart' : 'Sold out') +
+                  (available && variant ? 'Thêm vào giỏ' : 'Hết hàng') +
                 '</button>' +
               '</div>' +
-              '<a class="qv__full" href="' + url + '">View full details</a>' +
+              '<a class="qv__full" href="' + url + '">Xem chi tiết sản phẩm</a>' +
             '</div>' +
           '</div>';
       }
@@ -116,7 +116,7 @@ const SCRIPT = `
         lastFocus = trigger || document.activeElement;
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
-        body.innerHTML = '<p class="qv__loading">Loading…</p>';
+        body.innerHTML = '<p class="qv__loading">Đang tải…</p>';
 
         fetch('/products/' + encodeURIComponent(handle) + '.js')
           .then(function (res) {
@@ -134,7 +134,7 @@ const SCRIPT = `
             if (focusable) focusable.focus();
           })
           .catch(function () {
-            body.innerHTML = '<p class="qv__loading">Could not load this product. <a href="/products/' + encodeURIComponent(handle) + '">View product page</a>.</p>';
+            body.innerHTML = '<p class="qv__loading">Không tải được sản phẩm này. <a href="/products/' + encodeURIComponent(handle) + '">Xem trang sản phẩm</a>.</p>';
           });
       }
 
@@ -185,7 +185,7 @@ const SCRIPT = `
               document.dispatchEvent(new CustomEvent('cart:open'));
             })
             .catch(function (err) {
-              window.alert((err && (err.description || err.message)) || 'Could not add to cart.');
+              window.alert((err && (err.description || err.message)) || 'Không thể thêm vào giỏ hàng.');
             })
             .then(function () {
               addBtn.disabled = false;
@@ -223,14 +223,14 @@ export default async function QuickView(_props: {}) {
     <>
       <div className="qv" data-quick-view-modal="" hidden>
         <div className="qv__overlay" data-qv-close=""></div>
-        <div className="qv__panel" role="dialog" aria-modal="true" aria-label="Quick view">
-          <button type="button" className="tap-target qv__close" data-qv-close="" aria-label="Close quick view">
+        <div className="qv__panel" role="dialog" aria-modal="true" aria-label="Xem nhanh">
+          <button type="button" className="tap-target qv__close" data-qv-close="" aria-label="Đóng xem nhanh">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M6 18 18 6M6 6l12 12" />
             </svg>
           </button>
           {/* Rewritten by the script: opaque to React so an early open cannot fail hydration. */}
-          <div className="qv__body" data-qv-body="" dangerouslySetInnerHTML={{ __html: '<p class="qv__loading">Loading…</p>' }} />
+          <div className="qv__body" data-qv-body="" dangerouslySetInnerHTML={{ __html: '<p class="qv__loading">Đang tải…</p>' }} />
         </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />

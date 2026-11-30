@@ -10,33 +10,34 @@
  *   ?form_type=customer_login&form_error=invalid_login#customer_login
  */
 import type { NextRequest } from 'next/server';
+import { siteUrl } from './origin';
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
 export interface FormState {
   posted_successfully: boolean;
-  /** Human-readable messages (English), empty when there were none. */
+  /** Human-readable messages (Vietnamese), empty when there were none. */
   errors: string[];
   /** Field values echoed back after a failed post (never passwords). */
   values: Record<string, string>;
 }
 
 const MESSAGES: Record<string, string> = {
-  invalid_login: 'Incorrect email or password.',
-  email_taken: 'This email is already registered. Please sign in.',
-  email_invalid: 'Please enter a valid email address.',
-  email_not_found: 'No account found with this email.',
-  password_short: 'Password must be at least 6 characters.',
-  password_mismatch: 'Passwords do not match.',
-  token_invalid: 'This link is invalid or has expired.',
-  required: 'Please fill in all required fields.',
-  body_required: 'Please enter a message.',
-  out_of_stock: 'Some items are sold out or not available in the requested quantity. Please review your cart.',
-  cart_empty: 'Your cart is empty.',
-  phone_invalid: 'Please enter a valid phone number.',
-  missing_payment_method: 'Please choose a payment method.',
-  missing_shipping_method: 'Please choose a shipping method.',
-  server: 'Something went wrong. Please try again later.',
+  invalid_login: 'Email hoặc mật khẩu chưa đúng.',
+  email_taken: 'Email này đã được đăng ký. Bạn đăng nhập nhé.',
+  email_invalid: 'Vui lòng nhập email hợp lệ.',
+  email_not_found: 'Không tìm thấy tài khoản với email này.',
+  password_short: 'Mật khẩu cần có ít nhất 6 ký tự.',
+  password_mismatch: 'Mật khẩu nhập lại không khớp.',
+  token_invalid: 'Link này không hợp lệ hoặc đã hết hạn.',
+  required: 'Vui lòng điền đầy đủ các thông tin bắt buộc.',
+  body_required: 'Vui lòng nhập nội dung tin nhắn.',
+  out_of_stock: 'Một số sản phẩm đã hết hàng hoặc không còn đủ số lượng bạn chọn. Bạn kiểm tra lại giỏ hàng nhé.',
+  cart_empty: 'Giỏ hàng của bạn đang trống.',
+  phone_invalid: 'Vui lòng nhập số điện thoại hợp lệ.',
+  missing_payment_method: 'Vui lòng chọn phương thức thanh toán.',
+  missing_shipping_method: 'Vui lòng chọn phương thức giao hàng.',
+  server: 'Đã có lỗi xảy ra. Bạn thử lại sau ít phút nhé.',
 };
 
 export function errorMessage(code: string): string {
@@ -67,7 +68,7 @@ export function formRedirectUrl(
   outcome: { ok: true } | { error: string; values?: Record<string, string> },
   anchor?: string
 ): URL {
-  const url = new URL(path, req.nextUrl.origin);
+  const url = siteUrl(req, path);
   url.searchParams.set('form_type', formType);
   if ('ok' in outcome) url.searchParams.set('posted_successfully', 'true');
   else {

@@ -1,11 +1,11 @@
 import { after, NextResponse, type NextRequest } from 'next/server';
 import { sessionCustomerId } from '@/lib/auth';
 import { briefInBackground } from '@/lib/brief';
-import { answer, answerStream, AssistantInputError, parseProfile, type AssistantReply, type HistoryItem, type Profile } from '@/lib/assistant';
+import { answer, parseProfile, type AssistantReply, type HistoryItem, type Profile } from '@/lib/assistant';
 import { clientIp, rateLimited } from '@/lib/rate-limit';
 import { kioskAuthorized, kioskEnabled, parseKioskChat, type KioskChat } from '@/lib/kiosk';
 import { conversations, type Conversation, type ConversationStore, type ReplyTicket } from '@/lib/conversations';
-import { guardStream, HUMAN_REQUESTED_REPLY, storedInboundText, storedReplyText, wantsHuman } from '@/lib/conversations/handoff';
+import { HUMAN_REQUESTED_REPLY, storedInboundText, storedReplyText, wantsHuman } from '@/lib/conversations/handoff';
 import { publicConversation } from '@/lib/conversations/views';
 import { chatIntent, recordCheck, VERIFY_OFFER_REPLY, verifyChatReply, verifyMessage } from '@/lib/verify';
 
@@ -16,7 +16,6 @@ export const dynamic = 'force-dynamic';
  * docs/ASSISTANT-UX.md § 7), plus the server-side conversation:
  *
  *   application/json     { message, history?, similar?, profile?, kiosk?, conversation_id? }
- *   multipart/form-data  message, image (jpeg/png/webp ≤ 5 MB), image_color?, history? (JSON), profile? (JSON), conversation_id?
  *
  * Every shopper message is stored in the conversation (lib/conversations; a
  * new one is started when `conversation_id` is missing or unknown) and the
@@ -24,8 +23,7 @@ export const dynamic = 'force-dynamic';
  *
  *   A staff member owns the conversation → no AI reply: { reply: "", handed_over: true, conversation }.
  *   A staff member took over while the reply was being written → the reply is
- *   dropped, not sent: { reply: "", handed_over: true, dropped: true, conversation }
- *   (streamed: a final `dropped` event instead of `done`).
+ *   dropped, not sent: { reply: "", handed_over: true, dropped: true, conversation }.
  *   "Let me talk to a person" → the conversation is flagged for staff and the
  *   assistant says so; it keeps answering until someone takes over.
  *   A message the shopper received, pasted in ("Đơn #1003 lỗi, bấm link để hoàn
@@ -41,11 +39,12 @@ export const dynamic = 'force-dynamic';
  * `kiosk` comes from the in-store kiosk only: { scanned, viewing, lang }
  * (docs/architecture/rfid_self_scan_kiosk.md § 6.2).
  *
- * Errors: { error: { code, message } } with 400 empty | invalid_image,
- * 413 too_large, 429 rate_limited, 503 unavailable.
+ * Errors: { error: { code, message } } with 400 empty, 413 too_large,
+ * 429 rate_limited, 503 unavailable.
  */
 
-const MAX_BODY = 6 * 1024 * 1024;
+/** A 500-character message plus 6 history items, with room to spare. */
+const MAX_BODY = 256 * 1024;
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
 /** Shared with /api/verify: each check is two LLM calls. */
@@ -98,64 +97,31 @@ function testDelayMs(): number {
 }
 
 export async function POST(req: NextRequest) {
-  if (Number(req.headers.get('content-length') || 0) > MAX_BODY) return fail(413, 'too_large', 'That photo is too large.');
+  if (Number(req.headers.get('content-length') || 0) > MAX_BODY) return fail(413, 'too_large', 'Tin nhắn dài quá, bạn rút gọn giúp mình nha.');
 
   const wait = rateLimited('assistant', clientIp(req), RATE_LIMIT, RATE_WINDOW_MS);
-  if (wait) return fail(429, 'rate_limited', 'Too many messages — try again in a moment.', { 'Retry-After': String(wait) });
+  if (wait) return fail(429, 'rate_limited', 'Bạn nhắn hơi nhanh, chờ chút rồi gửi lại nha.', { 'Retry-After': String(wait) });
 
-  let message = '';
-  let history: HistoryItem[] = [];
-  let image: Blob | null = null;
-  let imageName = '';
-  let imageColor: string | null = null;
-  let similar: string | null = null;
-  let profile: Profile | null = null;
-  let kiosk: KioskChat | null = null;
-  let sessionId: string | null = null;
-  let conversationId = '';
+  const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const message = str(body?.message).trim().slice(0, 500);
+  const history: HistoryItem[] = parseHistory(body?.history);
+  const similar = str(body?.similar).slice(0, 300) || null;
+  const profile: Profile | null = parseProfile(body?.profile);
+  const conversationId = str(body?.conversation_id).trim().slice(0, 64);
+  const kiosk: KioskChat | null = body?.kiosk && kioskEnabled() && kioskAuthorized(req) ? parseKioskChat(body.kiosk) : null;
 
-  if ((req.headers.get('content-type') || '').includes('multipart/form-data')) {
-    const form = await req.formData().catch(() => null);
-    if (!form) return fail(400, 'empty', 'Please type a message.');
-    message = str(form.get('message'));
-    history = parseHistory(form.get('history'));
-    const file = form.get('image');
-    if (file && typeof file !== 'string' && file.size > 0) {
-      image = file;
-      imageName = (file as File).name || 'photo.jpg';
-    }
-    imageColor = str(form.get('image_color')).toLowerCase().slice(0, 20) || null;
-    profile = parseProfile(form.get('profile'));
-    sessionId = str(form.get('session_id')).trim().slice(0, 128) || null;
-    conversationId = str(form.get('conversation_id')).trim().slice(0, 64);
-  } else {
-    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
-    message = str(body?.message);
-    history = parseHistory(body?.history);
-    similar = str(body?.similar).slice(0, 300) || null;
-    profile = parseProfile(body?.profile);
-    sessionId = str(body?.session_id).trim().slice(0, 128) || null;
-    conversationId = str(body?.conversation_id).trim().slice(0, 64);
-    if (body?.kiosk && kioskEnabled() && kioskAuthorized(req)) kiosk = parseKioskChat(body.kiosk);
-  }
+  if (!message && !similar) return fail(400, 'empty', 'Bạn nhập tin nhắn trước nha.');
 
-  message = message.trim().slice(0, 500);
-  if (!message && !image && !similar) return fail(400, 'empty', 'Please type a message.');
-
-  const wantsStream =
-    req.nextUrl.searchParams.get('stream') === '1' ||
-    (req.headers.get('accept') || '').includes('text/event-stream');
-
-  const input = { message, history, image, imageName, imageColor, similar, profile, kiosk, session_id: sessionId };
+  const input = { message, history, similar, profile, kiosk };
 
   try {
     // The kiosk is a shared screen: no stored conversation, no hand-over.
-    if (kiosk) return await replyWithoutConversation(input, wantsStream);
+    if (kiosk) return NextResponse.json(await answer(input), { headers: { 'Cache-Control': 'no-store' } });
 
     const store = conversations();
     let conversation = conversationId ? store.get(conversationId) : null;
     if (!conversation || conversation.channel !== 'shop') conversation = store.create({ channel: 'shop' });
-    const inbound = store.addInbound(conversation.id, storedInboundText({ message, hasImage: !!image, similar }), image ? { image: true } : {});
+    const inbound = store.addInbound(conversation.id, storedInboundText({ message, similar }));
     conversation = inbound.conversation;
     const customerId = inbound.message.id;
 
@@ -165,7 +131,7 @@ export async function POST(req: NextRequest) {
     const ticket = store.beginReply(conversation.id);
     if (!ticket) return silentReply(store.get(conversation.id)!, { message_ids: { customer: customerId } });
 
-    if (!image && !similar && wantsHuman(message)) {
+    if (!similar && wantsHuman(message)) {
       const wasWaiting = conversation.waitingHuman;
       store.requestHuman(conversation.id, 'asked_in_chat');
       // The briefing card for whoever takes it (lib/brief), once the answer is sent.
@@ -182,7 +148,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const intent = image || similar ? null : await chatIntent(message);
+    const intent = similar ? null : await chatIntent(message);
     if (intent === 'offer') return finishReply(store, ticket, customerId, VERIFY_OFFER_REPLY);
     if (intent === 'verify') {
       if (rateLimited('verify', clientIp(req), VERIFY_LIMIT, RATE_WINDOW_MS)) {
@@ -197,24 +163,11 @@ export async function POST(req: NextRequest) {
     const delay = testDelayMs();
     if (delay) await new Promise((r) => setTimeout(r, delay));
 
-    if (wantsStream) {
-      const stream = await answerStream(input);
-      if (stream) return streamReply(store, ticket, customerId, stream);
-    }
     return finishReply(store, ticket, customerId, await answer(input));
   } catch (err) {
-    if (err instanceof AssistantInputError) return fail(err.status, err.code, err.message);
     console.error('[assistant]', err);
-    return fail(503, 'unavailable', 'The assistant is unavailable right now.');
+    return fail(503, 'unavailable', 'Trợ lý đang tạm gián đoạn, bạn thử lại sau ít phút nha.');
   }
-}
-
-async function replyWithoutConversation(input: Parameters<typeof answer>[0], wantsStream: boolean) {
-  if (wantsStream) {
-    const stream = await answerStream(input);
-    if (stream) return new NextResponse(stream, { headers: streamHeaders() });
-  }
-  return NextResponse.json(await answer(input), { headers: { 'Cache-Control': 'no-store' } });
 }
 
 /** Store the reply if the assistant still owns the conversation; otherwise drop it and stay silent. */
@@ -226,31 +179,4 @@ function finishReply(store: ConversationStore, ticket: ReplyTicket, customerId: 
     { ...reply, conversation: publicConversation(now), message_ids: { customer: customerId, reply: saved.id } },
     { headers: { 'Cache-Control': 'no-store' } }
   );
-}
-
-function streamReply(store: ConversationStore, ticket: ReplyTicket, customerId: number, stream: ReadableStream<Uint8Array>) {
-  const guarded = guardStream(stream, {
-    stillOwner() {
-      const c = store.get(ticket.conversationId);
-      return !!c && c.owner === ticket.owner && c.version === ticket.version;
-    },
-    commit(reply) {
-      const saved = store.commitReply(ticket, storedReplyText(reply as { reply?: string; products?: unknown[] }), { source: 'ai', streamed: true });
-      if (!saved) return null;
-      return { conversation: publicConversation(store.get(ticket.conversationId)!), message_ids: { customer: customerId, reply: saved.id } };
-    },
-    dropped() {
-      const c = store.get(ticket.conversationId);
-      return { handed_over: true, conversation: c ? publicConversation(c) : null, message_ids: { customer: customerId } };
-    },
-  });
-  return new NextResponse(guarded, { headers: streamHeaders() });
-}
-
-function streamHeaders() {
-  return {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-store, no-transform',
-    'X-Accel-Buffering': 'no',
-  };
 }

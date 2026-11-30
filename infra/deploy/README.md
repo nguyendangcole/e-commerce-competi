@@ -10,7 +10,7 @@ Hội thoại (SQLite) và dữ liệu cửa hàng nằm trong volume `storefron
 
 Tài khoản AWS mới chọn **gói Free**: tối đa $200 credit trong 6 tháng, không bị trừ tiền nếu không tự chuyển sang gói Paid. Tài khoản tự đóng khi hết 6 tháng **hoặc hết credit**, nên phải để mắt tới số credit còn lại (Billing → Credits) tới hết 11/12.
 
-- Region **Asia Pacific (Singapore)**, `ap-southeast-1`.
+- Region: gói Free khóa project vào **một region gán sẵn lúc đăng ký**. Tài khoản của đội được gán **Asia Pacific (Sydney)**, `ap-southeast-2`. Muốn dùng Singapore thì phải nâng lên gói Paid, nên cứ dùng Sydney: độ trễ từ Việt Nam khoảng 150 ms, không đáng kể so với thời gian gọi LLM.
 - **Ubuntu Server 24.04 LTS (x86)**, máy **`c7i-flex.large`** (2 vCPU, 4 GB RAM), ổ **30 GB gp3**. Gói Free chỉ cho chạy t3.micro, t3.small, t4g.micro, t4g.small, c7i-flex.large, m7i-flex.large (không có `t3.medium`). `c7i-flex.large` tốn khoảng $2–3 credit mỗi ngày; muốn tiết kiệm thì dùng `t3.small` (2 GB) và thêm swap trước khi build (xem dưới).
 - Security group: mở cổng 22 (SSH, chỉ **My IP**), 80 và 443 TCP. Mở thêm 443 UDP nếu muốn HTTP/3.
 - Gắn một **Elastic IP** để địa chỉ IP không đổi khi máy khởi động lại (IPv4 công khai cũng trừ vào credit, khoảng $0,12/ngày).
@@ -58,7 +58,7 @@ docker compose ps              # storefront phải ở trạng thái "healthy"
 
 Mở `https://<SITE_DOMAIN>/` để kiểm tra. Bàn làm việc của nhân viên ở `https://<SITE_DOMAIN>/staff` (tài khoản lấy từ `STAFF_USERS`).
 
-Nạp dữ liệu demo: hai khách hư cấu (`mai.demo@example.com`, `nam.demo@example.com`) và 16 đơn mẫu #1001–#1016 khớp với các tin nhắn mẫu ở `apps/storefront/public/demo/tin-nhan-mau.json`. Đặt mật khẩu để ghi vào tờ hướng dẫn cho giám khảo. Chạy lại lúc nào cũng được: script xóa dữ liệu demo cũ rồi nạp lại, không đụng đơn thật.
+Nạp dữ liệu demo: hai khách hư cấu (`mai.demo@example.com`, `nam.demo@example.com`) và 17 đơn mẫu #1001–#1017 khớp với các tin nhắn mẫu ở `apps/storefront/public/demo/tin-nhan-mau.json`. Đặt mật khẩu để ghi vào tờ hướng dẫn cho giám khảo. Chạy lại lúc nào cũng được: script xóa dữ liệu demo cũ rồi nạp lại, không đụng đơn thật.
 
 ```bash
 docker compose exec -e DEMO_PASSWORD=<mật khẩu cho giám khảo> storefront node scripts/seed-demo.mjs
@@ -84,7 +84,29 @@ docker compose up -d --build
 
 ## 7. Sao lưu hội thoại
 
-`VACUUM INTO` tạo ra một bản sao nhất quán ngay cả khi site đang chạy:
+Dùng `./backup.sh` (trong thư mục này). Script lưu vào `backups/<ngày_giờ>/` (bỏ qua khi commit) hai thứ:
+- `conversations.db`: hội thoại, tin nhắn, nhật ký, bằng chứng mồi nhử;
+- `store.json`: khách hàng và đơn hàng.
+
+Trước khi giữ bản sao, script mở bản sao ra đếm số bản ghi, nên nếu sao lưu hỏng thì script báo lỗi ngay. Script tự xóa các bản cũ hơn 14 ngày (`KEEP_DAYS` để đổi số ngày).
+
+```bash
+./backup.sh                                   # trên máy chủ
+COMPOSE_PROJECT=moda-local ./backup.sh        # stack chạy thử trên máy cá nhân
+# Chạy hằng ngày lúc 03:00 (crontab -e):
+0 3 * * * cd /home/ubuntu/e-commerce-competi/infra/deploy && ./backup.sh >> backups/backup.log 2>&1
+```
+
+Khôi phục từ một bản sao (thay `<ngày_giờ>`):
+
+```bash
+docker compose stop storefront
+docker compose run --rm --no-deps --entrypoint sh -v "$PWD/backups/<ngày_giờ>:/restore:ro" storefront \
+  -c 'cp /restore/conversations.db /restore/store.json /app/.data/ && rm -f /app/.data/conversations.db-wal /app/.data/conversations.db-shm'
+docker compose start storefront
+```
+
+Cách làm bằng tay, nếu cần. `VACUUM INTO` tạo ra một bản sao nhất quán ngay cả khi site đang chạy:
 
 ```bash
 docker compose exec storefront node -e "new (require('node:sqlite').DatabaseSync)('/app/.data/conversations.db').exec(\"VACUUM INTO '/app/.data/backup.db'\")"

@@ -13,8 +13,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 const PER_PAGE = 24;
 
 export async function generateMetadata({ searchParams }: Props) {
-  // layout/theme.liquid names this route 'Collections' whatever Haravan's page_title says.
-  return pageMetadata('Collections', { page: pageParam((await searchParams).page) });
+  // layout/theme.liquid gives this route a fixed title whatever Haravan's page_title says.
+  return pageMetadata('Bộ sưu tập', { page: pageParam((await searchParams).page) });
 }
 
 /**
@@ -36,7 +36,7 @@ export default async function ListCollectionsPage({ searchParams }: Props) {
       <StructuredData />
       <Breadcrumbs />
       <section className="page-container section-pad">
-        <h1 className="section-title" style={{ marginBottom: '2rem' }}>Collections</h1>
+        <h1 className="section-title" style={{ marginBottom: '2rem' }}>Bộ sưu tập</h1>
 
         <div className="collection-list">
           {shown.length ? (
@@ -53,12 +53,12 @@ export default async function ListCollectionsPage({ searchParams }: Props) {
                 </span>
                 <span className="collection-list__info">
                   <span className="collection-list__title">{collection.title}</span>
-                  <span className="collection-list__count">{`${collection.products_count} ${collection.products_count === 1 ? 'product' : 'products'}`}</span>
+                  <span className="collection-list__count">{`${collection.products_count} sản phẩm`}</span>
                 </span>
               </a>
             ))
           ) : (
-            <p className="blog-empty">No collections yet.</p>
+            <p className="blog-empty">Chưa có bộ sưu tập nào.</p>
           )}
         </div>
 

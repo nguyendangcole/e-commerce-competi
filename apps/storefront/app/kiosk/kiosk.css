@@ -654,8 +654,6 @@ body.template-kiosk {
 .assistant--kiosk.is-open .assistant__panel { border: 0; border-radius: 0; }
 .assistant--kiosk .assistant__head { min-height: 64px; }
 .assistant--kiosk .assistant__title { font-size: 17px; }
-.assistant--kiosk .assistant__attach,
-.assistant--kiosk .assistant__drop,
 .assistant--kiosk .assistant__channels { display: none !important; }
 .assistant--kiosk .assistant__log { padding: 1rem 1rem 0.5rem; }
 .assistant--kiosk .assistant-msg__bubble { font-size: 16px; line-height: 1.5; }

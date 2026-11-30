@@ -27,6 +27,7 @@ export interface RawCart {
 
 export class CartError extends Error {
   status: number;
+  /** Shown to the shopper; also travels as a form_error code, so it must not contain a comma. */
   description: string;
   constructor(description: string, status = 422) {
     super(description);
@@ -134,16 +135,16 @@ export async function getCart(): Promise<Cart> {
 /** Largest quantity a variant can be carted at, or Infinity when untracked. */
 async function stockLimit(variantId: number): Promise<number> {
   const found = await getVariant(variantId);
-  if (!found) throw new CartError('This product no longer exists.', 404);
+  if (!found) throw new CartError('Sản phẩm này không còn được bán.', 404);
   const v = found.variant;
-  if (!v.available) throw new CartError(`${found.product.title} is sold out.`);
+  if (!v.available) throw new CartError(`${found.product.title} đã hết hàng.`);
   if (!v.inventory_management || v.inventory_policy === 'continue') return Infinity;
   return v.inventory_quantity;
 }
 
 /** /cart/add.js */
 export async function addToCart(variantId: number, quantity: number, properties?: Record<string, string> | null) {
-  if (!variantId) throw new CartError('Please choose your options.', 422);
+  if (!variantId) throw new CartError('Vui lòng chọn phân loại sản phẩm.', 422);
   const qty = Math.max(1, Math.floor(quantity) || 1);
   const cart = await readRawCart();
   const limit = await stockLimit(variantId);
@@ -151,7 +152,7 @@ export async function addToCart(variantId: number, quantity: number, properties?
   const already = existing?.quantity ?? 0;
   if (already + qty > limit) {
     const found = await getVariant(variantId);
-    throw new CartError(`Only ${limit} of ${found?.product.title} left in stock.`);
+    throw new CartError(`${found?.product.title} chỉ còn ${limit} sản phẩm trong kho.`);
   }
   if (existing) existing.quantity += qty;
   else cart.items.push({ id: variantId, quantity: qty, properties: properties ?? null });
@@ -169,7 +170,7 @@ export async function changeLine(opts: { id?: string | number | null; line?: num
     const variantId = Number(key.split(':')[0]);
     index = cart.items.findIndex((l) => l.id === variantId);
   }
-  if (index < 0 || index >= cart.items.length) throw new CartError('That item is not in your cart.', 400);
+  if (index < 0 || index >= cart.items.length) throw new CartError('Sản phẩm này không có trong giỏ hàng.', 400);
   const qty = Math.max(0, Math.floor(opts.quantity));
   if (qty === 0) cart.items.splice(index, 1);
   else {

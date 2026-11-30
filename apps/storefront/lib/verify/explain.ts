@@ -102,16 +102,17 @@ const CONTRADICTS: Record<VerdictCode, RegExp> = {
   unknown: /(?:đây|tin nhắn(?: này)?) (?:là |chắc chắn là )(?:tin nhắn )?lừa đảo|yên tâm|an toàn|đáng tin|chắc chắn (?:là )?thật/iu,
 };
 
+/** The shop's own sites, or a partner's (its carriers, the wallets it takes). */
 function officialHost(ch: OfficialChannels, host: string): boolean {
   const h = host.toLowerCase().replace(/^www\./, '');
-  return ch.domains.some((d) => h === d || h.endsWith(`.${d}`));
+  return [...ch.domains, ...(ch.partners ?? []).flatMap((p) => p.domains)].some((d) => h === d || h.endsWith(`.${d}`));
 }
 
-/** An official hotline, or the shop's own bank account (both may be named). */
+/** An official hotline (the shop's or a partner's), or the shop's own bank account (all may be named). */
 function officialNumber(ch: OfficialChannels, raw: string): boolean {
   const d = raw.replace(/\D/g, '');
   const n = d.startsWith('84') && d.length === 11 ? `0${d.slice(2)}` : d;
-  return ch.phones.includes(n) || ch.bankAccounts.some((a) => a.number === d);
+  return ch.phones.includes(n) || (ch.partners ?? []).some((p) => p.phones.includes(n)) || ch.bankAccounts.some((a) => a.number === d);
 }
 
 /** Why the LLM's text can't be shown (null: it can). */

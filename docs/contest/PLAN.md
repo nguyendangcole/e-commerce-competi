@@ -41,8 +41,19 @@
 
 ## 2. Sản phẩm: một bàn làm việc chung giữa AI và người để chống lừa đảo mạo danh shop
 
-**Chủ đề:** Trợ lý bán hàng + Chống lừa đảo + An ninh mạng.
+**Chủ đề:** Chống lừa đảo + An ninh mạng + Trợ lý AI.
 **Người dùng:** khách mua online của một shop thời trang (MODA), cùng đội chăm sóc khách hàng và chống gian lận của shop hoặc của ví/ngân hàng.
+
+> **Phạm vi dự thi (chốt 30/11/2026).** Phần dự thi chỉ gồm 3 module làm trong cuộc thi:
+> 1. Xác minh với chính chủ;
+> 2. Bàn giao cho nhân viên;
+> 3. Mồi nhử, gồm cả bước duyệt bằng chứng → danh sách cảnh báo → `GET /api/check-account`.
+>
+> Cửa hàng MODA, gồm storefront, theme, khung chat của trợ lý mua sắm, catalogue và sổ tay, là **Tài sản có sẵn** (README §4.1). Đội chỉ mượn cửa hàng làm nền và không đưa vào phần dự thi.
+>
+> Mọi tài liệu nộp bài phải nói cùng một ý này và dùng cùng tên 3 module như README mục "Phạm vi dự thi". Các tài liệu đó gồm README, hướng dẫn 1 trang, slide, video và lời thuyết trình ở chung kết.
+>
+> Không gọi cửa hàng là "không đáng kể". Cứ nói đúng sự thật: đó là nền có sẵn đã khai báo, đội không đề nghị chấm phần này.
 
 ### 2.1 Câu chuyện demo (cũng là kịch bản video 3 phút)
 
@@ -116,10 +127,14 @@ Thông điệp: AI làm phần lớn việc, con người quyết định ở nh
 ## 5. Checklist nộp bài
 
 - [ ] Link chạy được trên máy lạ. Có tài khoản nhân viên dùng thử và vài tin nhắn mẫu cho giám khảo dán
-- [ ] Hướng dẫn 1 trang A4 (PDF)
-- [ ] README: cách chạy, công nghệ, **Tài sản có sẵn có mốc commit**, thư viện mã nguồn mở, **công cụ AI đã dùng (kể cả Claude Code)**, nguồn dữ liệu
-- [ ] Slide ≤10 trang (PDF): vấn đề, giải pháp, demo, số đo, tác động
-- [ ] Video ≤3 phút (MP4), quay sản phẩm thật theo câu chuyện ở §2.1
+- [ ] Hướng dẫn 1 trang A4 (PDF). Có một dòng phạm vi: "Phần dự thi: Xác minh với chính chủ, Bàn giao cho nhân viên, Mồi nhử. Cửa hàng MODA là Tài sản có sẵn (README §4.1), chỉ làm nền." Chỉ dẫn giám khảo thử đúng 3 module đó
+- [x] README: cách chạy, công nghệ, **Tài sản có sẵn có mốc commit**, thư viện mã nguồn mở, **công cụ AI đã dùng (kể cả Claude Code)**, nguồn dữ liệu. Mục "Phạm vi dự thi" ở đầu file (30/11)
+- [ ] Slide ≤10 trang (PDF): vấn đề, giải pháp, demo, số đo, tác động.
+  - Trang giải pháp phải ghi rõ phạm vi: 3 module là phần dự thi, cửa hàng MODA là Tài sản có sẵn.
+  - Mọi ảnh chụp cửa hàng phải có chú thích "nền có sẵn".
+  - Số đo chỉ nói về 3 module.
+- [ ] Video ≤3 phút (MP4), quay sản phẩm thật theo câu chuyện ở §2.1. Có các dòng phạm vi trên hình: thẻ mở đầu, nhãn lúc cửa hàng hiện ra lần đầu, chữ "Phần dự thi" trên thanh 4 bước, thẻ cuối (`docs/contest/video/README.md` §7c)
+- [ ] Chung kết: câu đầu của phần demo nói rõ cửa hàng là nền có sẵn, phần dự thi là 3 module (`KICH-BAN-DEMO.md` §2)
 - [ ] File .zip mã nguồn (không kèm `docs/contest/`, `.env*`, `public/yody/`, catalogue thử nghiệm cũ, `catalog_sample_10.csv`, dữ liệu Yody/Sobie)
 - [ ] Tag `tai-san-co-san` đã push. README §4 khớp với những gì thật sự có trong bản nộp
 - [ ] Sau khi nộp: không sửa code, không deploy lại tới hết 11/12

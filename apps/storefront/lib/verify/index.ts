@@ -1,5 +1,6 @@
 import 'server-only';
 import channelsFile from '@/data/verify/channels.json';
+import tinNhiemMangFile from '@/data/verify/tin-nhiem-mang.json';
 import { conversations } from '@/lib/conversations';
 import { getCatalog } from '@/lib/data/catalog';
 import { store } from '@/lib/data/store';
@@ -7,7 +8,7 @@ import { isLlmError, llm } from '@/lib/llm';
 import type { Order } from '@/lib/types';
 import { chatCheckIntent, extractClaims, type Claims } from './claims';
 import { explainVerdict } from './explain';
-import { checkClaims, officialChannels, type OfficialChannels, type OrderCheck, type OrderFacts } from './rules';
+import { checkClaims, officialChannels, trustRegistry, type OfficialChannels, type OrderCheck, type OrderFacts } from './rules';
 import type { VerifyOutcome } from './view';
 
 export * from './claims';
@@ -39,6 +40,9 @@ export async function chatIntent(text: string): Promise<'verify' | 'offer' | nul
   const { shop } = await getCatalog();
   return chatCheckIntent(text, { shopName: shop.name || null });
 }
+
+/** Sites certified by Tín Nhiệm Mạng (data/verify/tin-nhiem-mang.json, built by npm run build:tin-nhiem-mang). */
+const certifiedSites = trustRegistry(tinNhiemMangFile as { domains: Record<string, string | null> });
 
 /** The shop settings, the deployed site and data/verify/channels.json. */
 export async function shopChannels(): Promise<OfficialChannels> {
@@ -101,7 +105,7 @@ export async function verifyMessage(
 ): Promise<VerifyOutcome> {
   const [claims, channels] = await Promise.all([claimsOf(text, opts.signal), shopChannels()]);
   const orders = await lookUpOrders(claims.orderNumbers, { customerId: opts.customerId, email: opts.email?.trim().toLowerCase() || null });
-  const result = checkClaims(claims, { channels, orders, reported: reportedAccounts(claims.bankAccounts.map((a) => a.number)) });
+  const result = checkClaims(claims, { channels, orders, reported: reportedAccounts(claims.bankAccounts.map((a) => a.number)), certified: certifiedSites, text });
   const explanation = await explainVerdict(result, {
     llm: llm(),
     channels,

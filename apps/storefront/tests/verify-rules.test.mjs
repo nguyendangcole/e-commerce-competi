@@ -115,7 +115,8 @@ test('look-alike domains are named as such; similar words are not', () => {
 test('a strange link is a danger when the message poses as the shop, a warning otherwise', () => {
   const asShop = checkClaims(claims({ claimedSender: 'CSKH MODA', links: [link('example.com')] }), { channels });
   assert.equal(asShop.findings[0].level, 'danger');
-  const other = checkClaims(claims({ claimedSender: 'Ngân hàng X', links: [link('example.com')] }), { channels });
+  // Not a bank: a bank-signed message with a link is the bank_link rule (test at the end of this file).
+  const other = checkClaims(claims({ claimedSender: 'Ban tổ chức chương trình X', links: [link('example.com')] }), { channels });
   assert.equal(other.findings[0].level, 'warning');
   assert.equal(other.verdict, 'suspicious');
   assert.equal(other.headline, 'Tin nhắn có điểm không khớp với thông tin của MODA. Đừng làm theo khi chưa kiểm tra.');
@@ -210,4 +211,61 @@ test('an account on the warning list (approved decoy evidence) is called out, wi
   assert.deepEqual(two.findings.filter((x) => /account/.test(x.rule)).map((x) => x.rule), ['reported_account', 'unofficial_account']);
   // Off the list: as before.
   assert.equal(checkClaims(claims({ bankAccounts: [acc] }), { channels }).findings[0].rule, 'unofficial_account');
+});
+
+// From the research for docs/contest/KICH-BAN-DEMO.md (29/11/2026): carriers send tracking links on their
+// own domains and shippers call from personal mobiles; banks may not send links at all since 01/01/2025.
+const partnered = officialChannels({
+  shop: { name: 'MODA', phone: '1900 1234', email: 'hello@moda.store' },
+  extra: {
+    partners: [
+      { name: 'GHN (Giao Hàng Nhanh)', role: 'đơn vị giao hàng của MODA', domains: ['ghn.vn'], phones: ['1900 636677'], brands: ['ghn'] },
+      { name: 'GHTK (Giao Hàng Tiết Kiệm)', role: 'đơn vị giao hàng của MODA', domains: ['ghtk.vn'], phones: ['1900 6092'], brands: ['ghtk'] },
+      { name: 'MoMo', role: 'ví điện tử MODA nhận thanh toán', domains: ['momo.vn'], phones: ['1900 5454 41'], brands: ['momo'] },
+    ],
+  },
+});
+const cod1015 = new Map([[1015, { status: 'verified', facts: { number: 1015, placedAt: '2026-11-27T12:58:00Z', cancelled: false, financialStatus: 'pending', fulfillment: 'unfulfilled', paymentMethod: 'cod', totalVnd: 888000, shippingVnd: 0 } }]]);
+
+test("a partner's own site and hotline are not strangers; a look-alike of theirs is", () => {
+  assert.equal(partnered.partners.length, 3);
+  const tracking = checkClaims(claims({ topic: 'delivery', orderNumbers: [1015], links: [link('i.ghtk.vn/S1234')], phones: ['19006092'] }), { channels: partnered, orders: cod1015 });
+  assert.deepEqual(rules(tracking), ['ok:partner_link', 'ok:partner_phone', 'ok:order_matches']);
+  assert.equal(tracking.verdict, 'consistent');
+  assert.match(tracking.findings[0].text, /website chính thức của GHTK/);
+  const fake = checkClaims(claims({ topic: 'delivery', orderNumbers: [1015], links: [link('ghtk-giaolai.com')] }), { channels: partnered, orders: cod1015 });
+  assert.deepEqual(rules(fake).slice(0, 1), ['danger:lookalike_link']);
+  assert.match(fake.findings[0].text, /có chữ "ghtk" nhưng không phải website của GHTK \(Giao Hàng Tiết Kiệm\) \(ghtk\.vn\)/);
+  assert.equal(rules(checkClaims(claims({ links: [link('momo-hoantien.top')] }), { channels: partnered }))[0], 'danger:lookalike_link');
+  // Run together counts too (PhishVN: a whole part alone missed 30 of 35 verified phishing hosts with a
+  // partner's name), at the price of a rare real name like "momocafe.vn". A 3-letter name counts only
+  // whole or with digits: "ghnews.com" and "vienthonghn.vn" are someone else, "ghn888.com" is not.
+  for (const host of ['momoshopvip.com', 'hoantienmomo247.weebly.com', 'ghtk247.com', 'ghn888.com', 'momocafe.vn']) {
+    assert.equal(rules(checkClaims(claims({ links: [link(host)] }), { channels: partnered }))[0], 'danger:lookalike_link', host);
+  }
+  assert.deepEqual(rules(checkClaims(claims({ links: [link('ghnews.com'), link('vienthonghn.vn')] }), { channels: partnered })), ['warning:unofficial_link', 'warning:unofficial_link']);
+});
+
+test('a bank-signed message with a link is a fake bank (no bank sends links since 01/01/2025)', () => {
+  const v = checkClaims(claims({ claimedSender: 'Vietcombank', topic: 'account', links: [link('vcb-baomat.top')] }), { channels: partnered });
+  assert.deepEqual(rules(v), ['danger:bank_link']);
+  assert.equal(v.verdict, 'scam');
+  assert.match(v.findings[0].basis, /Thông tư 50\/2024\/TT-NHNN/);
+  assert.match(v.advice[0], /Không bấm link/);
+  // The same link signed by someone else is only "not the shop's".
+  assert.deepEqual(rules(checkClaims(claims({ claimedSender: 'Hệ thống', links: [link('vcb-baomat.top')] }), { channels: partnered })), ['warning:unofficial_link']);
+  // A wallet is not a bank: MoMo with a strange link is not judged by the banks' rule.
+  assert.deepEqual(rules(checkClaims(claims({ claimedSender: 'Ví điện tử', links: [link('uu-dai.top')] }), { channels: partnered })), ['warning:unofficial_link']);
+});
+
+test("a shipper's own mobile on a delivery notice is a note; asking for money makes it a warning again", () => {
+  const call = checkClaims(claims({ topic: 'delivery', orderNumbers: [1015], amounts: [{ text: '888.000đ', vnd: 888000 }], phones: ['0129876543'] }), { channels: partnered, orders: cod1015 });
+  assert.deepEqual(rules(call), ['ok:order_matches', 'info:unofficial_phone']);
+  assert.equal(call.verdict, 'consistent');
+  assert.match(call.findings[1].text, /Shipper thường gọi từ số di động riêng/);
+  const pay = checkClaims(claims({ topic: 'delivery', orderNumbers: [1015], phones: ['0129876543'], requests: { transfer: 'chuyển khoản trước giúp em' } }), { channels: partnered, orders: cod1015 });
+  assert.ok(rules(pay).includes('warning:unofficial_phone'), JSON.stringify(rules(pay)));
+  assert.notEqual(pay.verdict, 'consistent');
+  // Not a delivery: an unknown number stays a warning.
+  assert.deepEqual(rules(checkClaims(claims({ topic: 'refund', phones: ['0129876543'] }), { channels: partnered })), ['warning:unofficial_phone']);
 });

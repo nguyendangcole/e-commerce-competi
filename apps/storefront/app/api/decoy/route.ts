@@ -25,9 +25,9 @@ export async function POST(req: NextRequest) {
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (message.length > MAX_SCAMMER_CHARS) return fail(400, 'too_long', `Tin nhắn dài quá ${MAX_SCAMMER_CHARS} ký tự.`);
   try {
-    const { conversation, reply } = await startDecoy({ startedBy: 'simulation', firstMessage: message || null, signal: req.signal });
+    const { conversation, replies } = await startDecoy({ startedBy: 'simulation', firstMessage: message || null, signal: req.signal });
     const messages = conversations().messages(conversation.id, { audience: 'staff' }).map(decoyChannelMessage).filter(Boolean);
-    return ok({ conversation: decoyChannelConversation(conversation, PERSONA.name), messages, reply_id: reply?.id ?? null }, 201);
+    return ok({ conversation: decoyChannelConversation(conversation, PERSONA.name), messages, reply_ids: replies.map((m) => m.id) }, 201);
   } catch (err) {
     if (req.signal.aborted) return fail(499, 'aborted', 'Đã hủy.');
     console.error('[decoy] start failed:', err instanceof Error ? err.message : err);

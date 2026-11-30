@@ -44,7 +44,7 @@ export async function getCollection(handle: string | null | undefined): Promise<
     return {
       id: 0,
       handle: 'all',
-      title: 'All products',
+      title: 'Tất cả sản phẩm',
       url: '/collections/all',
       description: '',
       image: null,
@@ -70,12 +70,12 @@ export async function getCollectionProducts(handle: string | null | undefined, l
 }
 
 export const SORT_OPTIONS = [
-  ['manual', 'Featured'],
-  ['best-selling', 'Best selling'],
-  ['price-ascending', 'Price: low to high'],
-  ['price-descending', 'Price: high to low'],
-  ['created-descending', 'Newest'],
-  ['title-ascending', 'A–Z'],
+  ['manual', 'Nổi bật'],
+  ['best-selling', 'Bán chạy'],
+  ['price-ascending', 'Giá: thấp đến cao'],
+  ['price-descending', 'Giá: cao đến thấp'],
+  ['created-descending', 'Mới nhất'],
+  ['title-ascending', 'Tên: A–Z'],
 ] as const;
 
 export function sortProducts(products: Product[], sortBy: string, collection?: Collection | null): Product[] {

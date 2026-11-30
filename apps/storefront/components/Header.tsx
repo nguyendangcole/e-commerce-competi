@@ -277,7 +277,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
         <div
           className="announcement-bar"
           role="region"
-          aria-label="Store announcements"
+          aria-label="Thông báo của cửa hàng"
           style={
             {
               '--ann-bg': dflt(settings.announcement_bg, '#111111'),
@@ -319,14 +319,14 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
         data-hide-on-scroll={settings.sticky_header_hide ? '' : undefined}
       >
         <div className="site-header__inner">
-          <button type="button" className="tap-target site-header__burger" data-drawer-open="" aria-label="Open menu" aria-expanded="false" aria-controls="MobileDrawer">
+          <button type="button" className="tap-target site-header__burger" data-drawer-open="" aria-label="Mở menu" aria-expanded="false" aria-controls="MobileDrawer">
             <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
             </svg>
           </button>
 
           {/* Without a logo image the wordmark is the h1 on the home page only — every other template titles itself. */}
-          <a href="/" className="site-header__logo" aria-label={`${shop.name} — Home`}>
+          <a href="/" className="site-header__logo" aria-label={`${shop.name} — Trang chủ`}>
             {headerLogo ? (
               <img src={imgUrl(headerLogo, 'grande')} alt={shop.name} width={logoW} data-max-width={logoW} style={{ maxWidth: `${logoW}px` }} loading="eager" />
             ) : template.includes('index') ? (
@@ -336,7 +336,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
             )}
           </a>
 
-          <nav className="site-nav" aria-label="Main navigation">
+          <nav className="site-nav" aria-label="Menu chính">
             <ul className="site-nav__list">
               {links.map((link, i) => {
                 const hasChildren = link.links.length > 0;
@@ -383,7 +383,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
                                 <span className="mega-promo__body">
                                   {!isBlank(settings.mega_promo_heading) ? <span className="mega-promo__heading">{settings.mega_promo_heading}</span> : null}
                                   {!isBlank(settings.mega_promo_text) ? <span className="mega-promo__text">{settings.mega_promo_text}</span> : null}
-                                  <span className="mega-promo__cta">{`${dflt(settings.mega_promo_button, 'Shop now')} →`}</span>
+                                  <span className="mega-promo__cta">{`${dflt(settings.mega_promo_button, 'Mua ngay')} →`}</span>
                                 </span>
                               </a>
                             ) : null}
@@ -411,24 +411,24 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
 
           <div className="site-header__actions">
             {settings.show_search !== false ? (
-              <button type="button" className="tap-target" data-search-toggle="" aria-label="Search" aria-expanded="false" aria-controls="HeaderSearch">
+              <button type="button" className="tap-target" data-search-toggle="" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="HeaderSearch">
                 <SearchIcon />
               </button>
             ) : null}
 
             {/* The MODA Assistant page (docs/ASSISTANT-WORKSPACE.md § 3.1). */}
-            <a className={`tap-target${path === '/assistant' ? ' is-active' : ''}`} href="/assistant" aria-label={`${shop.name} Assistant`} title={`${shop.name} Assistant`}>
+            <a className={`tap-target${path === '/assistant' ? ' is-active' : ''}`} href="/assistant" aria-label={`Trợ lý ${shop.name}`} title={`Trợ lý ${shop.name}`}>
               <SparkleIcon />
             </a>
 
             {settings.show_account !== false ? (
-              <a className="tap-target site-header__action--desktop" href={accountUrl} aria-label={customer ? 'My account' : 'Sign in'}>
+              <a className="tap-target site-header__action--desktop" href={accountUrl} aria-label={customer ? 'Tài khoản của tôi' : 'Đăng nhập'}>
                 <AccountIcon className="icon" />
               </a>
             ) : null}
 
             {settings.show_wishlist !== false ? (
-              <a className="tap-target site-header__action--desktop site-header__wishlist" href={wishlistUrl} aria-label="Wishlist">
+              <a className="tap-target site-header__action--desktop site-header__wishlist" href={wishlistUrl} aria-label="Yêu thích">
                 <HeartIcon className="icon" />
                 <span className="cart-badge is-empty" data-wishlist-count="">
                   0
@@ -436,7 +436,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
               </a>
             ) : null}
 
-            <a className="tap-target site-header__cart" href="/cart" data-cart-toggle="" aria-label={`Cart (${cart.item_count} ${cart.item_count === 1 ? 'item' : 'items'})`}>
+            <a className="tap-target site-header__cart" href="/cart" data-cart-toggle="" aria-label={`Giỏ hàng (${cart.item_count} sản phẩm)`}>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
               </svg>
@@ -456,18 +456,18 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
                 type="text"
                 name="q"
                 enterKeyHint="search"
-                placeholder="Search products…"
+                placeholder="Tìm kiếm sản phẩm…"
                 autoComplete="off"
                 data-search-input=""
-                aria-label="Search products"
+                aria-label="Tìm kiếm sản phẩm"
                 {...(predictive
                   ? { role: 'combobox', 'aria-autocomplete': 'list' as const, 'aria-expanded': 'false' as const, 'aria-controls': 'HeaderSearchResults' }
                   : {})}
               />
-              <button type="submit" className="tap-target" aria-label="Search">
+              <button type="submit" className="tap-target" aria-label="Tìm kiếm">
                 <SearchIcon />
               </button>
-              <button type="button" className="tap-target" data-search-close="" aria-label="Close search">
+              <button type="button" className="tap-target" data-search-close="" aria-label="Đóng tìm kiếm">
                 <CloseIcon />
               </button>
             </form>
@@ -477,7 +477,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
                 <p className="header-search__status" data-search-status="" role="status" aria-live="polite"></p>
                 <ul className="header-search__hits" data-search-hits=""></ul>
                 <a className="header-search__all" data-search-all="" href="/search">
-                  View all results
+                  Xem tất cả kết quả
                 </a>
               </div>
             ) : null}
@@ -487,15 +487,15 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
 
       <div className="drawer-overlay" data-drawer-overlay=""></div>
 
-      <div id="MobileDrawer" className="mobile-drawer" data-drawer="" role="dialog" aria-modal="true" aria-label="Navigation menu" tabIndex={-1}>
+      <div id="MobileDrawer" className="mobile-drawer" data-drawer="" role="dialog" aria-modal="true" aria-label="Menu điều hướng" tabIndex={-1}>
         <div className="mobile-drawer__head">
-          <span className="mobile-drawer__title">Menu</span>
-          <button type="button" className="tap-target" data-drawer-close="" aria-label="Close menu">
+          <span className="mobile-drawer__title">Danh mục</span>
+          <button type="button" className="tap-target" data-drawer-close="" aria-label="Đóng menu">
             <CloseIcon />
           </button>
         </div>
 
-        <nav className="mobile-drawer__nav" aria-label="Mobile navigation">
+        <nav className="mobile-drawer__nav" aria-label="Menu di động">
           <ul className="mobile-drawer__list">
             {links.map((link, i) => (
               <li key={i} className="mobile-drawer__item">
@@ -504,7 +504,7 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
                     {link.title}
                   </a>
                   {link.links.length > 0 ? (
-                    <button type="button" className="tap-target mobile-drawer__toggle" data-submenu-toggle="" aria-expanded="false" aria-label={`Expand ${link.title}`}>
+                    <button type="button" className="tap-target mobile-drawer__toggle" data-submenu-toggle="" aria-expanded="false" aria-label={`Mở rộng ${link.title}`}>
                       <Chevron className="icon icon--sm" />
                     </button>
                   ) : null}
@@ -542,12 +542,12 @@ export default async function Header({ cart, customer }: { cart: Cart; customer:
         <div className="mobile-drawer__footer">
           {settings.show_account !== false ? (
             <a className="mobile-drawer__meta-link" href={accountUrl}>
-              <AccountIcon className="icon icon--sm" /> {customer ? 'My account' : 'Sign in / Create account'}
+              <AccountIcon className="icon icon--sm" /> {customer ? 'Tài khoản của tôi' : 'Đăng nhập / Đăng ký'}
             </a>
           ) : null}
           {settings.show_wishlist !== false ? (
             <a className="mobile-drawer__meta-link" href={wishlistUrl}>
-              <HeartIcon className="icon icon--sm" /> Wishlist
+              <HeartIcon className="icon icon--sm" /> Yêu thích
             </a>
           ) : null}
 

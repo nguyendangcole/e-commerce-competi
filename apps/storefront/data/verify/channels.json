@@ -1,5 +1,5 @@
 {
-  "about": "Official channels for 'Xác minh với chính chủ' (lib/verify/rules.ts), on top of the shop settings (name, phone, email) and the deployed site's domain (NEXT_PUBLIC_SITE_URL), which are added automatically. These come from the policy handbook data/knowledge/so_tay_chinh_sach_moda_store.md (header and §11). A link, phone or account that is not listed here or in the settings is reported as not the shop's. bankAccounts: the accounts the shop takes payment into; empty means the shop publishes none, so any account in a message is a stranger's. The account below is the demo shop's company account shown at checkout (checkout_bank_details in data/seed/tables.json); it is fictional (a 0000… number) and should also go into the handbook.",
+  "about": "Official channels for 'Xác minh với chính chủ' (lib/verify/rules.ts), on top of the shop settings (name, phone, email) and the deployed site's domain (NEXT_PUBLIC_SITE_URL), which are added automatically. These come from the policy handbook data/knowledge/so_tay_chinh_sach_moda_store.md (header and §11). A link, phone or account that is not listed here or in the settings is reported as not the shop's. bankAccounts: the accounts the shop takes payment into; empty means the shop publishes none, so any account in a message is a stranger's. The account below is the demo shop's company account shown at checkout (checkout_bank_details in data/seed/tables.json); it is fictional (a 0000… number) and should also go into the handbook. partners: the companies the shop works with, whose own sites and hotlines are not strangers: the carriers it ships with (the handbook says 'đơn vị vận chuyển đối tác'; the demo names GHN and GHTK) and MoMo, which the handbook lists as a payment method. Their domains and hotlines are the public ones (GHN 1900 636677 and ghn.vn per ghn.vn/blogs; GHTK 1900 6092 and ghtk.vn per ghtk.vn; MoMo 1900 5454 41 and momo.vn per momo.vn), checked 29/11/2026. brands: a host using one of these words is a look-alike, as a whole part (ghtk-giaolai.com) or run together (ghtk247.com, momoshopvip.com); a 3-letter word only whole or with digits (ghn888.com). giaohangtietkiem.vn is GHTK's site in the Tín Nhiệm Mạng registry of certified organisations (read from PhishVN, CC BY 4.0, 30/11/2026). See docs/contest/DANH-GIA-DU-LIEU-THAT.md. banks: the Vietnamese banks, for spotting look-alikes of them (\"techcombank.huy-the-visa-vn.com\", \"acb-vip.com\"): a host using one of their brand words is a look-alike unless it is one of any bank's real domains, which count as known sites instead. Names and most domains come from the Tín Nhiệm Mạng registry (data/verify/tin-nhiem-mang.json); the other domains are the banks' own sites among PhishVN's legitimate rows (Tranco): bidv.vn, bidvmetlife.com.vn, vietinbankamc.vn, acb.vn, vpbanks.com.vn, isacombank.com.vn, hdbank.vn, lpbank.com.vn, ncb-bank.vn, scb.co.th; techcombank.com is the site of Techcombank's own fraud warning (docs/contest/KICH-BAN-DEMO.md §6.1). Built 30/11/2026, see docs/contest/DANH-GIA-DU-LIEU-THAT.md.",
   "domains": [
     "modastore.vn"
   ],
@@ -15,6 +15,391 @@
       "number": "000020261234",
       "bank": "Vietcombank",
       "holder": "CONG TY TNHH MODA FASHION"
+    }
+  ],
+  "partners": [
+    {
+      "name": "GHN (Giao Hàng Nhanh)",
+      "role": "đơn vị giao hàng của MODA",
+      "domains": [
+        "ghn.vn"
+      ],
+      "phones": [
+        "1900 636677"
+      ],
+      "brands": [
+        "ghn",
+        "giaohangnhanh"
+      ]
+    },
+    {
+      "name": "GHTK (Giao Hàng Tiết Kiệm)",
+      "role": "đơn vị giao hàng của MODA",
+      "domains": [
+        "ghtk.vn",
+        "giaohangtietkiem.vn"
+      ],
+      "phones": [
+        "1900 6092"
+      ],
+      "brands": [
+        "ghtk",
+        "giaohangtietkiem"
+      ]
+    },
+    {
+      "name": "MoMo",
+      "role": "ví điện tử MODA nhận thanh toán",
+      "domains": [
+        "momo.vn"
+      ],
+      "phones": [
+        "1900 5454 41"
+      ],
+      "brands": [
+        "momo"
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "name": "Vietcombank (Ngân Hàng TMCP Ngoại thương Việt Nam)",
+      "domains": [
+        "vietcombank.com.vn"
+      ],
+      "brands": [
+        "vietcombank",
+        "vcb",
+        "vcbbank"
+      ]
+    },
+    {
+      "name": "VietinBank (Ngân Hàng TMCP Công Thương Việt Nam)",
+      "domains": [
+        "vietinbank.vn",
+        "vietinbankamc.vn"
+      ],
+      "brands": [
+        "vietinbank"
+      ]
+    },
+    {
+      "name": "BIDV (Ngân Hàng TMCP Đầu tư và Phát triển Việt Nam)",
+      "domains": [
+        "bidv.com.vn",
+        "bidv.vn",
+        "bidvmetlife.com.vn"
+      ],
+      "brands": [
+        "bidv"
+      ]
+    },
+    {
+      "name": "Agribank - Ngân hàng nông nghiệp và phát triển nông thôn",
+      "domains": [
+        "agribank.com.vn"
+      ],
+      "brands": [
+        "agribank"
+      ]
+    },
+    {
+      "name": "Techcombank (Ngân hàng TMCP Kỹ Thương Việt Nam)",
+      "domains": [
+        "techcombank.com.vn",
+        "techcombank.com"
+      ],
+      "brands": [
+        "techcombank",
+        "tcb"
+      ]
+    },
+    {
+      "name": "MB (Ngân hàng TMCP Quân đội)",
+      "domains": [
+        "mbbank.com.vn"
+      ],
+      "brands": [
+        "mbbank"
+      ]
+    },
+    {
+      "name": "ACB (Ngân hàng TMCP Á Châu)",
+      "domains": [
+        "acb.com.vn",
+        "acb.vn"
+      ],
+      "brands": [
+        "acb",
+        "acbbank"
+      ]
+    },
+    {
+      "name": "VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)",
+      "domains": [
+        "vpbank.com.vn",
+        "vpbanks.com.vn"
+      ],
+      "brands": [
+        "vpbank"
+      ]
+    },
+    {
+      "name": "TPBank (Ngân hàng TMCP Tiên Phong)",
+      "domains": [
+        "tpb.vn"
+      ],
+      "brands": [
+        "tpbank",
+        "tpb"
+      ]
+    },
+    {
+      "name": "Sacombank (Ngân hàng TMCP Sài Gòn Thương Tín)",
+      "domains": [
+        "sacombank.com.vn",
+        "isacombank.com.vn"
+      ],
+      "brands": [
+        "sacombank"
+      ]
+    },
+    {
+      "name": "VIB (Ngân hàng TMCP Quốc tế Việt Nam)",
+      "domains": [
+        "vib.com.vn"
+      ],
+      "brands": [
+        "vib"
+      ]
+    },
+    {
+      "name": "SHB (Ngân hàng TMCP Sài Gòn – Hà Nội)",
+      "domains": [
+        "shb.com.vn"
+      ],
+      "brands": [
+        "shb"
+      ]
+    },
+    {
+      "name": "HDBank (Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh)",
+      "domains": [
+        "hdbank.com.vn",
+        "hdbank.vn"
+      ],
+      "brands": [
+        "hdbank"
+      ]
+    },
+    {
+      "name": "OCB (Ngân hàng TMCP Phương Đông)",
+      "domains": [
+        "ocb.com.vn"
+      ],
+      "brands": [
+        "ocb"
+      ]
+    },
+    {
+      "name": "MSB (Ngân hàng TMCP Hàng hải Việt Nam)",
+      "domains": [
+        "msb.com.vn"
+      ],
+      "brands": [
+        "msb",
+        "maritimebank"
+      ]
+    },
+    {
+      "name": "SeABank (Ngân Hàng TMCP Đông Nam Á)",
+      "domains": [
+        "seabank.com.vn"
+      ],
+      "brands": [
+        "seabank"
+      ]
+    },
+    {
+      "name": "Eximbank (Ngân Hàng TMCP Xuất Nhập Khẩu Việt Nam)",
+      "domains": [
+        "eximbank.com.vn"
+      ],
+      "brands": [
+        "eximbank"
+      ]
+    },
+    {
+      "name": "LPBank (Ngân Hàng TMCP Bưu điện Liên Việt)",
+      "domains": [
+        "lienvietpostbank.com.vn",
+        "lpbank.com.vn"
+      ],
+      "brands": [
+        "lpbank",
+        "lienvietpostbank"
+      ]
+    },
+    {
+      "name": "SCB (Ngân hàng TMCP Sài Gòn)",
+      "domains": [
+        "scb.com.vn"
+      ],
+      "brands": [
+        "scb"
+      ]
+    },
+    {
+      "name": "Siam Commercial Bank (Ngân hàng Commercial Siam Bank Việt Nam)",
+      "domains": [
+        "scb.co.th"
+      ],
+      "brands": []
+    },
+    {
+      "name": "Nam A Bank (Ngân hàng TMCP Nam Á)",
+      "domains": [
+        "namabank.com.vn"
+      ],
+      "brands": [
+        "namabank"
+      ]
+    },
+    {
+      "name": "Bac A Bank (Ngân hàng TMCP Bắc Á)",
+      "domains": [
+        "baca-bank.vn"
+      ],
+      "brands": [
+        "bacabank"
+      ]
+    },
+    {
+      "name": "PVcomBank (Ngân hàng TMCP Đại chúng)",
+      "domains": [
+        "pvcombank.com.vn"
+      ],
+      "brands": [
+        "pvcombank"
+      ]
+    },
+    {
+      "name": "ABBANK (Ngân hàng TMCP An Bình)",
+      "domains": [
+        "abbank.vn"
+      ],
+      "brands": [
+        "abbank"
+      ]
+    },
+    {
+      "name": "KienlongBank (Ngân hàng TMCP Kiên Long)",
+      "domains": [
+        "kienlongbank.com"
+      ],
+      "brands": [
+        "kienlongbank"
+      ]
+    },
+    {
+      "name": "BAOVIET Bank (Ngân hàng TMCP Bảo Việt)",
+      "domains": [
+        "baovietbank.vn"
+      ],
+      "brands": [
+        "baovietbank"
+      ]
+    },
+    {
+      "name": "Saigonbank (Ngân hàng TMCP Sài Gòn Công Thương)",
+      "domains": [
+        "saigonbank.com.vn"
+      ],
+      "brands": [
+        "saigonbank"
+      ]
+    },
+    {
+      "name": "NCB",
+      "domains": [
+        "ncb-bank.vn"
+      ],
+      "brands": [
+        "ncb",
+        "ncbbank"
+      ]
+    },
+    {
+      "name": "PGBank (Ngân Hàng TMCP Xăng Dầu Petrolimex)",
+      "domains": [
+        "pgbank.com.vn"
+      ],
+      "brands": [
+        "pgbank"
+      ]
+    },
+    {
+      "name": "GPBank (Ngân hàng Thương mại TNHH MTV Dầu Khí Toàn Cầu)",
+      "domains": [
+        "gpbank.com.vn"
+      ],
+      "brands": [
+        "gpbank"
+      ]
+    },
+    {
+      "name": "OceanBank (Ngân hàng Thương mại TNHH MTV Đại Dương)",
+      "domains": [
+        "oceanbank.vn"
+      ],
+      "brands": [
+        "oceanbank"
+      ]
+    },
+    {
+      "name": "VietABank (Ngân hàng TMCP Việt Á)",
+      "domains": [
+        "vietabank.com.vn"
+      ],
+      "brands": [
+        "vietabank"
+      ]
+    },
+    {
+      "name": "Vietbank (Ngân hàng TMCP Việt Nam Thương Tín)",
+      "domains": [
+        "vietbank.com.vn"
+      ],
+      "brands": [
+        "vietbank"
+      ]
+    },
+    {
+      "name": "DongA Bank (Ngân hàng TMCP Đông Á)",
+      "domains": [
+        "dongabank.com.vn"
+      ],
+      "brands": [
+        "dongabank"
+      ]
+    },
+    {
+      "name": "BVBank (Ngân hàng TMCP Bản Việt)",
+      "domains": [
+        "bvbank.net.vn"
+      ],
+      "brands": [
+        "bvbank"
+      ]
+    },
+    {
+      "name": "CBBank (Ngân hàng Thương mại TNHH MTV Xây dựng Việt Nam)",
+      "domains": [
+        "cbbank.vn"
+      ],
+      "brands": [
+        "cbbank"
+      ]
     }
   ]
 }

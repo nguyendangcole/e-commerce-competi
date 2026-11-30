@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     };`;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning>
       <head>
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         {/* No automatic tap-to-call: a scammer's number quoted in the chat must not become a link (explicit tel: links still work). */}
@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: assistantDock }} />
       </head>
       <StaticBody className={`template-${template.replace(/\./g, '-')}`}>
-        <a className="skip-link" href="#MainContent">Skip to content</a>
+        <a className="skip-link" href="#MainContent">Chuyển đến nội dung chính</a>
         {children}
         <script dangerouslySetInnerHTML={{ __html: themeSettings }} />
         {/* Deferred: still runs before DOMContentLoaded, so snippet scripts that wait for it find theme.* ready. */}

@@ -97,10 +97,10 @@ export default async function ProductTabs() {
                 <div className="ptabs__countdown" data-countdown="" data-end={settings.ptabs_countdown_end}>
                   {!isBlank(settings.ptabs_countdown_label) ? <span className="ptabs__countdown-label">{settings.ptabs_countdown_label}</span> : null}
                   <span className="ptabs__countdown-boxes">
-                    <span className="ptabs__cd-box"><strong data-cd-days="">00</strong><small>D</small></span>
-                    <span className="ptabs__cd-box"><strong data-cd-hours="">00</strong><small>H</small></span>
-                    <span className="ptabs__cd-box"><strong data-cd-mins="">00</strong><small>M</small></span>
-                    <span className="ptabs__cd-box"><strong data-cd-secs="">00</strong><small>S</small></span>
+                    <span className="ptabs__cd-box"><strong data-cd-days="">00</strong><small>Ngày</small></span>
+                    <span className="ptabs__cd-box"><strong data-cd-hours="">00</strong><small>Giờ</small></span>
+                    <span className="ptabs__cd-box"><strong data-cd-mins="">00</strong><small>Phút</small></span>
+                    <span className="ptabs__cd-box"><strong data-cd-secs="">00</strong><small>Giây</small></span>
                   </span>
                 </div>
               ) : null}
@@ -140,12 +140,12 @@ export default async function ProductTabs() {
                   {rail ? (
                     <div className="rail" data-rail="">
                       {grid}
-                      <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Previous products">
+                      <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Sản phẩm trước">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M15.75 19.5 8.25 12l7.5-7.5" />
                         </svg>
                       </button>
-                      <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Next products">
+                      <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Sản phẩm tiếp theo">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
@@ -156,7 +156,7 @@ export default async function ProductTabs() {
                   )}
                   <div className="ptabs__more">
                     <a className="section-link" href={t.collection!.url}>
-                      View all
+                      Xem tất cả
                     </a>
                   </div>
                 </div>

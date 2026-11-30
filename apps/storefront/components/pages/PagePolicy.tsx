@@ -8,8 +8,8 @@ export default async function PagePolicy({ page }: { page: Page }) {
         <h1 className="section-title">{page.title}</h1>
       </header>
       <div className="policy__layout">
-        <nav className="policy__toc" data-policy-toc="" aria-label="On this page" hidden>
-          <p className="policy__toc-title">Contents</p>
+        <nav className="policy__toc" data-policy-toc="" aria-label="Trên trang này" hidden>
+          <p className="policy__toc-title">Mục lục</p>
           <ul data-policy-toc-list=""></ul>
         </nav>
         <div className="policy__body rte" data-policy-body="" dangerouslySetInnerHTML={{ __html: page.content }} />

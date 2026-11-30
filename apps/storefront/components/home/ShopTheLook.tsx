@@ -47,9 +47,9 @@ const SCRIPT = `
           '</div>' +
           '<div class="stl__actions">' +
             (variant
-              ? '<button type="button" class="btn btn--primary" data-quick-add="' + variant.id + '">Quick add</button>'
-              : '<span class="btn btn--secondary" style="pointer-events:none;opacity:.5">Sold out</span>') +
-            '<a class="btn btn--secondary" href="' + url + '">View</a>' +
+              ? '<button type="button" class="btn btn--primary" data-quick-add="' + variant.id + '">Thêm nhanh</button>'
+              : '<span class="btn btn--secondary" style="pointer-events:none;opacity:.5">Hết hàng</span>') +
+            '<a class="btn btn--secondary" href="' + url + '">Xem</a>' +
           '</div>'
         );
       }
@@ -68,7 +68,7 @@ const SCRIPT = `
 
           var handle = pin.getAttribute('data-handle');
           if (!handle) {
-            body.innerHTML = '<span class="stl__loading">Assign a product to this pin.</span>';
+            body.innerHTML = '<span class="stl__loading">Chưa gắn sản phẩm cho điểm này.</span>';
             return;
           }
           fetch('/products/' + handle + '.js')
@@ -81,7 +81,7 @@ const SCRIPT = `
               body.innerHTML = productHtml(product);
             })
             .catch(function () {
-              body.innerHTML = '<a class="stl__product-title" href="/products/' + encodeURIComponent(handle) + '">View product →</a>';
+              body.innerHTML = '<a class="stl__product-title" href="/products/' + encodeURIComponent(handle) + '">Xem sản phẩm →</a>';
             });
         });
       });

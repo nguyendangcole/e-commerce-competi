@@ -73,16 +73,16 @@ export default async function RecentlyViewed({ product }: { product: Product }) 
   return (
     <>
       <section className="pdp__recent" data-recently-viewed="" data-handle={product.handle} hidden>
-        <h2 className="section-title pdp__section-title">{settings.pdp_recently_title || 'Recently viewed'}</h2>
+        <h2 className="section-title pdp__section-title">{settings.pdp_recently_title || 'Đã xem gần đây'}</h2>
         <div className="rail" data-rail="">
           {/* Filled by the script, possibly before hydration: opaque to React so the extra children cannot fail it. */}
           <div className="pdp__related-track" data-rail-track="" data-recent-track="" dangerouslySetInnerHTML={{ __html: '' }} />
-          <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Previous products">
+          <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Sản phẩm trước">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15.75 19.5 8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Next products">
+          <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Sản phẩm tiếp theo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>

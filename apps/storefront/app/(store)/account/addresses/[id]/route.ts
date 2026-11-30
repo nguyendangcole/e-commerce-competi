@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { siteUrl } from '@/lib/origin';
 
 /**
  * GET /account/addresses/<id>[?_method=delete] — the Xóa link's href when
@@ -6,5 +7,5 @@ import { NextResponse, type NextRequest } from 'next/server';
  * the address book; the POST (lib/handlers/account.ts) does the work.
  */
 export function GET(req: NextRequest) {
-  return NextResponse.redirect(new URL('/account/addresses', req.nextUrl.origin), 303);
+  return NextResponse.redirect(siteUrl(req, '/account/addresses'), 303);
 }

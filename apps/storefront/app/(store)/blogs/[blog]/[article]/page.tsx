@@ -58,9 +58,9 @@ export default async function ArticlePage({ params }: Props) {
       <Breadcrumbs article={article} blog={blog} />
       <article className="page-container section-pad article" style={{ maxWidth: '780px' }}>
         <p className="article__meta">
-          <time dateTime={date(article.published_at, '%Y-%m-%d')}>{date(article.published_at, '%b %e, %Y')}</time>
+          <time dateTime={date(article.published_at, '%Y-%m-%d')}>{date(article.published_at, '%d/%m/%Y')}</time>
           {article.author ? <> · <span className="article__author">{article.author}</span></> : null}
-          {blog.comments_enabled ? <> · <a href="#ArticleComments">{`${article.comments_count} ${article.comments_count === 1 ? 'comment' : 'comments'}`}</a></> : null}
+          {blog.comments_enabled ? <> · <a href="#ArticleComments">{`${article.comments_count} bình luận`}</a></> : null}
         </p>
 
         <h1 className="section-title" style={{ marginBottom: '1.5rem' }}>{article.title}</h1>
@@ -82,7 +82,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="rte" dangerouslySetInnerHTML={{ __html: article.content }} />
 
         {article.tags.length > 0 ? (
-          <ul className="article__tags" aria-label="Article tags">
+          <ul className="article__tags" aria-label="Thẻ bài viết">
             {article.tags.map((tag) => (
               <li key={tag}><a className="article__tag" href={`${blog.url}/tagged/${encodeURIComponent(tag)}`}>{tag.trim()}</a></li>
             ))}
@@ -92,15 +92,15 @@ export default async function ArticlePage({ params }: Props) {
         <ShareButtons url={`${shop.url}${article.url}`} title={article.title} image={shareImage} />
 
         {prevUrl || nextUrl ? (
-          <nav className="article__nav" aria-label="Article navigation">
-            {prevUrl ? <a className="article__nav-link" href={prevUrl} rel="prev">← Previous post</a> : <span></span>}
-            {nextUrl ? <a className="article__nav-link article__nav-link--next" href={nextUrl} rel="next">Next post →</a> : null}
+          <nav className="article__nav" aria-label="Điều hướng bài viết">
+            {prevUrl ? <a className="article__nav-link" href={prevUrl} rel="prev">← Bài trước</a> : <span></span>}
+            {nextUrl ? <a className="article__nav-link article__nav-link--next" href={nextUrl} rel="next">Bài tiếp theo →</a> : null}
           </nav>
         ) : null}
 
         {blog.comments_enabled ? (
           <section className="article__comments" id="ArticleComments">
-            <h2 className="section-title article__comments-title">Comments ({article.comments_count})</h2>
+            <h2 className="section-title article__comments-title">Bình luận ({article.comments_count})</h2>
 
             {article.comments_count > 0 ? (
               <ul className="comment-list">
@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: Props) {
                   <li key={i} className="comment">
                     <p className="comment__head">
                       <span className="comment__author">{comment.author}</span>
-                      <time className="comment__date" dateTime={date(comment.created_at, '%Y-%m-%d')}>{date(comment.created_at, '%b %e, %Y')}</time>
+                      <time className="comment__date" dateTime={date(comment.created_at, '%Y-%m-%d')}>{date(comment.created_at, '%d/%m/%Y')}</time>
                     </p>
                     <div className="comment__body rte" dangerouslySetInnerHTML={{ __html: newlineToBr(comment.body) }} />
                   </li>
@@ -118,14 +118,14 @@ export default async function ArticlePage({ params }: Props) {
 
             <LiquidForm type="new_comment" action={`${article.url}/comments`} returnTo={article.url}>
               {form.posted_successfully ? (
-                <p className="form-success">Thanks! Your comment will appear once it’s approved.</p>
+                <p className="form-success">Cảm ơn bạn! Bình luận sẽ hiển thị sau khi được duyệt.</p>
               ) : (
                 <>
-                  {form.errors.length ? <p className="form-errors">Your comment couldn’t be posted. Please check your name, email and message.</p> : null}
-                  <h3 className="comment-form__title">Leave a comment</h3>
+                  {form.errors.length ? <p className="form-errors">Chưa gửi được bình luận. Vui lòng kiểm tra lại họ tên, email và nội dung.</p> : null}
+                  <h3 className="comment-form__title">Để lại bình luận</h3>
                   <div className="comment-form">
                     <div className="comment-form__row">
-                      <label className="comment-form__label" htmlFor="CommentAuthor">Full name</label>
+                      <label className="comment-form__label" htmlFor="CommentAuthor">Họ và tên</label>
                       <input className="input" type="text" id="CommentAuthor" name="comment[author]" defaultValue={form.values.author ?? ''} required autoComplete="name" />
                     </div>
                     <div className="comment-form__row">
@@ -133,11 +133,11 @@ export default async function ArticlePage({ params }: Props) {
                       <input className="input" type="email" id="CommentEmail" name="comment[email]" defaultValue={form.values.email ?? ''} required autoComplete="email" />
                     </div>
                     <div className="comment-form__row comment-form__row--full">
-                      <label className="comment-form__label" htmlFor="CommentBody">Comment</label>
+                      <label className="comment-form__label" htmlFor="CommentBody">Bình luận</label>
                       <textarea className="input" id="CommentBody" name="comment[body]" rows={5} required defaultValue={form.values.body ?? ''} />
                     </div>
                     <div className="comment-form__row comment-form__row--full">
-                      <button type="submit" className="btn btn--primary">Post comment</button>
+                      <button type="submit" className="btn btn--primary">Gửi bình luận</button>
                     </div>
                   </div>
                 </>
@@ -146,7 +146,7 @@ export default async function ArticlePage({ params }: Props) {
           </section>
         ) : null}
 
-        <p style={{ marginTop: '2.5rem' }}><a className="section-link" href={blog.url}>← Back to {blog.title}</a></p>
+        <p style={{ marginTop: '2.5rem' }}><a className="section-link" href={blog.url}>← Quay lại {blog.title}</a></p>
       </article>
     </>
   );

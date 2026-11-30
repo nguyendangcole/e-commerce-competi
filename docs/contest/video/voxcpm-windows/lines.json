@@ -1,0 +1,18 @@
+{
+ "about": "13 câu dẫn của video demo MODA (bản dễ đọc cho TTS: 'ây ai' = AI, 'ô tê pê' = OTP, 'một không không ba' = #1003). Lấy từ docs/contest/video/work/narration.json ngày 29/11/2026.",
+ "lines": {
+  "title": "MODA: bàn làm việc chung giữa ây ai và con người, giúp khách mua sắm online không bị lừa bởi tin nhắn mạo danh shop.",
+  "receive": "Chị Mai nhận được tin nhắn tự xưng là MODA: đơn một không không ba bị lỗi kho, bấm link để hoàn tiền, rồi đọc mã ô tê pê cho nhân viên.",
+  "paste": "Chị dán nguyên văn vào trợ lý chính thức của shop. Ây ai tách ra từng lời khẳng định, rồi các quy tắc cố định đối chiếu với đơn hàng thật, kênh liên hệ chính thức và chính sách của shop.",
+  "verdict": "Kết luận: lừa đảo, kèm bằng chứng. Shop không bao giờ hỏi mã ô tê pê. Link rút gọn che giấu địa chỉ thật. Số điện thoại không phải của shop. Và đơn một không không ba đã giao xong, không có khoản hoàn tiền nào.",
+  "montage": "Cùng cách đối chiếu đó bắt được nhiều kiểu lừa khác: tin biết đúng mã đơn và số tiền nhưng đòi mã ô tê pê, giả hãng giao hàng đòi phí giao lại, giả ngân hàng bắt cài ứng dụng. Còn tin thật của hãng giao hàng thì được báo là khớp.",
+  "askHuman": "Chị Mai bấm gặp nhân viên.",
+  "brief": "Trên bàn làm việc, nhân viên Lan thấy ngay cuộc trò chuyện trong nhóm khách cần người, kèm thẻ tóm tắt do ây ai viết: khách cần gì, tâm trạng ra sao, và việc nên làm trước.",
+  "takeOver": "Lan bấm nhận chat. Từ lúc đó, ây ai im lặng hoàn toàn với khách, kể cả câu trả lời đang soạn dở cũng bị hủy, vì máy chủ kiểm tra ai đang giữ cuộc trò chuyện trước mỗi tin gửi đi.",
+  "decoyStart": "Không dừng ở việc chặn, nhân viên Lan bấm nút giao cho mồi nhử. Cô Tư là ây ai đóng vai một nạn nhân hư cấu. Trong video này, thành viên của đội đóng vai kẻ gian.",
+  "decoyChat": "Cô Tư trả lời chậm, hay hỏi lại, gõ phím như người lớn tuổi, và không bao giờ đưa mã ô tê pê hay chuyển tiền. Kẻ gian sốt ruột, rồi tự gửi số tài khoản nhận tiền.",
+  "evidence": "Số tài khoản, ngân hàng, tên chủ tài khoản và đường link được ghi lại làm bằng chứng. Nhưng chỉ khi nhân viên bấm duyệt, tài khoản mới vào danh sách cảnh báo.",
+  "loop": "Vòng lặp khép lại: từ giờ, khách nào kiểm tra tin nhắn có tài khoản này đều được cảnh báo ngay. Ví điện tử và ngân hàng cũng tra được qua ây pi ai, trước khi khách bấm chuyển tiền.",
+  "end": "Ây ai làm phần lớn việc. Con người quyết định ở những điểm quan trọng."
+ }
+}

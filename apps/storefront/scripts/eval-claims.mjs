@@ -6,6 +6,7 @@
  *
  *   npm run eval:claims              (reads .env.local; one LLM call per sample)
  *   npm run eval:claims -- --verbose (also prints every extraction)
+ *   npm run eval:claims -- --set=thuc-te   (held-out samples written from real-world warnings; --set=all for both)
  *
  * Add held-out samples written by someone who has not read the rules: the
  * rules were written with these samples in view, so their score here is
@@ -15,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { createLlm, llmConfigFromEnv } from '../lib/llm/client.ts';
 import { extractClaims, ruleClaims } from '../lib/verify/claims.ts';
 import { explainVerdict } from '../lib/verify/explain.ts';
-import { checkClaims, officialChannels } from '../lib/verify/rules.ts';
+import { checkClaims, officialChannels, trustRegistry } from '../lib/verify/rules.ts';
 import { compareClaims, SCORED_FIELDS, view } from '../tests/fixtures/compare-claims.mjs';
 
 // The demo shop's settings (data/seed/tables.json) plus data/verify/channels.json, as the app sees them.
@@ -23,6 +24,8 @@ const channels = officialChannels({
   shop: { name: 'MODA', phone: '1900 1234', email: 'hello@moda.store' },
   extra: JSON.parse(readFileSync(new URL('../data/verify/channels.json', import.meta.url), 'utf8')),
 });
+// The Tín Nhiệm Mạng registry, as lib/verify/index.ts gives it to the rules.
+const certified = trustRegistry(JSON.parse(readFileSync(new URL('../data/verify/tin-nhiem-mang.json', import.meta.url), 'utf8')));
 /** Plan §4: a scam must be called a scam; a genuine message must raise no alarm. */
 const verdictRight = (sample, verdict) => (sample.scam ? verdict === 'scam' : verdict === 'consistent' || verdict === 'unknown');
 
@@ -30,14 +33,22 @@ const VERBOSE = process.argv.includes('--verbose');
 /** Also write the explanation (step 3) for each sample, to read by eye; one more LLM call each. */
 const EXPLAIN = process.argv.includes('--explain');
 const explained = { llm: 0, template: 0, reasons: [] };
-const { samples } = JSON.parse(readFileSync(new URL('../tests/fixtures/claim-samples.json', import.meta.url), 'utf8'));
+// goc: the samples the rules were written with (optimistic); thuc-te: held-out, from police and press warnings.
+const SETS = { goc: 'claim-samples.json', 'thuc-te': 'claim-samples-thuc-te.json' };
+const SET = (process.argv.find((a) => a.startsWith('--set=')) ?? '--set=goc').slice(6);
+const files = SET === 'all' ? Object.values(SETS) : [SETS[SET]];
+if (!files[0]) {
+  console.log(`✖ Unknown --set=${SET} (goc, thuc-te, all).`);
+  process.exit(1);
+}
+const samples = files.flatMap((f) => JSON.parse(readFileSync(new URL(`../tests/fixtures/${f}`, import.meta.url), 'utf8')).samples);
 const llm = createLlm(llmConfigFromEnv(process.env));
 if (!llm.configured) {
   console.log('✖ Set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL first (npm run check:llm).');
   process.exit(1);
 }
 
-const score = { llm: { ok: 0, fields: 0, fallback: 0, dropped: 0, ms: [], caught: 0, alarms: 0 }, rules: { ok: 0, fields: 0, caught: 0, alarms: 0 } };
+const score = { llm: { ok: 0, fields: 0, fallback: 0, dropped: 0, ms: [], caught: 0, flagged: 0, alarms: 0 }, rules: { ok: 0, fields: 0, caught: 0, flagged: 0, alarms: 0 } };
 const fieldMiss = { llm: Object.fromEntries(SCORED_FIELDS.map((f) => [f, 0])), rules: Object.fromEntries(SCORED_FIELDS.map((f) => [f, 0])) };
 const show = (d) => d.map((x) => `${x.field}: got ${JSON.stringify(x.got)}, want ${JSON.stringify(x.want)}`).join('; ');
 
@@ -54,14 +65,15 @@ for (const s of samples) {
   if (c.source === 'rules') score.llm.fallback += 1;
   score.llm.dropped += c.dropped;
   score.llm.ms.push(ms);
-  const verdictLlm = checkClaims(c, { channels });
+  const verdictLlm = checkClaims(c, { channels, certified, text: s.text });
   const vl = verdictLlm.verdict;
-  const vr = checkClaims(r, { channels }).verdict;
+  const vr = checkClaims(r, { channels, certified, text: s.text }).verdict;
   for (const [k, diffs, verdict] of [['llm', dl, vl], ['rules', dr, vr]]) {
     if (!diffs.length) score[k].ok += 1;
     score[k].fields += SCORED_FIELDS.length - diffs.length;
     for (const d of diffs) fieldMiss[k][d.field] += 1;
     if (s.scam && verdict === 'scam') score[k].caught += 1;
+    if (s.scam && (verdict === 'scam' || verdict === 'suspicious')) score[k].flagged += 1;
     if (!s.scam && (verdict === 'scam' || verdict === 'suspicious')) score[k].alarms += 1;
   }
 
@@ -87,9 +99,9 @@ const ms = score.llm.ms.sort((a, b) => a - b);
 const misses = (k) => Object.entries(fieldMiss[k]).filter(([, v]) => v).map(([f, v]) => `${f} ${v}`).join(', ') || 'none';
 const scams = samples.filter((s) => s.scam).length;
 const genuine = n - scams;
-console.log(`\nSamples: ${n} (${scams} scam, ${genuine} genuine)`);
-console.log(`Verdict (LLM claims → rules): caught ${score.llm.caught}/${scams} scams, false alarms on ${score.llm.alarms}/${genuine} genuine messages.`);
-console.log(`Verdict (rules alone):        caught ${score.rules.caught}/${scams} scams, false alarms on ${score.rules.alarms}/${genuine} genuine messages.`);
+console.log(`\nSamples: ${n} (${scams} scam, ${genuine} genuine; set ${SET})`);
+console.log(`Verdict (LLM claims → rules): caught ${score.llm.caught}/${scams} scams (flagged ${score.llm.flagged}/${scams} as scam or suspicious), false alarms on ${score.llm.alarms}/${genuine} genuine messages.`);
+console.log(`Verdict (rules alone):        caught ${score.rules.caught}/${scams} scams (flagged ${score.rules.flagged}/${scams} as scam or suspicious), false alarms on ${score.rules.alarms}/${genuine} genuine messages.`);
 console.log(`Claims, LLM:   ${score.llm.ok}/${n} samples fully right, ${score.llm.fields}/${total} fields. Misses: ${misses('llm')}.`);
 console.log(`               fell back to rules ${score.llm.fallback}×, dropped ${score.llm.dropped} unbacked value(s), median ${ms[Math.floor(ms.length / 2)]} ms, max ${ms.at(-1)} ms`);
 console.log(`Claims, rules: ${score.rules.ok}/${n} samples fully right, ${score.rules.fields}/${total} fields. Misses: ${misses('rules')}.`);

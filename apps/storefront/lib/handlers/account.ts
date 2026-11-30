@@ -6,6 +6,7 @@ import { store, type CustomerRecord } from '../data/store';
 import { errorMessage, formRedirectUrl, isEmail } from '../forms';
 import { currentSearch } from '../request';
 import { returnTo, type FormBody } from './types';
+import { siteUrl } from '../origin';
 
 /**
  * Customer account forms (templates/customers[*].liquid):
@@ -27,7 +28,7 @@ function back(req: NextRequest, body: FormBody, fallback: string, formType: stri
 }
 
 function go(req: NextRequest, path: string) {
-  return NextResponse.redirect(new URL(path, req.nextUrl.origin), 303);
+  return NextResponse.redirect(siteUrl(req, path), 303);
 }
 
 const safePath = (p: string | null) => (p && p.startsWith('/') && !p.startsWith('//') ? p : null);
@@ -116,7 +117,7 @@ async function recover(req: NextRequest, body: FormBody) {
     await s.updateCustomer(rec.id, { reset_token: token, reset_expires_at: new Date(Date.now() + RESET_TTL_MS).toISOString() });
     // No email service yet: the link goes to the server log.
     const kind = rec.password_hash ? 'reset' : 'activate';
-    console.log(`[account] Password ${kind} link for ${rec.email}: ${new URL(`/account/${kind}/${token}`, req.nextUrl.origin)}`);
+    console.log(`[account] Password ${kind} link for ${rec.email}: ${siteUrl(req, `/account/${kind}/${token}`)}`);
   }
   // Same answer whether or not the email exists.
   return back(req, body, '/account/login', 'recover_customer_password', { ok: true }, 'recover');

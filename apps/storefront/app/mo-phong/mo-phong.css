@@ -1,21 +1,187 @@
-/* /mo-phong — the decoy simulation channel (app/mo-phong/page.tsx). Builds on staff.css (.sd). */
-.mp-main { display: grid; gap: 1rem; width: min(760px, 100%); margin: 0 auto; padding: 1rem; flex: 1; min-height: 0; grid-template-rows: auto 1fr; }
-.mp-disclosure { padding: 0.75rem 1rem; border: 1px solid #f0c36d; border-radius: 10px; background: var(--sd-warn-soft); color: #5c3b06; font-size: 13px; }
-.mp-chat { display: flex; flex-direction: column; min-height: 60vh; border: 1px solid var(--sd-line); border-radius: 12px; background: var(--sd-panel); overflow: hidden; }
-.mp-chat__head { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--sd-line); }
-.mp-avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fde68a; color: #78350f; font-weight: 700; }
-.mp-chat__title { font-size: 1rem; }
-.mp-chat__status { color: var(--sd-muted); font-size: 12px; }
+/*
+ * /mo-phong — the decoy simulation channel (app/mo-phong/page.tsx, public/mo-phong.js).
+ * Builds on staff.css (.sd, .sd-head, .sd-btn, .sd-pill, .sd-card2, .sd-log, .sd-msg,
+ * .sd-composer--box). Here the visitor is the scammer: their messages on the right,
+ * cô Tư's on the left.
+ */
+.mp { --mp-tu: #fde68a; --mp-tu-ink: #78350f; --mp-chat-bg: #f7f6f3; }
+
+.mp-head__actions { display: flex; align-items: center; gap: 0.5rem; }
+
+.mp-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'note' 'chat' 'guide';
+  gap: 1rem;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* What this page is: always first. */
+.mp-disclosure {
+  grid-area: note;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--sd-warn-line);
+  border-radius: var(--sd-radius);
+  background: var(--sd-warn-soft);
+  color: #5c3b06;
+  font-size: 13px;
+}
+.mp-disclosure__icon { flex: none; display: inline-flex; padding-top: 0.1rem; color: var(--sd-warn); }
+.mp-disclosure__title { margin-bottom: 0.2rem; color: #422006; font-size: 13.5px; font-weight: 700; }
+/* What the chat is sent to (page.tsx): one line under the disclosure. */
+.mp-disclosure__privacy { margin-top: 0.3rem; font-size: 12px; }
+
+/* The chat window */
+.mp-chat {
+  grid-area: chat;
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+  border: 1px solid var(--sd-line);
+  border-radius: 14px;
+  background: var(--sd-panel);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+}
+.mp-chat__head { flex: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--sd-line); }
+.mp-avatar {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--mp-tu);
+  color: var(--mp-tu-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.mp-avatar::after { content: ''; position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border: 2px solid var(--sd-panel); border-radius: 50%; background: #10b981; }
+.mp-chat__who { min-width: 0; }
+.mp-chat__title { display: flex; align-items: center; gap: 0.5rem; font-size: 15px; font-weight: 700; }
+.mp-chat__status { color: var(--sd-muted); font-size: 12.5px; }
 .mp-chat__status.is-staff { color: var(--sd-accent); font-weight: 600; }
-.mp-log { min-height: 240px; }
-/* Here the visitor is the scammer: their messages on the right, cô Tư's on the left. */
+
+.mp-chat__body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--mp-chat-bg); }
+.mp-log { flex: 1; min-height: 240px; }
+.mp .sd-msg__meta { color: var(--sd-subtle); }
 .mp .sd-msg--scammer { align-self: flex-end; align-items: flex-end; }
-.mp .sd-msg--scammer .sd-msg__body { background: #1f2937; color: #fff; }
+.mp .sd-msg--scammer .sd-msg__body { border: 0; border-radius: 14px 4px 14px 14px; background: #1f2937; color: #fff; }
+.mp .sd-msg--scammer.is-pending .sd-msg__body { opacity: 0.6; }
 .mp .sd-msg--decoy { align-self: flex-start; align-items: flex-start; }
-.mp .sd-msg--decoy .sd-msg__body { background: #fef3c7; }
-.mp-typing .sd-msg__body { color: var(--sd-muted); font-style: italic; }
-.mp-openers { display: grid; gap: 0.4rem; padding: 0 1rem 0.75rem; }
-.mp-openers[hidden] { display: none; }
-.mp-openers__lead { color: var(--sd-muted); font-size: 13px; }
-.mp-opener { padding: 0.5rem 0.75rem; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg); color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.mp-opener:hover { border-color: var(--sd-text); }
+.mp .sd-msg--decoy .sd-msg__body { border: 1px solid #f6e3a6; border-radius: 4px 14px 14px 14px; background: #fff8dc; color: #3f2a06; box-shadow: var(--sd-shadow-sm); }
+.mp .sd-msg.is-cont .sd-msg__body { border-radius: 14px; }
+
+/* "đang gõ…" as three dots */
+.mp-typing .sd-msg__body { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 0.9rem; }
+.mp-typing__dot { width: 6px; height: 6px; border-radius: 50%; background: #b08a2e; opacity: 0.35; animation: mp-dot 1.2s infinite ease-in-out; }
+.mp-typing__dot:nth-child(2) { animation-delay: 0.15s; }
+.mp-typing__dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes mp-dot { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* Before the first message: who you are talking to, and ready-made openings. */
+.mp-openers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+  text-align: center;
+  background: var(--mp-chat-bg);
+}
+/* Centred while it fits, top-aligned (not clipped) when it does not. */
+.mp-openers > * { flex: none; }
+.mp-openers > :first-child { margin-top: auto; }
+.mp-openers > :last-child { margin-bottom: auto; }
+.mp-openers__avatar { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 0.4rem; border-radius: 50%; background: var(--mp-tu); color: var(--mp-tu-ink); font-size: 24px; font-weight: 700; }
+.mp-openers__title { font-size: 16px; font-weight: 700; }
+.mp-openers__lead { margin-bottom: 0.75rem; color: var(--sd-muted); }
+.mp-openers__list { display: grid; gap: 0.5rem; width: min(560px, 100%); }
+.mp-opener {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--sd-line);
+  border-radius: 10px;
+  background: var(--sd-panel);
+  box-shadow: var(--sd-shadow-sm);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.mp-opener:hover { border-color: var(--sd-line-strong); box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08); transform: translateY(-1px); }
+.mp-opener:focus-visible { outline: none; box-shadow: var(--sd-ring); }
+.mp-opener:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.mp-opener__tag { color: var(--sd-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.mp-opener__text { color: var(--sd-text); }
+
+.mp .sd-composer--box { border-top: 1px solid var(--sd-line); background: var(--sd-panel); padding: 0.75rem 1rem; }
+.mp .sd-composer--box .sd-composer__field { box-shadow: none; }
+.mp-hint { min-height: 0; padding: 0 1rem 0.6rem; }
+.mp-hint:empty { display: none; }
+
+/* The guide beside the chat */
+.mp-guide { grid-area: guide; display: flex; flex-direction: column; gap: 0.75rem; }
+.mp-guide .sd-card2__title { font-size: 13.5px; }
+.mp-session__label { color: var(--sd-text-2); font-size: 13px; }
+.mp-session__label strong { color: var(--sd-text); }
+.mp-session__open { margin-top: 0.65rem; }
+.mp-steps { display: grid; gap: 0.6rem; counter-reset: mp-step; }
+.mp-steps li { position: relative; padding-left: 2rem; color: var(--sd-text-2); font-size: 13px; counter-increment: mp-step; }
+.mp-steps li::before {
+  content: counter(mp-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sd-decoy-soft);
+  color: var(--sd-decoy);
+  font-size: 12px;
+  font-weight: 700;
+}
+.mp-steps strong { color: var(--sd-text); }
+.mp-rules { display: grid; gap: 0.45rem; }
+.mp-rules li { display: flex; align-items: flex-start; gap: 0.5rem; color: var(--sd-text-2); font-size: 13px; }
+.mp-rules .sd-icon { margin-top: 0.15rem; color: var(--sd-danger); }
+
+/* Wide screens: an app shell, the chat on the left and the guide on the right; only the panes scroll. */
+@media (min-width: 1024px) {
+  .mp { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .mp-main {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'chat note' 'chat guide';
+    gap: 1rem 1.25rem;
+    padding: 1.25rem;
+  }
+  .mp-chat { min-height: 0; }
+  .mp-guide { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0.25rem; }
+}
+
+@media (max-width: 767px) {
+  .mp-main { padding: 0.75rem; gap: 0.75rem; }
+  .mp-chat { min-height: 75vh; border-radius: 12px; }
+  .mp .sd-msg { max-width: 85%; }
+  /* Before the first message the log is empty: the openers take its place and grow with the page. */
+  .mp-openers { position: static; flex: 1; padding: 1.25rem 0.75rem; }
+  .mp-log:empty { display: none; }
+}

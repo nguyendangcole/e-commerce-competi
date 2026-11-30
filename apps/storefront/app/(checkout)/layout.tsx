@@ -17,14 +17,14 @@ export default async function CheckoutLayout({ children }: { children: ReactNode
     <>
       <header className="checkout-header">
         <div className="page-container checkout-header__inner">
-          <a href="/" className="checkout-header__logo" aria-label={`${shop.name} — Home`}>
+          <a href="/" className="checkout-header__logo" aria-label={`${shop.name} — Trang chủ`}>
             {logo ? (
               <img src={imgUrl(logo, 'grande')} alt={shop.name} width={logoW} style={{ maxWidth: `${logoW}px` }} loading="eager" />
             ) : (
               <span className="site-header__wordmark">{shop.name}</span>
             )}
           </a>
-          <a className="account-link" href="/cart">Cart</a>
+          <a className="account-link" href="/cart">Giỏ hàng</a>
         </div>
       </header>
 

@@ -41,8 +41,15 @@
   var MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
   var MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
-  var SEASON_NAMES = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
-  var KIND_NAMES = { tops: 'tops', bottoms: 'bottoms', shoes: 'shoes' };
+  var SEASON_NAMES = { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông' };
+  var KIND_NAMES = { tops: 'áo', bottoms: 'quần', shoes: 'giày' };
+  /* Labels for the codes kept in the profile and in saved replies (the codes themselves stay English). */
+  var FIT_NAMES = { fitted: 'Ôm', regular: 'Vừa người', relaxed: 'Rộng rãi' };
+  var UNDERTONE_NAMES = { warm: 'ấm', cool: 'lạnh' };
+  var DEPTH_NAMES = { light: 'sáng', deep: 'đậm' };
+  var CONFIDENCE_NAMES = { high: 'Cao', medium: 'Trung bình', low: 'Thấp' };
+  var METHOD_NAMES = { 'photo and answers': 'ảnh và câu trả lời', photo: 'ảnh', answers: 'câu trả lời' };
+  function nameOf(names, code) { return names[code] || cap(code); }
   var HEX = /^#[0-9a-f]{6}$/i;
 
   /* ------------------------------------------------------------------ */
@@ -95,7 +102,7 @@
       });
     }, function () {
       var offline = navigator.onLine === false;
-      return { ok: false, status: 0, data: { error: { code: 'network', message: offline ? 'You’re offline. Check your connection and try again.' : 'I couldn’t reach the shop just now — please try again.' } } };
+      return { ok: false, status: 0, data: { error: { code: 'network', message: offline ? 'Bạn đang offline. Kiểm tra kết nối rồi thử lại nhé.' : 'Chưa kết nối được với shop, bạn thử lại nhé.' } } };
     });
   }
 
@@ -131,7 +138,7 @@
     if (memoryProfile) memoryProfile = {};
     else try { window.localStorage.removeItem(api.profileKey); } catch (e) {}
     renderProfile();
-    api.announce('Style profile cleared');
+    api.announce('Đã xóa hồ sơ phong cách');
   }
   function hasProfile(p) {
     return !!(p.season || p.fit || (p.sizes && Object.keys(p.sizes).length));
@@ -161,11 +168,11 @@
         var parts = [];
         if (p.season && SEASON_NAMES[p.season]) parts.push(SEASON_NAMES[p.season]);
         ['tops', 'bottoms', 'shoes'].forEach(function (k) { if (sizes[k]) parts.push(cap(KIND_NAMES[k]) + ' ' + sizes[k]); });
-        line.appendChild(el('span', 'assistant__profile-label', 'Your profile'));
+        line.appendChild(el('span', 'assistant__profile-label', 'Hồ sơ của bạn'));
         if (p.season) line.appendChild(swatchDots(p.swatches));
         line.appendChild(el('span', 'assistant__profile-text', parts.join(' · ')));
-        var clear = button('Clear', 'assistant__profile-clear', clearProfile);
-        clear.setAttribute('aria-label', 'Clear your style profile');
+        var clear = button('Xóa', 'assistant__profile-clear', clearProfile);
+        clear.setAttribute('aria-label', 'Xóa hồ sơ phong cách của bạn');
         line.appendChild(clear);
       }
     }
@@ -174,11 +181,11 @@
     if (!card) return;
     card.textContent = '';
     if (!has) {
-      card.appendChild(el('p', 'assistant-page__note', 'Nothing saved yet. Results from Colour match and Find my size appear here, saved on this device only.'));
+      card.appendChild(el('p', 'assistant-page__note', 'Chưa có gì. Kết quả "Tìm màu hợp da" và "Tính size" sẽ hiện ở đây, chỉ lưu trên máy này.'));
       var start = el('div', 'assistant-page__actions');
-      var c = button('Colour match', 'assistant-link');
+      var c = button('Tìm màu hợp da', 'assistant-link');
       c.setAttribute('data-assistant-tool', 'colour');
-      var s = button('Find my size', 'assistant-link');
+      var s = button('Tính size', 'assistant-link');
       s.setAttribute('data-assistant-tool', 'size');
       start.appendChild(c);
       start.appendChild(s);
@@ -195,18 +202,18 @@
       r.appendChild(dd);
       list.appendChild(r);
     }
-    if (p.season && SEASON_NAMES[p.season]) row('Colours', SEASON_NAMES[p.season] + (p.undertone ? ' · ' + p.undertone : ''), swatchDots(p.swatches));
+    if (p.season && SEASON_NAMES[p.season]) row('Tông màu', SEASON_NAMES[p.season] + (p.undertone ? ' · ' + nameOf(UNDERTONE_NAMES, p.undertone) : ''), swatchDots(p.swatches));
     ['tops', 'bottoms', 'shoes'].forEach(function (k) { if (sizes[k]) row(cap(KIND_NAMES[k]), sizes[k]); });
-    if (p.fit) row('Fit', cap(p.fit));
+    if (p.fit) row('Kiểu mặc', nameOf(FIT_NAMES, p.fit));
     card.appendChild(list);
     var actions = el('div', 'assistant-page__actions');
-    var redo = button(p.season ? 'Redo colour match' : 'Colour match', 'assistant-link');
+    var redo = button(p.season ? 'Tìm lại màu hợp da' : 'Tìm màu hợp da', 'assistant-link');
     redo.setAttribute('data-assistant-tool', 'colour');
-    var size = button(Object.keys(sizes).length ? 'Update my size' : 'Find my size', 'assistant-link');
+    var size = button(Object.keys(sizes).length ? 'Tính lại size' : 'Tính size', 'assistant-link');
     size.setAttribute('data-assistant-tool', 'size');
     actions.appendChild(redo);
     actions.appendChild(size);
-    actions.appendChild(button('Clear profile', 'assistant-link assistant-link--quiet', clearProfile));
+    actions.appendChild(button('Xóa hồ sơ', 'assistant-link assistant-link--quiet', clearProfile));
     card.appendChild(actions);
   }
   window.addEventListener('storage', function (e) { if (e.key === api.profileKey) renderProfile(); });
@@ -225,7 +232,7 @@
     var close = el('button', 'assistant-tool__close');
     close.type = 'button';
     close.setAttribute('data-tool-close', '');
-    close.setAttribute('aria-label', 'Close ' + title);
+    close.setAttribute('aria-label', 'Đóng ' + title);
     close.appendChild(icon(ICONS.close, 18));
     close.addEventListener('click', function () { api.removeTool(m.id); });
     head.appendChild(close);
@@ -333,7 +340,7 @@
   /* Show a server error: on its field when it names one, else under the form. */
   function showError(form, errorNode, error) {
     var e = error || {};
-    var message = e.message || 'Something went wrong — please try again.';
+    var message = e.message || 'Có lỗi xảy ra, bạn thử lại nhé.';
     var target = e.field && form.querySelector('[name="' + e.field + '"]');
     if (target) {
       setFieldError(target, message);
@@ -348,7 +355,7 @@
   function busy(btn, on, label) {
     if (on) {
       btn.dataset.label = btn.textContent;
-      btn.textContent = label || 'Working…';
+      btn.textContent = label || 'Đang xử lý…';
       btn.disabled = true;
       btn.classList.add('is-loading');
     } else {
@@ -369,40 +376,40 @@
   /* ------------------------------------------------------------------ */
   api.registerTool('size', function (m, node) {
     var ctx = m.context || {};
-    var body = scaffold(node, m, 'Find my size', 'size');
+    var body = scaffold(node, m, 'Tính size', 'size');
     var profile = getProfile();
     var saved = profile.measurements || {};
     var fixedKind = ctx.kind === 'tops' || ctx.kind === 'bottoms' || ctx.kind === 'shoes' ? ctx.kind : null;
 
     body.appendChild(el('p', 'assistant-tool__lead', ctx.product
-      ? 'Your size for this piece, worked out from our size chart.'
-      : 'Your size from our size chart. Measurements stay on this device.'));
+      ? 'Mình tính size cho mẫu này theo bảng size của shop.'
+      : 'Mình tính size theo bảng size của shop. Số đo của bạn chỉ nằm trên máy này.'));
     var form = el('form', 'assistant-tool__form');
     form.noValidate = true;
 
     var kind = null;
     if (!ctx.product) {
-      kind = choice('kind', 'What for?', [['tops', 'Tops'], ['bottoms', 'Bottoms'], ['shoes', 'Shoes']], 'tops');
+      kind = choice('kind', 'Bạn cần tính size gì?', [['tops', 'Áo'], ['bottoms', 'Quần'], ['shoes', 'Giày']], 'tops');
       form.appendChild(kind.wrap);
     }
     function currentKind() { return kind ? kind.value() : fixedKind || 'tops'; }
 
     var clothes = el('div', 'assistant-tool__grid');
-    var height = field('height', 'Height', { unit: 'cm', numeric: true, value: saved.height });
-    var weight = field('weight', 'Weight', { unit: 'kg', numeric: true, value: saved.weight });
+    var height = field('height', 'Chiều cao', { unit: 'cm', numeric: true, value: saved.height });
+    var weight = field('weight', 'Cân nặng', { unit: 'kg', numeric: true, value: saved.weight });
     clothes.appendChild(height.wrap);
     clothes.appendChild(weight.wrap);
     form.appendChild(clothes);
 
-    var fit = choice('fit', 'How do you like it to fit?', [['fitted', 'Fitted'], ['regular', 'Regular'], ['relaxed', 'Relaxed']], profile.fit || 'regular');
+    var fit = choice('fit', 'Bạn thích mặc thế nào?', [['fitted', FIT_NAMES.fitted], ['regular', FIT_NAMES.regular], ['relaxed', FIT_NAMES.relaxed]], profile.fit || 'regular');
     form.appendChild(fit.wrap);
 
     var more = el('details', 'assistant-tool__more');
-    more.appendChild(el('summary', null, 'More precise (optional)'));
+    more.appendChild(el('summary', null, 'Thêm số đo để chính xác hơn (không bắt buộc)'));
     var moreGrid = el('div', 'assistant-tool__grid assistant-tool__grid--3');
-    var chest = field('chest', 'Chest', { unit: 'cm', numeric: true, value: saved.chest });
-    var waist = field('waist', 'Waist', { unit: 'cm', numeric: true, value: saved.waist });
-    var hips = field('hips', 'Hips', { unit: 'cm', numeric: true, value: saved.hips });
+    var chest = field('chest', 'Vòng ngực', { unit: 'cm', numeric: true, value: saved.chest });
+    var waist = field('waist', 'Vòng eo', { unit: 'cm', numeric: true, value: saved.waist });
+    var hips = field('hips', 'Vòng mông', { unit: 'cm', numeric: true, value: saved.hips });
     moreGrid.appendChild(chest.wrap);
     moreGrid.appendChild(waist.wrap);
     moreGrid.appendChild(hips.wrap);
@@ -411,20 +418,20 @@
     form.appendChild(more);
 
     var shoes = el('div', 'assistant-tool__grid');
-    var foot = field('foot', 'Foot length', { unit: 'cm', numeric: true, value: saved.foot });
+    var foot = field('foot', 'Chiều dài bàn chân', { unit: 'cm', numeric: true, value: saved.foot });
     var euSizes = [['', '—']];
     for (var n = 34; n <= 45; n++) euSizes.push([String(n), 'EU ' + n]);
-    var shoe = field('shoe', 'Or the size you usually wear', { options: euSizes });
+    var shoe = field('shoe', 'Hoặc size bạn hay mang', { options: euSizes });
     shoes.appendChild(foot.wrap);
     shoes.appendChild(shoe.wrap);
     form.appendChild(shoes);
 
-    var remember = checkbox('Remember my measurements on this device', true);
+    var remember = checkbox('Lưu số đo trên máy này', true);
     if (!api.kiosk) form.appendChild(remember.wrap);
     else remember.input.checked = false;
 
     var row = actions();
-    var submit = primary('Find my size');
+    var submit = primary('Tính size');
     row.appendChild(submit);
     form.appendChild(row);
     var errorNode = formError(form);
@@ -451,7 +458,7 @@
         if (v) payload[f.input.name] = numbers[f.input.name] = v;
       });
       if (k === 'shoes' && shoe.input.value) payload.shoe = shoe.input.value;
-      busy(submit, true, 'Checking our size chart…');
+      busy(submit, true, 'Đang so với bảng size…');
       post('size', payload).then(function (r) {
         busy(submit, false);
         if (!r.ok) return showError(form, errorNode, r.data.error);
@@ -472,18 +479,18 @@
         }
         setProfile(patch);
 
-        var what = d.product ? d.product.title : KIND_NAMES[d.kind] || 'tops';
-        api.finishTool(m.id, d.size && !d.outside ? 'Size finder · ' + d.size + ' for ' + what : 'Size finder');
+        var what = d.product ? d.product.title : KIND_NAMES[d.kind] || KIND_NAMES.tops;
+        api.finishTool(m.id, d.size && !d.outside ? 'Tính size · ' + d.size + ' cho ' + what : 'Tính size');
         var text = d.reply || '';
         if (d.reasons && d.reasons.length) text += '\n\n' + d.reasons.map(function (x) { return '• ' + x; }).join('\n');
-        if (d.confidence && !d.outside) text += '\n\nConfidence: ' + cap(d.confidence) + (d.confidence === 'low' ? ' — our team can help with fit.' : '');
+        if (d.confidence && !d.outside) text += '\n\nĐộ chắc chắn: ' + nameOf(CONFIDENCE_NAMES, d.confidence) + (d.confidence === 'low' ? '. Bạn nhắn cho shop để được tư vấn thêm nha.' : '');
         var blocks = [];
         if (d.size && !d.outside && d.product) blocks.push({ type: 'select-size', data: { handle: d.product.handle, size: d.size, alternative: d.alternative || null } });
         api.addReply({
           reply: text,
           blocks: blocks,
           tools: d.outside || d.confidence === 'low' ? ['contact'] : [],
-          links: d.product && !onProductPage(d.product.handle) ? [{ label: 'View ' + d.product.title, url: d.product.url }] : []
+          links: d.product && !onProductPage(d.product.handle) ? [{ label: 'Xem ' + d.product.title, url: d.product.url }] : []
         });
       });
     });
@@ -511,10 +518,10 @@
       if (!size) return;
       var input = sizeInput(size);
       if (!input) return;
-      var b = button('Select ' + size, 'assistant-link' + (size === data.size ? ' assistant-link--strong' : ''), function () {
+      var b = button('Chọn size ' + size, 'assistant-link' + (size === data.size ? ' assistant-link--strong' : ''), function () {
         input.click();
-        b.textContent = size + ' selected ✓';
-        api.announce('Size ' + size + ' selected on this page');
+        b.textContent = 'Đã chọn size ' + size + ' ✓';
+        api.announce('Đã chọn size ' + size + ' trên trang này');
       });
       row.appendChild(b);
     });
@@ -648,30 +655,30 @@
     });
     c.className = 'assistant-colour__preview';
     c.setAttribute('role', 'img');
-    c.setAttribute('aria-label', 'Your photo, with the spots that were measured on your cheeks, forehead and eyes');
+    c.setAttribute('aria-label', 'Ảnh của bạn, có khoanh tròn những điểm mình đã đo trên má, trán và mắt');
     return c;
   }
 
   var QUESTIONS = [
-    { name: 'veins', text: 'The veins on your inner wrist look…', options: [['green', 'Green or olive', 1, 0], ['blue', 'Blue or purple', -1, 0], ['unsure', 'Can’t tell', 0, 0]] },
-    { name: 'metal', text: 'Which jewellery looks better on you?', options: [['gold', 'Gold', 1, 0], ['silver', 'Silver', -1, 0], ['both', 'Both / not sure', 0, 0]] },
-    { name: 'sun', text: 'In the sun, your skin…', options: [['tans', 'Tans easily', 0.5, 0.5], ['both', 'Burns, then tans', 0, 0], ['burns', 'Burns, rarely tans', -0.5, -0.5]] },
-    { name: 'contrast', text: 'Your natural hair and eyes are…', options: [['light', 'Light or soft', 0, -1], ['medium', 'Medium', 0, 0], ['dark', 'Dark, in strong contrast with your skin', 0, 1]] }
+    { name: 'veins', text: 'Gân ở mặt trong cổ tay bạn nhìn có màu gì?', options: [['green', 'Xanh lá hoặc xanh rêu', 1, 0], ['blue', 'Xanh dương hoặc tím', -1, 0], ['unsure', 'Không rõ lắm', 0, 0]] },
+    { name: 'metal', text: 'Bạn đeo trang sức vàng hay bạc thì hợp hơn?', options: [['gold', 'Vàng', 1, 0], ['silver', 'Bạc', -1, 0], ['both', 'Cả hai, hoặc không chắc', 0, 0]] },
+    { name: 'sun', text: 'Khi đi nắng, da bạn thường…', options: [['tans', 'Dễ rám nắng', 0.5, 0.5], ['both', 'Ửng đỏ rồi mới rám', 0, 0], ['burns', 'Dễ ửng đỏ, ít khi rám', -0.5, -0.5]] },
+    { name: 'contrast', text: 'Màu tóc và mắt tự nhiên của bạn…', options: [['light', 'Sáng hoặc nhạt', 0, -1], ['medium', 'Vừa phải', 0, 0], ['dark', 'Đậm, nổi hẳn so với màu da', 0, 1]] }
   ];
 
   var PROBLEMS = {
-    noface: 'I couldn’t find a face in that photo. Face the camera, with your whole face in the frame.',
-    small: 'Your face is too small in the frame — come a little closer.',
-    light: 'I couldn’t read your skin tone — the light is too uneven. Try facing a window.',
-    dark: 'The photo is too dark to read your skin tone. Try facing a window in daylight.',
-    bright: 'The photo is too bright — move out of direct light or away from the flash.',
-    cast: 'The light has a strong colour (warm bulbs or a screen). Daylight from a window works best.',
-    model: 'The face analysis couldn’t load. Check your connection, or answer the questions instead.',
-    webgl: 'This browser can’t run the face analysis (it needs WebGL). Answer the questions instead — it works just as well.'
+    noface: 'Mình không thấy khuôn mặt nào trong ảnh. Bạn nhìn thẳng vào camera và để cả khuôn mặt trong khung nhé.',
+    small: 'Mặt bạn hơi nhỏ trong khung, bạn đưa máy lại gần thêm chút nha.',
+    light: 'Ánh sáng không đều nên mình chưa đọc được màu da. Bạn thử quay mặt về phía cửa sổ nhé.',
+    dark: 'Ảnh tối quá nên mình chưa đọc được màu da. Bạn thử quay mặt về phía cửa sổ, lúc trời còn sáng nhé.',
+    bright: 'Ảnh sáng quá. Bạn tránh chỗ đèn rọi thẳng vào mặt, hoặc tắt đèn flash nhé.',
+    cast: 'Ánh sáng đang bị ám màu (đèn vàng hoặc ánh màn hình). Ánh sáng ban ngày từ cửa sổ là chuẩn nhất.',
+    model: 'Chưa tải được phần phân tích khuôn mặt. Bạn kiểm tra kết nối, hoặc trả lời mấy câu hỏi thay nhé.',
+    webgl: 'Trình duyệt này chưa chạy được phần phân tích khuôn mặt (cần WebGL). Bạn trả lời mấy câu hỏi thay nhé, kết quả cũng chuẩn không kém.'
   };
 
   api.registerTool('colour', function (m, node) {
-    var body = scaffold(node, m, 'Colour match', 'colour');
+    var body = scaffold(node, m, 'Tìm màu hợp da', 'colour');
     var stream = null;
     var photo = null;      // { u, d } from the face
     var previewNode = null;
@@ -695,20 +702,20 @@
 
     function intro(note) {
       clear();
-      body.appendChild(el('p', 'assistant-tool__lead', 'Find the colours that flatter your skin tone. Use your camera or a selfie — the photo stays on this device and is never uploaded — or just answer four questions.'));
+      body.appendChild(el('p', 'assistant-tool__lead', 'Mình tìm giúp bạn những màu tôn da nhất. Bạn dùng camera hoặc ảnh selfie (ảnh chỉ nằm trên máy bạn, không bị tải lên), hoặc chỉ cần trả lời 4 câu hỏi.'));
       if (note) {
         var n = el('p', 'assistant-tool__error', note);
         n.setAttribute('role', 'alert');
         body.appendChild(n);
       }
       var row = actions();
-      var cam = button('Use camera', 'assistant-tool__primary', camera);
+      var cam = button('Dùng camera', 'assistant-tool__primary', camera);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) cam.disabled = true;
       row.appendChild(cam);
-      row.appendChild(button('Upload a selfie', 'assistant-tool__btn', function () { fileInput.click(); }));
-      row.appendChild(button('Answer 4 questions', 'assistant-tool__btn', function () { photo = null; quiz(); }));
+      row.appendChild(button('Tải ảnh selfie', 'assistant-tool__btn', function () { fileInput.click(); }));
+      row.appendChild(button('Trả lời 4 câu hỏi', 'assistant-tool__btn', function () { photo = null; quiz(); }));
       body.appendChild(row);
-      body.appendChild(el('p', 'assistant-tool__hint', 'Best in daylight, facing a window, without make-up filters.'));
+      body.appendChild(el('p', 'assistant-tool__hint', 'Chuẩn nhất khi có ánh sáng ban ngày, quay mặt về phía cửa sổ và tắt chế độ làm đẹp.'));
       // Start fetching the model while the shopper decides.
       loadLandmarker().catch(function () {});
     }
@@ -722,23 +729,23 @@
 
     function camera() {
       clear();
-      body.appendChild(el('p', 'assistant-tool__lead', 'Face a window, look straight at the camera and fit your face in the oval.'));
+      body.appendChild(el('p', 'assistant-tool__lead', 'Bạn quay mặt về phía cửa sổ, nhìn thẳng vào camera và để khuôn mặt vừa trong khung bầu dục.'));
       var stage = el('div', 'assistant-camera');
       var video = el('video');
       video.playsInline = true;
       video.muted = true;
       video.setAttribute('playsinline', '');
-      video.setAttribute('aria-label', 'Camera preview');
+      video.setAttribute('aria-label', 'Hình xem trước từ camera');
       stage.appendChild(video);
       var guide = el('div', 'assistant-camera__guide');
       guide.setAttribute('aria-hidden', 'true');
       stage.appendChild(guide);
       body.appendChild(stage);
-      var status = el('p', 'assistant-tool__hint', 'Starting the camera…');
+      var status = el('p', 'assistant-tool__hint', 'Đang mở camera…');
       status.setAttribute('role', 'status');
       body.appendChild(status);
       var row = actions();
-      var capture = button('Capture', 'assistant-tool__primary', function () {
+      var capture = button('Chụp', 'assistant-tool__primary', function () {
         if (!video.videoWidth) return;
         var c = document.createElement('canvas');
         var scale = Math.min(1, 1024 / Math.max(video.videoWidth, video.videoHeight));
@@ -750,7 +757,7 @@
       });
       capture.disabled = true;
       row.appendChild(capture);
-      row.appendChild(button('Back', 'assistant-tool__btn', function () { intro(); }));
+      row.appendChild(button('Quay lại', 'assistant-tool__btn', function () { intro(); }));
       body.appendChild(row);
 
       navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function (s) {
@@ -760,18 +767,18 @@
         video.play().catch(function () {});
         video.addEventListener('loadeddata', function () {
           capture.disabled = false;
-          status.textContent = 'Ready. Press Capture when your face is in the oval.';
+          status.textContent = 'Sẵn sàng rồi. Khi mặt bạn nằm gọn trong khung bầu dục thì bấm Chụp nhé.';
           capture.focus({ preventScroll: true });
         }, { once: true });
       }, function (err) {
         var blocked = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
-        intro(blocked ? 'Camera access was blocked. You can upload a selfie or answer the questions instead.' : 'I couldn’t start a camera on this device. Upload a selfie or answer the questions instead.');
+        intro(blocked ? 'Camera đang bị chặn. Bạn có thể tải ảnh selfie hoặc trả lời mấy câu hỏi thay nhé.' : 'Mình chưa mở được camera trên máy này. Bạn tải ảnh selfie hoặc trả lời mấy câu hỏi thay nhé.');
       });
     }
 
     function fromFile(file) {
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return intro('Only JPEG, PNG or WebP photos.');
-      working('Reading your photo…');
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return intro('Mình chỉ đọc được ảnh JPEG, PNG hoặc WebP thôi.');
+      working('Đang đọc ảnh…');
       var decode = window.createImageBitmap ? createImageBitmap(file) : Promise.reject(new Error('decode'));
       decode.then(function (bitmap) {
         var scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
@@ -781,11 +788,11 @@
         c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
         if (bitmap.close) bitmap.close();
         analyse(c);
-      }, function () { intro('This photo couldn’t be opened — try a JPEG or PNG.'); });
+      }, function () { intro('Mình không mở được ảnh này. Bạn thử ảnh JPEG hoặc PNG nhé.'); });
     }
 
     function analyse(canvas) {
-      working('Analysing your skin tone… (this stays on your device)');
+      working('Đang phân tích màu da… (ảnh vẫn chỉ nằm trên máy bạn)');
       loadLandmarker().then(function (lm) {
         var faces, a;
         try {
@@ -809,10 +816,10 @@
       if (photo && previewNode) {
         var done = el('div', 'assistant-colour__done');
         done.appendChild(previewNode);
-        done.appendChild(el('p', 'assistant-tool__lead', 'Photo analysed. Four quick questions make the result more reliable — or skip them.'));
+        done.appendChild(el('p', 'assistant-tool__lead', 'Đã phân tích xong ảnh. Bạn trả lời thêm 4 câu hỏi nhanh để kết quả chắc hơn, hoặc bỏ qua cũng được.'));
         body.appendChild(done);
       } else {
-        body.appendChild(el('p', 'assistant-tool__lead', 'Answer what you can — “not sure” is fine.'));
+        body.appendChild(el('p', 'assistant-tool__lead', 'Câu nào biết thì bạn trả lời, không chắc cũng không sao.'));
       }
       var form = el('form', 'assistant-tool__form');
       form.noValidate = true;
@@ -823,9 +830,9 @@
         return c;
       });
       var row = actions();
-      var submit = primary('See my colours');
+      var submit = primary('Xem màu hợp với mình');
       row.appendChild(submit);
-      if (photo) row.appendChild(button('Skip — use my photo only', 'assistant-tool__btn', function () { result(null, submit); }));
+      if (photo) row.appendChild(button('Bỏ qua, chỉ dùng ảnh', 'assistant-tool__btn', function () { result(null, submit); }));
       form.appendChild(row);
       var errorNode = formError(form);
       body.appendChild(form);
@@ -841,7 +848,7 @@
           sd += o[3];
         });
         if (!answered && !photo) {
-          errorNode.textContent = 'Answer at least one question, or use a photo.';
+          errorNode.textContent = 'Bạn trả lời ít nhất một câu, hoặc dùng ảnh nhé.';
           errorNode.hidden = false;
           api.announce(errorNode.textContent);
           return;
@@ -867,18 +874,18 @@
       var confidence = conflict ? 'low' : strength > 0.5 ? 'high' : strength > 0.2 ? 'medium' : 'low';
       var method = photo && answers ? 'photo and answers' : photo ? 'photo' : 'answers';
       var reason = conflict
-        ? 'Your photo and your answers point different ways — a daylight photo helps.'
+        ? 'Ảnh và câu trả lời của bạn đang cho kết quả khác nhau. Chụp lại dưới ánh sáng ban ngày sẽ chuẩn hơn.'
         : confidence === 'low'
-          ? 'You’re close to the line between seasons, so colours from the neighbouring season can work too.'
-          : confidence === 'medium' ? 'A clear lean, though not a strong one.' : 'A clear result.';
+          ? 'Bạn nằm gần ranh giới giữa hai mùa, nên màu của mùa bên cạnh cũng có thể hợp.'
+          : confidence === 'medium' ? 'Kết quả nghiêng khá rõ về một phía, nhưng chưa thật đậm.' : 'Kết quả rõ ràng.';
 
-      if (submit) busy(submit, true, 'Finding your colours…');
+      if (submit) busy(submit, true, 'Đang tìm màu cho bạn…');
       var p = getProfile();
       post('colours', { season: season, profile: { season: season, sizes: p.sizes || {}, fit: p.fit || null } }).then(function (r) {
         if (submit) busy(submit, false);
         if (!r.ok || !r.data.palette) {
           if (form && errorNode) return showError(form, errorNode, r.data.error);
-          return intro((r.data.error && r.data.error.message) || 'Something went wrong — please try again.');
+          return intro((r.data.error && r.data.error.message) || 'Có lỗi xảy ra, bạn thử lại nhé.');
         }
         var palette = r.data.palette;
         setProfile({
@@ -887,9 +894,9 @@
           swatches: (palette.wear || []).map(function (s) { return s.hex; }).filter(function (h) { return HEX.test(h); })
         });
         stopCamera();
-        api.finishTool(m.id, 'Colour match · ' + palette.name + ' (' + (u >= 0 ? 'warm' : 'cool') + ', ' + palette.depth + ')');
+        api.finishTool(m.id, 'Tìm màu hợp da · ' + palette.name + ' (' + UNDERTONE_NAMES[u >= 0 ? 'warm' : 'cool'] + ', ' + nameOf(DEPTH_NAMES, palette.depth) + ')');
         api.addReply({
-          reply: 'You’re a ' + palette.name + '. ' + palette.description,
+          reply: 'Bạn thuộc tông ' + palette.name + '. ' + palette.description,
           blocks: [{ type: 'palette', data: { name: palette.name, wear: palette.wear, avoid: palette.avoid, confidence: confidence, reason: reason, method: method } }]
         });
         var picks = r.data;
@@ -902,7 +909,7 @@
     return {
       destroy: stopCamera,
       // Closing the chat or hiding the tab turns the camera off and goes back to the start.
-      pause: function () { if (stream) intro('The camera was turned off when the chat closed. Start it again whenever you’re ready.'); }
+      pause: function () { if (stream) intro('Camera đã tắt khi bạn đóng khung chat. Lúc nào sẵn sàng thì bật lại nhé.'); }
     };
   });
 
@@ -924,10 +931,10 @@
       });
       wrap.appendChild(ul);
     }
-    group('Wear', data.wear);
-    group('Go easy on', data.avoid);
+    group('Nên mặc', data.wear);
+    group('Hạn chế', data.avoid);
     if (data.confidence) {
-      wrap.appendChild(el('p', 'assistant-palette__meta', 'Confidence: ' + cap(data.confidence) + (data.method ? ' · from your ' + data.method : '') + '. ' + (data.reason || '')));
+      wrap.appendChild(el('p', 'assistant-palette__meta', 'Độ chắc chắn: ' + nameOf(CONFIDENCE_NAMES, data.confidence) + (data.method ? ' · dựa trên ' + (METHOD_NAMES[data.method] || data.method) : '') + '. ' + (data.reason || '')));
     }
     return wrap;
   });
@@ -944,7 +951,7 @@
    */
   function lookup(body, ctx, lead, onFound) {
     body.textContent = '';
-    var status = el('p', 'assistant-tool__working', 'Checking for your orders…');
+    var status = el('p', 'assistant-tool__working', 'Đang tìm đơn hàng của bạn…');
     status.setAttribute('role', 'status');
     body.appendChild(status);
     post('orders', {}).then(function (r) {
@@ -954,7 +961,7 @@
 
     function pick(orders) {
       body.textContent = '';
-      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Your recent orders:'));
+      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Đơn gần đây của bạn:'));
       var list = el('ul', 'assistant-orders');
       orders.forEach(function (o) {
         var li = el('li');
@@ -964,7 +971,7 @@
           post('order', { number: o.number }).then(function (r) {
             b.disabled = false;
             b.removeAttribute('aria-busy');
-            if (!r.ok) return api.announce((r.data.error && r.data.error.message) || 'Couldn’t open that order.');
+            if (!r.ok) return api.announce((r.data.error && r.data.error.message) || 'Mình chưa mở được đơn này, bạn thử lại nhé.');
             verified[o.number] = '';
             onFound(r.data, '');
           });
@@ -977,23 +984,23 @@
       });
       body.appendChild(list);
       var row = actions();
-      row.appendChild(button('Another order', 'assistant-tool__btn', form));
+      row.appendChild(button('Đơn khác', 'assistant-tool__btn', form));
       body.appendChild(row);
     }
 
     function form() {
       body.textContent = '';
-      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Enter your order number and the email you used at checkout.'));
+      body.appendChild(el('p', 'assistant-tool__lead', lead + ' Bạn nhập mã đơn và email đã dùng khi đặt hàng nhé.'));
       var f = el('form', 'assistant-tool__form');
       f.noValidate = true;
       var grid = el('div', 'assistant-tool__grid');
-      var number = field('number', 'Order number', { placeholder: '#1003', value: ctx.number ? '#' + ctx.number : '', max: 12 });
+      var number = field('number', 'Mã đơn hàng', { placeholder: '#1003', value: ctx.number ? '#' + ctx.number : '', max: 12 });
       var email = field('email', 'Email', { type: 'email', autocomplete: 'email', max: 200 });
       grid.appendChild(number.wrap);
       grid.appendChild(email.wrap);
       f.appendChild(grid);
       var row = actions();
-      var submit = primary('Find my order');
+      var submit = primary('Tìm đơn');
       row.appendChild(submit);
       f.appendChild(row);
       var errorNode = formError(f);
@@ -1001,7 +1008,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         errorNode.hidden = true;
-        busy(submit, true, 'Looking it up…');
+        busy(submit, true, 'Đang tìm…');
         var mail = email.input.value.trim();
         post('order', { number: number.input.value, email: mail }).then(function (r) {
           busy(submit, false);
@@ -1015,10 +1022,10 @@
   }
 
   api.registerTool('order', function (m, node) {
-    var body = scaffold(node, m, 'Track my order', 'order');
-    lookup(body, m.context || {}, 'I’ll check its status.', function (data) {
+    var body = scaffold(node, m, 'Tra cứu đơn hàng', 'order');
+    lookup(body, m.context || {}, 'Mình xem tình trạng đơn cho bạn nha.', function (data) {
       var o = data.order;
-      api.finishTool(m.id, 'Order lookup · ' + o.name + ' — ' + o.status_label);
+      api.finishTool(m.id, 'Tra cứu đơn hàng · ' + o.name + ' · ' + o.status_label);
       api.addReply({ reply: data.reply, blocks: [{ type: 'order', data: o }] });
     });
   });
@@ -1030,7 +1037,7 @@
     head.appendChild(el('span', 'assistant-order__badge is-' + String(o.status || '').replace(/[^a-z_]/g, ''), o.status_label));
     wrap.appendChild(head);
     var steps = el('ol', 'assistant-order__steps');
-    steps.setAttribute('aria-label', 'Order progress');
+    steps.setAttribute('aria-label', 'Tiến độ đơn hàng');
     (o.steps || []).forEach(function (s) {
       var li = el('li', 'assistant-order__step' + (s.done ? ' is-done' : ''));
       var dot = el('span', 'assistant-order__dot');
@@ -1038,7 +1045,7 @@
       if (s.done) dot.appendChild(icon(ICONS.check, 12));
       li.appendChild(dot);
       var text = el('span', 'assistant-order__label');
-      text.appendChild(el('span', null, s.label + (s.done ? '' : ' (not yet)')));
+      text.appendChild(el('span', null, s.label + (s.done ? '' : ' (đang chờ)')));
       if (s.detail) text.appendChild(el('small', null, s.detail));
       li.appendChild(text);
       steps.appendChild(li);
@@ -1046,10 +1053,10 @@
     wrap.appendChild(steps);
     var items = el('ul', 'assistant-order__items');
     (o.items || []).forEach(function (it) {
-      items.appendChild(el('li', null, it.title + (it.variant_title ? ' — ' + it.variant_title : '') + ' × ' + it.quantity));
+      items.appendChild(el('li', null, it.title + (it.variant_title ? ' (' + it.variant_title + ')' : '') + ' × ' + it.quantity));
     });
     wrap.appendChild(items);
-    wrap.appendChild(el('p', 'assistant-order__total', 'Total ' + o.total + (o.payment ? ' · ' + o.payment : '')));
+    wrap.appendChild(el('p', 'assistant-order__total', 'Tổng ' + o.total + (o.payment ? ' · ' + o.payment : '')));
     var row = el('div', 'assistant-links');
     function act(label, ctx) {
       var b = button(label, 'assistant-link');
@@ -1057,25 +1064,26 @@
       Object.keys(ctx).forEach(function (k) { if (k !== 'tool') b.setAttribute('data-ctx-' + k, String(ctx[k])); });
       row.appendChild(b);
     }
-    if (o.can_return) act('Start a return or exchange', { tool: 'request', number: o.number, type: 'return' });
-    if (o.can_cancel) act('Request cancellation', { tool: 'request', number: o.number, type: 'cancel' });
-    act('Message our team', { tool: 'contact', number: o.number });
+    if (o.can_return) act('Đổi hoặc trả hàng', { tool: 'request', number: o.number, type: 'return' });
+    if (o.can_cancel) act('Yêu cầu hủy đơn', { tool: 'request', number: o.number, type: 'cancel' });
+    act('Nhắn cho shop', { tool: 'contact', number: o.number });
     wrap.appendChild(row);
     return wrap;
   });
 
-  var REQUEST_LABELS = { return: 'Return', exchange: 'Exchange', cancel: 'Cancel order' };
-  var REASONS = ['Too small', 'Too large', 'Not as pictured', 'Faulty or damaged', 'Changed my mind', 'Other'];
+  var REQUEST_LABELS = { return: 'Trả hàng', exchange: 'Đổi hàng', cancel: 'Hủy đơn' };
+  /* [code, label]: the code is what the server checks (REASONS in lib/assistant-tools.ts). */
+  var REASONS = [['too_small', 'Bị chật'], ['too_large', 'Bị rộng'], ['not_as_pictured', 'Không giống hình'], ['faulty', 'Bị lỗi hoặc hư hỏng'], ['changed_mind', 'Đổi ý'], ['other', 'Lý do khác']];
 
   api.registerTool('request', function (m, node) {
     var ctx = m.context || {};
-    var body = scaffold(node, m, 'Returns & exchanges', 'request');
+    var body = scaffold(node, m, 'Yêu cầu đổi trả', 'request');
     var number = ctx.number ? String(ctx.number).replace(/[^\d]/g, '') : '';
 
     if (number && Object.prototype.hasOwnProperty.call(verified, number)) {
       requestForm(number, verified[number], null, ctx.type);
     } else {
-      lookup(body, { number: number }, 'First, let’s find the order.', function (data, email) {
+      lookup(body, { number: number }, 'Trước tiên, mình tìm đơn hàng đã nhé.', function (data, email) {
         requestForm(String(data.order.number), email, data.order, ctx.type);
       });
     }
@@ -1085,26 +1093,26 @@
       var types = ['return', 'exchange', 'cancel'];
       if (order) types = types.filter(function (t) { return t === 'cancel' ? order.can_cancel : order.can_return; });
       if (!types.length) {
-        body.appendChild(el('p', 'assistant-tool__lead', 'Order #' + num + ' can’t be returned or cancelled from here' + (order && order.status === 'cancelled' ? ' — it’s already cancelled.' : '.') + ' Our team can help.'));
+        body.appendChild(el('p', 'assistant-tool__lead', 'Đơn #' + num + (order && order.status === 'cancelled' ? ' đã hủy rồi nên' : '') + ' không đổi trả hay hủy ở đây được. Bạn nhắn cho shop để được hỗ trợ nhé.'));
         var r0 = actions();
-        var c0 = button('Message our team', 'assistant-tool__primary');
+        var c0 = button('Nhắn cho shop', 'assistant-tool__primary');
         c0.setAttribute('data-assistant-tool', 'contact');
         c0.setAttribute('data-ctx-number', num);
         r0.appendChild(c0);
         body.appendChild(r0);
         return;
       }
-      body.appendChild(el('p', 'assistant-tool__lead', 'Order #' + num + '. Returns and exchanges are for unworn items with their tags, within 7 days of delivery; cancellations only before the order ships. Our team confirms every request.'));
+      body.appendChild(el('p', 'assistant-tool__lead', 'Đơn #' + num + '. Bạn được đổi hoặc trả trong 7 ngày kể từ khi nhận hàng, với đồ chưa mặc và còn nguyên tem mác. Đơn chỉ hủy được trước khi shop gửi hàng. Yêu cầu nào cũng được nhân viên shop xác nhận lại.'));
       var f = el('form', 'assistant-tool__form');
       f.noValidate = true;
-      var type = choice('type', 'What would you like?', types.map(function (t) { return [t, REQUEST_LABELS[t]]; }), types.indexOf(preferred) >= 0 ? preferred : types[0]);
+      var type = choice('type', 'Bạn muốn làm gì với đơn này?', types.map(function (t) { return [t, REQUEST_LABELS[t]]; }), types.indexOf(preferred) >= 0 ? preferred : types[0]);
       f.appendChild(type.wrap);
-      var reason = field('reason', 'Reason', { options: [['', 'Choose a reason']].concat(REASONS.map(function (r) { return [r, r]; })) });
+      var reason = field('reason', 'Lý do', { options: [['', 'Chọn lý do']].concat(REASONS) });
       f.appendChild(reason.wrap);
-      var note = field('note', 'Anything we should know? (optional)', { multiline: true, rows: 3, max: 500 });
+      var note = field('note', 'Bạn muốn nhắn thêm gì cho shop không? (không bắt buộc)', { multiline: true, rows: 3, max: 500 });
       f.appendChild(note.wrap);
       var row = actions();
-      var submit = primary('Send request');
+      var submit = primary('Gửi yêu cầu');
       row.appendChild(submit);
       f.appendChild(row);
       var errorNode = formError(f);
@@ -1113,17 +1121,17 @@
         e.preventDefault();
         errorNode.hidden = true;
         if (!reason.input.value) {
-          setFieldError(reason.input, 'Choose a reason.');
+          setFieldError(reason.input, 'Bạn chọn giúp mình lý do nhé.');
           reason.input.focus();
           return;
         }
-        busy(submit, true, 'Sending…');
+        busy(submit, true, 'Đang gửi…');
         var t = type.value();
         post('request', { number: num, email: email, type: t, reason: reason.input.value, note: note.input.value }).then(function (r) {
           busy(submit, false);
           if (!r.ok) return showError(f, errorNode, r.data.error);
-          api.finishTool(m.id, REQUEST_LABELS[t] + ' request sent · #' + num);
-          api.addReply({ reply: r.data.reply, links: [{ label: 'Returns policy', url: '/pages/returns-policy' }] });
+          api.finishTool(m.id, 'Đã gửi yêu cầu ' + REQUEST_LABELS[t].toLowerCase() + ' · #' + num);
+          api.addReply({ reply: r.data.reply, links: [{ label: 'Chính sách đổi trả', url: '/pages/returns-policy' }] });
         });
       });
     }
@@ -1134,28 +1142,28 @@
   /* ------------------------------------------------------------------ */
   api.registerTool('contact', function (m, node) {
     var ctx = m.context || {};
-    var body = scaffold(node, m, 'Message our team', 'contact');
-    body.appendChild(el('p', 'assistant-tool__lead', 'A person from our team will reply by email within one business day.'));
+    var body = scaffold(node, m, 'Nhắn cho shop', 'contact');
+    body.appendChild(el('p', 'assistant-tool__lead', 'Nhân viên shop sẽ trả lời bạn qua email trong vòng 1 ngày làm việc.'));
     var f = el('form', 'assistant-tool__form');
     f.noValidate = true;
     var grid = el('div', 'assistant-tool__grid');
-    var name = field('name', 'Name', { autocomplete: 'name', max: 80 });
+    var name = field('name', 'Tên', { autocomplete: 'name', max: 80 });
     var email = field('email', 'Email', { type: 'email', autocomplete: 'email', max: 200 });
     grid.appendChild(name.wrap);
     grid.appendChild(email.wrap);
     f.appendChild(grid);
-    var phone = field('phone', 'Phone (optional)', { type: 'tel', autocomplete: 'tel', max: 20 });
+    var phone = field('phone', 'Số điện thoại (không bắt buộc)', { type: 'tel', autocomplete: 'tel', max: 20 });
     f.appendChild(phone.wrap);
     var last = api.lastQuestion();
-    var start = ctx.number ? 'Hi, I have a question about order #' + ctx.number + '. ' : last ? 'Hi, I was asking the assistant about: “' + last + '”. ' : '';
-    var message = field('message', 'Message', { multiline: true, rows: 4, max: 1000, value: start });
+    var start = ctx.number ? 'Chào shop, mình muốn hỏi về đơn #' + ctx.number + '. ' : last ? 'Chào shop, mình vừa hỏi trợ lý: “' + last + '”. ' : '';
+    var message = field('message', 'Nội dung', { multiline: true, rows: 4, max: 1000, value: start });
     f.appendChild(message.wrap);
     var transcript = api.transcript(10);
-    var include = checkbox('Include this conversation, so you don’t have to repeat yourself', !!transcript);
+    var include = checkbox('Gửi kèm cuộc trò chuyện này để bạn khỏi phải kể lại', !!transcript);
     if (!transcript) include.wrap.hidden = true;
     f.appendChild(include.wrap);
     var row = actions();
-    var submit = primary('Send message');
+    var submit = primary('Gửi tin nhắn');
     row.appendChild(submit);
     f.appendChild(row);
     var errorNode = formError(f);
@@ -1163,7 +1171,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       errorNode.hidden = true;
-      busy(submit, true, 'Sending…');
+      busy(submit, true, 'Đang gửi…');
       post('contact', {
         name: name.input.value,
         email: email.input.value,
@@ -1173,7 +1181,7 @@
       }).then(function (r) {
         busy(submit, false);
         if (!r.ok) return showError(f, errorNode, r.data.error);
-        api.finishTool(m.id, 'Message sent to our team');
+        api.finishTool(m.id, 'Đã gửi tin nhắn cho shop');
         api.addReply({ reply: r.data.reply });
       });
     });
@@ -1249,7 +1257,23 @@
     // The demo's sample messages (public/demo/tin-nhan-mau.json), when the site has them: for judges trying it.
     samples().then(function (list) {
       if (!list.length || !f.isConnected) return;
-      var pick = field('sample', 'Hoặc thử với tin mẫu (dữ liệu demo)', { options: [['', 'Chọn một tin mẫu…']].concat(list.map(function (m, i) { return [String(i), m.label]; })) });
+      var pick = field('sample', 'Hoặc thử với tin mẫu (dữ liệu demo)', { options: [['', 'Chọn một tin mẫu…']] });
+      // Grouped by kind of scam when the file says so ("group"); in file order otherwise.
+      var groups = {};
+      list.forEach(function (m, i) {
+        var parent = pick.input;
+        if (typeof m.group === 'string' && m.group) {
+          if (!groups[m.group]) {
+            groups[m.group] = document.createElement('optgroup');
+            groups[m.group].label = m.group;
+            pick.input.appendChild(groups[m.group]);
+          }
+          parent = groups[m.group];
+        }
+        var option = el('option', null, m.label);
+        option.value = String(i);
+        parent.appendChild(option);
+      });
       pick.input.addEventListener('change', function () {
         var m = list[Number(pick.input.value)];
         if (!m) return;
@@ -1264,6 +1288,8 @@
     row.appendChild(submit);
     f.appendChild(row);
     f.appendChild(el('p', 'assistant-tool__hint', 'Trong lúc chờ kết quả, đừng bấm link hay gọi vào số trong tin nhắn.'));
+    // What the pasted text is sent to (the Gemini free tier may use inputs to improve Google's products).
+    f.appendChild(el('p', 'assistant-tool__hint', 'Tin bạn dán được gửi tới AI (Google Gemini) để đọc và đối chiếu.'));
     var errorNode = formError(f);
     body.appendChild(f);
 

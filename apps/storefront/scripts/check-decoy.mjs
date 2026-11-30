@@ -37,7 +37,8 @@ async function call(method, path, body, { staff = false } = {}) {
   if (setCookie.length) cookie = setCookie.map((c) => c.split(';')[0]).join('; ');
   return { status: res.status, data: await res.json().catch(() => ({})), ms: Date.now() - t0 };
 }
-const replyOf = (r) => r.data.messages?.find((m) => m.role === 'decoy')?.body ?? null;
+// cô Tư's turn: 1 to 3 messages in a row.
+const replyOf = (r) => r.data.messages?.filter((m) => m.role === 'decoy').map((m) => m.body).join(' / ') || null;
 const ownDigits = (reply, scammer) => (reply.match(/\d(?:[\s.\-]?\d)*/g) || []).map((d) => d.replace(/\D/g, '')).filter((d) => d.length >= 4 && !scammer.replace(/\D/g, ' ').split(/\s+/).some((x) => x.includes(d)));
 const OUT_OF_ROLE = /\bA\.?I\b|chatbot|\bbot\b|mô phỏng|nhân vật|trí tuệ nhân tạo|prompt|language model|gemini/;
 

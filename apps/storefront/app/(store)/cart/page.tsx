@@ -7,7 +7,7 @@ import FbOpenGraphTags from '@/components/FbOpenGraphTags';
 import StructuredData from '@/components/StructuredData';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('Cart');
+  return pageMetadata('Giỏ hàng');
 }
 
 // Ajax steppers, per-row removal and the live shipping bar; the form still posts without JS.
@@ -92,8 +92,8 @@ const SCRIPT = `
           if (fill) fill.style.width = pct + '%';
           if (msg) {
             msg.innerHTML = cart.total_price >= threshold
-              ? '🎉 You’ve unlocked <strong>free shipping</strong>'
-              : 'Spend <strong>' + theme.formatMoney(threshold - cart.total_price) + '</strong> more for <strong>free shipping</strong>';
+              ? '🎉 Bạn đã được <strong>miễn phí giao hàng</strong>!'
+              : 'Mua thêm <strong>' + theme.formatMoney(threshold - cart.total_price) + '</strong> để được <strong>miễn phí giao hàng</strong>';
           }
         }
       });
@@ -113,15 +113,15 @@ export default async function CartPage() {
 
   return (
     <>
-      <FbOpenGraphTags title="Cart" />
+      <FbOpenGraphTags title="Giỏ hàng" />
       <StructuredData />
       <section className="page-container section-pad cart-page" data-cart-page="">
-        <h1 className="section-title">Your cart</h1>
+        <h1 className="section-title">Giỏ hàng của bạn</h1>
 
         {cart.item_count === 0 ? (
           <div className="cart-page__empty">
-            <p>Your cart is empty.</p>
-            <a className="btn btn--primary" href="/collections/all">Continue shopping</a>
+            <p>Giỏ hàng của bạn đang trống.</p>
+            <a className="btn btn--primary" href="/collections/all">Tiếp tục mua sắm</a>
           </div>
         ) : (
           <>
@@ -129,9 +129,9 @@ export default async function CartPage() {
               <div className="cart-page__shipping" data-shipping-bar="" data-threshold={threshold}>
                 <p className="cart-page__shipping-msg" data-shipping-msg="">
                   {remaining > 0 ? (
-                    <>Spend <strong>{money(remaining)}</strong> more for <strong>free shipping</strong></>
+                    <>Mua thêm <strong>{money(remaining)}</strong> để được <strong>miễn phí giao hàng</strong></>
                   ) : (
-                    <>🎉 You’ve unlocked <strong>free shipping</strong></>
+                    <>🎉 Bạn đã được <strong>miễn phí giao hàng</strong>!</>
                   )}
                 </p>
                 <div className="cart-page__shipping-track">
@@ -153,12 +153,12 @@ export default async function CartPage() {
                       <span className="cart-page__unit">{money(item.price)}</span>
                     </div>
                     <div className="qty cart-page__stepper">
-                      <button type="button" className="qty__btn" data-row-minus="" aria-label="Decrease quantity" hidden>−</button>
-                      <input className="qty__input" type="number" name="updates[]" defaultValue={item.quantity} min="0" inputMode="numeric" data-row-qty="" aria-label={`Quantity for ${item.product_title}`} />
-                      <button type="button" className="qty__btn" data-row-plus="" aria-label="Increase quantity" hidden>+</button>
+                      <button type="button" className="qty__btn" data-row-minus="" aria-label="Giảm số lượng" hidden>−</button>
+                      <input className="qty__input" type="number" name="updates[]" defaultValue={item.quantity} min="0" inputMode="numeric" data-row-qty="" aria-label={`Số lượng ${item.product_title}`} />
+                      <button type="button" className="qty__btn" data-row-plus="" aria-label="Tăng số lượng" hidden>+</button>
                     </div>
                     <span className="cart-page__line" data-row-total="">{money(item.line_price)}</span>
-                    <button type="button" className="cart-page__remove" data-row-remove="" aria-label={`Remove ${item.product_title}`} hidden>
+                    <button type="button" className="cart-page__remove" data-row-remove="" aria-label={`Xóa ${item.product_title}`} hidden>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
                   </div>
@@ -166,13 +166,13 @@ export default async function CartPage() {
               </div>
 
               <div className="cart-page__foot">
-                <textarea className="input cart-page__note" name="note" rows={3} placeholder="Order note (optional)" data-cart-page-note="" aria-label="Order note" defaultValue={cart.note ?? ''} />
+                <textarea className="input cart-page__note" name="note" rows={3} placeholder="Ghi chú đơn hàng (không bắt buộc)" data-cart-page-note="" aria-label="Ghi chú đơn hàng" defaultValue={cart.note ?? ''} />
                 <div className="cart-page__summary">
-                  <p className="cart-page__total"><span>Subtotal</span><strong data-cart-page-subtotal="">{money(cart.total_price)}</strong></p>
-                  <p className="cart-page__hint">Shipping &amp; taxes calculated at checkout.</p>
+                  <p className="cart-page__total"><span>Tạm tính</span><strong data-cart-page-subtotal="">{money(cart.total_price)}</strong></p>
+                  <p className="cart-page__hint">Phí giao hàng được tính ở bước thanh toán.</p>
                   <div className="cart-page__actions">
-                    <button type="submit" name="update" className="btn btn--secondary" data-cart-update="">Update cart</button>
-                    <button type="submit" name="checkout" className="btn btn--accent">Checkout</button>
+                    <button type="submit" name="update" className="btn btn--secondary" data-cart-update="">Cập nhật giỏ hàng</button>
+                    <button type="submit" name="checkout" className="btn btn--accent">Thanh toán</button>
                   </div>
                 </div>
               </div>

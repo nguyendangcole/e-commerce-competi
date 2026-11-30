@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 
 /** templates/customers[register].liquid — create account. */
 export async function generateMetadata() {
-  return pageMetadata('Create account');
+  return pageMetadata('Tạo tài khoản');
 }
 
 export default async function RegisterPage() {
@@ -15,28 +15,28 @@ export default async function RegisterPage() {
 
   return (
     <section className="page-container section-pad account-narrow">
-      <h1 className="section-title">Create account</h1>
+      <h1 className="section-title">Tạo tài khoản</h1>
       <LiquidForm type="create_customer" id="create_customer">
-        {form.errors.length ? <div className="form-errors">Please check the fields below and try again.</div> : null}
+        {form.errors.length ? <div className="form-errors">Vui lòng kiểm tra lại thông tin bên dưới.</div> : null}
         <div className="field">
-          <label htmlFor="RegFirstName">First name</label>
-          <input className="input" type="text" name="customer[first_name]" id="RegFirstName" autoComplete="given-name" />
+          <label htmlFor="RegLastName">Họ</label>
+          <input className="input" type="text" name="customer[last_name]" id="RegLastName" autoComplete="family-name" />
         </div>
         <div className="field">
-          <label htmlFor="RegLastName">Last name</label>
-          <input className="input" type="text" name="customer[last_name]" id="RegLastName" autoComplete="family-name" />
+          <label htmlFor="RegFirstName">Tên</label>
+          <input className="input" type="text" name="customer[first_name]" id="RegFirstName" autoComplete="given-name" />
         </div>
         <div className="field">
           <label htmlFor="RegEmail">Email</label>
           <input className="input" type="email" name="customer[email]" id="RegEmail" autoComplete="email" required />
         </div>
         <div className="field">
-          <label htmlFor="RegPassword">Password</label>
+          <label htmlFor="RegPassword">Mật khẩu</label>
           <input className="input" type="password" name="customer[password]" id="RegPassword" autoComplete="new-password" required />
         </div>
-        <button type="submit" className="btn btn--primary btn--full">Create account</button>
+        <button type="submit" className="btn btn--primary btn--full">Tạo tài khoản</button>
         <div className="account-links">
-          <a className="account-link" href="/account/login">Already have an account? Sign in</a>
+          <a className="account-link" href="/account/login">Đã có tài khoản? Đăng nhập</a>
         </div>
       </LiquidForm>
     </section>

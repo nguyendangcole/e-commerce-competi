@@ -21,19 +21,19 @@ export default async function NewsletterBand() {
       ) : null}
       <div className="nlb__inner page-container" data-reveal="">
         {!isBlank(settings.nlb_eyebrow) ? <p className="section-eyebrow">{settings.nlb_eyebrow}</p> : null}
-        <h2 className="nlb__title">{settings.nlb_title || 'Join our newsletter'}</h2>
-        <p className="nlb__text">{settings.nlb_text || 'Be the first to hear about new collections and subscriber-only offers.'}</p>
+        <h2 className="nlb__title">{settings.nlb_title || 'Đăng ký nhận bản tin'}</h2>
+        <p className="nlb__text">{settings.nlb_text || 'Là người đầu tiên biết về bộ sưu tập mới và ưu đãi dành riêng cho người đăng ký.'}</p>
         <LiquidForm type="customer">
           {form.posted_successfully ? (
-            <p className="form-success nlb__result">Thanks for subscribing!</p>
+            <p className="form-success nlb__result">Cảm ơn bạn đã đăng ký!</p>
           ) : (
             <>
-              {form.errors.length > 0 ? <p className="form-errors nlb__result">Please enter a valid email address.</p> : null}
+              {form.errors.length > 0 ? <p className="form-errors nlb__result">Vui lòng nhập email hợp lệ.</p> : null}
               <input type="hidden" name="contact[tags]" value="newsletter" />
               <div className="nlb__form">
-                <input className="input nlb__input" type="email" name="contact[email]" placeholder="Your email" required aria-label="Email address" autoComplete="email" />
+                <input className="input nlb__input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autoComplete="email" />
                 <button type="submit" className="btn btn--primary nlb__submit">
-                  {settings.nlb_button || 'Subscribe'}
+                  {settings.nlb_button || 'Đăng ký'}
                 </button>
               </div>
             </>

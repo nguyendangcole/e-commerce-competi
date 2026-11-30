@@ -14,8 +14,7 @@
  * in localStorage.
  *
  * Safety: server text is only ever set with textContent, and only same-site
- * paths become links. Photos are re-encoded in the browser (≤ 1280 px JPEG),
- * which also drops EXIF data such as GPS location before upload.
+ * paths become links.
  */
 (function () {
   'use strict';
@@ -67,10 +66,7 @@
   var MAX_KEPT = 40;
   var HISTORY_SENT = 6;
   var MAX_CHARS = 500;
-  var MAX_UPLOAD = 10 * 1024 * 1024;
-  var MAX_EDGE = 1280;
-  var TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-  var NAME = root.getAttribute('data-assistant-name') || 'Assistant';
+  var NAME = root.getAttribute('data-assistant-name') || 'Trợ lý AI';
   /* The /assistant page: the chat is part of the page, always open. */
   var embedded = root.hasAttribute('data-embedded');
   /*
@@ -83,26 +79,20 @@
   var kioskCtx = null;
   /* Copy kiosk.js can translate (setLabels). */
   var labels = {
-    online: 'Online · replies instantly', thinking: 'Thinking…', offline: 'Offline — check your connection',
-    view: 'View', similar: 'Similar', soldOut: 'Sold out', edit: 'Edit', retry: 'Retry', tools: {}
+    online: 'Đang trực tuyến · trả lời ngay', thinking: 'Đang soạn trả lời…', offline: 'Mất kết nối, bạn kiểm tra mạng nha',
+    view: 'Xem', similar: 'Mẫu tương tự', soldOut: 'Hết hàng', edit: 'Sửa', retry: 'Thử lại', tools: {}
   };
 
   function q(sel) { return root.querySelector(sel); }
   var html = document.documentElement;
   var toggle = q('[data-assistant-toggle]');
   var panel = q('[data-assistant-panel]');
-  var body = q('[data-assistant-body]');
   var log = q('[data-assistant-log]');
   var chips = q('[data-assistant-chips]');
   var form = q('[data-assistant-form]');
   var input = q('[data-assistant-input]');
   var send = q('[data-assistant-send]');
-  var fileInput = q('[data-assistant-file]');
-  var attachBtn = q('[data-assistant-attach]');
-  var tray = q('[data-assistant-tray]');
   var hint = q('[data-assistant-hint]');
-  var drop = q('[data-assistant-drop]');
-  var dropText = q('[data-assistant-drop-text]');
   var jump = q('[data-assistant-jump]');
   var announcer = q('[data-assistant-announce]');
   var statusText = q('[data-assistant-status-text]');
@@ -131,8 +121,6 @@
 
   var history = readJSON('sessionStorage', STORE_KEY, []);
   if (!Array.isArray(history)) history = [];
-  var sessionId = readJSON('sessionStorage', STORE_KEY + ':session', null);
-  if (typeof sessionId !== 'string') sessionId = null;
   /*
    * The server-side conversation (lib/conversations): its id, who owns it now
    * (assistant | staff) and the last stored message id this page has shown.
@@ -149,18 +137,8 @@
   if (!ui || typeof ui !== 'object') ui = {};
 
   function save() {
-    // Drop the oldest messages first; a failed write (quota) retries without photo thumbnails.
-    var kept = history.slice(-MAX_KEPT);
-    try {
-      window.sessionStorage.setItem(STORE_KEY, JSON.stringify(kept));
-    } catch (e) {
-      writeJSON('sessionStorage', STORE_KEY, kept.map(function (m) {
-        if (!m.image) return m;
-        var c = Object.assign({}, m);
-        c.image = { name: m.image.name, thumb: null };
-        return c;
-      }));
-    }
+    // Drop the oldest messages first.
+    writeJSON('sessionStorage', STORE_KEY, history.slice(-MAX_KEPT));
   }
   function saveUi() { writeJSON('localStorage', UI_KEY, { docked: !!ui.docked, expanded: !!ui.expanded }); }
 
@@ -176,19 +154,15 @@
   var seq = 0;
   function uid() { return Date.now().toString(36) + (seq++).toString(36); }
 
-  /* Photos sent this page view, by message id, so Edit and Retry can resend them. */
-  var sentPhotos = {};
-
   /* ------------------------------------------------------------------ */
   /* State                                                               */
   /* ------------------------------------------------------------------ */
   var busy = false;
-  var xhr = null;
+  var xhr = null;          // the request in flight: { abort }
   var pendingTimer = null;
   var typingRow = null;
   var opener = null;
-  var attachment = null;   // { id, file, blob, name, size, thumb, url, color, state, error }
-  var editing = null;      // { removed: [...messages], attachment }
+  var editing = null;      // { removed: [...messages] }
   var inerted = [];
   var lastQuickAdd = null;
   /* Tool cards by message id, kept across re-renders so a half-filled form or a running camera survives. */
@@ -227,9 +201,6 @@
     if (/^data:image\/(jpeg|png|webp);base64,/.test(src)) return src;
     if (/^https:\/\//.test(src) || safeUrl(src)) return src;
     return null;
-  }
-  function formatBytes(n) {
-    return n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace(/\.0$/, '') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
   }
   function announce(text) {
     announcer.textContent = '';
@@ -315,7 +286,7 @@
     prices.appendChild(el('span', 'assistant-card__price' + (p.compare_at_price ? ' is-sale' : ''), p.price));
     if (p.compare_at_price) {
       var was = el('s', 'assistant-card__compare', p.compare_at_price);
-      was.setAttribute('aria-label', 'was ' + p.compare_at_price);
+      was.setAttribute('aria-label', 'giá gốc ' + p.compare_at_price);
       prices.appendChild(was);
     }
     cardBody.appendChild(prices);
@@ -328,33 +299,33 @@
       action.href = url;
       action.setAttribute('aria-label', labels.view + ' ' + p.title);
     } else if (p.available === false) {
-      action = el('button', 'assistant-card__action', 'Sold out');
+      action = el('button', 'assistant-card__action', 'Hết hàng');
       action.type = 'button';
       action.disabled = true;
     } else if (p.variant_id) {
       // theme.js handles [data-quick-add]: adds, then opens the cart drawer.
-      action = el('button', 'assistant-card__action', 'Add to cart');
+      action = el('button', 'assistant-card__action', 'Thêm vào giỏ');
       action.type = 'button';
       action.setAttribute('data-quick-add', String(p.variant_id));
-      action.setAttribute('aria-label', 'Add ' + p.title + ' to cart');
+      action.setAttribute('aria-label', 'Thêm ' + p.title + ' vào giỏ');
     } else {
-      action = el('a', 'assistant-card__action', 'Choose options');
+      action = el('a', 'assistant-card__action', 'Chọn màu, size');
       action.href = url;
-      action.setAttribute('aria-label', 'Choose options for ' + p.title);
+      action.setAttribute('aria-label', 'Chọn màu, size cho ' + p.title);
     }
     actions.appendChild(action);
     var similar = el('button', 'assistant-card__similar', labels.similar);
     similar.type = 'button';
     similar.setAttribute('data-assistant-similar', url);
     similar.setAttribute('data-title', p.title);
-    similar.setAttribute('aria-label', 'Find pieces similar to ' + p.title);
+    similar.setAttribute('aria-label', 'Tìm mẫu tương tự ' + p.title);
     actions.appendChild(similar);
     cardBody.appendChild(actions);
     item.appendChild(cardBody);
     return item;
   }
 
-  var TOOL_LABELS = { colour: 'Find my colours', size: 'Find my size', order: 'Track my order', request: 'Start a return', contact: 'Message our team', verify: 'Kiểm tra tin nhắn lạ' };
+  var TOOL_LABELS = { colour: 'Tìm màu hợp da', size: 'Tính size', order: 'Tra cứu đơn hàng', request: 'Yêu cầu đổi trả', contact: 'Nhắn cho shop', verify: 'Kiểm tra tin nhắn lạ' };
 
   function isLastUser(m) {
     for (var i = history.length - 1; i >= 0; i--) if (history[i].role === 'user') return history[i] === m;
@@ -387,7 +358,7 @@
         entry.destroy = made && made.destroy ? made.destroy : null;
         entry.pause = made && made.pause ? made.pause : null;
       } else {
-        node.appendChild(el('p', 'assistant-tool__error', 'This tool isn’t available right now. Please reload the page.'));
+        node.appendChild(el('p', 'assistant-tool__error', 'Công cụ này đang tạm lỗi, bạn tải lại trang giúp mình nha.'));
       }
       toolNodes[m.id] = entry;
     }
@@ -497,17 +468,6 @@
     var content = el('div', 'assistant-msg__content');
     if (isStaff) content.appendChild(el('span', 'assistant-msg__author', (m.author || 'Nhân viên') + ' · Nhân viên MODA'));
 
-    if (m.image) {
-      var thumb = safeImage(m.image.thumb);
-      if (thumb) {
-        var photo = el('img', 'assistant-msg__photo');
-        photo.src = thumb;
-        photo.alt = 'Your photo: ' + (m.image.name || 'photo');
-        content.appendChild(photo);
-      } else {
-        content.appendChild(el('span', 'assistant-system', 'Photo: ' + (m.image.name || 'photo')));
-      }
-    }
     // bubble: false: a block draws the text itself (the verdict card of a message check).
     var bare = m.bubble === false && !m.error && (m.blocks || []).some(function (b) { return b && blockRenderers[b.type]; });
     if ((m.text || m.role !== 'user') && !bare) {
@@ -533,7 +493,7 @@
 
     if (m.products && m.products.length) {
       var list = el('ul', 'assistant-cards');
-      list.setAttribute('aria-label', 'Suggested products');
+      list.setAttribute('aria-label', 'Sản phẩm gợi ý');
       m.products.forEach(function (p) {
         var c = card(p);
         if (c) list.appendChild(c);
@@ -550,7 +510,7 @@
         links.appendChild(a);
       });
       if (m.error && m.retryable !== false) {
-        var retry = el('button', 'assistant-link', 'Try again');
+        var retry = el('button', 'assistant-link', 'Thử lại');
         retry.type = 'button';
         retry.addEventListener('click', function () { retryFrom(m); });
         links.appendChild(retry);
@@ -559,7 +519,7 @@
     }
     if (m.role === 'bot' && !m.error && isLastBot(m) && m.followups && m.followups.length) {
       var fu = el('div', 'assistant-followups');
-      fu.setAttribute('aria-label', 'Follow-up suggestions');
+      fu.setAttribute('aria-label', 'Gợi ý hỏi tiếp');
       m.followups.forEach(function (f) {
         var chip = el('button', 'assistant__chip', f);
         chip.type = 'button';
@@ -570,7 +530,7 @@
     }
     if (m.role === 'bot' && !m.error && isLastBot(m) && m.tools && m.tools.length) {
       var offers = el('div', 'assistant-followups');
-      offers.setAttribute('aria-label', 'Tools');
+      offers.setAttribute('aria-label', 'Công cụ');
       m.tools.forEach(function (t) {
         if (TOOLS.indexOf(t) < 0 || (kiosk && KIOSK_TOOLS.indexOf(t) < 0)) return;
         var chip = el('button', 'assistant__chip assistant__chip--tool', labels.tools[t] || TOOL_LABELS[t]);
@@ -587,11 +547,11 @@
     }
     if (m.role === 'bot' && !m.error) {
       // Nothing to copy to on a shared kiosk.
-      var copy = kiosk ? null : actionButton('Copy', ICON_COPY, function () {
+      var copy = kiosk ? null : actionButton('Sao chép', ICON_COPY, function () {
         var label = copy.lastChild;
         var done = function (ok) {
-          label.textContent = ok ? 'Copied' : 'Copy failed';
-          window.setTimeout(function () { label.textContent = 'Copy'; }, 2000);
+          label.textContent = ok ? 'Đã chép' : 'Chép không được';
+          window.setTimeout(function () { label.textContent = 'Sao chép'; }, 2000);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(m.text).then(function () { done(true); }, function () { done(false); });
@@ -641,7 +601,7 @@
     typingRow.appendChild(avatar());
     var bubble = el('div', 'assistant-msg__bubble');
     bubble.setAttribute('role', 'img');
-    bubble.setAttribute('aria-label', 'Assistant is typing');
+    bubble.setAttribute('aria-label', 'Trợ lý đang soạn');
     for (var i = 0; i < 3; i++) bubble.appendChild(el('span', 'assistant-dot'));
     typingRow.appendChild(bubble);
     var near = nearBottom();
@@ -674,18 +634,15 @@
   function sync() {
     var len = input.value.length;
     var hasText = input.value.trim().length > 0;
-    var photoReady = attachment && attachment.state === 'ready';
-    var photoBlocked = attachment && attachment.state === 'processing';
     var over = len > MAX_CHARS;
     var offline = navigator.onLine === false;
-    var can = !busy && !over && !offline && !photoBlocked && (hasText || photoReady);
+    var can = !busy && !over && !offline && hasText;
     send.disabled = !can;
     send.setAttribute('aria-disabled', String(!can));
 
-    if (over) setHint(len + ' / ' + MAX_CHARS + ' characters — shorten your message to send it', true);
-    else if (offline) setHint('You’re offline. Messages will send when you reconnect.', true);
-    else if (photoBlocked) setHint('Preparing your photo…');
-    else if (editing) setHint('Editing your last message — Esc to cancel');
+    if (over) setHint(len + ' / ' + MAX_CHARS + ' ký tự, bạn rút gọn tin nhắn để gửi nha', true);
+    else if (offline) setHint('Bạn đang mất mạng. Tin nhắn sẽ gửi khi có mạng lại.', true);
+    else if (editing) setHint('Đang sửa tin nhắn vừa gửi, bấm Esc để hủy');
     else if (len > MAX_CHARS - 50) setHint(len + ' / ' + MAX_CHARS);
     else setHint('');
   }
@@ -713,24 +670,19 @@
 
   /*
    * ask(text, opts)
-   *   opts.photo   { blob, name, thumb, color }  — photo search
-   *   opts.similar product URL                   — "Similar" on a card
-   *   opts.again   true                          — retry: the user message is already in history
+   *   opts.similar product URL  — "Similar" on a card
+   *   opts.again   true         — retry: the user message is already in history
    */
   function ask(text, opts) {
     opts = opts || {};
     text = String(text || '').trim();
-    if (busy || (!text && !opts.photo && !opts.similar)) return;
+    if (busy || (!text && !opts.similar)) return;
     if (text.length > MAX_CHARS) return;
 
     var payloadHistory = historyPayload();
     var mine;
     if (!opts.again) {
       mine = { id: uid(), role: 'user', text: text };
-      if (opts.photo) {
-        mine.image = { name: opts.photo.name, thumb: opts.photo.thumb };
-        sentPhotos[mine.id] = opts.photo;
-      }
       if (opts.similar) mine.similar = opts.similar;
       append(mine);
     }
@@ -745,212 +697,56 @@
       if (!mqSheet.matches && isOpen()) input.focus({ preventScroll: true });
     }
     function fail(textMsg, retryable) {
-      if (attachment && attachment.state === 'uploading') clearAttachment(true);
       append({ id: uid(), role: 'bot', error: true, text: textMsg, retryable: retryable !== false });
-      announce('Assistant: ' + textMsg);
+      announce('Trợ lý: ' + textMsg);
       finish();
       markUnread();
     }
+    var NOT_CONNECTED = 'Xin lỗi, mình chưa kết nối được. Bạn thử lại giúp mình nha.';
 
-    if (!opts.photo && !opts.similar && typeof window.fetch === 'function' && typeof window.ReadableStream === 'function') {
-      var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
-      xhr = controller ? { abort: function () { controller.abort(); } } : null;
+    var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    xhr = controller ? { abort: function () { controller.abort(); } } : null;
 
-      var streamRow = null;
-      var streamSpan = null;
-      var streamText = '';
-      var removeStreamRow = function () {
-        if (streamRow && streamRow.parentNode) streamRow.parentNode.removeChild(streamRow);
-        streamRow = null;
-        streamSpan = null;
-      };
-
-      window.fetch('/api/assistant?stream=1', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
-        body: JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, conversation_id: conversation ? conversation.id : undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined }),
-        signal: controller ? controller.signal : undefined
-      }).then(function (res) {
-        var ct = res.headers.get('content-type') || '';
-        if (!res.ok) {
-          return res.json().catch(function () { return {}; }).then(function (d) {
-            var err = d && d.error ? d.error : {};
-            if (res.status === 429) return fail('Too many messages — try again in a moment.', true);
-            fail(err.message || 'Sorry — I couldn’t reach the assistant just now.', true);
-          });
-        }
-        if (ct.indexOf('text/event-stream') < 0 || !res.body) {
-          return res.json().then(function (data) {
-            if (data && typeof data.reply === 'string') {
-              takeReply(data);
-              finish();
-              markUnread();
-            } else {
-              fail('Sorry — I couldn’t reach the assistant just now.', true);
-            }
-          });
-        }
-
-        var reader = res.body.getReader();
-        var decoder = new TextDecoder();
-        var buf = '';
-        var handledDone = false;
-
-        function onBlock(block) {
-          var evt = 'message';
-          var dataLines = [];
-          block.split('\n').forEach(function (raw) {
-            var line = raw.replace(/\r$/, '');
-            if (line.indexOf('event:') === 0) evt = line.slice(6).trim();
-            else if (line.indexOf('data:') === 0) dataLines.push(line.slice(5).trim());
-          });
-          if (!dataLines.length) return;
-          var payload = null;
-          try { payload = JSON.parse(dataLines.join('\n')); } catch (e) { return; }
-          if (evt === 'delta' && payload && typeof payload.text === 'string') {
-            hideTyping();
-            if (!streamRow) {
-              streamRow = el('div', 'assistant-msg assistant-msg--bot');
-              streamRow.appendChild(avatar());
-              var content = el('div', 'assistant-msg__content');
-              var bubble = el('div', 'assistant-msg__bubble');
-              streamSpan = el('span', null, '');
-              bubble.appendChild(streamSpan);
-              content.appendChild(bubble);
-              streamRow.appendChild(content);
-              chips.hidden = true;
-              log.appendChild(streamRow);
-            }
-            streamText += payload.text;
-            renderFormattedText(streamSpan, streamText);
-            scrollDown(true);
-          } else if (evt === 'done' && payload && typeof payload.reply === 'string') {
-            handledDone = true;
-            removeStreamRow();
-            takeReply(payload);
+    window.fetch('/api/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, history: payloadHistory, conversation_id: conversation ? conversation.id : undefined, similar: opts.similar || undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined }),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (res.ok && data && typeof data.reply === 'string') {
+          try {
+            takeReply(data);
+          } finally {
             finish();
             markUnread();
-          } else if (evt === 'dropped' && payload) {
-            // A staff member took over while the AI was writing: its half-written reply goes away.
-            handledDone = true;
-            removeStreamRow();
-            takeReply(payload);
-            finish();
           }
-        }
-
-        function pump() {
-          return reader.read().then(function (step) {
-            if (step.done) {
-              if (buf.trim()) onBlock(buf);
-              if (!handledDone) {
-                removeStreamRow();
-                if (streamText) addReply({ reply: streamText, products: [], links: [], followups: [], tools: [] });
-                else fail('Sorry — I couldn’t reach the assistant just now.', true);
-                finish();
-              }
-              return;
-            }
-            buf += decoder.decode(step.value, { stream: true });
-            var parts = buf.split('\n\n');
-            buf = parts.pop();
-            parts.forEach(function (p) { if (p.trim()) onBlock(p); });
-            return pump();
-          });
-        }
-        return pump();
-      }).catch(function (err) {
-        removeStreamRow();
-        if (err && err.name === 'AbortError') {
-          if (mine) {
-            history = history.filter(function (h) { return h !== mine; });
-            save();
-            input.value = mine.text;
-            grow();
-          }
-          renderHistory();
-          finish();
-          announce('Message cancelled');
           return;
         }
-        fail(navigator.onLine === false ? 'You’re offline. Check your connection and try again.' : 'Sorry — I couldn’t reach the assistant just now.', true);
+        if (res.status === 429) return fail('Bạn nhắn hơi nhanh, chờ chút rồi gửi lại nha.', true);
+        var err = data && data.error ? data.error : {};
+        fail(err.message || NOT_CONNECTED, true);
       });
-      return;
-    }
-
-    var req = new XMLHttpRequest();
-    xhr = req;
-    req.open('POST', '/api/assistant');
-    req.responseType = 'text';
-    req.timeout = 60000;
-    var bodyData;
-    if (opts.photo) {
-      bodyData = new FormData();
-      bodyData.append('message', text);
-      bodyData.append('image', opts.photo.blob, opts.photo.name);
-      if (opts.photo.color) bodyData.append('image_color', opts.photo.color);
-      bodyData.append('history', JSON.stringify(payloadHistory));
-      if (sessionId) bodyData.append('session_id', sessionId);
-      if (conversation) bodyData.append('conversation_id', conversation.id);
-      if (profileForServer()) bodyData.append('profile', JSON.stringify(profileForServer()));
-      if (attachment && attachment.state === 'uploading') {
-        req.upload.onprogress = function (e) {
-          if (e.lengthComputable && attachment) setChip('uploading', 'Uploading ' + Math.round((e.loaded / e.total) * 100) + ' %');
-        };
-        req.upload.onload = function () { clearAttachment(true); };
-      }
-    } else {
-      req.setRequestHeader('Content-Type', 'application/json');
-      bodyData = JSON.stringify({ message: text, history: payloadHistory, session_id: sessionId || undefined, conversation_id: conversation ? conversation.id : undefined, similar: opts.similar || undefined, profile: profileForServer() || undefined, kiosk: kiosk && kioskCtx ? kioskCtx : undefined });
-    }
-
-    req.onload = function () {
-      var data = null;
-      try { data = JSON.parse(req.responseText); } catch (e) {}
-      if (req.status === 200 && data && typeof data.reply === 'string') {
-        if (attachment && attachment.state === 'uploading') clearAttachment(true);
-        try {
-          takeReply(data);
-        } finally {
-          finish();
-          markUnread();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') {
+        // Cancelled: take the message back into the composer.
+        if (mine) {
+          history = history.filter(function (h) { return h !== mine; });
+          save();
+          input.value = mine.text;
+          grow();
         }
+        renderHistory();
+        finish();
+        announce('Đã hủy tin nhắn');
         return;
       }
-      var err = data && data.error ? data.error : {};
-      if (req.status === 429) return fail('Too many messages — try again in a moment.', true);
-      if (err.code === 'invalid_image' || req.status === 413) {
-        // The photo is the problem: show it on the chip and let the shopper pick another.
-        if (mine && sentPhotos[mine.id]) restorePhoto(sentPhotos[mine.id], 'error', err.message || 'The photo couldn’t be read. Try another one.');
-        return fail(err.message || 'The photo couldn’t be read. Try another one.', false);
-      }
-      fail('Sorry — I couldn’t reach the assistant just now.', true);
-    };
-    req.onerror = req.ontimeout = function () {
-      fail(navigator.onLine === false ? 'You’re offline. Check your connection and try again.' : 'Sorry — I couldn’t reach the assistant just now.', true);
-    };
-    req.onabort = function () {
-      // Cancelled while uploading: take the message back into the composer.
-      if (mine) {
-        history = history.filter(function (h) { return h !== mine; });
-        save();
-        input.value = mine.text;
-        grow();
-        if (sentPhotos[mine.id]) restorePhoto(sentPhotos[mine.id], 'ready');
-      }
-      renderHistory();
-      finish();
-      announce('Message cancelled');
-    };
-    req.send(bodyData);
+      fail(navigator.onLine === false ? 'Bạn đang mất mạng. Kiểm tra kết nối rồi thử lại nha.' : NOT_CONNECTED, true);
+    });
   }
 
   /* A reply from /api/assistant (or a tool that answers with products) into the conversation. */
   function addReply(data, fromTool) {
-    if (typeof data.session_id === 'string' && data.session_id) {
-      sessionId = data.session_id;
-      try { window.sessionStorage.setItem(STORE_KEY + ':session', JSON.stringify(sessionId)); } catch (e) {}
-    }
     if (data.notice) append({ id: uid(), role: 'system', text: String(data.notice) });
     var reply = {
       id: uid(),
@@ -958,7 +754,6 @@
       text: String(data.reply || ''),
       products: Array.isArray(data.products) ? data.products : [],
       links: Array.isArray(data.links) ? data.links : [],
-      sources: Array.isArray(data.sources) ? data.sources : [],
       followups: Array.isArray(data.followups) ? data.followups.slice(0, 4) : [],
       tools: Array.isArray(data.tools) ? data.tools.slice(0, 3) : [],
       blocks: Array.isArray(data.blocks) ? data.blocks : [],
@@ -969,7 +764,7 @@
     if (fromTool) reply.fromTool = true;
     append(reply);
     var n = reply.products.length;
-    announce('Assistant: ' + reply.text + (n ? ' ' + n + (n === 1 ? ' product' : ' products') + ' listed.' : ''));
+    announce('Trợ lý: ' + reply.text + (n ? ' Có ' + n + ' sản phẩm.' : ''));
     markUnread();
     return reply;
   }
@@ -1173,7 +968,7 @@
     renderHistory();
     if (!history.length) chips.hidden = false;
     if (!silent) {
-      announce('Tool closed');
+      announce('Đã đóng công cụ');
       input.focus({ preventScroll: true });
     }
   }
@@ -1190,13 +985,7 @@
     history = history.slice(0, j + 1);
     save();
     renderHistory();
-    var photo = sentPhotos[user.id];
-    if (user.image && !photo) {
-      // The photo itself is gone after a page load; only its thumbnail was kept.
-      append({ id: uid(), role: 'bot', error: true, retryable: false, text: 'Please attach the photo again to search with it.' });
-      return;
-    }
-    ask(user.text, { again: true, photo: photo, similar: user.similar });
+    ask(user.text, { again: true, similar: user.similar });
   }
 
   /* ↑ / Edit: take the last user message back into the composer. */
@@ -1204,14 +993,13 @@
     if (busy || !m) return;
     var idx = history.indexOf(m);
     if (idx < 0) return;
-    editing = { removed: history.slice(idx), attachment: attachment };
+    editing = { removed: history.slice(idx) };
     history = history.slice(0, idx);
     save();
     renderHistory();
     if (!history.length) chips.hidden = true;
     input.value = m.text || '';
     grow();
-    if (sentPhotos[m.id]) restorePhoto(sentPhotos[m.id], 'ready');
     input.focus();
     var end = input.value.length;
     input.setSelectionRange(end, end);
@@ -1222,8 +1010,6 @@
     history = history.concat(editing.removed);
     save();
     input.value = '';
-    clearAttachment(true);
-    if (editing.attachment) { attachment = editing.attachment; renderChip(); }
     editing = null;
     grow();
     renderHistory();
@@ -1234,14 +1020,9 @@
   function submit() {
     if (send.disabled) return;
     var text = input.value;
-    var photo = null;
-    if (attachment && attachment.state === 'ready') {
-      photo = { blob: attachment.blob, name: attachment.name, thumb: attachment.thumb, color: attachment.color };
-      setChip('uploading', 'Uploading 0 %');
-    }
     input.value = '';
     grow();
-    ask(text, { photo: photo });
+    ask(text);
   }
 
   form.addEventListener('submit', function (e) {
@@ -1254,7 +1035,7 @@
     if (e.key === 'Enter' && !e.shiftKey && !composing) {
       e.preventDefault();
       submit();
-    } else if (e.key === 'ArrowUp' && !composing && !input.value && !attachment) {
+    } else if (e.key === 'ArrowUp' && !composing && !input.value) {
       for (var i = history.length - 1; i >= 0; i--) {
         if (history[i].role === 'user') {
           e.preventDefault();
@@ -1293,7 +1074,7 @@
     }
     var similar = e.target.closest('[data-assistant-similar]');
     if (similar) {
-      ask('More like “' + similar.getAttribute('data-title') + '”', { similar: similar.getAttribute('data-assistant-similar') });
+      ask('Tìm mẫu giống “' + similar.getAttribute('data-title') + '”', { similar: similar.getAttribute('data-assistant-similar') });
       return;
     }
     var add = e.target.closest('[data-quick-add]');
@@ -1306,7 +1087,7 @@
       var b = lastQuickAdd;
       lastQuickAdd = null;
       var label = b.textContent;
-      b.textContent = 'Added ✓';
+      b.textContent = 'Đã thêm ✓';
       window.setTimeout(function () { b.textContent = label; }, 2000);
     }
     // The cart drawer covers the screen on phones; let it take over.
@@ -1315,7 +1096,7 @@
 
   q('[data-assistant-reset]').addEventListener('click', function () {
     var real = history.filter(function (m) { return m.role !== 'system'; });
-    if (real.length > 2 && !kiosk && !window.confirm('Start a new chat? This conversation will be cleared.')) return;
+    if (real.length > 2 && !kiosk && !window.confirm('Bắt đầu cuộc trò chuyện mới? Nội dung hiện tại sẽ bị xóa.')) return;
     resetChat();
     input.focus();
   });
@@ -1323,308 +1104,22 @@
   function resetChat() {
     if (busy && xhr) xhr.abort();
     history = [];
-    sessionId = null;
-    try { window.sessionStorage.removeItem(STORE_KEY + ':session'); } catch (e) {}
     // A new chat is a new server-side conversation.
     conversation = null;
     lastServerId = 0;
     saveConversation();
     window.clearTimeout(pollTimer);
     setStatus();
-    sentPhotos = {};
     editing = null;
     Object.keys(toolNodes).forEach(dropToolNode);
     save();
-    clearAttachment(true);
     renderHistory();
     chips.hidden = false;
     input.value = '';
     grow();
     root.dispatchEvent(new CustomEvent('assistant:reset'));
-    announce('New chat started');
+    announce('Đã bắt đầu cuộc trò chuyện mới');
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Photos: pick, drop, paste → validate → downscale → chip             */
-  /* ------------------------------------------------------------------ */
-  function validate(file) {
-    if (!file) return 'No photo found';
-    if (TYPES.indexOf(file.type) < 0) return 'Only JPEG, PNG or WebP photos';
-    if (file.size > MAX_UPLOAD) return 'Too large (' + formatBytes(file.size) + ', max 10 MB)';
-    return null;
-  }
-
-  var PALETTE = [
-    ['black', 25, 25, 25], ['white', 245, 245, 242], ['gray', 128, 128, 128], ['cream', 238, 228, 205],
-    ['beige', 214, 196, 166], ['brown', 115, 75, 50], ['red', 190, 35, 45], ['burgundy', 110, 25, 40],
-    ['pink', 236, 150, 175], ['orange', 235, 125, 45], ['yellow', 235, 205, 70], ['green', 60, 135, 75],
-    ['olive', 110, 110, 55], ['blue', 60, 105, 200], ['navy', 30, 40, 80], ['purple', 115, 70, 150]
-  ];
-  /* The photo's main colour: the average of pixels that are not near-white background. */
-  function mainColour(ctx, w, h) {
-    try {
-      var d = ctx.getImageData(Math.floor(w * 0.2), Math.floor(h * 0.15), Math.max(1, Math.floor(w * 0.6)), Math.max(1, Math.floor(h * 0.7))).data;
-      var r = 0, g = 0, b = 0, n = 0, light = 0, total = 0;
-      for (var i = 0; i < d.length; i += 16) {
-        total++;
-        if (d[i] > 232 && d[i + 1] > 232 && d[i + 2] > 232) { light++; continue; }
-        r += d[i]; g += d[i + 1]; b += d[i + 2]; n++;
-      }
-      if (!n || light / total > 0.9) return 'white';
-      r /= n; g /= n; b /= n;
-      var best = null, bestD = Infinity;
-      PALETTE.forEach(function (c) {
-        var dist = (r - c[1]) * (r - c[1]) * 0.3 + (g - c[2]) * (g - c[2]) * 0.59 + (b - c[3]) * (b - c[3]) * 0.11;
-        if (dist < bestD) { bestD = dist; best = c[0]; }
-      });
-      return best;
-    } catch (e) { return null; }
-  }
-
-  function decode(file) {
-    if (window.createImageBitmap) {
-      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return createImageBitmap(file); });
-    }
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      var url = URL.createObjectURL(file);
-      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
-      img.src = url;
-    });
-  }
-
-  function process(file) {
-    return decode(file).then(function (bitmap) {
-      var w = bitmap.width, h = bitmap.height;
-      var scale = Math.min(1, MAX_EDGE / Math.max(w, h));
-      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
-      var canvas = document.createElement('canvas');
-      canvas.width = cw;
-      canvas.height = ch;
-      var ctx = canvas.getContext('2d');
-      if (!ctx) return Promise.reject(new Error('canvas'));
-      ctx.fillStyle = '#fff'; // transparent PNGs become white, not black, as JPEG
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(bitmap, 0, 0, cw, ch);
-      var color = mainColour(ctx, cw, ch);
-
-      var t = document.createElement('canvas');
-      var ts = 96 / Math.max(cw, ch);
-      t.width = Math.max(1, Math.round(cw * ts));
-      t.height = Math.max(1, Math.round(ch * ts));
-      var tctx = t.getContext('2d');
-      if (tctx) tctx.drawImage(canvas, 0, 0, t.width, t.height);
-      var thumb = t.toDataURL('image/jpeg', 0.7);
-      if (bitmap.close) bitmap.close();
-
-      return new Promise(function (resolve, reject) {
-        canvas.toBlob(function (blob) {
-          blob ? resolve({ blob: blob, thumb: thumb, color: color }) : reject(new Error('encode'));
-        }, 'image/jpeg', 0.85);
-      });
-    });
-  }
-
-  function jpegName(name) { return String(name || 'photo').replace(/\.[a-z0-9]+$/i, '') + '.jpg'; }
-
-  function attach(file) {
-    if (busy) return;
-    var replacing = !!attachment;
-    clearAttachment(true);
-    var error = validate(file);
-    var a = attachment = {
-      id: uid(),
-      file: file,
-      name: (file && file.name) || 'pasted-photo.png',
-      size: file ? file.size : 0,
-      url: null,
-      state: error ? 'error' : 'processing',
-      error: error
-    };
-    try { if (file && !error) a.url = URL.createObjectURL(file); } catch (e) {}
-    renderChip();
-    if (error) {
-      announce(error);
-      return;
-    }
-    if (replacing) announce('Replaced the previous photo');
-    process(file).then(function (out) {
-      if (attachment !== a) return;
-      if (a.url) {
-        try { URL.revokeObjectURL(a.url); } catch (e) {}
-        a.url = null;
-      }
-      a.blob = out.blob;
-      a.thumb = out.thumb;
-      a.color = out.color;
-      a.name = jpegName(a.name);
-      a.size = out.blob.size;
-      a.state = 'ready';
-      renderChip();
-      announce('Photo ready to send');
-      input.focus({ preventScroll: true });
-    }, function () {
-      if (attachment !== a) return;
-      a.state = 'error';
-      a.error = 'This photo couldn’t be opened — try a JPEG or PNG';
-      renderChip();
-      announce(a.error);
-    });
-  }
-
-  /* Put a sent photo back on the chip (edit, cancel, invalid photo). */
-  function restorePhoto(photo, state, error) {
-    clearAttachment(true);
-    attachment = {
-      id: uid(),
-      blob: photo.blob,
-      name: photo.name,
-      size: photo.blob ? photo.blob.size : 0,
-      thumb: photo.thumb,
-      color: photo.color,
-      url: null,
-      state: state,
-      error: error || null
-    };
-    renderChip();
-  }
-
-  function renderChip() {
-    tray.textContent = '';
-    if (!attachment) {
-      tray.hidden = true;
-      sync();
-      return;
-    }
-    var a = attachment;
-    var chip = el('div', 'assistant-chip');
-    chip.setAttribute('data-state', a.state);
-    var thumb = el('div', 'assistant-chip__thumb');
-    var src = a.url || a.thumb;
-    if (src) {
-      var img = el('img');
-      img.src = src;
-      img.alt = '';
-      thumb.appendChild(img);
-    }
-    chip.appendChild(thumb);
-    var text = el('div', 'assistant-chip__text');
-    text.appendChild(el('p', 'assistant-chip__name', a.name));
-    var meta = el('p', 'assistant-chip__meta', chipMeta(a));
-    meta.setAttribute('data-chip-meta', '');
-    text.appendChild(meta);
-    chip.appendChild(text);
-
-    var remove = el('button', 'assistant-chip__remove');
-    remove.type = 'button';
-    if (a.state === 'uploading') {
-      remove.textContent = 'Cancel';
-      remove.setAttribute('aria-label', 'Cancel sending ' + a.name);
-      remove.addEventListener('click', function () { if (xhr) xhr.abort(); });
-    } else {
-      remove.appendChild(svg('<path d="M6 18 18 6M6 6l12 12"/>', 18));
-      remove.setAttribute('aria-label', 'Remove ' + a.name);
-      remove.addEventListener('click', function () {
-        clearAttachment(true);
-        announce('Photo removed');
-        input.focus();
-      });
-    }
-    chip.appendChild(remove);
-    tray.appendChild(chip);
-    tray.hidden = false;
-    sync();
-  }
-  function chipMeta(a) {
-    if (a.state === 'processing') return 'Preparing…';
-    if (a.state === 'error') return a.error;
-    if (a.state === 'uploading') return 'Uploading 0 %';
-    return formatBytes(a.size) + ' · Ready';
-  }
-  function setChip(state, metaText) {
-    if (!attachment) return;
-    if (attachment.state !== state) {
-      attachment.state = state;
-      renderChip();
-    }
-    var meta = tray.querySelector('[data-chip-meta]');
-    if (meta && metaText) meta.textContent = metaText;
-  }
-  function clearAttachment(silent) {
-    if (attachment && attachment.url) { try { URL.revokeObjectURL(attachment.url); } catch (e) {} }
-    attachment = null;
-    tray.textContent = '';
-    tray.hidden = true;
-    fileInput.value = '';
-    if (!silent) announce('Photo removed');
-    sync();
-  }
-
-  attachBtn.addEventListener('click', function () {
-    if (busy) return;
-    fileInput.click();
-  });
-  fileInput.addEventListener('change', function () {
-    if (fileInput.files && fileInput.files[0]) attach(fileInput.files[0]);
-    fileInput.value = '';
-  });
-
-  input.addEventListener('paste', function (e) {
-    var files = e.clipboardData && e.clipboardData.files;
-    var image = null;
-    for (var i = 0; files && i < files.length; i++) if (/^image\//.test(files[i].type)) { image = files[i]; break; }
-    if (!image) return;
-    // Keep pasted text (e.g. from a document) and attach the image as well.
-    var text = e.clipboardData.getData('text/plain');
-    if (!text) e.preventDefault();
-    attach(image);
-  });
-
-  /* Drag and drop: a counter, so moving over child elements doesn't flicker. */
-  var dragDepth = 0;
-  function hasFiles(e) {
-    var types = e.dataTransfer && e.dataTransfer.types;
-    if (!types) return false;
-    for (var i = 0; i < types.length; i++) if (types[i] === 'Files') return true;
-    return false;
-  }
-  function dragType(e) {
-    var items = e.dataTransfer && e.dataTransfer.items;
-    return items && items.length && items[0].type ? items[0].type : null;
-  }
-  function hideDrop() {
-    dragDepth = 0;
-    drop.hidden = true;
-    drop.classList.remove('is-invalid');
-  }
-  body.addEventListener('dragenter', function (e) {
-    if (!hasFiles(e) || busy) return;
-    e.preventDefault();
-    dragDepth++;
-    var type = dragType(e);
-    var invalid = type && TYPES.indexOf(type) < 0;
-    drop.classList.toggle('is-invalid', !!invalid);
-    dropText.textContent = invalid ? 'Only JPEG, PNG or WebP photos' : 'Drop a photo to find similar styles';
-    drop.hidden = false;
-  });
-  body.addEventListener('dragover', function (e) {
-    if (!hasFiles(e) || drop.hidden) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = drop.classList.contains('is-invalid') ? 'none' : 'copy';
-  });
-  body.addEventListener('dragleave', function (e) {
-    if (!hasFiles(e)) return;
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) hideDrop();
-  });
-  body.addEventListener('drop', function (e) {
-    if (!hasFiles(e)) return;
-    e.preventDefault();
-    var file = e.dataTransfer.files && e.dataTransfer.files[0];
-    hideDrop();
-    if (file) attach(file);
-  });
 
   /* ------------------------------------------------------------------ */
   /* Modes: panel · expanded · docked · sheet                            */
@@ -1672,11 +1167,11 @@
     if (toggle) toggle.setAttribute('aria-expanded', String(isOpen()));
     if (!expandBtn || !dockBtn) return setModal(isOpen() && m === 'sheet');
     expandBtn.setAttribute('aria-pressed', String(m === 'expanded'));
-    expandBtn.setAttribute('aria-label', m === 'expanded' ? 'Collapse chat' : 'Expand chat');
+    expandBtn.setAttribute('aria-label', m === 'expanded' ? 'Thu nhỏ khung chat' : 'Phóng to khung chat');
     expandBtn.title = m === 'expanded' ? 'Collapse' : 'Expand';
     dockBtn.setAttribute('aria-pressed', String(m === 'docked'));
-    dockBtn.setAttribute('aria-label', m === 'docked' ? 'Undock chat' : 'Dock chat to the side');
-    dockBtn.title = m === 'docked' ? 'Undock' : 'Dock to the side';
+    dockBtn.setAttribute('aria-label', m === 'docked' ? 'Bỏ ghim khung chat' : 'Ghim khung chat sang bên');
+    dockBtn.title = m === 'docked' ? 'Bỏ ghim' : 'Ghim sang bên';
     setModal(isOpen() && m === 'sheet');
   }
 
@@ -1756,7 +1251,7 @@
       input.focus({ preventScroll: true });
     }
     scrollDown(true);
-    announce(docking ? 'Chat docked to the side' : 'Chat undocked');
+    announce(docking ? 'Đã ghim khung chat sang bên' : 'Đã bỏ ghim khung chat');
   });
 
   [mqSheet, mqWide, mqDock].forEach(function (mq) {
@@ -1768,12 +1263,12 @@
   function markUnread() {
     if (isOpen() || !toggle) return;
     unread.hidden = false;
-    toggle.setAttribute('aria-label', 'Chat with the ' + NAME + ', 1 new reply');
+    toggle.setAttribute('aria-label', 'Trò chuyện với ' + NAME + ', có 1 tin mới');
   }
   function clearUnread() {
     if (!toggle) return;
     unread.hidden = true;
-    toggle.setAttribute('aria-label', 'Chat with the ' + NAME);
+    toggle.setAttribute('aria-label', 'Trò chuyện với ' + NAME);
   }
 
   /* ------------------------------------------------------------------ */
@@ -1796,7 +1291,6 @@
       return;
     }
     if (e.key === 'Escape') {
-      if (!drop.hidden) { hideDrop(); return; }
       if (!panel.contains(document.activeElement) && !(isOpen() && mode() === 'sheet')) return;
       if (editing) { e.preventDefault(); cancelEdit(); return; }
       var card = document.activeElement && document.activeElement.closest && document.activeElement.closest('.assistant-tool');
@@ -1819,10 +1313,10 @@
 
   /* ------------------------------------------------------------------ */
   /* Entry points anywhere on the page: tool buttons (product page "Find  */
-  /* my size", the /assistant sidebar, chips), questions, photo search    */
+  /* my size", the /assistant sidebar, chips) and questions               */
   /* ------------------------------------------------------------------ */
   onGlobal(document, 'click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-assistant-tool], [data-assistant-ask], [data-assistant-photo]');
+    var t = e.target.closest && e.target.closest('[data-assistant-tool], [data-assistant-ask]');
     if (!t) return;
     e.preventDefault();
     if (t.hasAttribute('data-assistant-tool')) {
@@ -1833,12 +1327,9 @@
         if (a.name.indexOf('data-ctx-') === 0) context[a.name.slice(9)] = a.value;
       });
       startTool(t.getAttribute('data-assistant-tool'), context);
-    } else if (t.hasAttribute('data-assistant-ask')) {
+    } else {
       open();
       ask(t.getAttribute('data-assistant-ask'));
-    } else {
-      open({ focus: false });
-      fileInput.click();
     }
   });
 
@@ -1881,7 +1372,7 @@
         .filter(function (m) { return (m.role === 'user' || m.role === 'bot') && !m.error; })
         .slice(-(limit || 10))
         .map(function (m) {
-          var line = (m.role === 'user' ? 'Customer: ' : 'Assistant: ') + (m.text || (m.image ? '[photo]' : ''));
+          var line = (m.role === 'user' ? 'Customer: ' : 'Assistant: ') + (m.text || '');
           if (m.products && m.products.length) line += ' [' + m.products.map(function (p) { return p.title; }).join('; ') + ']';
           return line;
         })

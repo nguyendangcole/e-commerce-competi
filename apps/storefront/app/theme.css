@@ -411,6 +411,22 @@
   }
   .account-table td { padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--color-border); }
   .account-table td a { font-weight: 600; color: inherit; }
+  /* Order detail on a phone: fit the screen instead of scrolling sideways, so the totals (last column) are seen. */
+  @media (max-width: 639.98px) {
+    .account-table--order { min-width: 0; font-size: 0.82rem; }
+    .account-table--order th, .account-table--order td { padding-left: 0.4rem; padding-right: 0.4rem; }
+    .account-table--order th:nth-child(n + 2), .account-table--order td:last-child { white-space: nowrap; text-align: right; }
+    .account-table--order tbody td:nth-child(3) { text-align: center; }
+    /* Order history: the fulfilment column goes (the order page has it), the total stays in view. */
+    .account-table--history { min-width: 0; font-size: 0.82rem; }
+    .account-table--history th, .account-table--history td { padding-left: 0.4rem; padding-right: 0.4rem; }
+    .account-table--history th:nth-child(4), .account-table--history td:nth-child(4) { display: none; }
+    .account-table--history th:last-child, .account-table--history td:last-child { white-space: nowrap; text-align: right; }
+  }
+  .account-table__cancelled { color: var(--color-accent, #E11D48); font-weight: 600; }
+  @media (min-width: 640px) {
+    .account-table__cancelled { display: none; }
+  }
   .account-empty { opacity: 0.6; margin-bottom: 1rem; }
   .account-address { line-height: 1.7; opacity: 0.75; font-size: 0.9rem; }
   .account-card {
@@ -2064,7 +2080,11 @@
 }
 .qty__input::-webkit-outer-spin-button,
 .qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.pdp__atc { flex: 1; }
+.pdp__atc { flex: 1; white-space: nowrap; }
+/* "THÊM VÀO GIỎ" is longer than "ADD TO CART": on a phone it wrapped onto two lines beside the stepper. */
+@media (max-width: 479.98px) {
+  .pdp__atc { padding-left: 0.6rem; padding-right: 0.6rem; letter-spacing: 0.03em; }
+}
 
 .pdp__accordions { margin-top: 2rem; border-top: 1px solid var(--color-border, #E5E7EB); }
 .pdp__acc { border-bottom: 1px solid var(--color-border, #E5E7EB); }
@@ -2757,6 +2777,23 @@
   opacity: 0.55;
 }
 .cart-page__remove:hover { opacity: 1; }
+/* Phone: the row was one flex line, so the name wrapped word by word under the stepper and the × fell off
+   the screen. Two rows instead: photo · name and variant · ×, then stepper · line total. */
+@media (max-width: 639.98px) {
+  .cart-page__row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas: 'media info remove' 'media qty line';
+    column-gap: 0.75rem;
+    row-gap: 0.6rem;
+    align-items: start;
+  }
+  .cart-page__media { grid-area: media; }
+  .cart-page__info { grid-area: info; }
+  .cart-page__stepper { grid-area: qty; justify-self: start; }
+  .cart-page__line { grid-area: line; align-self: center; min-width: 0; }
+  .cart-page__remove { grid-area: remove; margin: -0.45rem -0.45rem 0 0; }
+}
 .cart-page.is-updating .cart-page__items {
   opacity: 0.55;
   pointer-events: none;

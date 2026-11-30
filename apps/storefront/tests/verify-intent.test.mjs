@@ -56,3 +56,26 @@ test('too short to be anything', () => {
   assert.equal(intent('lừa đảo?'), null);
   assert.equal(intent(''), null);
 });
+
+// The "chuyển nhầm" hook (Bộ Công an warnings): no lure word the topic rules know, but an account to send money back to.
+test('a pasted mistaken-transfer message is checked; a shopper asking about their own transfer is not', () => {
+  for (const text of [
+    'Chị ơi em lỡ chuyển nhầm 2.000.000đ vào tài khoản của chị lúc sáng. Chị chuyển lại giúp em vào STK 0000 3344 5566 Techcombank, tên PHAM THI LAN nha.',
+    'Anh ơi em chuyển nhầm tiền, anh gửi lại giùm em vào số tài khoản 0000 5566 7788 Agribank nha',
+  ]) {
+    assert.equal(intent(text), 'verify', text);
+  }
+  for (const text of ['Mình lỡ chuyển nhầm tiền cho shop thì làm sao?', 'Shop chuyển lại giúp mình tiền đơn #1003 nhé']) {
+    assert.equal(intent(text), null, text);
+  }
+});
+
+test('a bank-signed SMS without diacritics and a "nhân viên MoMo" asking for the OTP are checked; a shopper asking where to type one is not', () => {
+  for (const text of [
+    'Vietcombank: Tai khoan cua Quy khach vua dang nhap tren thiet bi la luc 21:14 ngay 29/11. Neu khong phai Quy khach, vui long huy tai vcb-baomat.top',
+    'Dạ em là nhân viên MoMo đang chạy KPI mở gói Ví Trả Sau, chị đọc giúp em mã OTP MoMo vừa gửi về máy để em kích hoạt ạ.',
+  ]) {
+    assert.equal(intent(text), 'verify', text);
+  }
+  assert.equal(intent('Nhập mã OTP Vietcombank ở đâu khi thanh toán vậy shop?'), null);
+});

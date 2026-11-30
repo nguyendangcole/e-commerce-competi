@@ -18,9 +18,9 @@ export interface SizeRow {
 }
 
 export const DEFAULT_BOTTOMS =
-  '<table><tr><th>Size</th><th>Waist (cm)</th><th>Hip (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>';
+  '<table><tr><th>Size</th><th>Vòng eo (cm)</th><th>Vòng mông (cm)</th></tr><tr><td>S</td><td>64–68</td><td>88–92</td></tr><tr><td>M</td><td>68–72</td><td>92–96</td></tr><tr><td>L</td><td>72–76</td><td>96–100</td></tr><tr><td>XL</td><td>76–82</td><td>100–106</td></tr></table>';
 export const DEFAULT_SHOES =
-  '<table><tr><th>Size (EU)</th><th>Foot length (cm)</th></tr><tr><td>35</td><td>22.0–22.4</td></tr><tr><td>36</td><td>22.5–22.9</td></tr><tr><td>37</td><td>23.0–23.4</td></tr><tr><td>38</td><td>23.5–23.9</td></tr><tr><td>39</td><td>24.0–24.4</td></tr><tr><td>40</td><td>24.5–24.9</td></tr><tr><td>41</td><td>25.0–25.4</td></tr><tr><td>42</td><td>25.5–26.0</td></tr></table>';
+  '<table><tr><th>Size (EU)</th><th>Chiều dài bàn chân (cm)</th></tr><tr><td>35</td><td>22.0–22.4</td></tr><tr><td>36</td><td>22.5–22.9</td></tr><tr><td>37</td><td>23.0–23.4</td></tr><tr><td>38</td><td>23.5–23.9</td></tr><tr><td>39</td><td>24.0–24.4</td></tr><tr><td>40</td><td>24.5–24.9</td></tr><tr><td>41</td><td>25.0–25.4</td></tr><tr><td>42</td><td>25.5–26.0</td></tr></table>';
 
 /**
  * Which size guide a product uses: by tag (size-guide-quan / -giay / -ao),

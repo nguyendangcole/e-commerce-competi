@@ -20,7 +20,7 @@ export async function FrequentlyBoughtTogether({ product, variant, settings }: {
 
   return (
     <div className="pdp__fbt" data-fbt="">
-      <h2 className="section-title pdp__section-title">{settings.pdp_fbt_title || 'Frequently bought together'}</h2>
+      <h2 className="section-title pdp__section-title">{settings.pdp_fbt_title || 'Thường được mua cùng'}</h2>
       <div className="pdp__fbt-box">
         <label className="pdp__fbt-item">
           <input type="checkbox" checked disabled />
@@ -28,7 +28,7 @@ export async function FrequentlyBoughtTogether({ product, variant, settings }: {
           <span className="pdp__fbt-info">
             <span className="pdp__fbt-name">
               {`${product.title} `}
-              <em>(this item)</em>
+              <em>(sản phẩm này)</em>
             </span>
             <span className="pdp__fbt-price">{money(variant.price)}</span>
           </span>
@@ -50,10 +50,10 @@ export async function FrequentlyBoughtTogether({ product, variant, settings }: {
         })}
         <div className="pdp__fbt-foot">
           <span>
-            Total: <strong data-fbt-total="">—</strong>
+            Tổng cộng: <strong data-fbt-total="">—</strong>
           </span>
           <button type="button" className="btn btn--primary" data-fbt-add="">
-            Add selected to cart
+            Thêm các sản phẩm đã chọn vào giỏ
           </button>
         </div>
       </div>
@@ -88,7 +88,7 @@ export async function RelatedProducts({ product, settings }: { product: Product;
 
   return (
     <div className="pdp__related">
-      <h2 className="section-title pdp__section-title">{settings.pdp_related_title || 'You may also like'}</h2>
+      <h2 className="section-title pdp__section-title">{settings.pdp_related_title || 'Có thể bạn cũng thích'}</h2>
       <div className="rail" data-rail="">
         <div className="pdp__related-track" data-rail-track="">
           {items.map((p) => (
@@ -97,12 +97,12 @@ export async function RelatedProducts({ product, settings }: { product: Product;
             </div>
           ))}
         </div>
-        <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Previous products">
+        <button type="button" className="rail__arrow rail__arrow--prev" data-rail-prev="" aria-label="Sản phẩm trước">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15.75 19.5 8.25 12l7.5-7.5" />
           </svg>
         </button>
-        <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Next products">
+        <button type="button" className="rail__arrow rail__arrow--next" data-rail-next="" aria-label="Sản phẩm tiếp theo">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
           </svg>

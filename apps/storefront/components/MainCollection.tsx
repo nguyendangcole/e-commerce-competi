@@ -1,7 +1,7 @@
 import type { CollectionView } from '@/lib/data/queries';
 import { getCollections, getLinklist, getSettings, getShop, SORT_OPTIONS } from '@/lib/data/queries';
 import { handleize, imageSrcset, imgUrl, isBlank } from '@/lib/liquid';
-import { capitalize, groupTags, removeFirst } from '@/lib/collection-helpers';
+import { capitalize, colorTagLabel, groupTags, removeFirst, tagLabel } from '@/lib/collection-helpers';
 import ProductCard from './ProductCard';
 import FilterTag from './FilterTag';
 import DefaultPagination from './DefaultPagination';
@@ -32,7 +32,7 @@ export default async function MainCollection({ view }: { view: CollectionView; s
   const sortNow = view.sort_by || 'manual';
   const sortNowLabel = SORT_OPTIONS.find(([v]) => v === sortNow)?.[1] ?? '';
 
-  const collTitle = collection.handle === 'all' ? 'All products' : collection.title;
+  const collTitle = collection.handle === 'all' ? 'Tất cả sản phẩm' : collection.title;
   const showDesc = !isBlank(collection.description) && !hasTags;
   const banner = settings.coll_show_banner !== false && !!collection.image;
 
@@ -80,11 +80,11 @@ export default async function MainCollection({ view }: { view: CollectionView; s
         )}
 
         {catLinks.length > 0 ? (
-          <nav className="coll__cats" aria-label="Product categories">
+          <nav className="coll__cats" aria-label="Danh mục sản phẩm">
             <div className="coll__cats-track">
               {!railHasAll ? (
                 <a className={`coll__cat${collection.handle === 'all' ? ' is-current' : ''}`} href="/collections/all" aria-current={collection.handle === 'all' ? 'page' : undefined}>
-                  All
+                  Tất cả
                 </a>
               ) : null}
               {catLinks.map((l, i) => (
@@ -101,22 +101,22 @@ export default async function MainCollection({ view }: { view: CollectionView; s
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M4 6h16M7 12h10M10 18h4" />
             </svg>
-            {' Filter '}
+            {' Bộ lọc '}
             <span className="coll__filter-count" data-filter-count="" hidden={!hasTags}>
               {currentTags.length}
             </span>
           </button>
-          <span className="coll__count" data-count="">{`${collection.products_count} ${collection.products_count === 1 ? 'product' : 'products'}`}</span>
+          <span className="coll__count" data-count="">{`${collection.products_count} sản phẩm`}</span>
           <div className="coll__sort" hidden={settings.coll_show_sort === false}>
-            <span className="coll__sort-label">Sort by</span>
+            <span className="coll__sort-label">Sắp xếp</span>
             <details className="csort" data-sort="">
-              <summary className="csort__toggle" aria-label="Sort products">
+              <summary className="csort__toggle" aria-label="Sắp xếp sản phẩm">
                 <span className="csort__value">{sortNowLabel}</span>
                 <svg className="csort__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <div className="csort__panel" role="listbox" aria-label="Sort products">
+              <div className="csort__panel" role="listbox" aria-label="Sắp xếp sản phẩm">
                 {SORT_OPTIONS.map(([value, label]) => (
                   <a
                     key={value}
@@ -150,7 +150,7 @@ export default async function MainCollection({ view }: { view: CollectionView; s
             );
           })}
           <a className="coll__clear" href={baseUrl} data-clear-all="" hidden={!hasTags}>
-            Clear all
+            Xóa tất cả
           </a>
         </div>
 
@@ -158,10 +158,10 @@ export default async function MainCollection({ view }: { view: CollectionView; s
           {hasFilters ? (
             <>
               <div className="coll__filters-overlay" data-filters-overlay="" />
-              <aside className="coll__filters" data-filters="" aria-label="Filter">
+              <aside className="coll__filters" data-filters="" aria-label="Bộ lọc">
                 <div className="coll__filters-head">
-                  <strong>Filter</strong>
-                  <button type="button" className="tap-target" data-filters-close="" aria-label="Close filters">
+                  <strong>Bộ lọc</strong>
+                  <button type="button" className="tap-target" data-filters-close="" aria-label="Đóng bộ lọc">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                       <path d="M6 18 18 6M6 6l12 12" />
                     </svg>
@@ -170,7 +170,7 @@ export default async function MainCollection({ view }: { view: CollectionView; s
 
                 {settings.coll_show_price_filter !== false ? (
                   <details className="cgroup" open>
-                    <summary>Price</summary>
+                    <summary>Giá</summary>
                     <div className="cgroup__body">
                       <div className="cprice" data-price-range="">
                         <p className="cprice__readout">
@@ -181,15 +181,15 @@ export default async function MainCollection({ view }: { view: CollectionView; s
                         <div className="cprice__slider">
                           <span className="cprice__rail" aria-hidden="true" />
                           <span className="cprice__fill" data-price-fill="" aria-hidden="true" />
-                          <input className="cprice__input" type="range" defaultValue="0" min="0" max="100" step="1" data-price-min="" aria-label="Minimum price" />
-                          <input className="cprice__input" type="range" defaultValue="100" min="0" max="100" step="1" data-price-max="" aria-label="Maximum price" />
+                          <input className="cprice__input" type="range" defaultValue="0" min="0" max="100" step="1" data-price-min="" aria-label="Giá thấp nhất" />
+                          <input className="cprice__input" type="range" defaultValue="100" min="0" max="100" step="1" data-price-max="" aria-label="Giá cao nhất" />
                         </div>
                       </div>
                       <div className="cprice__actions">
-                        <button type="button" className="btn btn--primary" data-price-apply="">Apply</button>
-                        <button type="button" className="btn btn--secondary" data-price-reset="">Reset</button>
+                        <button type="button" className="btn btn--primary" data-price-apply="">Áp dụng</button>
+                        <button type="button" className="btn btn--secondary" data-price-reset="">Đặt lại</button>
                       </div>
-                      <p className="cprice__hint" data-price-hint="" hidden>Filters products on this page only.</p>
+                      <p className="cprice__hint" data-price-hint="" hidden>Chỉ lọc các sản phẩm trên trang này.</p>
                     </div>
                   </details>
                 ) : null}
@@ -207,10 +207,10 @@ export default async function MainCollection({ view }: { view: CollectionView; s
 
                 {groups.color.length > 0 ? (
                   <details className="cgroup" open>
-                    <summary>Color</summary>
+                    <summary>Màu sắc</summary>
                     <div className="cgroup__body">
                       {groups.color.map((tag) => (
-                        <FilterTag key={tag} tag={tag} label={capitalize(removeFirst(removeFirst(tag.toLowerCase(), 'color-'), 'mau-'))} display="swatch" group="color" />
+                        <FilterTag key={tag} tag={tag} label={colorTagLabel(tag)} display="swatch" group="color" />
                       ))}
                     </div>
                   </details>
@@ -218,7 +218,7 @@ export default async function MainCollection({ view }: { view: CollectionView; s
 
                 {groups.brand.length > 0 ? (
                   <details className="cgroup" open>
-                    <summary>Brand</summary>
+                    <summary>Thương hiệu</summary>
                     <div className="cgroup__body">
                       {groups.brand.map((tag) => (
                         <FilterTag key={tag} tag={tag} label={capitalize(removeFirst(tag.toLowerCase(), 'brand-'))} display="check" group="brand" />
@@ -229,10 +229,10 @@ export default async function MainCollection({ view }: { view: CollectionView; s
 
                 {groups.other.length > 0 ? (
                   <details className="cgroup">
-                    <summary>Other</summary>
+                    <summary>Khác</summary>
                     <div className="cgroup__body">
                       {groups.other.slice(0, 20).map((tag) => (
-                        <FilterTag key={tag} tag={tag} label={tag} display="check" group="other" />
+                        <FilterTag key={tag} tag={tag} label={tagLabel(tag)} display="check" group="other" />
                       ))}
                     </div>
                   </details>
@@ -242,20 +242,20 @@ export default async function MainCollection({ view }: { view: CollectionView; s
           ) : null}
 
           <div className="coll__main" data-coll-main="">
-            <h2 className="visually-hidden">Products</h2>
+            <h2 className="visually-hidden">Sản phẩm</h2>
             <div className="product-grid" data-collection-grid="">
               {products.map((product, i) => (
                 <ProductCard key={product.id} product={product} eager={i < 2} />
               ))}
             </div>
-            <p className="coll__no-match" data-no-match="" hidden>No products on this page in this price range.</p>
-            <p className="coll__no-match" data-filter-empty="" hidden>No products match the selected filters.</p>
+            <p className="coll__no-match" data-no-match="" hidden>Không có sản phẩm nào trên trang này trong khoảng giá đã chọn.</p>
+            <p className="coll__no-match" data-filter-empty="" hidden>Không có sản phẩm nào phù hợp với bộ lọc đã chọn.</p>
 
             <div className="coll__empty" data-empty-msg="" hidden={products.length > 0}>
-              <p>{`No products found${hasTags ? ' with the selected filters' : ''}.`}</p>
+              <p>{hasTags ? 'Không tìm thấy sản phẩm nào phù hợp với bộ lọc đã chọn.' : 'Không tìm thấy sản phẩm nào.'}</p>
               {hasTags ? (
                 <a className="btn btn--secondary" href={baseUrl}>
-                  Clear filters
+                  Xóa bộ lọc
                 </a>
               ) : null}
             </div>
@@ -266,7 +266,7 @@ export default async function MainCollection({ view }: { view: CollectionView; s
                   <div className="coll__more">
                     {paginate.next ? (
                       <button type="button" className="btn btn--secondary" data-load-more="" data-next-url={paginate.next.url}>
-                        Load more
+                        Xem thêm
                       </button>
                     ) : null}
                   </div>
@@ -790,7 +790,7 @@ const SCRIPT = String.raw`
             pagingSlot.hidden = false;
           }
         } else {
-          if (countEl) countEl.textContent = cards.length + (cards.length === 1 ? ' product' : ' products');
+          if (countEl) countEl.textContent = cards.length + ' sản phẩm';
           if (pagingSlot) {
             pagingSlot.innerHTML = '';
             pagingSlot.hidden = true;

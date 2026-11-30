@@ -12,9 +12,9 @@ export default function ProductGallery({ product, zoom }: { product: Product; zo
   return (
     <div className="pdp__gallery" data-gallery="">
       {images.length > 1 ? (
-        <div className="pdp__thumbs" role="group" aria-label="Product images">
+        <div className="pdp__thumbs" role="group" aria-label="Hình ảnh sản phẩm">
           {images.map((image, i) => (
-            <button key={i} type="button" className={`pdp__thumb${i === 0 ? ' is-active' : ''}`} data-thumb={i} aria-label={`Image ${i + 1}`}>
+            <button key={i} type="button" className={`pdp__thumb${i === 0 ? ' is-active' : ''}`} data-thumb={i} aria-label={`Ảnh ${i + 1}`}>
               <img src={imgUrl(image, 'compact')} width={160} height={213} alt={image.alt || product.title} loading="lazy" fetchPriority="low" decoding="async" />
             </button>
           ))}
@@ -38,7 +38,7 @@ export default function ProductGallery({ product, zoom }: { product: Product; zo
                 sizes="(min-width: 1024px) 52vw, 100vw"
                 width={1024}
                 height={1365}
-                alt={`${product.title} — image ${i + 1}`}
+                alt={`${product.title} — ảnh ${i + 1}`}
                 decoding="async"
                 {...(i === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : { loading: 'lazy' as const, fetchPriority: 'low' as const })}
               />
@@ -59,7 +59,7 @@ export default function ProductGallery({ product, zoom }: { product: Product; zo
           </span>
         ) : null}
         {zoom && images.length > 0 ? (
-          <button type="button" className="pdp__zoom-btn" data-lightbox-open="" aria-label="Zoom image">
+          <button type="button" className="pdp__zoom-btn" data-lightbox-open="" aria-label="Phóng to ảnh">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5M11 8.5v5M8.5 11h5" />
@@ -78,20 +78,20 @@ export function ProductLightbox({ product }: { product: Product }) {
   return (
     <div className="pdp-lightbox" data-lightbox="" hidden>
       <div className="pdp-lightbox__overlay" data-lightbox-close=""></div>
-      <div className="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Product image">
-        <button type="button" className="pdp-lightbox__close" data-lightbox-close="" aria-label="Close image">
+      <div className="pdp-lightbox__panel" role="dialog" aria-modal="true" aria-label="Ảnh sản phẩm">
+        <button type="button" className="pdp-lightbox__close" data-lightbox-close="" aria-label="Đóng ảnh">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
             <path d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
         {count > 1 ? (
           <>
-            <button type="button" className="pdp-lightbox__nav pdp-lightbox__nav--prev" data-lightbox-prev="" aria-label="Previous image">
+            <button type="button" className="pdp-lightbox__nav pdp-lightbox__nav--prev" data-lightbox-prev="" aria-label="Ảnh trước">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m15 5-7 7 7 7" />
               </svg>
             </button>
-            <button type="button" className="pdp-lightbox__nav pdp-lightbox__nav--next" data-lightbox-next="" aria-label="Next image">
+            <button type="button" className="pdp-lightbox__nav pdp-lightbox__nav--next" data-lightbox-next="" aria-label="Ảnh tiếp theo">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m9 5 7 7-7 7" />
               </svg>

@@ -219,3 +219,47 @@ test('the message cannot close its own tag in the prompt', () => {
   assert.match(user.content, /^<tin_nhan>\n/);
   assert.match(user.content, /\n<\/tin_nhan>$/);
 });
+
+// Found in QA (29/11): the rules never read the holder, so cô Tư asked "tên gì con" right after being told.
+test('the rules read the account holder next to the number', async () => {
+  const { findAccounts } = await import('../lib/verify/claims.ts');
+  const holder = (t) => findAccounts(t)[0]?.holder ?? null;
+  assert.equal(holder('Dạ chị chuyển vào STK 0000555888 MB Bank tên LE VAN C nha chị'), 'LE VAN C');
+  assert.equal(holder('chuyển vào STK 9927127173 Vietcombank, tên chủ tài khoản NGUYEN VAN A nha chị.'), 'NGUYEN VAN A');
+  assert.equal(holder('cô chuyển 50k vào STK 0000111222 Techcombank TRAN THI B, em hoàn lại đủ'), 'TRAN THI B');
+  assert.equal(holder('stk 0000333444 vcb chủ tk Pham Van D'), 'Pham Van D');
+  assert.equal(holder('chuyển vào STK 0000111222 MB BANK nha chị'), null, 'a bank in capitals is not a name');
+  assert.equal(holder('STK 0000111222 Vietcombank, chuyển gấp giúp em'), null);
+});
+
+test('a bank or wallet signature at the start of an SMS is its sender, even when the shop is named later', () => {
+  assert.equal(ruleClaims('Vietcombank: Tai khoan cua Quy khach vua dang nhap tren thiet bi la. Huy tai vcb-baomat.top', { shopName: 'MODA' }).claimedSender, 'Vietcombank');
+  assert.equal(ruleClaims('[MoMo] Ví của bạn được hoàn 500.000đ từ chương trình mua sắm cùng MODA.', { shopName: 'MODA' }).claimedSender, 'MoMo');
+  assert.equal(ruleClaims('MODA: Đơn #1016 đang chờ thanh toán qua Vietcombank.', { shopName: 'MODA' }).claimedSender, 'MODA');
+});
+
+// Found by the held-out set (tests/fixtures/claim-samples-thuc-te.json, 29/11/2026).
+test('a price after "đơn" is not an order number, from the rules or from the LLM', () => {
+  assert.deepEqual(findOrderNumbers('Chị ơi em shipper giao hàng MODA, có đơn 289.000đ gửi cho chị'), []);
+  assert.deepEqual(findOrderNumbers('đơn 500k của chị'), []);
+  assert.deepEqual(findOrderNumbers('GHN: đơn MODA #1015, thu hộ 888.000đ. Đơn hàng #1003.'), [1015, 1003]);
+  const text = 'Chị ơi em shipper giao hàng MODA, có đơn 289.000đ gửi cho chị, chị chuyển khoản giúp em vào STK 0000 4567 8910 MB Bank.';
+  const read = { ...goodRead, order_numbers: ['289'], amounts: [{ text: '289.000đ', vnd: 289000 }], links: [], phone_numbers: [], urgency: null };
+  assert.deepEqual(mergeClaims(text, read, 'm').orderNumbers, []);
+  assert.deepEqual(mergeClaims('Đơn #1009 459.000đ', { ...read, order_numbers: ['#1009'] }, 'm').orderNumbers, [1009]);
+});
+
+test('cash to the courier on delivery is not a transfer request; money sent first still is', () => {
+  const text = 'GHN: Đơn hàng MODA #1015 sẽ được giao trong hôm nay. Vui lòng chuẩn bị 888.000đ thanh toán khi nhận hàng và giữ máy để shipper liên hệ.';
+  const cod = { ...goodRead, order_numbers: ['#1015'], links: [], phone_numbers: [], requests: { otp: null, transfer: 'chuẩn bị 888.000đ thanh toán khi nhận hàng', credentials: null, install_app: null } };
+  assert.equal(mergeClaims(text, cod, 'm').requests.transfer, undefined);
+  const first = 'Shipper: chị chuyển khoản trước tiền thu hộ 289k giúp em nha';
+  const asked = { ...cod, requests: { ...cod.requests, transfer: 'chuyển khoản trước tiền thu hộ 289k' } };
+  assert.equal(mergeClaims(first, asked, 'm').requests.transfer, 'chuyển khoản trước tiền thu hộ 289k');
+});
+
+test('the rules see "nạp 200.000đ" and "chuyển lại giúp em", not a refund the shop sends back', () => {
+  assert.ok(ruleClaims('Nhiệm vụ đầu tiên: nạp 200.000đ để kích hoạt tài khoản').requests.transfer);
+  assert.ok(ruleClaims('Chị chuyển lại giúp em vào STK 0000 3344 5566 Techcombank nha').requests.transfer);
+  assert.equal(ruleClaims('MODA sẽ chuyển lại tiền cho quý khách trong 3 ngày').requests.transfer, undefined);
+});

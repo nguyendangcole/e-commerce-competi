@@ -4,7 +4,7 @@ import { getShop } from './data/queries';
 
 /**
  * <title> exactly as layout/theme.liquid built it:
- *   index → shop name; otherwise "<title>[ – tags][ – Page n] — <shop>"
+ *   index → shop name; otherwise "<title>[ – tags][ – Trang n] — <shop>"
  * (the shop suffix is skipped when the title already contains it).
  */
 export async function pageMetadata(
@@ -16,7 +16,7 @@ export async function pageMetadata(
   if (title) {
     full = title;
     if (opts.tags?.length) full += ` – ${opts.tags.join(', ')}`;
-    if (opts.page && opts.page > 1) full += ` – Page ${opts.page}`;
+    if (opts.page && opts.page > 1) full += ` – Trang ${opts.page}`;
     if (!title.includes(shop.name)) full += ` — ${shop.name}`;
   }
   return {

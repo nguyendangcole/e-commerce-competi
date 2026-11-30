@@ -54,7 +54,7 @@ if (!mai || !nam) {
 
 const orders = await fetch(`${BASE}/api/assistant/tools/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: mai, 'X-Forwarded-For': IP }, body: '{}' }).then((r) => r.json());
 // The tool lists the 3 most recent (lib/assistant-tools.ts); the rest are found by number.
-check((orders.orders || []).map((o) => o.number).join(',') === '1016,1015,1012', `"Track my order" lists Mai's latest orders: ${(orders.orders || []).map((o) => o.name).join(' ')}`, orders);
+check((orders.orders || []).map((o) => o.number).join(',') === '1017,1016,1015', `"Track my order" lists Mai's latest orders: ${(orders.orders || []).map((o) => o.name).join(' ')}`, orders);
 
 for (const m of messages) {
   const r = await verify(m.text, mai);

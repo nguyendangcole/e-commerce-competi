@@ -21,7 +21,7 @@ async function load(searchParams: Props['searchParams']) {
   if (type) params.set('type', type);
   params.set('q', q);
   const pg = paginate(result.results.length, pageParam(sp.page), PER_PAGE, (n) => withPage(`/search?${params}`, n));
-  return { q, result, pg, title: q.trim() ? `Search results for “${q}”` : 'Search' };
+  return { q, result, pg, title: q.trim() ? `Kết quả tìm kiếm cho “${q}”` : 'Tìm kiếm' };
 }
 
 export async function generateMetadata({ searchParams }: Props) {
@@ -47,24 +47,24 @@ export default async function SearchPage({ searchParams }: Props) {
       <Breadcrumbs />
       <section className="page-container section-pad">
         <div className="search-head">
-          <h1 className="section-title">{result.performed ? `Search results${hasTerms ? ` for “${q}”` : ''}` : 'Search'}</h1>
+          <h1 className="section-title">{result.performed ? `Kết quả tìm kiếm${hasTerms ? ` cho “${q}”` : ''}` : 'Tìm kiếm'}</h1>
           <form action="/search" method="get" role="search" className="search-form">
             <input type="hidden" name="type" value="product" />
-            <input className="input" type="search" name="q" defaultValue={q} placeholder="Search products…" aria-label="Search products" />
-            <button type="submit" className="btn btn--primary">Search</button>
+            <input className="input" type="search" name="q" defaultValue={q} placeholder="Tìm kiếm sản phẩm…" aria-label="Tìm kiếm sản phẩm" />
+            <button type="submit" className="btn btn--primary">Tìm kiếm</button>
           </form>
         </div>
 
         {result.performed ? (
           count === 0 ? (
             <div className="search-empty">
-              <p>{`No results found${hasTerms ? ` for “${q}”` : ''}. Try a different search term.`}</p>
-              <a className="btn btn--secondary" href="/collections/all">View all products</a>
+              <p>{`Không tìm thấy kết quả nào${hasTerms ? ` cho “${q}”` : ''}. Bạn hãy thử từ khóa khác nhé.`}</p>
+              <a className="btn btn--secondary" href="/collections/all">Xem tất cả sản phẩm</a>
             </div>
           ) : (
             <>
-              <p className="search-count" data-search-count={count}>{`${count} ${count === 1 ? 'result' : 'results'}`}</p>
-              <h2 className="visually-hidden">Products</h2>
+              <p className="search-count" data-search-count={count}>{`${count} kết quả`}</p>
+              <h2 className="visually-hidden">Sản phẩm</h2>
               <div className="product-grid">
                 {items.map((item) =>
                   item.object_type === 'product' ? (

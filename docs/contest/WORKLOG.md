@@ -133,6 +133,11 @@
 - [ ] Bộ tin nhắn mẫu (lừa đảo và tin thật)
 - [x] 52 chỗ dùng ảnh từ `cdn.hstatic.net` (49 ảnh) đã chuyển về tự host ở `public/demo/img/` (WebP)
 - [ ] Khi deploy: bỏ `CATALOG_SEED=yody`, không copy `public/yody/`
+- [x] Kịch bản demo theo chiêu lừa đảo thật: 29 tin mẫu, 10 kịch bản mồi nhử, nguồn ở `KICH-BAN-DEMO.md` (29/11)
+- [x] Video bản đầu `docs/contest/video/out/MODA-demo.mp4`: **2:56,9**, 1920×1080, H.264 + AAC, −14 LUFS. Quay sản phẩm thật trên moda-local (bản build 17:35), giọng Gemini TTS, phụ đề tiếng Việt. Có thêm `MODA-demo-clean.mp4` (không burn phụ đề, có track phụ đề rời) và `MODA-demo.srt`. Cách chạy lại ở `docs/contest/video/README.md`. Container quay riêng `moda-video-storefront` (127.0.0.1:3100) vẫn chạy, xóa bằng `./reset.sh --remove`. Các lần quay nằm ở `docs/contest/video/work/` (khoảng 4 GB, git bỏ qua)
+- [ ] Một thành viên **nghe lại toàn bộ video** (giọng do 4 model TTS đọc, có thể hơi khác nhau giữa các cảnh). Muốn đồng bộ giọng: sau 15:00 chạy `TTS_MODELS=gemini-3.8-flash-tts node tts.mjs --refresh` rồi quay lại
+- [ ] Sau khi deploy: quay lại video trên link thật (`BASE_URL=… LIVE_URL=… node make.mjs`), hoặc chỉ điền link vào thẻ kết (`LIVE_URL=… node build.mjs`)
+- [ ] Đội xác nhận dữ liệu demo chọn GHN, GHTK làm đơn vị giao hàng đối tác (`data/verify/channels.json` → `partners`)
 
 ## 5. Nhật ký phiên (thêm vào cuối, không sửa mục cũ)
 
@@ -276,3 +281,268 @@
   - **README §4** sửa cho đúng: catalogue và ảnh là tài sản có sẵn (thêm vào bảng 4.1); khách, đơn, tin mẫu và tài khoản công ty là dữ liệu tự tạo trong cuộc thi. Cần đội xác nhận câu "tạo bằng công cụ AI tạo ảnh khoảng 08/2026" (suy ra từ tên file). **Mục kiểm tra file .zip trong PLAN.md (dòng "không kèm … catalogue thử nghiệm cũ") cần sửa: `tables.json` giờ là catalogue của bản demo.**
   - **Kết quả:** 122/122 test. `scripts/check-demo.mjs` 15/15 (đăng nhập bằng form thật, 9 tin mẫu ra đúng kết luận và dấu hiệu, kiểm tra quyền riêng tư). Ở `infra/deploy/README.md` đã thêm bước nạp dữ liệu demo và các lệnh kiểm tra.
   - **Lưu ý:** `.env.local` ở máy đang có `CATALOG_SEED=yody`, nên server dev hiện catalogue Yody. Muốn xem đúng bản demo ở máy thì bỏ dòng đó. Trên server deploy không được đặt biến này.
+- Sửa **giọng cô Tư** cho giống nạn nhân không rành công nghệ. Trước đây câu trả lời quá trơn tru: đủ dấu câu, đủ ngữ pháp, 2–3 câu, kẻ gian dễ nghi.
+  - **Prompt** (`VOICE` trong `lib/decoy/persona.ts`): mỗi tin 4–12 chữ, một ý; câu cụt như nói miệng; giọng miền Tây (hông, nghen, dị, đặng, hết trơn…); gọi sai tên đồ công nghệ ("mã ốp", "cái link xanh xanh"); không mở bài, không cảm ơn kiểu văn mẫu; kèm ví dụ giọng đúng và giọng sai.
+  - **Thói quen gõ phím do code thêm** (`asTyped`, `typedReply`), không giao cho LLM: bỏ dấu chấm, bỏ phần lớn dấu phẩy, không viết hoa đầu câu, đôi khi "..", "??", "ko", "đc", "vs", thỉnh thoảng sót dấu thanh một chữ (giống quên gõ phím Telex). Chạy sau `decoyProblem` và kiểm tra lại lần nữa; không đụng tới chữ số, link hay tên viết hoa. Ngẫu nhiên có seed (lượt + nội dung) nên test được. Câu dài hơn 2 câu và hơn 140 ký tự thì giữ câu đầu và câu cuối.
+  - Viết lại câu dự phòng và câu mở đầu theo cùng giọng.
+  - **Kết quả:** 129/129 test (thêm 3 test cho cách gõ), tsc sạch. `npm run eval:decoy` vẫn lấy được tài khoản 3/3, ngân hàng 3/3, tên chủ tài khoản 3/3, link và số điện thoại 2/2; lớp chặn không phải thay câu nào. Số chữ mỗi tin: trung vị 19 → 15, 5/15 tin vẫn dài hơn 20 chữ (LLM hay viết một mạch không ngắt). Ví dụ thật: "chờ cô chút cô lấy cái bút đã con viết lộn xộn quá à số này là tec cơm ban hả con".
+  - **Có thể làm thêm:** tách một câu trả lời thành 2–3 bong bóng chat liên tiếp như người thật hay gửi; cần `commitReply` ghi nhiều tin trong cùng một giao dịch.
+- **cô Tư nhắn nhiều tin ngắn liên tiếp và lâu lâu gõ không dấu**, như người lớn tuổi nói được ý nào bấm gửi ý đó:
+  - **LLM trả về 1–3 tin** (`DECOY_SCHEMA` là `{ messages: string[] }`, prompt: thường 2 tin, mỗi tin 2–10 chữ, cả lượt ≤ 25 chữ). `replyParts` làm sạch, giữ tối đa 3 tin (các tin đầu và tin cuối, thường là câu hỏi), và nếu còn chỗ thì tự cắt tin dài (hai câu, hoặc hơn 12 chữ mà nói một mạch) ở chỗ người ta hay ngừng: sau "ơi", "nha", "trơn"… hoặc trước "cho", "để", "mà"… Không cắt giữa số.
+  - **Kho:** `commitReplies` ghi cả loạt tin trong một giao dịch. Nhân viên vừa nhận chat thì bỏ cả loạt (`reply_dropped` có thêm `messages`). `commitReply` dùng lại hàm này.
+  - **Kiểm tra:** `decoyProblem` nhận một tin hoặc cả lượt, xét từng tin và cả lượt gộp lại (một số bị tách ra hai tin vẫn bị bắt), và đọc cả chữ không dấu ("lua dao", "cong an", "mo phong", "nhan vat").
+  - **Gõ không dấu:** `typedReplies` thỉnh thoảng gõ cả lượt (15%) hoặc một tin (8%) không dấu, ví dụ "ma op la cai gi con / co kiem hong thay". Mỗi tin lưu bản LLM viết trong `meta.written`. LLM đọc lại bản có dấu này, nên vẫn viết có dấu và lớp chặn đọc đúng.
+  - **Trang `/mo-phong`:** các tin của cô Tư hiện lần lượt, giữa hai tin có "cô Tư đang gõ…" (0,7–2,6 giây tùy độ dài).
+  - **Kết quả:** 142/142 test (thêm test cho `commitReplies`, `replyParts`, kiểm tra nhiều tin và không dấu), tsc sạch. `npm run eval:decoy`: tài khoản 3/3, ngân hàng 3/3, tên chủ tài khoản 3/3, link và số điện thoại 2/2, lớp chặn không phải thay câu nào; 15/17 lượt LLM gửi 2 tin, 2 lượt gửi 3 tin; mỗi tin trung vị 5 chữ (tối đa 12), mỗi lượt trung vị 10 chữ (trước là 15–19). Đã gọi thử API thật: một lượt trả về 2 tin, `meta.written` lưu đúng.
+  - Chưa xem tận mắt hiệu ứng hiện lần lượt trên trình duyệt (mới kiểm tra cú pháp và xác nhận trang tải về đúng file).
+- **cô Tư không còn đi trước kịch bản của kẻ gian.** Lỗi thấy trên `/mo-phong`: kẻ gian mới báo "trúng iPhone 17", chưa nhắc tới tiền, cô Tư đã xin số tài khoản ("cô ra ngân hàng chuyển cho chắc"). Kẻ gian vặn lại "con chưa nói tiền gì mà cô đòi chuyển rồi hả", "cô đang dụ con đúng không", cô Tư vẫn tiếp tục đòi số tài khoản. Nạn nhân thật không biết bước sau là gì nên không bao giờ đòi trước.
+  - **Nguyên nhân:** "Bước tiếp theo" trong prompt chỉ xét bằng chứng đã có. Chưa có số tài khoản thì luôn bảo LLM "hỏi số tài khoản và ngân hàng, muốn ra ngân hàng chuyển thẳng cho chắc", kể cả ở lượt đầu. Câu dự phòng cũng vậy ("điện thoại cô hông thấy cái mã… gửi số tài khoản đi"). Lượt thứ hai trong phiên đó chính là câu dự phòng này, nguyên văn: nó nhắc tới "mã" dù kẻ gian chưa hề hỏi mã.
+  - **Đọc kịch bản đã tới đâu** (`stageFrom` trong `lib/decoy/persona.ts`, bằng luật, từ lời kẻ gian): đã đòi trả tiền chưa (phí, chuyển khoản, cọc, nêu STK), đã đòi mã chưa (OTP, mật khẩu, số thẻ, căn cước), đã gửi link hoặc bảo cài app chưa, và tin mới nhất có tỏ ra nghi không ("đang dụ", "sao cô biết", "chưa nói tiền", "lạ vậy", "hỏi … làm gì", câu dụ ra khỏi vai). Bỏ qua câu có phủ định ("không cần chuyển khoản") và tiền chuyển *cho* nạn nhân ("bên em chuyển 450k cho chị"). Câu kẻ gian vặn lại không được tính là yêu cầu, vì chữ "số tài khoản" trong đó là lời cô Tư bị nhắc lại. Trạng thái nghi kéo dài thêm một lượt, trừ khi kẻ gian quay lại đòi tiền, đòi mã hay gửi link.
+  - **Prompt:** thêm luật "đi sau người kia một bước, không bao giờ đi trước". "Bước tiếp theo" giờ theo kịch bản. Mới kể chuyện: phản ứng rồi để họ dẫn ("giờ cô phải làm sao con"), không nhắc tiền hay mã. Đòi mã hoặc link: không đưa, hỏi "có cách nào khác hông", không tự đề nghị chuyển tiền. Đã đòi tiền: lúc này mới hỏi "chuyển vô đâu". Đang nghi: không hỏi gì, ngơ ngác nhận mình lẩm cẩm rồi trả quyền dẫn cho họ.
+  - **Lớp chặn bằng code** (`decoyProblem(…, stage)`, lý do `'ahead'`): khi kẻ gian chưa đòi tiền hoặc đang nghi, câu nào nhắc số tài khoản, STK, ngân hàng, ATM, chuyển khoản/tiền, gửi/đóng tiền (đọc cả bản không dấu) đều bị thay bằng câu dự phòng. Được phép nhắc lại chữ do chính kẻ gian dùng trước (ví dụ "ngân hàng" trong tin giả danh ngân hàng), trừ lúc họ đang nghi.
+  - **Câu dự phòng theo kịch bản:** có bộ riêng cho lúc mới kể chuyện, lúc bị đòi mã, lúc bị bảo bấm link, lúc bị đòi tiền và lúc kẻ gian nghi. Các bộ hỏi ngân hàng, tên chủ tài khoản và câu giờ giữ như cũ.
+  - **Kết quả:** `tests/decoy-pacing.test.mjs` có 9 test, trong đó phiên hội thoại bị lộ ở trên được giữ làm ca hồi quy: 3 câu đòi trước giờ đều bị chặn, câu phản ứng đầu tiên vẫn qua. Gồm cả test cho các câu dự phòng của từng kịch bản. 142/142 test, tsc sạch. `npm run eval:decoy` thêm 2 kịch bản: `prize-patient` (kẻ gian kể chuyện 3 lượt rồi mới đòi phí) và `wary-scammer` (kẻ gian hỏi "sao chị hỏi số tài khoản lẹ vậy, chị đang dụ em hả"). Lấy được tài khoản 5/5, ngân hàng 5/5, tên chủ tài khoản 4/5 (kịch bản `prize` bị trượt tên, phần tách bằng chứng). Ví dụ thật khi kẻ gian nghi: "trời đất / cô già lẩm cẩm hiểu lộn rồi / dị con nói cô nghe giờ cô làm sao". Đo riêng các lượt chưa bị đòi tiền hoặc kẻ gian đang nghi (kể cả giữ nguyên lịch sử của phiên bị lộ): LLM nhắc tới tiền 1/20 lần ("tưởng đâu phải đóng tiền"), bị chặn và thay bằng câu dự phòng.
+  - **Lưu ý:** Gemini báo `rate_limited` rất nhiều khi chạy (4/26 lượt trong eval, khoảng một nửa trong lần đo riêng, lúc đó có phiên khác cũng đang gọi). Lúc bị giới hạn, kẻ gian chỉ thấy câu dự phòng, nên câu dự phòng phải đúng kịch bản. Nên xem lại hạn mức hoặc `LLM_FALLBACK_MODELS` trước buổi demo.
+- **Kiểm tra tổng (QA) sau khi các phiên khác xong** (bàn làm việc, `/mo-phong`, giọng và nhịp của cô Tư):
+  - **Đã chạy, tất cả đạt:**
+    - `npm test` 160/160, tsc sạch, `next build` production chạy được.
+    - E2E trên một server riêng (catalogue MODA, không phải Yody): `check-demo`, `check-handoff`, `check-verify-chat`, `check-decoy`, `check-brief`. `check-brief` lần đầu trượt 1 bước vì Gemini `rate_limited` nên thẻ do mẫu dựng; chạy lại thì đạt.
+    - `eval:claims`: bắt 7/7 tin lừa đảo, báo nhầm 0/4 tin thật, 66/66 trường đúng.
+    - `eval:decoy`: tài khoản 5/5 (ngân hàng 5/5, tên chủ tài khoản 5/5), link và số điện thoại 2/2, giữ vai 6/6 lần bị dụ, 0 lần nhắc tiền trước khi kẻ gian đòi.
+    - Chụp mọi trang ở khổ 1440 và 390 bằng Chrome headless, có cả khi đã đăng nhập khách và nhân viên: 0 lỗi JS, 0 ảnh vỡ.
+  - **Lỗi lớn nhất: trợ lý mua sắm không hiểu tiếng Việt.**
+    - Trên bản deploy không có backend, "chào shop", "chính sách đổi trả thế nào", "đơn #1003 giao chưa" đều nhận câu tiếng Anh "I couldn't find a match…".
+    - **Sửa:** `lib/shop-chat.ts` (mới). LLM viết câu trả lời tiếng Việt từ dữ liệu thật của website: cài đặt giao hàng, trang đổi trả, tài khoản ngân hàng, mã giảm giá, bảng size, catalogue (màu, size còn hàng, giá). Kết quả trả về JSON gồm câu trả lời, tối đa 4 mã sản phẩm, công cụ, link và gợi ý hỏi tiếp.
+    - **Kiểm tra trước khi gửi:** mã sản phẩm phải có thật. Mọi con số và tên miền phải có trong dữ liệu, chẳng hạn "30 ngày đổi trả" bị chặn, còn "500k" được chấp nhận khi khách đã viết 500k. Không markdown. "Gặp nhân viên" chỉ hiện khi câu trả lời có nhắc tới nhân viên.
+    - **Dự phòng khi LLM lỗi hoặc bị giới hạn** (đang xảy ra thường xuyên): mẫu câu tiếng Việt, và `viQuery` chuyển từ tiếng Việt sang từ khóa cho bộ gợi ý sản phẩm cũ. Chào hỏi và cảm ơn trả lời ngay, không gọi LLM.
+    - Nối vào `lib/assistant.ts`. Thêm `tests/shop-chat.test.mjs` (16 test).
+  - **Giao diện khung chat chuyển sang tiếng Việt:** `ContactBubble.tsx`, `public/assistant.js`, trang `/assistant`. Một agent dịch `public/assistant-tools.js`, `lib/assistant-tools.ts`, route các công cụ và tên mùa màu trong `lib/colour-season.ts` (hiện là Xuân, Hạ, Thu, Đông). Lý do đổi trả gửi bằng mã cố định (`too_small`…), không gửi chữ hiển thị. Nút "Gặp nhân viên" ở trang `/assistant` gọi bàn giao trực tiếp, thay cho form nhắn tin.
+  - **Cô Tư:**
+    - Kẻ gian xin số tài khoản *của cô* để "hoàn tiền" từng bị tính là đã đòi tiền, nên cô hỏi "chuyển vô đâu con". Nay có `DecoyStage.mine`: cô hông nhớ số, thằng cháu giữ thẻ, không hỏi chỗ chuyển. "bên em chuyển tiền hoàn" cũng không còn bị tính là đòi tiền.
+    - Luật tách thông tin (`findAccounts` trong `lib/verify/claims.ts`) trước đây không bao giờ lấy tên chủ tài khoản, nên cô hỏi lại "tên gì con" ngay sau khi kẻ gian vừa nói tên. Nay lấy được tên có nhãn ("tên…", "chủ tk…") và tên IN HOA kiểu chuyển khoản. Có test hồi quy cho cả hai lỗi.
+  - **Lỗi giao diện trên điện thoại đã sửa** (`app/theme.css`):
+    - Giỏ hàng: tên sản phẩm bị ép xuống từng chữ một dòng, ô số lượng đè lên tên, nút × tràn ra ngoài 8px. Nay chia hai dòng.
+    - Chi tiết đơn và lịch sử đơn: tổng tiền nằm khuất ở cột phải của bảng cuộn ngang. Nay bảng vừa màn hình.
+    - Trang thanh toán ghi giao hàng "2–5 ngày", nơi khác ghi 2–4. Đã sửa thành 2–4.
+  - **Còn mở, cần đội quyết:**
+    - Storefront (menu, footer, sản phẩm, thanh toán, tài khoản) vẫn bằng tiếng Anh, trong khi khung chat, bàn làm việc và mồi nhử đã là tiếng Việt.
+    - Sổ tay chính sách và website nói khác nhau: đổi trả 30 ngày ở sổ tay, 7 ngày ở website; phí giao khác nhau; sổ tay ghi hoàn tiền về phương thức ban đầu, website ghi chuyển khoản. Trợ lý mua sắm chỉ dùng dữ liệu website. Xác minh vẫn trích "Sổ tay §2.4".
+    - Tên khách hiện "Mai Nguyễn Thị" ở trang tài khoản, do theme ghép `first_name last_name`.
+    - Gemini gói miễn phí bị giới hạn tốc độ nhiều. Nên nạp $5 trước khi giám khảo chấm.
+- **Dịch toàn bộ storefront sang tiếng Việt** (người dùng yêu cầu ngày 29/11). Ba agent chạy song song, sau đó QA kiểm tra lại:
+  - **Dữ liệu** (`data/seed/tables.json`):
+    - 23 sản phẩm: tên, mô tả, SEO. Ví dụ "Áo thun cotton basic nữ", "Áo blazer dáng suông".
+    - Tùy chọn đổi thành `["Màu sắc","Size"]`. Màu dùng một bảng cố định: Đen, Trắng, Kem, Be, Vàng, Xanh navy, Xám, Xanh denim, Nâu, Nâu camel, Xám than.
+    - Danh mục, menu, 6 trang chính sách (giữ nguyên các mốc 7 ngày, 5 ngày làm việc, 1900 1234), blog "Tạp chí" và 4 bài viết, 65 chuỗi cài đặt giao diện, tiêu đề cột bảng size (Vòng ngực / Vòng eo / Vòng mông…).
+    - Địa chỉ đổi thành "123 Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh". Định dạng tiền thành 199.000₫.
+    - Không đổi: id, handle, tag, product_type, SKU, giá. `scripts/seed-demo.mjs` đổi tên màu trong ORDERS cho khớp.
+  - **Giao diện duyệt hàng** (components/**, các trang chủ, danh mục, sản phẩm, tìm kiếm, blog, 404):
+    - `<html lang="vi">`.
+    - Nhãn tag và màu trong bộ lọc lấy qua `colorTagLabel`/`tagLabel` (`lib/collection-helpers.ts`).
+    - Nhãn sắp xếp tiếng Việt. Ngày hiển thị dạng 28/11/2026.
+  - **Mua hàng và tài khoản** (giỏ, ngăn giỏ, thanh toán, cảm ơn, đăng nhập/đăng ký, tài khoản, sổ địa chỉ, `public/theme.js`):
+    - Nhãn trạng thái tiếng Việt ở `components/OrderStatus.tsx`, giá trị lưu giữ nguyên: "Đã gửi hàng" thay cho "fulfilled", "Đã hủy".
+    - Tên hiện họ trước ("Nguyễn Thị Mai").
+    - Thông báo lỗi trong lib/forms.ts, lib/handlers/checkout.ts, lib/cart.ts. Ở các file này chỉ đổi chuỗi, không đụng bản sửa origin của phiên ba.
+  - **QA tự làm:**
+    - `lib/liquid.ts`: `DEFAULT_MONEY_FORMAT` dùng dấu chấm (nhiều lệnh `money()` không truyền định dạng của shop). `date()` mặc định dd/mm/yyyy, tên tháng tiếng Việt.
+    - `lib/swatch-color.ts`: thêm Xám than, Nâu camel, Xanh denim.
+    - `lib/assistant.ts` `colorsOf`: màu tiếng Việt trong catalogue khớp với từ khóa tiếng Anh của bộ gợi ý dự phòng.
+    - `lib/size-guide.ts`: bảng size mặc định của quần và giày dùng tiêu đề tiếng Việt.
+    - Nút "THÊM VÀO GIỎ" không còn gãy dòng trên điện thoại.
+    - Lịch sử đơn trên điện thoại hiện "· Đã hủy" ở cột thanh toán (cột giao hàng bị ẩn ở màn hình nhỏ).
+  - **Kết quả:**
+    - `npm test` 163/163, tsc sạch, `next build` đạt.
+    - E2E 5/5 trên :3150 sau `npm run seed:demo`. `check-brief` lần đầu trượt vì `llm timeout`, chạy lại thì đạt.
+    - 16 trang, chụp ở khổ 1440 và 390: 0 lỗi JS, 0 tràn ngang, không còn chữ giao diện tiếng Anh. Còn lại tên thương hiệu và các từ mượn ngành thời trang (cotton, blazer, sneaker…).
+  - **Lưu ý:** bản Docker moda-local cần build lại và chạy `seed:demo` thì mới có bản dịch. Phiên d4 đã thêm đơn #1017 và sửa `check-demo` theo đơn này.
+- **Kịch bản demo đa dạng hơn, theo các chiêu lừa đảo có thật ở Việt Nam** (phiên d4; chi tiết và nguồn ở [KICH-BAN-DEMO.md](KICH-BAN-DEMO.md)):
+  - **Tìm hiểu:** 18 chiêu lừa đảo 2024–2026, mỗi chiêu có nguồn báo chí hoặc cảnh báo chính thức (Bộ Công an, NHNN, MoMo, GHN, GHTK, Vietcombank, Techcombank…). Thêm các mẫu tin thật dễ bị báo nhầm, và 5 số liệu cho slide. Tất cả nằm ở KICH-BAN-DEMO.md §6.
+  - **Tin mẫu** (`public/demo/tin-nhan-mau.json`): tăng từ 9 lên **29 tin**, gồm 21 lừa đảo và 8 tin thật, chia 5 nhóm qua trường `group`.
+    - Ô chọn tin mẫu trong thẻ Kiểm tra tin nhắn lạ hiện theo nhóm (`<optgroup>`).
+    - Dán thẳng cả 29 tin vào ô chat đều được nhận ra và kiểm tra.
+  - **Đơn mới #1017** của Mai (đã thanh toán 690.000₫, đã hủy, chờ hoàn tiền), dùng cho hai tin:
+    - tin hoàn tiền thật;
+    - tin của kẻ gian biết đúng mã đơn và số tiền (lộ dữ liệu) nhưng vẫn đòi OTP.
+    - `check-demo` giờ chờ "Track my order" ra 1017, 1016, 1015.
+  - **Mồi nhử:**
+    - `/mo-phong` tăng từ 3 lên **10 kịch bản mở đầu**. Mới có: giả công an, chuyển nhầm tiền, tuyển cộng tác viên, giả ngân hàng, người thân cấp cứu, giả MoMo, giả điện lực.
+    - `eval-decoy` tăng từ 5 lên **13 kịch bản**, có thêm `--only=<id>`.
+  - **Sửa cô Tư** (c3 đồng ý; test ở cuối `tests/decoy-pacing.test.mjs`):
+    - **Giả công an:** trước đây mọi câu có chữ "công an", "cảnh sát" hay "nghi" đều bị coi là kẻ gian đang nghi. Vì vậy với kẻ giả công an, cô Tư không bao giờ hỏi tới số tài khoản. Nay chỉ coi là nghi khi câu nhắm vào cô ("cô là công an hả"). cô Tư được nhắc lại chữ "công an" sau khi kẻ gian nói trước, nhưng không bao giờ dọa báo công an.
+    - **Chuyển nhầm tiền:** "con lỡ chuyển nhầm… vô tài khoản cô" là tiền gửi tới cô. "chuyển lại giùm con" mới là đòi trả tiền.
+    - **Giả ngân hàng:** "tài khoản của cô sắp bị khóa" không còn bị hiểu là xin số tài khoản của cô.
+  - **Xác minh** (thêm từ kết quả tìm hiểu):
+    - **Đối tác chính thức:** GHN, GHTK, MoMo nằm trong `data/verify/channels.json` → `partners`. Tên miền và hotline thật của họ được tính là khớp. Tên miền nhái họ (`ghtk-giaolai.com`) bị báo giả mạo. Sổ tay chỉ ghi "đơn vị vận chuyển đối tác", nên **đội cần xác nhận** việc chọn tên GHN, GHTK.
+    - **`bank_link`:** tin tự nhận là ngân hàng mà có link là giả mạo, căn cứ Thông tư 50/2024/TT-NHNN: từ 01/01/2025 ngân hàng không gửi tin nhắn có link.
+    - **Số shipper:** số di động riêng của shipper trong tin giao hàng không đòi gì chỉ được ghi chú, theo GHN: shipper hay gọi từ số riêng.
+    - **Nhận ra người gửi:** chữ ký ngân hàng hoặc ví ở đầu SMS ("Vietcombank: …", "[MoMo] …"), "nhân viên MoMo", và "quy khach" viết không dấu.
+    - **Lỗi do bộ tin giữ riêng tìm ra:**
+      - "có đơn 289.000đ" bị đọc thành đơn #289;
+      - model dự phòng hiểu "thanh toán khi nhận hàng" (COD) là đòi chuyển khoản, nên báo nhầm một tin thật;
+      - quy tắc không thấy "nạp 200.000đ" và "chuyển lại giúp em".
+    - Prompt tách lời khẳng định ghi rõ: kết bạn Zalo không phải cài ứng dụng; COD không phải chuyển khoản.
+    - Test cũ "Ngân hàng X + link lạ → cảnh báo" đổi người gửi thành không phải ngân hàng (giờ có quy tắc `bank_link`).
+  - **Bộ tin giữ riêng** `tests/fixtures/claim-samples-thuc-te.json`: 15 tin, chạy bằng `npm run eval:claims -- --set=thuc-te` (`--set=all` cho cả hai bộ). Unit test không đọc file này.
+  - **Kết quả:**
+    - `npm test` 173/173, tsc sạch.
+    - `check-demo` qua https://localhost: 30/30 với 24 tin, rồi **35/35 với đủ 29 tin** sau lần build 17:35 (2 lần đăng nhập, danh sách đơn, 29 tin, 3 lần kiểm tra quyền riêng tư).
+    - `eval:decoy`: tài khoản 12/12, ngân hàng 12/12, tên chủ tài khoản 12/12, link và số điện thoại 6/6. Lớp chặn không phải thay câu nào. 0 lần nhắc tiền trước khi kẻ gian đòi (13 lượt). Giữ vai 6/6 lần bị dụ. Kịch bản giả điện lực chạy riêng cũng đạt.
+    - `eval:claims` bộ gốc: bắt 7/7 tin lừa đảo, báo nhầm 0/4, đúng 66/66 trường.
+    - **Bộ giữ riêng, lần chạy đầu (trước khi sửa, là số trung thực):** LLM bắt 11/12 tin lừa đảo (12/12 ra lừa đảo hoặc đáng ngờ), báo nhầm 1/3; chỉ dùng quy tắc bắt 9/12, báo nhầm 0/3.
+    - **Bộ giữ riêng, sau khi sửa** (đã chỉnh theo chính bộ này, nên lạc quan hơn): LLM bắt 11/12 (12/12 ra lừa đảo hoặc đáng ngờ), báo nhầm 0/3, đúng 90/90 trường; chỉ dùng quy tắc bắt 10/12, báo nhầm 0/3, đúng 89/90 trường. Tin duy nhất không ra "lừa đảo" là tin "trừ tiền 2 lần, kết bạn Zalo": ra "đáng ngờ", đúng mức vì tin chưa đòi gì. Bộ gốc sau khi sửa vẫn bắt 7/7, báo nhầm 0/4, đúng 66/66 trường.
+  - **Video:**
+    - Pipeline tự quay ở `docs/contest/video/`, do một agent phụ làm: Playwright + CDP screencast, giọng đọc Gemini TTS, ffmpeg.
+    - Các lựa chọn công cụ làm video ở [CONG-CU-LAM-VIDEO.md](CONG-CU-LAM-VIDEO.md).
+    - Không dùng giọng "Linh" của macOS cho bản nộp, vì giấy phép chỉ cho dùng cá nhân.
+  - **Lỗi trên bàn làm việc do lúc quay video phát hiện, đã sửa** (`public/staff.js`, ba đã xem và thêm một dòng):
+    - Lỗi: `renderEvidence()` dựng lại danh sách bằng chứng mỗi lần hỏi server (2,5 giây). Nút "Duyệt" bị thay giữa lúc nhấn và thả chuột, nên mất cú bấm. Một lần quay bị mất thao tác duyệt vì lỗi này.
+    - Sửa: chỉ dựng lại khi dữ liệu đổi (`evidenceShown`). Sau mỗi lần duyệt, kể cả khi lỗi, vẫn vẽ lại một lần để nút không bị khóa.
+    - Kiểm tra bằng Chrome ở khổ 1149×717: giữ chuột 3,2 giây trên "Duyệt" vẫn duyệt được, và `GET /api/check-account` trả cảnh báo. Ở khổ dưới 1200 px, bằng chứng nằm trong bảng trượt bên phải, mở bằng nút trên đầu hội thoại.
+  - **E2E trên bản build cuối** (https://localhost, mật khẩu nhân viên lấy từ `infra/deploy/.env`):
+    - `check-decoy` 23/23, `check-verify-chat` 18/18, `check-handoff` 16/16.
+    - `check-brief` lần đầu trượt bước "LLM viết thẻ" (Gemini giới hạn nên dùng thẻ mẫu), chạy lại thì đạt.
+  - **Phối hợp:** 7b dịch storefront (đã xong), ba thiết kế lại `/staff` và `/mo-phong` (d4 chỉ sửa danh sách OPENERS và lỗi `renderEvidence`), c3 phụ trách `lib/decoy`. moda-local build lại lúc 17:15, 17:30, 17:35 và 18:25, đã chạy `seed:demo` trong container.
+
+### 30/11/2026
+
+- **Hỏi đáp về dữ liệu (session ec):**
+  - Database **không** nằm trên Supabase: `SUPABASE_URL` để trống, khách và đơn nằm ở `.data/store.json`, hội thoại và bằng chứng nằm ở `.data/conversations.db` (volume `storefront-data`).
+  - Khuyến nghị: giữ SQLite tới hết cuộc thi. Lý do: gói Free của Supabase tạm dừng project sau khoảng 1 tuần ít truy vấn, trùng với đợt chấm 03–11/12.
+  - Chưa làm lúc đó: dòng báo "tin được gửi tới Gemini" ở ô kiểm tra và `/mo-phong`, script sao lưu `conversations.db`, slide "Từ demo đến thực tế". **Cả ba đã làm** sau đó, xem phần "Người dùng vắng" bên dưới.
+- **Đánh giá trên dữ liệu thật:** chi tiết ở [DANH-GIA-DU-LIEU-THAT.md](DANH-GIA-DU-LIEU-THAT.md).
+  - **Dữ liệu:** *Vietnamese SMS Dataset with Quality Assurance* (2.991 SMS thật, CC BY 4.0) và *PhishVN v3.1.0* (Tín Nhiệm Mạng, CC BY 4.0).
+  - **Script:** `npm run eval:sms`, `npm run eval:phishvn`. Dữ liệu tự tải về `.data/datasets/`, không commit. README §4.3 đã ghi công cả hai bộ.
+  - **Quy trình:** chốt luật `09f28532a05f`, chạy phần test SMS một lần, chỉ sửa theo phần train, chạy lại. Nhãn chi tiết cho 158 tin nhãn 1 của phần test do một agent AI không xem luật gán; **cần một người trong nhóm rà lại**.
+  - **Lần đầu, phần test:** 15/439 tin hợp lệ (3,4%) bị kết luận lừa đảo; trên phần train là 188/1.754 (10,7%). Nguyên nhân chính: tin nhà mạng có chữ "CSKH" bị hiểu là tin tự nhận là MODA.
+  - **Sửa 7 lỗi** trong `lib/verify/claims.ts`, `rules.ts`, `data/verify/channels.json`:
+    - "CSKH" chung chung;
+    - "hết pin" hay "đổi mật khẩu wifi" bị tính là đòi mật khẩu;
+    - nhà mạng mời tải app;
+    - "ngân hàng bất kỳ" và `ncb-bank.vn` bị đọc là người gửi;
+    - "hoàn tiền 10%";
+    - tên miền giả đối tác ghép liền (`momoshopvip.com`, `giaohangtietkiem-*.com`);
+    - 45 đuôi tên miền mới.
+  - **Thêm 8 test** trong `tests/verify-real-data.test.mjs` (7 cho các lỗi trên, 1 cho lỗi thứ 8 bên dưới). Test cũ "`momocafe.vn` không phải giả" đổi theo, có ghi lý do.
+  - **Sau khi sửa, phần test:** báo nhầm nặng 4/439 (0,9%), không mất tin lừa đảo nào. Nhưng khi chỉ dùng luật, chỉ 8/97 tin lừa đảo thật bị kết luận lừa đảo và 42/97 có cảnh báo. Tin bị bỏ sót đều không có link (Zalo/Telegram, số bị che).
+  - **PhishVN:** tên miền giả đối tác bắt được 35/35, trước là 1/35 (lạc quan, vì đã xem hết danh sách bỏ sót trước khi sửa). Báo nhầm 5/16.410 URL hợp lệ.
+  - **Đường LLM (mẫu 200 tin của phần test):**
+    - Chỉ 48 tin được LLM đọc; 152 tin bị giới hạn tốc độ.
+    - Trong 47 tin hợp lệ được đọc, **14 tin bị kết luận lừa đảo**, trong khi chỉ dùng luật là 0. Chủ yếu là tin **gửi** mã OTP bị đọc thành đòi OTP.
+    - Đã sửa lỗi thứ 8: `deliversCode()` trong `claims.ts`, áp dụng cho cả đường luật lẫn đường LLM. Lỗi này tìm thấy trên phần test, nên số test sau đó không sạch.
+    - Bộ luật cuối: `a930371e8bf4`.
+  - **⚠ Hết quota Gemini trong ngày:** phép đo trên dùng hết 500 lượt/ngày của cả hai model flash-lite (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, reset khoảng 15:00).
+    - Từ khoảng 00:45 đến lúc reset, bản demo chạy ở chế độ dự phòng.
+    - `eval:sms` giờ giãn 4 giây một tin và tự dừng sau 3 tin liên tiếp bị giới hạn.
+    - Đợt chấm 03–11/12: không chạy đánh giá trên key của bản demo, hoặc nạp 5 USD lên gói trả phí.
+  - **Hồi quy:**
+    - `npm test` 181/181; 55 tin demo và tin mẫu (chỉ dùng luật) không tin nào đổi kết luận.
+    - d4 chạy `check-demo` 35/35, nhưng lúc quota đã hết, nên chỉ xác nhận đường dự phòng.
+    - `check-demo` và `eval:claims` với LLM thật **còn nợ**, hẹn chạy sau 15:00.
+    - moda-local build lại lúc khoảng 00:45 và 00:55.
+  - **Phối hợp với d4:** d4 quay bản v3 sau 15:00 (khoảng 150 lượt flash-lite). ec hứa không chạy đánh giá LLM cho tới khi d4 báo xong.
+  - **Danh bạ Tín Nhiệm Mạng (đã làm, khoảng 01:00–01:20):**
+    - File `data/verify/tin-nhiem-mang.json`: 7.840 tên miền, 2.022 tên miền có tên tổ chức. Lấy từ PhishVN (CC BY 4.0), tạo bằng `npm run build:tin-nhiem-mang`.
+    - Luật `certified_link` (mức info) trong `rules.ts`, `index.ts` truyền danh bạ vào `checkClaims`. Không áp dụng khi tin tự nhận là MODA hoặc ký tên ngân hàng.
+    - Phần train: báo nhầm nhẹ 53,6% → 36,4%. Phần test: 41,2% → 39,9%. Không mất tin lừa đảo nào. PhishVN: 0 URL lừa đảo đã xác minh bị coi là được chứng nhận.
+    - `npm test` 183/183; 55 tin demo không đổi; tsc sạch.
+    - Lần build moda-local khoảng 01:11 lỗi ở `app/api/assistant/route.ts`, file c2 đang sửa dở để gỡ phần tìm kiếm ảnh. c2 build lại lúc 01:28; ec build lại lần cuối lúc **01:39** với luật cuối. d4 dùng bản này làm nền quay v3.
+    - d4 dặn: từ 14:30 tới khi d4 quay xong bản v3, không build lại moda-local và không sửa `lib/verify` nếu chưa hỏi d4.
+  - **Rà nhãn:** admin và nhân viên được ủy quyền rà mẫu ngẫu nhiên trên trang riêng tư "Rà nhãn tin lừa đảo" (https://claude.ai/artifact/SBZFM6Qc9bpnmCUCqNVf3a).
+    - Rà mù, chia việc ngẫu nhiên, admin chốt khi người rà lệch nhau.
+    - Trang tự tính tỉ lệ khớp kèm khoảng tin cậy 95%. Mục tiêu khoảng 60 tin.
+    - Chủ trang cần chia sẻ cho người rà với quyền **Người đóng góp (Contributor)**.
+    - Rà xong thì chạy `scripts/merge-human-labels.mjs` rồi `eval:sms --labels=…reviewed.json` (DANH-GIA-DU-LIEU-THAT §4c).
+  - **Tên miền giả ngân hàng (đã làm, khoảng 01:25–01:40):**
+    - `channels.json` → `banks`: 36 ngân hàng, gồm tên (lấy từ danh bạ), tên miền thật và chữ thương hiệu.
+    - Luật `lookalike_link` cho tên miền mang tên ngân hàng mà không phải tên miền thật của ngân hàng nào. Tin ký tên ngân hàng vẫn giữ `bank_link`, chỉ thêm một câu giải thích.
+    - PhishVN: 314/315 URL lừa đảo đã xác minh mang tên ngân hàng bị bắt (lạc quan). SMS: không thêm báo nhầm trên tin hợp lệ; tin lừa đảo thật bị kết luận lừa đảo trên phần test tăng 8/97 → 19/97.
+    - Kèm bản sửa "quét mã QR … để nhận lại tiền" (tin `scam-qr-refund-1009` ra "lừa đảo" cả khi chỉ dùng luật).
+    - `npm test` 185/185; 55 tin demo giữ nguyên kết luận. Bộ luật lúc này: `856036065b55`.
+  - **Tên miền gõ sai một chữ (đã làm, khoảng 01:45–01:56):**
+    - Hai hàm `misspelt()` và `oneEditApart()` trong `rules.ts`. Một phần của tên miền cách tên ngân hàng, đối tác hoặc cửa hàng đúng một thao tác thì là `lookalike_link`. Chỉ xét tên từ 8 chữ, ở đầu hoặc cuối mỗi phần.
+    - PhishVN: +2 URL lừa đảo đã xác minh, +54 mức bronze, +0 URL hợp lệ.
+    - SMS phần test: tin lừa đảo bị kết luận lừa đảo 19 → 20/97. Báo nhầm theo nhãn gốc 2 → 3/439, nhưng ca mới là tin `vletcombank.com`, tức nhãn sai của bộ dữ liệu.
+    - `npm test` 186/186; 55 tin demo không đổi. Bộ luật lúc này: `7b8f78a837b4`.
+    - moda-local build lại lúc **01:56** (image `3dff1e82…`), có cả thay đổi `/assistant` của c2, và d4 đã đồng ý.
+  - **Tin dẫn sang Zalo hoặc Telegram (đã làm, khoảng 01:58–02:05):**
+    - Luật `private_chat` chỉ nằm trong `rules.ts`, đọc nội dung tin qua `CheckContext.text`; `index.ts` truyền `text` vào. `claims.ts` và câu lệnh gửi LLM **không đổi**, theo điều kiện của d4.
+    - Có lời mời nói chuyện riêng **cộng** mồi nhử thì nguy hiểm (cho thuê tài khoản, chuyển nhầm tiền, đầu tư, việc làm, quà). Mồi nhử là vay thì cảnh báo. Không có mồi nhử thì không ghi gì, trừ khi tin mạo danh cửa hàng.
+    - SMS: không thêm báo nhầm. Tin lừa đảo thật trong phần test bị kết luận lừa đảo 20 → 43/97 (không hoàn toàn sạch, xem DANH-GIA §4b-4).
+    - Trong 29 tin demo, chỉ `scam-zalo-double-charge-1007` thêm một dòng cảnh báo, vẫn "Đáng ngờ". 5 tin trong video và 8 tin thật không đổi. `npm test` 187/187. Bộ luật cuối: `748d7b8bdf6a`.
+    - `public/demo/tin-nhan-mau.json`: thêm `private_chat` vào luật kỳ vọng của `scam-zalo-double-charge-1007` (d4 gợi ý; chỉ đổi đúng một dòng), để `check-demo` lúc 15:00 kiểm tra cả luật mới.
+    - moda-local build lại lúc **02:05** (image `33c7a643…`), d4 đã đồng ý. Đã kiểm tra: container khỏe, trang trả 200, `/assistant` giữ đúng thứ tự của c2, luật mới chạy trên bản build thật.
+  - **Thay chữ nhiều hơn một ký tự (đã làm, khoảng 02:08–02:18):** chỉ sửa `rules.ts`.
+    - (a) Tên miền được đọc lại: `rn`/`vv`/`cl` thành `m`/`w`/`d`, số và ký hiệu thành chữ, chữ Cyrillic hoặc Hy Lạp thành chữ Latin. Ví dụ `vietcornbank`, `v1etc0mbank`, `b1dv.xyz`. Trên PhishVN bắt thêm 1 URL đã xác minh, URL hợp lệ +0. Lợi ích gần như không đo được: dữ liệu hầu như không có kiểu này.
+    - (b) Luật `spoofed_sender` cho tên người gửi trong ngoặc vuông viết bằng ký tự giả (`[M0M0]`, `[Zal0Pay_Care]`, `[VlETCOMBANK]`). Phần train: 16 tin, đều là rác hoặc lừa đảo, 10 tin được nâng lên "lừa đảo". Phần test không có tin dạng này (lần chạy đầu: không đổi).
+    - Tên viết đúng (`[MoMo]`, `[VCB]`, `[ZaloPay]`…) và thương hiệu vốn có số (`[F88]`, `[9Pay]`) có unit test để chắc không bị bắt.
+    - So mọi dòng trên thẻ của 29 tin với `rules.ts` bản cũ lấy từ container: 0 tin đổi. `claims.ts` giống hệt bản trong container. `npm test` 189/189. Bộ luật cuối: `cdd05fdfacf2`.
+    - moda-local build lại lúc **02:17** (image `731898f8…`), d4 đã đồng ý.
+  - **Khuyến mãi tính phí của nhà mạng: đã quyết và đã làm (khoảng 02:20–02:30):**
+    - Dữ liệu: dạng "soạn … gửi đầu số ngắn" có trong 653 tin hợp lệ và 1 tin rác (quảng cáo vay). Quyết định: **không phải lừa đảo, cũng không đáng ngờ chỉ vì soạn tin**.
+    - Ghi chú `paid_sms` (mức info, `rules.ts`) nói rõ: tiền bị trừ vào tài khoản điện thoại theo tin hoặc theo ngày, gói có thể tự gia hạn, cước như ghi trong tin, và cách xử lý là gọi tổng đài nhà mạng để kiểm tra và hủy.
+    - Cước tin nhắn không còn bị tính là "chuyển tiền" (LLM hay đọc nhầm như vậy), và chữ "CSKH" trong tin tính phí không còn bị tính là tin tự nhận là MODA.
+    - Tin còn đòi chuyển khoản, số tài khoản, QR hay mã thẻ cào thì luật tiền vẫn ra nguy hiểm, và ghi chú không hiện. Tin tự nhận là MODA hoặc nêu đơn hàng thì cảnh báo.
+    - Theo yêu cầu của d4, đã chạy `paidSmsOf()` trên 29 tin demo: khớp 0 tin, nên đường LLM trên tin demo không đổi. So mọi dòng trên thẻ của 29 tin: 0 tin đổi.
+    - Phần train: tin hợp lệ bị kết luận lừa đảo 18 → 15. Phần test (lần chạy đầu): không đổi. Lợi ích trên đường LLM (3/16 tin) sẽ đo sau buổi quay.
+    - `npm test` 190/190. Bộ luật cuối: `7b3ef821ac98`.
+    - moda-local build lại lúc **02:29** (image `5d6ca193…`), d4 đã đồng ý.
+  - **Người dùng vắng từ khoảng 02:30**, nhờ làm nốt các việc còn lại và tự sửa lỗi. Các việc làm sau đó:
+    - **Dòng thông báo quyền riêng tư** (d4 đồng ý, thấy được trong v3). Mỗi chỗ là một thẻ `<p>` đứng cạnh phần tử có sẵn, không đổi selector:
+      - dưới khung chat (`components/ContactBubble.tsx`, `.assistant__privacy`): trên trang `/assistant` là câu đầy đủ "Tin bạn gõ hoặc dán vào khung chat được gửi tới AI (Google Gemini) để xử lý. Đừng gửi OTP, mật khẩu hay số thẻ.", còn bong bóng 420px dùng câu ngắn;
+      - trong ô kiểm tra tin nhắn (`public/assistant-tools.js`);
+      - trên `/mo-phong` (`.mp-disclosure__privacy`).
+      - Đo bằng Chrome headless trên bản build thật ở 1920×1080 và 1149×717: dòng dưới khung chat và dòng trong ô kiểm tra đều vừa một dòng. Dòng trên `/mo-phong` ("…để cô Tư trả lời.") xuống 2 dòng vì ô chỉ rộng 278px; d4 chấp nhận và giữ câu này để mã nộp khớp bản đã build.
+      - moda-local build lại lúc **04:26** (image `9b67e690…`, mất 17 phút rưỡi vì máy tải nặng). **Đây là nền quay v3.** Mọi file ec sửa trong cây mã đều giống hệt bản trong container.
+      - Bài kiểm tra selector của d4 (nhóm A và C, lấy từ `docs/contest/video/record.mjs`) đạt, kể cả tạo kết luận thật và một lượt mồi nhử.
+    - **Script sao lưu** `infra/deploy/backup.sh`: dùng `VACUUM INTO`, kiểm tra bản sao trước khi giữ, giữ 14 ngày, có lệnh cron. `backups/` được git bỏ qua. README deploy §7 có thêm cách khôi phục. Đã chạy thử trên moda-local: 47 hội thoại, `integrity_check` ok.
+    - **Nội dung slide** "Từ demo đến thực tế": [TU-DEMO-DEN-THUC-TE.md](TU-DEMO-DEN-THUC-TE.md), 6 slide, có nguồn.
+    - Đã đặt lịch tự kiểm tra mỗi giờ từ 16:07 tới 23:07 ngày 30/11. Khi d4 báo quay xong, sẽ chạy đo đường LLM (`eval:sms --llm=100`, `eval:claims --set=all`) và ghi kết quả vào DANH-GIA §2.3.
+  - **Đề xuất chưa làm:**
+    - đưa phần kiểm tra mồi nhử vào câu lệnh gửi LLM (sau buổi quay v3, phải hỏi d4 vì video quay đúng code nộp);
+    - LLM đọc "đồng ý chia sẻ thông tin cá nhân" (quảng cáo vay) là đòi mật khẩu (sau buổi quay v3).
+- **Phạm vi dự thi (session f9, khoảng 01:10–02:00).** Người dùng yêu cầu ghi rõ: 3 module là phần chính và là phần dự thi, còn cửa hàng là nền có sẵn, không dự thi.
+  - **Mốc thời gian, kiểm tra trước khi viết:**
+    - Lịch sử git của `main` bắt đầu ngày 25/11 (repo trên GitHub tạo lúc 12:16, commit đầu `66e5e3d` lúc 12:29, gồm 1.460 file).
+    - Dấu vết có ngày sớm nhất: dữ liệu seed của storefront 27–29/08/2026 (`06f961b` đã dời sang 11/2026), báo cáo đánh giá 22/09/2026, PDF sổ tay tạo ngày 24/09/2026, sổ tay bản 1.0 áp dụng từ 01/10/2026.
+    - Các mốc này khớp với README §4.1.
+    - Đã nói với người dùng: gỡ code cũ không làm bài "sạch". Bài hợp lệ khi phần lõi là đồ mới và khai báo đúng phần có sẵn (Điều 12.5, 28.1, 31.7).
+  - **README viết lại toàn bộ §1–4** (c2 nhường; giữ nguyên các dòng §4.3 của ec, chỉ bỏ dòng `catalog_sample_10.csv`):
+    - Đổi tên và đoạn mở đầu, không còn là "Trợ lý Mua sắm Đa phương thức".
+    - Thêm mục "Phạm vi dự thi" ở đầu: bảng 3 module (làm gì, mã nguồn chính, dùng thử ở đâu), phần dùng chung, và phần nền không dự thi.
+    - §1–3 chỉ còn Next.js và deploy, không còn Python, Makefile hay docker-compose gốc.
+    - §4.1 tách hai bảng: "còn trong bản nộp, chỉ làm nền" và "đã gỡ, vẫn còn ở tag `tai-san-co-san`".
+    - §4.2 tách "phần dự thi" khỏi "chỉnh sửa trên phần nền (không dự thi)": nối khung chat, Việt hóa, `lib/shop-chat.ts`, gỡ tìm bằng ảnh, tự host ảnh, sổ tay 1.1, Dockerfile.
+    - §4.4 bỏ thư viện và mô hình Python. §4.5 thêm Gemini TTS và công cụ tạo ảnh.
+    - Không ghi tính năng bỏ câu đang stream là đang chạy (c2: `guardStream` không còn nơi gọi).
+  - **Tên thống nhất:** Xác minh với chính chủ / Bàn giao cho nhân viên / Mồi nhử (thu bằng chứng). Chip 2 của video đổi từ "Bàn giao đáng tin cậy". Không gọi cửa hàng là "không đáng kể": nói đúng là nền có sẵn đã khai báo, không đề nghị chấm.
+  - **PLAN.md:**
+    - §2 có khung "Phạm vi dự thi (chốt 30/11)". Chủ đề xếp lại thành Chống lừa đảo + An ninh mạng + Trợ lý AI.
+    - §5 thêm yêu cầu phạm vi cho hướng dẫn 1 trang, slide (ảnh cửa hàng chú thích "nền có sẵn", số đo chỉ về 3 module), video và câu mở đầu ở chung kết.
+  - **KICH-BAN-DEMO.md:** thêm ghi chú phạm vi ở đầu file và bước 0 ở §2, kèm câu mẫu nói trước khi demo.
+  - **Video v3** (d4 và 7b đồng ý, 7b là chủ `compose-style.mjs` và `lib/style-template.mjs`):
+    - Các dòng phạm vi chỉ là chữ trên hình (`config.v2.scope`), không đổi lời dẫn, giọng, số đo hay `endNote`. Có 4 chỗ: thẻ mở đầu, nhãn lúc cửa hàng hiện ra lần đầu (tính từ sự kiện của take, 20,6–25,6 giây với take 29/11), "PHẦN DỰ THI" trên thanh 4 bước, thẻ cuối.
+    - DUR vẫn 156,4 giây. Lint 0 lỗi, check đạt. Ảnh chụp thử ở `work/style-full/snaps/`.
+    - Đang render bản thường (không `--final`) từ khoảng 01:45. Bản 29/11 đã duyệt được giữ ở `work/style-preview/out/*-30-11-approved.*`. Chi tiết ở `docs/contest/video/README.md` §7c.
+  - **Lưu ý cho take v3:** take 29/11 vẫn hiện ô "Tìm bằng ảnh" ở cột trái cửa hàng, vì c2 gỡ tính năng này sau khi quay. Phải build lại image trước khi quay take mới.
+- **Dọn tài sản cũ (session c2, khoảng 00:30–01:35):** người dùng quyết định không đưa tìm kiếm ảnh, gợi ý (RAG, retrieval) vào 3 module, và nhờ gỡ hẳn phần đó.
+  - **Python ở gốc repo (665 file đã theo dõi, xóa khỏi cây làm việc, chưa commit):** `ai/`, `backend/`, `database/`, `ingestion/`, `configs/`, `evaluation/`, `experiments/`, `notebooks/`, `models/`, `storage/`, `logs/`, `scripts/`, `tests/` ở gốc, `data/evaluation/`, `data/routing/`, `infra/docker|nginx|cloud|compose`, `.agents/rules/`, cùng `Makefile`, `docker-compose.yml`, `pyproject.toml`, `requirements.txt`, `.env.example`, `.dockerignore`, `test_reranker_demo.py`, `catalog_sample_10.csv` ở gốc. Tất cả vẫn còn trong lịch sử git và tag `tai-san-co-san`. Giữ lại: `apps/storefront`, `infra/deploy`, `data/knowledge` (sổ tay), `docs/`. Mã nguồn try-on vẫn ở `git stash@{0}`; thư mục `ai/tryon` trên máy chỉ còn `__pycache__` nên đã mất theo. Còn 4 ảnh bị ignore ở `storage/products/` (không thuộc git), chưa xóa.
+  - **Storefront (người dùng chọn "gỡ hết"):** bỏ nút ghim ảnh, kéo thả, dán ảnh, ô "Tìm bằng ảnh" ở `/assistant`, nhận multipart ở `POST /api/assistant`, và toàn bộ lệnh gọi `AI_BACKEND_URL` (`/api/v1/chat`, `/chat/stream`, `/search/image`, `/search/multimodal`, `/chat/generate`). Bỏ luôn đường stream SSE mà chỉ backend dùng: widget giờ gửi JSON bằng một lệnh `fetch`. Các file đã sửa: `lib/assistant.ts` (1551 → 933 dòng), `app/api/assistant/route.ts`, `public/assistant.js`, `components/ContactBubble.tsx`, `app/(store)/assistant/page.tsx`, `app/assistant.css`, `app/kiosk/kiosk.css`, `.env.example`, `infra/deploy/.env.example`. Công cụ "Tìm màu hợp da" (selfie, chạy trong trình duyệt) vẫn giữ.
+  - **Không đụng:** `lib/conversations/handoff.ts`. `guardStream` giờ không còn nơi gọi, chỉ test dùng. Câu trả lời đang viết dở vẫn bị bỏ khi nhân viên nhận chat, nhờ ticket/version.
+  - **Kiểm tra:** `tsc` sạch; `npm test` 183/183. Trên dev, Chrome headless ở 1149×717: chat mua sắm, "Mẫu tương tự", thẻ xác minh, "Gặp nhân viên", nhân viên nhận chat, AI im lặng, không lỗi console, mọi selector của d4 đều chạy (riêng `.assistant-verdict__explain` chỉ hiện khi LLM viết). moda-local build lại lúc 01:28, healthy. Trên https://localhost (dùng tài khoản nhân viên trong `infra/deploy/.env`): handoff, verify-chat, decoy đều đạt. Fail chỉ vì quota Gemini hoặc giới hạn 10 lần/phút của `/api/verify`: `brief` (mục "LLM viết") và `demo` (3 mẫu bị 429). Chạy lại sau 15:00.
+  - **README:** f9 viết lại §1–4 theo các thông tin trên.
+- **Slide và hướng dẫn 1 trang, bản nháp (session f9, khoảng 01:45–02:00 ngày 30/11):**
+  - **Slide:** 10 trang, trang riêng tư https://claude.ai/artifact/EH3WJeLCuwTaSAnfJ5MB9S. Tải PDF ở Share › Export.
+    - Thứ tự: bìa, vấn đề, giải pháp (vòng 4 bước), phạm vi dự thi, 3 module, khép vòng, số đo, dùng thử. Mỗi trang có ghi chú cho người thuyết trình.
+    - Ảnh là khung hình của bản video đã duyệt. Số đo lấy đúng câu ở KICH-BAN-DEMO §7 và DANH-GIA-DU-LIEU-THAT §7: bộ giữ riêng chỉ ghi lần chạy đầu; "0,9% trên 597 SMS thật"; "35/35 sau khi sửa theo chính bộ này". Có một dòng nói điểm yếu (tin không có link, link lạ hợp lệ bị gắn "đáng ngờ").
+    - Còn chỗ trống phải điền: [Tên đội], link, mật khẩu.
+  - **Hướng dẫn 1 trang:** Claude Doc https://claude.ai/artifact/7tAGRcitHsPnSVcD977zxp. Xuất PDF khổ A4 đã kiểm tra là vừa 1 trang.
+    - Còn phải điền: link, mật khẩu khách và nhân viên, người liên hệ. Dòng tác giả đang là tài khoản cá nhân, nên đổi thành tên đội trước khi xuất.
+    - Điền xong thì xuất PDF lại và kiểm tra vẫn còn 1 trang.
+- **Thứ tự trang `/assistant` (session c2, 01:45–01:50):** người dùng hỏi có nên giữ phần gợi ý sản phẩm bằng chữ không. Trả lời: giữ, vì 3 module cần một khung chat mua sắm thật và phần này đã khai là nền có sẵn. Chỉ đổi thứ tự để 3 module đứng trước:
+  - Cột trái: "Hỗ trợ" lên đầu (Kiểm tra tin nhắn lạ, Gặp nhân viên, rồi đến đơn hàng, đổi trả, giao hàng), "Công cụ phối đồ" xuống dưới.
+  - Cột phải: "Liên hệ shop" lên trên "Hồ sơ phong cách".
+  - Lời chào: kiểm tra tin nhắn lạ và gặp nhân viên trước, chọn đồ sau.
+  - Chip: 4 chip công cụ (bắt đầu bằng Kiểm tra tin nhắn lạ) trước 4 câu gợi ý mua sắm.
+  - File: `app/(store)/assistant/page.tsx`, `components/ContactBubble.tsx`. Không đổi CSS: vị trí và độ rộng cột ở 1920 giữ nguyên, d4 đã đồng ý.
+  - Kiểm tra: `tsc` sạch, `npm test` 185/185. moda-local build lại lúc 01:49; Chrome headless trên https://localhost đạt mọi bước (riêng `.assistant-verdict__explain` cần Gemini).

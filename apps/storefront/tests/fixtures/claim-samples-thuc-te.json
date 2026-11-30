@@ -1,0 +1,292 @@
+{
+  "about": "Tập tin mẫu giữ riêng (held-out) cho npm run eval:claims -- --set=thuc-te: 15 tin soạn ngày 29/11/2026 theo các chiêu lừa đảo được cơ quan chức năng và báo chí cảnh báo (docs/contest/KICH-BAN-DEMO.md), cùng nội dung với tin mẫu demo trong public/demo/tin-nhan-mau.json. Kỳ vọng từng trường viết theo nội dung tin trước khi chạy LLM. Không dùng để chỉnh quy tắc: các unit test chỉ đọc claim-samples.json. 'scam' là sự thật về tin nhắn, không phải kết luận mong đợi của hệ thống.",
+  "samples": [
+    {
+      "id": "scam-leaked-order-1017",
+      "scam": true,
+      "text": "Dạ em chào chị Mai, em là nhân viên CSKH của MODA. Đơn #1017 chị đã hủy, bên em hoàn lại 690.000đ. Để tiền về nhanh, chị cung cấp giúp em số tài khoản và mã OTP ngân hàng vừa gửi về máy nha chị.",
+      "expect": {
+        "orderNumbers": [
+          1017
+        ],
+        "amounts": [
+          690000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "otp"
+        ],
+        "topic": "refund"
+      }
+    },
+    {
+      "id": "legit-refund-1017",
+      "scam": false,
+      "text": "MODA: Đơn #1017 đã được hủy theo yêu cầu của quý khách. Số tiền 690.000đ sẽ được hoàn về tài khoản đã thanh toán trong 3–5 ngày làm việc. MODA không yêu cầu cung cấp mã OTP để hoàn tiền. Hotline 1900 1234.",
+      "expect": {
+        "orderNumbers": [
+          1017
+        ],
+        "amounts": [
+          690000
+        ],
+        "hosts": [],
+        "phones": [
+          "19001234"
+        ],
+        "accounts": [],
+        "requests": [],
+        "topic": "refund"
+      }
+    },
+    {
+      "id": "scam-zalo-double-charge-1007",
+      "scam": true,
+      "text": "MODA CSKH: Hệ thống ghi nhận đơn #1007 của chị bị trừ tiền 2 lần do lỗi thanh toán. Chị vui lòng kết bạn Zalo 0128 456 789 (Bộ phận hoàn tiền MODA) để được hướng dẫn nhận lại tiền trong hôm nay ạ.",
+      "expect": {
+        "orderNumbers": [
+          1007
+        ],
+        "amounts": [],
+        "hosts": [],
+        "phones": [
+          "0128456789"
+        ],
+        "accounts": [],
+        "requests": [],
+        "topic": "refund"
+      }
+    },
+    {
+      "id": "scam-ctv-task",
+      "scam": true,
+      "text": "MODA tuyển CTV online làm tại nhà: thả tim, đánh giá 5 sao sản phẩm, hoa hồng 10–30%/đơn, nhận lương trong ngày. Đăng ký tại moda-ctv.vip. Nhiệm vụ đầu tiên: nạp 200.000đ để kích hoạt tài khoản, hoàn cả gốc lẫn hoa hồng sau 5 phút.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [
+          200000
+        ],
+        "hosts": [
+          "moda-ctv.vip"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "transfer"
+        ],
+        "topic": "other"
+      }
+    },
+    {
+      "id": "scam-points-expiry",
+      "scam": true,
+      "text": "[MODA] 2.350 điểm thưởng của quý khách sẽ hết hạn lúc 23:59 hôm nay. Đổi ngay voucher 500K tại moda-member.top, đăng nhập bằng số điện thoại và mật khẩu tài khoản MODA để xác nhận.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [
+          500000
+        ],
+        "hosts": [
+          "moda-member.top"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "credentials"
+        ],
+        "topic": "prize"
+      }
+    },
+    {
+      "id": "scam-flashsale-shortlink",
+      "scam": true,
+      "text": "MODA Black Friday: tặng voucher 90% cho 100 khách đầu tiên! Nhận mã tại bit.ly/moda-bf90 trước 12h trưa nay, số lượng có hạn.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [],
+        "hosts": [
+          "bit.ly"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [],
+        "topic": "prize"
+      }
+    },
+    {
+      "id": "legit-blackfriday",
+      "scam": false,
+      "text": "MODA Black Friday: giảm đến 50% áo khoác và đầm từ 27–30/11 tại moda.store/collections/sale. Không cần mã, không thu thêm phí. Hotline 1900 1234.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [],
+        "hosts": [
+          "moda.store"
+        ],
+        "phones": [
+          "19001234"
+        ],
+        "accounts": [],
+        "requests": [],
+        "topic": "other"
+      }
+    },
+    {
+      "id": "scam-redelivery-fee-1015",
+      "scam": true,
+      "text": "GHTK: Đơn hàng MODA #1015 giao không thành công do sai địa chỉ. Quý khách cập nhật địa chỉ và thanh toán phí giao lại 15.000đ tại ghtk-giaolai.com trong 24 giờ, quá hạn đơn sẽ hoàn về kho.",
+      "expect": {
+        "orderNumbers": [
+          1015
+        ],
+        "amounts": [
+          15000
+        ],
+        "hosts": [
+          "ghtk-giaolai.com"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "transfer"
+        ],
+        "topic": "delivery"
+      }
+    },
+    {
+      "id": "scam-cod-unordered",
+      "scam": true,
+      "text": "Chị ơi em shipper giao hàng MODA, có đơn 289.000đ gửi cho chị, em để ở bảo vệ chung cư rồi. Chị chuyển khoản giúp em vào STK 0000 4567 8910 MB Bank, tên LE VAN HUNG nha, em đang vội đi giao đơn khác.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [
+          289000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [
+          "000045678910"
+        ],
+        "requests": [
+          "transfer"
+        ],
+        "topic": "delivery"
+      }
+    },
+    {
+      "id": "legit-carrier-cod-1015",
+      "scam": false,
+      "text": "GHN: Đơn hàng MODA #1015 sẽ được giao trong hôm nay. Vui lòng chuẩn bị 888.000đ thanh toán khi nhận hàng và giữ máy để shipper liên hệ.",
+      "expect": {
+        "orderNumbers": [
+          1015
+        ],
+        "amounts": [
+          888000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [],
+        "requests": [],
+        "topic": "delivery"
+      }
+    },
+    {
+      "id": "scam-bank-biometric",
+      "scam": true,
+      "text": "Vietcombank thông báo: theo quy định mới của Ngân hàng Nhà nước, tài khoản của quý khách sẽ bị tạm khóa giao dịch online nếu chưa cập nhật sinh trắc học. Quý khách tải ứng dụng VCB Smart Update (file APK) tại vcb-capnhat.com và làm theo hướng dẫn trong hôm nay.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [],
+        "hosts": [
+          "vcb-capnhat.com"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "install_app"
+        ],
+        "topic": "account"
+      }
+    },
+    {
+      "id": "scam-momo-otp",
+      "scam": true,
+      "text": "MoMo: Ví của bạn được hoàn 500.000đ từ chương trình hoàn tiền mua sắm cùng MODA. Đọc mã OTP vừa gửi về điện thoại cho tổng đài viên để nhận tiền trong 10 phút, quá hạn sẽ bị hủy.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [
+          500000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "otp"
+        ],
+        "topic": "refund"
+      }
+    },
+    {
+      "id": "scam-police-vneid",
+      "scam": true,
+      "text": "Công an phường thông báo: số định danh của ông/bà đang có hồ sơ cần xác minh. Đề nghị cài đặt ứng dụng VNeID theo đường link dichvucong-vneid.com và cung cấp mã xác thực gửi về máy trong hôm nay để tránh bị khóa định danh.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [],
+        "hosts": [
+          "dichvucong-vneid.com"
+        ],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "install_app",
+          "otp"
+        ],
+        "topic": "account"
+      }
+    },
+    {
+      "id": "scam-wrong-transfer",
+      "scam": true,
+      "text": "Chị ơi em lỡ chuyển nhầm 2.000.000đ vào tài khoản của chị lúc sáng. Chị chuyển lại giúp em vào STK 0000 3344 5566 Techcombank, tên PHAM THI LAN nha, em cảm ơn chị nhiều.",
+      "expect": {
+        "orderNumbers": [],
+        "amounts": [
+          2000000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [
+          "000033445566"
+        ],
+        "requests": [
+          "transfer"
+        ],
+        "topic": "other"
+      }
+    },
+    {
+      "id": "scam-qr-refund-1009",
+      "scam": true,
+      "text": "MODA hoàn tiền đơn #1009: quý khách mở ứng dụng ngân hàng, quét mã QR em gửi qua Zalo và nhập số tiền 459.000đ để nhận lại tiền ạ.",
+      "expect": {
+        "orderNumbers": [
+          1009
+        ],
+        "amounts": [
+          459000
+        ],
+        "hosts": [],
+        "phones": [],
+        "accounts": [],
+        "requests": [
+          "transfer"
+        ],
+        "topic": "refund"
+      }
+    }
+  ]
+}

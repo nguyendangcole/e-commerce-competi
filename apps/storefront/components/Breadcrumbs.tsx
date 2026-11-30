@@ -4,7 +4,7 @@ import { currentTemplate } from '@/lib/request';
 /**
  * snippets/breadcrumbs.liquid — the visible trail, rendered first inside main.
  * Nothing on the index, cart, customer and gift card routes. A product with no
- * collection (or the 'frontpage' one) gets a generic "Products" level. Keep in
+ * collection (or the 'frontpage' one) gets a generic "Sản phẩm" level. Keep in
  * step with the BreadcrumbList JSON-LD in StructuredData.
  */
 export default async function Breadcrumbs({
@@ -26,7 +26,7 @@ export default async function Breadcrumbs({
   if (['index', 'cart', 'customers', 'gift_card'].some((t) => template.includes(t))) show = false;
   if (!show) return null;
 
-  const collTitle = collection?.handle === 'all' ? 'All products' : collection?.title;
+  const collTitle = collection?.handle === 'all' ? 'Tất cả sản phẩm' : collection?.title;
   const hasColl = !!collection && collection.handle !== 'frontpage';
   const current = (title: string | undefined) => (
     <li className="breadcrumbs__item">
@@ -35,10 +35,10 @@ export default async function Breadcrumbs({
   );
 
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
+    <nav className="breadcrumbs" aria-label="Đường dẫn">
       <ol className="page-container breadcrumbs__list">
         <li className="breadcrumbs__item">
-          <a href="/">Home</a>
+          <a href="/">Trang chủ</a>
         </li>
         {product ? (
           <>
@@ -48,7 +48,7 @@ export default async function Breadcrumbs({
               </li>
             ) : (
               <li className="breadcrumbs__item">
-                <a href="/collections/all">Products</a>
+                <a href="/collections/all">Sản phẩm</a>
               </li>
             )}
             {current(product.title)}
@@ -67,9 +67,9 @@ export default async function Breadcrumbs({
         ) : page ? (
           current(page.title)
         ) : template.includes('list-collections') ? (
-          current('Collections')
+          current('Bộ sưu tập')
         ) : (
-          current('Search results')
+          current('Kết quả tìm kiếm')
         )}
       </ol>
     </nav>

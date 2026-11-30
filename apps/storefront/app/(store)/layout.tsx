@@ -32,7 +32,7 @@ export default async function StoreLayout({ children }: { children: ReactNode })
       {path === '/assistant' ? null : <ContactBubble />}
 
       {settings.show_back_to_top !== false ? (
-        <button type="button" className="to-top" data-to-top="" aria-label="Back to top" hidden>
+        <button type="button" className="to-top" data-to-top="" aria-label="Lên đầu trang" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>

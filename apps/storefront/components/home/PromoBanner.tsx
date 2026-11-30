@@ -53,7 +53,7 @@ export default function PromoBanner(props: PromoBannerProps) {
         {!isBlank(eyebrow) ? <span className="promo-tile__eyebrow">{eyebrow}</span> : null}
         {!isBlank(heading) ? <span className="promo-tile__heading">{heading}</span> : null}
         <span className="promo-tile__cta">
-          {linkLabel || 'Explore'}
+          {linkLabel || 'Khám phá'}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 12h15M13 6l6 6-6 6" />
           </svg>

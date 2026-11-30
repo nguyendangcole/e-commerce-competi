@@ -27,7 +27,7 @@ export default async function ShowcaseTile({ handle, image, label, sub }: { hand
       <span className="showcase-tile__body">
         <span className="showcase-tile__label">{name}</span>
         {!isBlank(sub) ? <span className="showcase-tile__sub">{sub}</span> : null}
-        <span className="showcase-tile__cta">View collection</span>
+        <span className="showcase-tile__cta">Xem bộ sưu tập</span>
       </span>
     </a>
   );

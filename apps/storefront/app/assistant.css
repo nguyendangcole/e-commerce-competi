@@ -247,16 +247,6 @@ html.assistant-docked .assistant .assistant-msg__content { max-width: min(640px,
   background: var(--color-text);
   color: var(--color-bg);
 }
-.assistant-msg__photo {
-  display: block;
-  width: 120px;
-  max-width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
 .assistant-system {
   margin: 0 0 0.85rem;
   font-size: 0.75rem;
@@ -471,35 +461,17 @@ html.assistant-docked .assistant :is(.assistant-card__action, .assistant-card__s
 
 /* ---- Composer ---- */
 .assistant__composer { padding: 0.25rem 0.75rem 0; }
-.assistant__tray { display: flex; margin-bottom: 0.5rem; }
-.assistant__tray[hidden] { display: none; }
 .assistant__form {
   display: flex;
   align-items: flex-end;
   gap: 0.25rem;
-  padding: 0.25rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 22px;
   background: var(--color-bg);
   transition: border-color 0.15s ease;
 }
-.assistant__attach {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--as-muted);
-  cursor: pointer;
-  position: relative;
-}
-.assistant__attach:hover { color: var(--color-text); background: rgba(17, 17, 17, 0.06); }
 /* 36 px to look at, 44 px to hit */
-.assistant__attach::before,
 .assistant__send::before { content: ""; position: absolute; inset: -4px; }
 .assistant__input {
   flex: 1;
@@ -556,102 +528,6 @@ html.assistant-docked .assistant :is(.assistant-card__action, .assistant-card__s
 .assistant__hint:empty { min-height: 0; margin-top: 0; }
 .assistant__hint.is-error { color: var(--as-danger); }
 
-/* Attachment chip */
-.assistant-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  max-width: 100%;
-  height: 64px;
-  padding: 4px 4px 4px 4px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-bg);
-}
-.assistant-chip__thumb {
-  position: relative;
-  flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: var(--color-surface);
-}
-.assistant-chip__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.assistant-chip__text { flex: 1; min-width: 0; }
-.assistant-chip__name {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.assistant-chip__meta { margin: 0.1rem 0 0; font-size: 0.75rem; color: var(--as-muted); }
-.assistant-chip__remove {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--as-tap);
-  height: var(--as-tap);
-  padding: 0 0.4rem;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.assistant-chip__remove:hover { background: rgba(17, 17, 17, 0.06); }
-.assistant-chip[data-state="processing"] .assistant-chip__thumb img { filter: blur(4px); }
-.assistant-chip[data-state="processing"] .assistant-chip__thumb::after,
-.assistant-chip[data-state="uploading"] .assistant-chip__thumb::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  border: 2px solid var(--color-bg);
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: assistant-spin 0.8s linear infinite;
-}
-.assistant-chip[data-state="error"] { border-color: var(--as-danger); }
-.assistant-chip[data-state="error"] .assistant-chip__thumb img { opacity: 0.4; }
-.assistant-chip[data-state="error"] .assistant-chip__meta { color: var(--as-danger); }
-
-/* Drop zone */
-.assistant__drop {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  animation: assistant-fade 0.12s ease;
-}
-.assistant__drop[hidden] { display: none; }
-.assistant__drop-inner {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  border: 2px dashed var(--color-text);
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-align: center;
-}
-.assistant__drop-inner p { margin: 0; }
-.assistant__drop.is-invalid .assistant__drop-inner { border-color: var(--as-danger); color: var(--as-danger); }
-@keyframes assistant-fade { from { opacity: 0; } }
-
 /* ---- Footer ---- */
 .assistant__foot { padding: 0.6rem 1rem 0.75rem; }
 .assistant__channels {
@@ -670,6 +546,13 @@ html.assistant-docked .assistant :is(.assistant-card__action, .assistant-card__s
 }
 .assistant__disclaimer {
   margin: 0.35rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--as-muted);
+}
+/* What the chat is sent to (components/ContactBubble.tsx): one line under the disclaimer. */
+.assistant__privacy {
+  margin: 0.1rem 0 0;
   font-size: 0.7rem;
   line-height: 1.4;
   color: var(--as-muted);
@@ -711,7 +594,11 @@ html.assistant-docked .assistant :is(.assistant-card__action, .assistant-card__s
   transform: none;
   transition: none;
 }
-.assistant--page .assistant__log { padding: 1.25rem 1.25rem 0.5rem; }
+/* On /assistant the chat is one block of a longer page: once the log is at its
+   end, the wheel or swipe goes on to scroll the page. `contain` (kept for the
+   floating panel) trapped it there, so the footer could not be reached and,
+   coming back up, the page stuck once the chat filled the screen. */
+.assistant--page .assistant__log { padding: 1.25rem 1.25rem 0.5rem; overscroll-behavior-y: auto; }
 .assistant--page .assistant-msg__content { max-width: min(680px, 92%); }
 .assistant--page .assistant__composer { padding: 0.25rem 1rem 0; }
 .assistant--page .assistant__foot { padding: 0.6rem 1.25rem 0.85rem; }
@@ -806,14 +693,18 @@ html.assistant-docked .assistant :is(.assistant-card__action, .assistant-card__s
   .assistant-page__chat { height: calc(100vh - 120px); height: calc(100dvh - 120px); min-height: 480px; }
   .assistant--page .assistant__panel { border-radius: 12px; }
 }
+/* Two columns: tools with the profile under them on the left, the chat on the right.
+   Nothing is sticky here: a sticky tools block moves inside the whole grid, not
+   just its row, so near the end of the page it slid over the profile below it. */
 @media (min-width: 1024px) {
   .assistant-page { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
-  .assistant-page__side { position: sticky; top: 90px; }
   .assistant-page__aside { grid-column: 1; grid-row: 2; }
   .assistant-page__chat { grid-column: 2; grid-row: 1 / span 2; }
 }
+/* Three columns: each side block has a column to itself, so both stay in view. */
 @media (min-width: 1280px) {
   .assistant-page { grid-template-columns: 250px minmax(0, 1fr) 280px; }
+  .assistant-page__side { position: sticky; top: 90px; }
   .assistant-page__aside { grid-column: 3; grid-row: 1; position: sticky; top: 90px; }
   .assistant-page__chat { grid-row: 1; }
 }
@@ -1173,9 +1064,7 @@ textarea.assistant-field__input { resize: vertical; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) {
   .assistant__panel { transition: none; }
   .assistant-dot { animation: none; opacity: 0.6; }
-  .assistant__drop { animation: none; }
-  .assistant__spinner,
-  .assistant-chip__thumb::after { animation-duration: 2.4s; }
+  .assistant__spinner { animation-duration: 2.4s; }
 }
 
 /* A staff member writing in the chat (lib/conversations: the conversation was handed over). */

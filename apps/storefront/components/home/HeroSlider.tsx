@@ -90,10 +90,10 @@ export default async function HeroSlider() {
             <div className="hero__slide" data-hero-slide="">
               <div className="hero__img hero__img--placeholder"></div>
               <div className="hero__content hero__content--y-middle hero__content--x-left hero__content--my-bottom hero__content--mx-left hero__content--light">
-                <p className="hero__sub">New collection</p>
-                <h2 className="hero__title">Add hero slides in Theme settings</h2>
+                <p className="hero__sub">Bộ sưu tập mới</p>
+                <h2 className="hero__title">Thêm ảnh bìa trong phần Cài đặt giao diện</h2>
                 <a className="btn hero__cta" href="/collections/all">
-                  Shop now
+                  Mua ngay
                 </a>
               </div>
             </div>
@@ -102,19 +102,19 @@ export default async function HeroSlider() {
 
         {count > 1 ? (
           <>
-            <button type="button" className="hero__arrow hero__arrow--prev" data-hero-prev="" aria-label="Previous slide">
+            <button type="button" className="hero__arrow hero__arrow--prev" data-hero-prev="" aria-label="Ảnh trước">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15.75 19.5 8.25 12l7.5-7.5" />
               </svg>
             </button>
-            <button type="button" className="hero__arrow hero__arrow--next" data-hero-next="" aria-label="Next slide">
+            <button type="button" className="hero__arrow hero__arrow--next" data-hero-next="" aria-label="Ảnh tiếp theo">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
               </svg>
             </button>
-            <div className="hero__dots" data-hero-dots="" role="group" aria-label="Choose slide">
+            <div className="hero__dots" data-hero-dots="" role="group" aria-label="Chọn ảnh">
               {Array.from({ length: count }, (_, i) => (
-                <button key={i} type="button" className={`hero__dot${i === 0 ? ' is-active' : ''}`} data-hero-dot={i} aria-label={`Go to slide ${i + 1}`}></button>
+                <button key={i} type="button" className={`hero__dot${i === 0 ? ' is-active' : ''}`} data-hero-dot={i} aria-label={`Đến ảnh ${i + 1}`}></button>
               ))}
             </div>
           </>

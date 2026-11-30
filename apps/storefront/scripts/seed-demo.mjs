@@ -17,11 +17,13 @@
  *   #1015  COD, not shipped yet, 888.000đ ← "MODA xác nhận đơn hàng #1015…" (genuine)
  *   #1016  bank transfer, waiting for payment, 1.150.000đ ← the payment reminder: genuine with
  *          the shop's account (0000 2026 1234, checkout_bank_details), a scam with any other
+ *   #1017  bank transfer, paid 690.000đ, cancelled, refund due ← the genuine refund notice, and the
+ *          "leaked order data" scam that quotes the right order and amount but asks for an OTP
  * Another shopper (Nam) and guests hold the other numbers, so Mai checking
  * someone else's order gets "không có đơn này trong tài khoản của bạn".
  *
  * Idempotent: removes the records it added before (marked demo: true) and adds
- * them again. Refuses if other orders use the demo numbers (1001–1016), unless --force.
+ * them again. Refuses if other orders use the demo numbers (1001–1017), unless --force.
  * Run it while the store is idle (the file has no lock across processes).
  */
 import crypto from 'node:crypto';
@@ -93,27 +95,33 @@ const PEOPLE = {
 
 /** The demo orders: who, when, what, and where they stand now. */
 const ORDERS = [
-  { n: 1001, who: 'nam', at: '2026-11-10T09:12:00+07:00', lines: [line('mens-slim-fit-jeans', 'Denim', 'L')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1002, who: 'guest', at: '2026-11-11T14:40:00+07:00', lines: [line('white-maxi-dress', 'White', 'M')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
-  { n: 1003, who: 'mai', at: '2026-11-18T20:05:00+07:00', lines: [line('silk-long-sleeve-shirt', 'Cream', 'M')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1004, who: 'guest', at: '2026-11-19T08:30:00+07:00', lines: [line('premium-white-crew-tee', 'White', 'L', 2)], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1005, who: 'nam', at: '2026-11-19T19:22:00+07:00', lines: [line('mens-long-sleeve-shirt', 'White', 'L')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1006, who: 'guest', at: '2026-11-20T11:02:00+07:00', lines: [line('leather-tote-bag', 'Brown')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
-  { n: 1007, who: 'mai', at: '2026-11-21T10:15:00+07:00', lines: [line('womens-cotton-basic-tee', 'Black', 'S', 2)], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1008, who: 'guest', at: '2026-11-22T16:48:00+07:00', lines: [line('crew-neck-sweater', 'Yellow', 'M')], pay: 'cod', fin: 'pending', ful: 'unfulfilled', cancelled: true, note: 'Khách hủy trước khi giao.' },
-  { n: 1009, who: 'mai', at: '2026-11-23T21:30:00+07:00', lines: [line('pleated-midi-skirt', 'Black', 'M')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
-  { n: 1010, who: 'guest', at: '2026-11-24T09:05:00+07:00', lines: [line('white-leather-sneakers', 'White', '39')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
-  { n: 1011, who: 'guest', at: '2026-11-24T13:20:00+07:00', lines: [line('tailored-trousers-camel', 'Camel', 'M')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1001, who: 'nam', at: '2026-11-10T09:12:00+07:00', lines: [line('mens-slim-fit-jeans', 'Xanh denim', 'L')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1002, who: 'guest', at: '2026-11-11T14:40:00+07:00', lines: [line('white-maxi-dress', 'Trắng', 'M')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
+  { n: 1003, who: 'mai', at: '2026-11-18T20:05:00+07:00', lines: [line('silk-long-sleeve-shirt', 'Kem', 'M')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1004, who: 'guest', at: '2026-11-19T08:30:00+07:00', lines: [line('premium-white-crew-tee', 'Trắng', 'L', 2)], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1005, who: 'nam', at: '2026-11-19T19:22:00+07:00', lines: [line('mens-long-sleeve-shirt', 'Trắng', 'L')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1006, who: 'guest', at: '2026-11-20T11:02:00+07:00', lines: [line('leather-tote-bag', 'Nâu')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
+  { n: 1007, who: 'mai', at: '2026-11-21T10:15:00+07:00', lines: [line('womens-cotton-basic-tee', 'Đen', 'S', 2)], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1008, who: 'guest', at: '2026-11-22T16:48:00+07:00', lines: [line('crew-neck-sweater', 'Vàng', 'M')], pay: 'cod', fin: 'pending', ful: 'unfulfilled', cancelled: true, note: 'Khách hủy trước khi giao.' },
+  { n: 1009, who: 'mai', at: '2026-11-23T21:30:00+07:00', lines: [line('pleated-midi-skirt', 'Đen', 'M')], pay: 'bank_transfer', fin: 'paid', ful: 'fulfilled' },
+  { n: 1010, who: 'guest', at: '2026-11-24T09:05:00+07:00', lines: [line('white-leather-sneakers', 'Trắng', '39')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
+  { n: 1011, who: 'guest', at: '2026-11-24T13:20:00+07:00', lines: [line('tailored-trousers-camel', 'Nâu camel', 'M')], pay: 'cod', fin: 'paid', ful: 'fulfilled' },
   {
     n: 1012, who: 'mai', at: '2026-11-24T18:42:00+07:00',
-    lines: [line('crew-neck-sweater', 'Yellow', 'M'), line('womens-cotton-basic-tee', 'Black', 'M')],
+    lines: [line('crew-neck-sweater', 'Vàng', 'M'), line('womens-cotton-basic-tee', 'Đen', 'M')],
     pay: 'bank_transfer', fin: 'partially_refunded', ful: 'fulfilled',
     note: 'Đổi trả đã duyệt 27/11: trả áo len, hoàn 320.000đ về tài khoản đã thanh toán (đã trừ khuyến mãi).',
   },
-  { n: 1013, who: 'nam', at: '2026-11-25T10:10:00+07:00', lines: [line('mens-tailored-blazer', 'Gray', 'L')], pay: 'cod', fin: 'voided', ful: 'unfulfilled', cancelled: true, note: 'Khách hủy trước khi giao.' },
-  { n: 1014, who: 'guest', at: '2026-11-26T15:35:00+07:00', lines: [line('cream-satin-slip-dress', 'Cream', 'S')], pay: 'bank_transfer', fin: 'paid', ful: 'partial' },
-  { n: 1015, who: 'mai', at: '2026-11-27T19:58:00+07:00', lines: [line('silk-long-sleeve-shirt', 'Cream', 'S'), line('pleated-midi-skirt', 'Black', 'S')], pay: 'cod', fin: 'pending', ful: 'unfulfilled' },
-  { n: 1016, who: 'mai', at: '2026-11-28T08:50:00+07:00', lines: [line('tailored-blazer-charcoal', 'Charcoal', 'M')], pay: 'bank_transfer', fin: 'pending', ful: 'unfulfilled' },
+  { n: 1013, who: 'nam', at: '2026-11-25T10:10:00+07:00', lines: [line('mens-tailored-blazer', 'Xám', 'L')], pay: 'cod', fin: 'voided', ful: 'unfulfilled', cancelled: true, note: 'Khách hủy trước khi giao.' },
+  { n: 1014, who: 'guest', at: '2026-11-26T15:35:00+07:00', lines: [line('cream-satin-slip-dress', 'Kem', 'S')], pay: 'bank_transfer', fin: 'paid', ful: 'partial' },
+  { n: 1015, who: 'mai', at: '2026-11-27T19:58:00+07:00', lines: [line('silk-long-sleeve-shirt', 'Kem', 'S'), line('pleated-midi-skirt', 'Đen', 'S')], pay: 'cod', fin: 'pending', ful: 'unfulfilled' },
+  { n: 1016, who: 'mai', at: '2026-11-28T08:50:00+07:00', lines: [line('tailored-blazer-charcoal', 'Xám than', 'M')], pay: 'bank_transfer', fin: 'pending', ful: 'unfulfilled' },
+  {
+    n: 1017, who: 'mai', at: '2026-11-28T21:15:00+07:00',
+    lines: [line('white-maxi-dress', 'Trắng', 'S')],
+    pay: 'bank_transfer', fin: 'paid', ful: 'unfulfilled', cancelled: true,
+    note: 'Khách hủy ngày 29/11 trước khi giao. Chờ hoàn 690.000đ về tài khoản đã thanh toán (3–5 ngày làm việc).',
+  },
 ];
 const NUMBERS = new Set(ORDERS.map((o) => o.n));
 

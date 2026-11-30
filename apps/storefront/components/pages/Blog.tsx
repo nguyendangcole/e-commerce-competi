@@ -29,9 +29,9 @@ export default async function Blog({ blog, tag, page }: { blog: BlogType; tag: s
       <h1 className="section-title" style={{ marginBottom: '1.25rem' }}>{blog.title}</h1>
 
       {blog.all_tags.length > 0 ? (
-        <ul className="blog-tags" aria-label="Topics">
+        <ul className="blog-tags" aria-label="Chủ đề">
           <li>
-            <a className={`blog-tags__tag${tag == null ? ' is-active' : ''}`} href={blog.url}>All</a>
+            <a className={`blog-tags__tag${tag == null ? ' is-active' : ''}`} href={blog.url}>Tất cả</a>
           </li>
           {blog.all_tags.map((t) => {
             const raw = rawTag(t);
@@ -56,9 +56,9 @@ export default async function Blog({ blog, tag, page }: { blog: BlogType; tag: s
                 )}
               </a>
               <p className="blog-card__date">
-                <time dateTime={date(article.published_at, '%Y-%m-%d')}>{date(article.published_at, '%b %e, %Y')}</time>
+                <time dateTime={date(article.published_at, '%Y-%m-%d')}>{date(article.published_at, '%d/%m/%Y')}</time>
                 {article.author ? ` · ${article.author}` : null}
-                {blog.comments_enabled ? ` · ${article.comments_count} ${article.comments_count === 1 ? 'comment' : 'comments'}` : null}
+                {blog.comments_enabled ? ` · ${article.comments_count} bình luận` : null}
               </p>
               <h2 className="blog-card__title"><a href={article.url}>{article.title}</a></h2>
               <p className="blog-card__excerpt">{truncate(stripHtml(article.excerpt || article.content), 140)}</p>
@@ -72,7 +72,7 @@ export default async function Blog({ blog, tag, page }: { blog: BlogType; tag: s
             </article>
           ))
         ) : (
-          <p className="blog-empty">No articles here yet.</p>
+          <p className="blog-empty">Chưa có bài viết nào.</p>
         )}
       </div>
       {pg.pages > 1 ? (

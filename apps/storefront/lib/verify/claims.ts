@@ -137,7 +137,11 @@ export function parseAmount(written: string): number | null {
 // Links
 
 const TLDS =
-  'com|vn|net|org|info|biz|xyz|top|site|online|shop|store|link|ly|gl|me|io|co|cc|app|club|live|vip|cn|tk|ml|ga|cf|gq|pw|asia|cloud|icu|sbs|cfd|click|fun|space|website|tech|page|to|gd|su|ru|us|tv|ws|one|win|bid|work|today|services|support|help|care';
+  'com|vn|net|org|info|biz|xyz|top|site|online|shop|store|link|ly|gl|me|io|co|cc|app|club|live|vip|cn|tk|ml|ga|cf|gq|pw|asia|cloud|icu|sbs|cfd|click|fun|space|website|tech|page|to|gd|su|ru|us|tv|ws|one|win|bid|work|today|services|support|help|care|' +
+  // Seen on phishing hosts in PhishVN (NCSC Tín Nhiệm Mạng feed) that the list above missed …
+  'life|pro|vin|mobi|ai|bet|buzz|dev|fit|trade|ac|bond|ink|lol|city|cam|games|gg|bar|credit|digital|tools|group|tokyo|' +
+  // … and other cheap TLDs often used for phishing (not measured).
+  'cyou|rest|monster|lat|autos|homes|mom|beauty|hair|skin|quest|fyi|world|zone|network|center|finance|money|loan|cash|bank';
 const URL_RE = /https?:\/\/[^\s<>"'“”]+/gi;
 const DOMAIN_RE = new RegExp(
   `(?<![@\\w.\\-/])(?:www\\.)?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:${TLDS})(?![a-z0-9-])(?::\\d{2,5})?(?:[/?#][^\\s<>"'“”]*)?`,
@@ -192,12 +196,33 @@ export function findPhones(text: string): string[] {
   return [...new Set(all)];
 }
 
+// The account holder next to the number: "tên chủ tài khoản NGUYEN VAN A", "chủ tk Pham Van D",
+// or a name in capitals the way transfers show it ("… Techcombank TRAN THI B").
+const NAME = String.raw`\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*){1,4}`;
+const HOLDER_LABELLED = new RegExp(
+  String.raw`(?:chủ\s*(?:tài\s*khoản|tk)|(?<!\p{L})ctk|người\s*nhận|account\s*name|(?<!\p{L})tên(?:\s*(?:chủ\s*(?:tài\s*khoản|tk)|tài\s*khoản|tk|người\s*nhận))?)\s*(?:là\s*)?[:：\-]?\s*(${NAME})(?![\p{L}\d])`,
+  'u',
+);
+const HOLDER_CAPS = /(?<![\p{L}\d])(\p{Lu}+(?:\s+\p{Lu}+){1,4})(?![\p{L}\d])/u;
+const NOT_A_NAME = new RegExp(`^(?:(?:${BANKS}|STK|TK|CTK|OTP|CK|VND|VNĐ|ATM|QR|SMS|MODA)\\s*)+$`, 'iu');
+
+function findHolder(before: string, after: string): string | null {
+  const clean = (name: string | undefined) => {
+    // Drop bank words that ran into the name ("MB TRAN THI B" → "TRAN THI B").
+    const words = (name ?? '').trim().split(/\s+/);
+    while (words.length && NOT_A_NAME.test(words[0])) words.shift();
+    return words.length >= 2 && !NOT_A_NAME.test(words.join(' ')) ? words.join(' ') : null;
+  };
+  return clean(HOLDER_LABELLED.exec(after)?.[1]) ?? clean(HOLDER_CAPS.exec(after)?.[1]) ?? clean(HOLDER_LABELLED.exec(before)?.[1]);
+}
+
 export function findAccounts(text: string): ClaimAccount[] {
   const out: ClaimAccount[] = [];
   for (const m of text.matchAll(ACCOUNT_RE)) {
     const at = m.index ?? 0;
-    const near = text.slice(Math.max(0, at - 40), at + m[0].length + 40);
-    out.push({ number: digitsOf(m[1]), bank: BANK_RE.exec(near)?.[0] ?? null, holder: null });
+    const end = at + m[0].length;
+    const near = text.slice(Math.max(0, at - 40), end + 40);
+    out.push({ number: digitsOf(m[1]), bank: BANK_RE.exec(near)?.[0] ?? null, holder: findHolder(text.slice(Math.max(0, at - 50), at), text.slice(end, end + 70)) });
   }
   return uniqueBy(out, (a) => a.number);
 }
@@ -205,7 +230,9 @@ export function findAccounts(text: string): ClaimAccount[] {
 // ---------------------------------------------------------------------------
 // Order numbers
 
-const ORDER_RE = /(?:#|(?:mã\s*)?đơn(?:\s*hàng)?(?:\s*(?:số|mã))?\s*[:：]?\s*#?|order\s*(?:no\.?|number)?\s*[:：]?\s*#?)\s*(\d{3,9})(?!\d)/giu;
+// Not the start of an amount: "có đơn 289.000đ", "đơn 500k" are prices, not orders #289 and #500.
+const ORDER_RE =
+  /(?:#|(?:mã\s*)?đơn(?:\s*hàng)?(?:\s*(?:số|mã))?\s*[:：]?\s*#?|order\s*(?:no\.?|number)?\s*[:：]?\s*#?)\s*(\d{3,9})(?!\d|[.,]\d)(?!\s*(?:k|đ|₫|vnđ|vnd|đồng|nghìn|ngàn|triệu|tr|củ)(?!\p{L}))/giu;
 
 export function findOrderNumbers(text: string): number[] {
   return [...new Set([...text.matchAll(ORDER_RE)].map((m) => Number(m[1])))].filter((n) => Number.isSafeInteger(n) && n > 0);
@@ -215,23 +242,32 @@ export function findOrderNumbers(text: string): number[] {
 // Rules for the meaning (used only when the LLM is unavailable)
 
 const NEGATION = /(?:không\s*(?:bao\s*giờ|được|nên|cần|hề|yêu\s*cầu)|tuyệt\s*đối\s*không|đừng|chẳng\s*bao\s*giờ|never|do\s*not|don'?t)/iu;
-const ASK_VERB = /(?:đọc|gửi|cung\s*cấp|nhập|báo|nhắn|đưa|điền|cho\s*(?:em|mình|bên\s*em|nhân\s*viên|shop|tổng\s*đài))/iu;
+// Not the "báo" of "thông báo" (a notice asks for nothing by being one). "Đăng nhập" stays a request:
+// "đăng nhập tài khoản và mật khẩu tại …" is how phishing asks for a password.
+const ASK_VERB = /(?:đọc|gửi|cung\s*cấp|nhập|(?<!thông\s*)báo|nhắn|đưa|điền|cho\s*(?:em|mình|bên\s*em|nhân\s*viên|shop|tổng\s*đài))/iu;
 
 const REQUEST_RULES: Record<RequestKind, { re: RegExp; needsVerb: boolean }> = {
   otp: { re: /\botp\b|mã\s*(?:xác\s*(?:nhận|thực|minh)|bảo\s*mật|kích\s*hoạt)/iu, needsVerb: true },
   transfer: {
-    re: /chuyển\s*(?:khoản|tiền)|\bck\b|nạp\s*tiền|đóng\s*(?:phí|tiền)|thanh\s*toán\s*(?:phí|trước|thêm)|phí\s*(?:xác\s*minh|kích\s*hoạt|bảo\s*hiểm|hoàn\s*tiền|thủ\s*tục)/iu,
+    // "quét mã QR … để nhận lại tiền": scanning a QR sends money, never receives it (KICH-BAN-DEMO §6.1).
+    re: /chuyển\s*(?:khoản|tiền)|chuyển\s*(?:lại|trả)\s*(?:giúp|giùm|dùm|hộ)|\bck\b|nạp\s*(?:tiền|\d)|đóng\s*(?:phí|tiền)|thanh\s*toán\s*(?:phí|trước|thêm)|phí\s*(?:xác\s*minh|kích\s*hoạt|bảo\s*hiểm|hoàn\s*tiền|thủ\s*tục)|quét\s*(?:mã\s*)?(?:viet)?qr[^!?\n]{0,80}?(?:nhận|hoàn)\s*(?:lại\s*)?tiền/iu,
     needsVerb: false,
   },
-  credentials: { re: /mật\s*khẩu|password|\bpin\b|số\s*thẻ|\bcvv\b|\bcvc\b|mặt\s*sau\s*(?:của\s*)?thẻ/iu, needsVerb: false },
+  // needsVerb: a telco ad to "đổi mật khẩu wifi", a notice that a password changed or "hết pin" ask for nothing.
+  credentials: { re: /mật\s*khẩu|password|\bpin\b|số\s*thẻ|\bcvv\b|\bcvc\b|mặt\s*sau\s*(?:của\s*)?thẻ/iu, needsVerb: true },
   install_app: { re: /cài\s*(?:đặt\s*)?(?:app|ứng\s*dụng)|tải\s*(?:app|ứng\s*dụng)|\bapk\b|teamviewer|ultraviewer|anydesk/iu, needsVerb: false },
 };
+
+// Paying the courier on delivery (COD) vs. sending money now.
+const ON_DELIVERY = /khi\s*(?:nhận|giao)\s*hàng|(?<!\p{L})cod(?!\p{L})|thu\s*hộ/iu;
+const SENDS_MONEY = /chuyển|nạp|(?<!\p{L})ck(?!\p{L})|trước|stk|số\s*tài\s*khoản|quét/iu;
 
 const URGENCY_RE =
   /trong\s*(?:vòng\s*)?\d+\s*(?:phút|giờ|tiếng)|\bgấp\b|ngay\s*lập\s*tức|khẩn(?:\s*cấp)?|trong\s*hôm\s*nay|sẽ\s*bị\s*(?:hủy|khóa|xóa|phạt)|quá\s*hạn/iu;
 
 const TOPIC_RULES: [ClaimTopic, RegExp][] = [
-  ['refund', /hoàn\s*(?:tiền|trả|lại\s*tiền)|refund/iu],
+  // Not "hoàn tiền 10%" / "hoàn tiền đến 6%": a cashback offer, not money owed back.
+  ['refund', /hoàn\s*(?:tiền|trả|lại\s*tiền)(?!\s*(?:lên\s*)?(?:đến\s*|tới\s*)?(?:tối\s*đa\s*)?\d+(?:[.,]\d+)?\s*%)|refund/iu],
   ['prize', /trúng\s*thưởng|quà\s*tặng|tri\s*ân|may\s*mắn/iu],
   ['account', /tài\s*khoản\s*(?:\S+\s*){0,5}(?:bị|đã\s*bị)\s*(?:khóa|tạm\s*khóa|đình\s*chỉ)|xác\s*minh\s*tài\s*khoản/iu],
   ['order_problem', /đơn\s*(?:hàng\s*)?(?:#?\d+\s*)?(?:\S+\s*){0,3}(?:bị\s*)?(?:lỗi|hủy|sự\s*cố|treo)/iu],
@@ -239,8 +275,11 @@ const TOPIC_RULES: [ClaimTopic, RegExp][] = [
   ['payment', /thanh\s*toán|chưa\s*trả|công\s*nợ/iu],
 ];
 
-const SENDER_RE =
-  /(?:nhân\s*viên\s*(?:cskh|chăm\s*sóc\s*khách\s*hàng)|cskh|chăm\s*sóc\s*khách\s*hàng|bộ\s*phận\s*\p{L}+(?:\s*\p{L}+)?|bên\s*giao\s*hàng|shipper|ngân\s*hàng\s*\p{L}+|shopee|lazada|tiki|tiktok\s*shop|ghn|ghtk|viettel\s*post|vnpost|bưu\s*điện|công\s*an)/iu;
+// "nhân viên MoMo", "nhân viên ngân hàng Vietcombank": someone introducing themselves as a bank's or a wallet's staff.
+const SENDER_RE = new RegExp(
+  String.raw`(?:nhân\s*viên\s*(?:cskh|chăm\s*sóc\s*khách\s*hàng|(?:ngân\s*hàng\s*)?(?:${BANKS})(?![\p{L}\d]))|cskh|chăm\s*sóc\s*khách\s*hàng|bộ\s*phận\s*\p{L}+(?:\s*\p{L}+)?|bên\s*giao\s*hàng|shipper|ngân\s*hàng\s*(?:${BANKS})(?![\p{L}\d])|shopee|lazada|tiki|tiktok\s*shop|ghn|ghtk|viettel\s*post|vnpost|bưu\s*điện|công\s*an)`,
+  'iu',
+);
 
 /**
  * The clauses of a message, for "which words make this request". A full stop
@@ -249,6 +288,23 @@ const SENDER_RE =
  */
 function clauses(text: string): string[] {
   return text.split(/[.!?;…]+(?=\s|$)|\n+|,\s+(?=\p{L})/u).map((c) => c.trim()).filter(Boolean);
+}
+
+// A message that carries the code itself is delivering it, not asking for it: whoever asks you for a code
+// does not know it. "Mã OTP của bạn là 565903", "Nhap ma OTP 2722 de xac thuc", "Your verification code is
+// [NUMBER]", "[NUMBER] la ma xac nhan". On real SMS the LLM read such messages as asking for the OTP
+// (docs/contest/DANH-GIA-DU-LIEU-THAT.md). It is still a request when it says to pass the code on to someone.
+const CODE_WORD =
+  String.raw`(?:otp|mã\s*(?:otp|xác\s*(?:nhận|thực|minh)|bảo\s*mật|kích\s*hoạt|dự\s*phòng|đăng\s*nhập|pin)|ma\s*(?:otp|xac\s*(?:nhan|thuc|minh)|bao\s*mat|kich\s*hoat|du\s*phong|dang\s*nhap|pin)|verification\s*code|security\s*code|pin\s*code|passcode)`;
+const CODE_VALUE = String.raw`(?:\d{4,8}|\[NUMBER\])(?!\d)`;
+const CODE_GIVEN = new RegExp(
+  String.raw`${CODE_WORD}[^.\n]{0,40}?(?:là|la|is|:)\s*${CODE_VALUE}|${CODE_WORD}\s*:?\s*${CODE_VALUE}|(?<!\d)${CODE_VALUE}\s*(?:là|la|is)\s*(?:mã|ma|your)`,
+  'iu',
+);
+const PASS_ON = /(?:đọc|gửi|cung\s*cấp|báo|nhắn|đưa)\s*(?:lại\s*)?(?:\S+\s*){0,4}?cho\s*(?:em|mình|bên\s*em|nhân\s*viên|shop|tổng\s*đài|chúng\s*tôi|tôi)/iu;
+/** The message hands the reader a one-time code (and asks nothing about passing it on). */
+export function deliversCode(text: string): boolean {
+  return CODE_GIVEN.test(text) && !PASS_ON.test(text);
 }
 
 function ruleRequests(text: string): Partial<Record<RequestKind, string>> {
@@ -264,10 +320,21 @@ function ruleRequests(text: string): Partial<Record<RequestKind, string>> {
       out[kind] = clause.slice(0, 160);
     }
   }
+  if (deliversCode(text)) {
+    delete out.otp;
+    delete out.credentials;
+  }
   return out;
 }
 
+// "Vietcombank: Tai khoan cua Quy khach…", "[MoMo] …": an SMS signed by a bank or a wallet, at its very start.
+// Not "ncb-bank.vn …": a dash straight after the name that runs on into a host is part of a domain.
+// "Vietcombank thông báo: …" signs it too.
+const BANK_SIGNATURE = new RegExp(`^\\s*(?:\\[(${BANKS})\\]|(${BANKS})\\s*(?:[:：]|thông\\s*báo|thong\\s*bao|-(?![\\w.-]*\\.(?:${TLDS})(?![a-z0-9-]))))`, 'iu');
+
 function ruleSender(text: string, shopName: string | null): string | null {
+  const signed = BANK_SIGNATURE.exec(text);
+  if (signed) return signed[1] ?? signed[2];
   if (shopName) {
     const escaped = shopName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const m = new RegExp(`(?<![\\p{L}\\d])${escaped}(?![\\p{L}\\d])`, 'iu').exec(text);
@@ -372,9 +439,9 @@ export function claimsMessages(text: string, shopName: string | null) {
     '- bank_accounts: số tài khoản hoặc ví nhận tiền, kèm ngân hàng và tên chủ tài khoản nếu tin có ghi.',
     '- requests: với mỗi loại, chép nguyên văn cụm từ trong tin đang YÊU CẦU người nhận làm việc đó, hoặc null. Chép đủ nghĩa: cả động từ lẫn thứ được yêu cầu, có thể lấy cả câu (ví dụ "mã xác nhận 6 số về điện thoại của chị, chị đọc lại giúp em", không chỉ "đọc lại giúp em"). Câu chỉ nhắc tới hay khuyên đừng làm (ví dụ "shop không bao giờ hỏi OTP") thì là null.',
     '  otp: đọc, gửi hoặc nhập mã OTP hay mã xác nhận.',
-    '  transfer: chuyển tiền, chuyển khoản, nạp tiền, đóng phí.',
+    '  transfer: chuyển tiền, chuyển khoản, nạp tiền, đóng phí, quét mã QR để trả tiền. Trả tiền mặt cho shipper khi nhận hàng (COD, "thanh toán khi nhận hàng") thì không tính.',
     '  credentials: đưa ra, nhập hoặc dùng mật khẩu, mã PIN, số thẻ, CVV, kể cả "đăng nhập bằng mật khẩu" vào một ứng dụng hay trang web mà tin nhắn chỉ tới.',
-    '  install_app: cài hoặc tải ứng dụng, file APK, phần mềm điều khiển máy từ xa.',
+    '  install_app: cài hoặc tải ứng dụng, file APK, phần mềm điều khiển máy từ xa. Chỉ bảo nhắn tin, gọi điện hay kết bạn Zalo, Telegram với một số nào đó thì không tính.',
     '  Một câu có thể chứa nhiều yêu cầu: điền từng loại.',
     '- urgency: cụm từ hối thúc (hạn chót, "sẽ bị hủy", "gấp"), chép nguyên văn, hoặc null.',
   ].join('\n');
@@ -420,9 +487,12 @@ export function mergeClaims(text: string, read: LlmClaims, model: string, opts: 
     claimedSender = ruleSender(text, opts.shopName ?? null);
   }
 
+  // An order number the LLM read off the front of an amount ("đơn 289.000đ") is the amount, unless the rules found the order too.
+  const amountDigits = findAmounts(text).map((a) => digitsOf(a.text));
+  const inAmount = (d: string) => !lit.orderNumbers.includes(Number(d)) && amountDigits.some((a) => a !== d && a.startsWith(d));
   const orderNumbers = read.order_numbers.flatMap((o) => {
     const d = digitsOf(o);
-    return keep(d.length > 0 && d.length <= 9 && Number(d) > 0 && numberIn(text, d), () => Number(d));
+    return keep(d.length > 0 && d.length <= 9 && Number(d) > 0 && numberIn(text, d) && !inAmount(d), () => Number(d));
   });
 
   const amounts = read.amounts.flatMap((a) => {
@@ -460,10 +530,19 @@ export function mergeClaims(text: string, read: LlmClaims, model: string, opts: 
   // Requests: the LLM's quote must be in the message. A paraphrase is replaced
   // by the rule's quote when a rule sees the same request; otherwise dropped.
   const byRule = ruleRequests(text);
+  const givesCode = deliversCode(text);
   const requests: Partial<Record<RequestKind, string>> = {};
   for (const kind of REQUEST_KINDS) {
     const quote = str(read.requests?.[kind]);
     if (!quote) continue;
+    // A message that hands you your own code is not asking for it (see deliversCode).
+    if (givesCode && (kind === 'otp' || kind === 'credentials')) continue;
+    // "chuẩn bị 888.000đ thanh toán khi nhận hàng" is how COD works, not a request to send money.
+    if (kind === 'transfer' && ON_DELIVERY.test(quote) && !SENDS_MONEY.test(quote)) {
+      if (byRule.transfer) requests.transfer = byRule.transfer;
+      else dropped += 1;
+      continue;
+    }
     if (quotedIn(text, quote)) requests[kind] = quote;
     else if (byRule[kind]) requests[kind] = byRule[kind];
     else dropped += 1;
@@ -541,7 +620,7 @@ export async function extractClaims(text: string, opts: ExtractOptions): Promise
 const ABOUT_A_MESSAGE =
   /nhận\s*được\s*(?:một\s*|1\s*)?(?:tin|sms|cuộc\s*gọi|cuộc\s*điện\s*thoại|email|thư|link)|(?:tin\s*nhắn|sms|cuộc\s*gọi|email|đường\s*link|link)\s*(?:này|đó|kia|vừa\s*rồi|như\s*(?:vầy|vậy|sau))|có\s*phải\s*(?:là\s*)?(?:lừa\s*đảo|shop|moda|bên\s*(?:shop|mình|bạn))\b|lừa\s*đảo|giả\s*mạo|mạo\s*danh|có\s*ai\s*(?:gọi|nhắn)|\b(?:scam|phishing|fraud)\b/iu;
 /** How a received message addresses the reader or signs itself. */
-const RECEIVED_STYLE = /quý\s*khách|\bqk\b|kính\s*gửi|thân\s*gửi|chúc\s*mừng\s*(?:bạn|quý|anh|chị)|xin\s*thông\s*báo|thông\s*báo\s*[:：]|^\s*\[[^\]\n]{2,24}\]|^\s*[\p{Lu}\d ]{2,16}[:：]/mu;
+const RECEIVED_STYLE = /quý\s*khách|(?<![a-z])quy\s*khach(?![a-z])|\bqk\b|kính\s*gửi|thân\s*gửi|chúc\s*mừng\s*(?:bạn|quý|anh|chị)|xin\s*thông\s*báo|thông\s*báo\s*[:：]|^\s*\[[^\]\n]{2,24}\]|^\s*[\p{Lu}\d ]{2,16}[:：]/mu;
 
 /**
  * What the chat should do with a shopper's message:
@@ -571,8 +650,12 @@ export function chatCheckIntent(text: string, opts: { shopName?: string | null }
     ).test(t);
 
   if (ABOUT_A_MESSAGE.test(t)) return linksOrAccounts || c.phones.length || asks ? 'verify' : 'offer';
-  if ((RECEIVED_STYLE.test(t) || signedByShop) && (linksOrAccounts || c.phones.length || c.orderNumbers.length || asks)) return 'verify';
+  if ((RECEIVED_STYLE.test(t) || signedByShop || BANK_SIGNATURE.test(t)) && (linksOrAccounts || c.phones.length || c.orderNumbers.length || asks)) return 'verify';
   if (linksOrAccounts && (asks || lure)) return 'verify';
   if (r.otp && (lure || c.claimedSender)) return 'verify';
+  // "Em lỡ chuyển nhầm… chị chuyển lại giúp em vào STK …": the mistaken-transfer hook, with an account to send to.
+  if (c.bankAccounts.length && SEND_IT_BACK.test(t)) return 'verify';
   return null;
 }
+
+const SEND_IT_BACK = /chuyển\s*nhầm|(?:chuyển|gửi)\s*(?:trả\s*)?lại\s*(?:giúp|giùm|dùm|hộ)/iu;

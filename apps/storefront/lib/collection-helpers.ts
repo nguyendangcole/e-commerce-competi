@@ -44,3 +44,66 @@ export function pageParam(value: string | string[] | undefined): number {
 export function firstParam(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value) ?? '';
 }
+
+/**
+ * Vietnamese shopper-facing labels for the catalogue's English product-type
+ * tags (t-shirt, dress…). Display only: the tags and `product.type` stay as
+ * stored, since filters, search and the assistant compare against them.
+ */
+const PRODUCT_TYPE_VI: Record<string, string> = {
+  't-shirt': 'Áo thun',
+  shirt: 'Áo sơ mi',
+  blazer: 'Áo blazer',
+  coat: 'Áo khoác',
+  sweater: 'Áo len',
+  dress: 'Đầm',
+  skirt: 'Chân váy',
+  trousers: 'Quần tây',
+  jeans: 'Quần jeans',
+  bag: 'Túi xách',
+  shoes: 'Giày',
+};
+
+/** Colour tags (color-black, mau-den…) as Vietnamese names; swatchColor() knows these too. */
+const COLOR_VI: Record<string, string> = {
+  black: 'Đen',
+  white: 'Trắng',
+  gray: 'Xám',
+  grey: 'Xám',
+  charcoal: 'Xám than',
+  beige: 'Be',
+  cream: 'Kem',
+  brown: 'Nâu',
+  camel: 'Nâu camel',
+  navy: 'Xanh navy',
+  denim: 'Xanh denim',
+  blue: 'Xanh dương',
+  green: 'Xanh lá',
+  olive: 'Xanh rêu',
+  yellow: 'Vàng',
+  red: 'Đỏ',
+  pink: 'Hồng',
+  purple: 'Tím',
+  orange: 'Cam',
+};
+
+/** Free-form merchandising tags the filter sidebar's "Other" group shows. */
+const TAG_VI: Record<string, string> = {
+  new: 'Hàng mới',
+  'best-seller': 'Bán chạy',
+  'best seller': 'Bán chạy',
+  sale: 'Giảm giá',
+  outerwear: 'Đồ khoác ngoài',
+};
+
+/** A colour tag's label for the filter sidebar, without its color-/mau- prefix. */
+export function colorTagLabel(tag: string): string {
+  const bare = removeFirst(removeFirst(tag.toLowerCase(), 'color-'), 'mau-');
+  return COLOR_VI[bare] ?? capitalize(bare);
+}
+
+/** Any other tag's label: known merchandising and product-type tags in Vietnamese, the rest as stored. */
+export function tagLabel(tag: string): string {
+  const t = tag.toLowerCase();
+  return TAG_VI[t] ?? PRODUCT_TYPE_VI[t] ?? tag;
+}

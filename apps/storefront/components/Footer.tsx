@@ -126,25 +126,25 @@ export default async function Footer(_props: {}) {
               </ul>
             </div>
 
-            {policyLinks.length > 0 ? <LinkColumn title={dflt(settings.footer_title_policy, 'Policies')} links={policyLinks} /> : null}
-            {quickLinks.length > 0 ? <LinkColumn title={dflt(settings.footer_title_quick, 'Quick links')} links={quickLinks} /> : null}
+            {policyLinks.length > 0 ? <LinkColumn title={dflt(settings.footer_title_policy, 'Chính sách')} links={policyLinks} /> : null}
+            {quickLinks.length > 0 ? <LinkColumn title={dflt(settings.footer_title_quick, 'Liên kết nhanh')} links={quickLinks} /> : null}
 
             <div className="site-footer__col site-footer__col--static">
-              <p className="site-footer__heading site-footer__heading--plain">{dflt(settings.footer_title_newsletter, 'Stay connected')}</p>
+              <p className="site-footer__heading site-footer__heading--plain">{dflt(settings.footer_title_newsletter, 'Kết nối với chúng tôi')}</p>
               {form ? (
                 <>
                   {!isBlank(settings.footer_newsletter_text) ? <p className="site-footer__about">{settings.footer_newsletter_text}</p> : null}
                   <LiquidForm type="customer">
                     {form.posted_successfully ? (
-                      <p className="form-success">Thanks for subscribing!</p>
+                      <p className="form-success">Cảm ơn bạn đã đăng ký!</p>
                     ) : (
                       <>
-                        {form.errors.length > 0 ? <p className="form-errors">Please enter a valid email address.</p> : null}
+                        {form.errors.length > 0 ? <p className="form-errors">Vui lòng nhập email hợp lệ.</p> : null}
                         <input type="hidden" name="contact[tags]" value="newsletter" />
                         <div className="site-footer__newsletter">
-                          <input className="input" type="email" name="contact[email]" placeholder="Your email" required aria-label="Email address" autoComplete="email" />
+                          <input className="input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autoComplete="email" />
                           <button type="submit" className="btn btn--primary">
-                            Subscribe
+                            Đăng ký
                           </button>
                         </div>
                       </>
@@ -188,47 +188,47 @@ export default async function Footer(_props: {}) {
         {settings.footer_payment_enable !== false ? (
           <div className="site-footer__payments">
             <div className="page-container site-footer__payments-inner">
-              <span className="site-footer__payments-label">We accept</span>
+              <span className="site-footer__payments-label">Chấp nhận thanh toán</span>
               <ul className="pay-list">
-                <li className="pay-item" title="Domestic ATM card">
+                <li className="pay-item" title="Thẻ ATM nội địa">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
                     <path d="M2.5 10h19" />
                     <rect x="5.5" y="13" width="4.5" height="2.8" rx="0.6" />
                   </svg>
-                  <span className="visually-hidden">Domestic ATM card</span>
+                  <span className="visually-hidden">Thẻ ATM nội địa</span>
                 </li>
-                <li className="pay-item" title="International card">
+                <li className="pay-item" title="Thẻ quốc tế">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
                     <path d="M2.5 9.5h19" />
                     <path d="M15.6 15.4a3 3 0 0 0 0-4.2M18 17a6 6 0 0 0 0-7.4" />
                   </svg>
-                  <span className="visually-hidden">International card</span>
+                  <span className="visually-hidden">Thẻ quốc tế</span>
                 </li>
-                <li className="pay-item" title="E-wallet">
+                <li className="pay-item" title="Ví điện tử">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3 8.2A2.2 2.2 0 0 1 5.2 6h11.3A2.2 2.2 0 0 1 18.7 8.2" />
                     <rect x="3" y="8.2" width="18" height="10.3" rx="2.2" />
                     <path d="M15.4 13.4h5.6" />
                   </svg>
-                  <span className="visually-hidden">E-wallet</span>
+                  <span className="visually-hidden">Ví điện tử</span>
                 </li>
-                <li className="pay-item" title="Bank transfer">
+                <li className="pay-item" title="Chuyển khoản ngân hàng">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3.4 9.8 12 5.2l8.6 4.6" />
                     <path d="M6 11.4v6M10 11.4v6M14 11.4v6M18 11.4v6" />
                     <path d="M3.2 19.4h17.6" />
                   </svg>
-                  <span className="visually-hidden">Bank transfer</span>
+                  <span className="visually-hidden">Chuyển khoản ngân hàng</span>
                 </li>
-                <li className="pay-item" title="Cash on delivery (COD)">
+                <li className="pay-item" title="Thanh toán khi nhận hàng (COD)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2.5" y="7" width="19" height="10" rx="2.2" />
                     <circle cx="12" cy="12" r="2.6" />
                     <path d="M6 12h.01M18 12h.01" />
                   </svg>
-                  <span className="visually-hidden">Cash on delivery</span>
+                  <span className="visually-hidden">Thanh toán khi nhận hàng</span>
                 </li>
               </ul>
             </div>
@@ -250,7 +250,7 @@ export default async function Footer(_props: {}) {
               ) : (
                 `${copyrightOwner}.`
               )}{' '}
-              All rights reserved.
+              Bảo lưu mọi quyền.
             </p>
           </div>
         </div>

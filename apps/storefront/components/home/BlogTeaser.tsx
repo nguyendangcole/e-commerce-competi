@@ -26,10 +26,10 @@ export default async function BlogTeaser() {
         <div className="section-head" data-reveal="">
           <div>
             {!isBlank(settings.blogt_eyebrow) ? <p className="section-eyebrow">{settings.blogt_eyebrow}</p> : null}
-            <h2 className="section-title">{settings.blogt_title || 'Journal'}</h2>
+            <h2 className="section-title">{settings.blogt_title || 'Tạp chí'}</h2>
           </div>
           <a className="section-link" href={blog.url}>
-            View all
+            Xem tất cả
           </a>
         </div>
         <div className="blog-rail" data-reveal-list="">
@@ -49,8 +49,8 @@ export default async function BlogTeaser() {
                 <a href={article.url}>{article.title}</a>
               </h3>
               <p className="blog-card__excerpt">{truncate(stripHtml(article.excerpt || article.content), 110)}</p>
-              <a className="blog-card__more" href={article.url} aria-label={`Read more: ${stripHtml(article.title)}`}>
-                Read more
+              <a className="blog-card__more" href={article.url} aria-label={`Đọc tiếp: ${stripHtml(article.title)}`}>
+                Đọc tiếp
               </a>
             </article>
           ))}

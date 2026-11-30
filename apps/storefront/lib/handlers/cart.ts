@@ -3,6 +3,7 @@ import { addToCart, CartError, changeLine, clearCart, updateCart } from '../cart
 import { getVariant } from '../data/queries';
 import { formRedirectUrl } from '../forms';
 import { returnTo, type FormBody } from './types';
+import { publicOrigin, siteUrl } from '../origin';
 
 /**
  * The no-JavaScript cart forms: POST /cart/add (product form), POST /cart
@@ -12,7 +13,7 @@ import { returnTo, type FormBody } from './types';
 export async function handleCartForm(req: NextRequest, path: string[], body: FormBody): Promise<NextResponse | null> {
   if (path[0] !== 'cart' || path.length > 2) return null;
   const action = path[1] ?? '';
-  const to = (p: string) => NextResponse.redirect(new URL(p, req.nextUrl.origin), 303);
+  const to = (p: string) => NextResponse.redirect(siteUrl(req, p), 303);
 
   switch (action) {
     case 'add': {
@@ -62,7 +63,7 @@ function sameOriginPath(req: NextRequest, href: string | null): string | null {
   if (!href) return null;
   try {
     const url = new URL(href);
-    return url.origin === req.nextUrl.origin ? url.pathname + url.search : null;
+    return url.origin === publicOrigin(req) ? url.pathname + url.search : null;
   } catch {
     return null;
   }

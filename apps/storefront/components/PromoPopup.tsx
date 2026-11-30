@@ -26,7 +26,7 @@ export default async function PromoPopup(_props: {}) {
     <div className="promo-popup" data-promo-popup="" data-delay={dflt(settings.popup_delay, 5)} data-days={dflt(settings.popup_dismiss_days, 7)} hidden>
       <div className="promo-popup__overlay" data-promo-close=""></div>
       <div className="promo-popup__panel" role="dialog" aria-modal="true" aria-labelledby="PromoPopupTitle">
-        <button type="button" className="promo-popup__close" data-promo-close="" aria-label="Close">
+        <button type="button" className="promo-popup__close" data-promo-close="" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
             <path d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -47,21 +47,21 @@ export default async function PromoPopup(_props: {}) {
         ) : null}
         <div className="promo-popup__body">
           <h2 className="promo-popup__title" id="PromoPopupTitle">
-            {dflt(settings.popup_heading, '10% off your first order')}
+            {dflt(settings.popup_heading, 'Giảm 10% cho đơn hàng đầu tiên')}
           </h2>
           {!isBlank(settings.popup_text) ? <p className="promo-popup__text">{settings.popup_text}</p> : null}
           {form ? (
             <LiquidForm type="customer">
               {form.posted_successfully ? (
-                <p className="form-success">Thanks for subscribing!</p>
+                <p className="form-success">Cảm ơn bạn đã đăng ký!</p>
               ) : (
                 <>
-                  {form.errors.length > 0 ? <p className="form-errors">Please enter a valid email address.</p> : null}
+                  {form.errors.length > 0 ? <p className="form-errors">Vui lòng nhập email hợp lệ.</p> : null}
                   <input type="hidden" name="contact[tags]" value="newsletter" />
                   <div className="promo-popup__form">
-                    <input className="input" type="email" name="contact[email]" placeholder="Your email" required aria-label="Email address" autoComplete="email" />
+                    <input className="input" type="email" name="contact[email]" placeholder="Email của bạn" required aria-label="Địa chỉ email" autoComplete="email" />
                     <button type="submit" className="btn btn--primary">
-                      {dflt(settings.popup_button_label, 'Subscribe')}
+                      {dflt(settings.popup_button_label, 'Đăng ký')}
                     </button>
                   </div>
                 </>
@@ -73,7 +73,7 @@ export default async function PromoPopup(_props: {}) {
             </a>
           ) : null}
           <button type="button" className="promo-popup__dismiss" data-promo-close="">
-            Maybe later
+            Để sau
           </button>
         </div>
       </div>

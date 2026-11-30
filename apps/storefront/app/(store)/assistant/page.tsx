@@ -8,8 +8,8 @@ import { dflt, telDigits } from '@/components/chrome/liquid';
 
 export async function generateMetadata(): Promise<Metadata> {
   const shop = await getShop();
-  return pageMetadata(`${shop.name} Assistant`, {
-    description: 'Ask about styles, sizes and orders, find the colours that suit you, track an order or start a return.',
+  return pageMetadata(`Trợ lý AI ${shop.name}`, {
+    description: 'Hỏi về mẫu, size và đơn hàng, tìm màu hợp da, tra cứu đơn, đổi trả và kiểm tra tin nhắn lạ tự xưng là shop.',
   });
 }
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * /assistant — the assistant's full-page workspace (docs/ASSISTANT-WORKSPACE.md § 3):
  * tools and help on the left, the conversation in the middle (the same chat as
  * the bubble, `embedded`), the style profile and human channels on the right.
- * The buttons here carry data-assistant-tool / -ask / -photo and are run by
+ * The buttons here carry data-assistant-tool / -ask and are run by
  * public/assistant.js and public/assistant-tools.js; ?tool=<name> starts a tool.
  */
 
@@ -36,12 +36,6 @@ const ICONS: Record<string, ReactNode> = {
     <svg {...icon}>
       <rect x="2.5" y="8.5" width="19" height="7" rx="1.5" />
       <path d="M6.5 8.5v3M10.25 8.5v2M14 8.5v3M17.75 8.5v2" />
-    </svg>
-  ),
-  photo: (
-    <svg {...icon}>
-      <path d="M4 8h3l1.5-2h7L17 8h3v11H4Z" />
-      <circle cx="12" cy="13" r="3.5" />
     </svg>
   ),
   order: (
@@ -79,17 +73,18 @@ const ICONS: Record<string, ReactNode> = {
 type Entry = { key: string; title: string; text: string; attrs: Record<string, string> };
 
 const STYLE_TOOLS: Entry[] = [
-  { key: 'colour', title: 'Colour match', text: 'Colours that suit your skin tone', attrs: { 'data-assistant-tool': 'colour' } },
-  { key: 'size', title: 'Find my size', text: 'From our size chart', attrs: { 'data-assistant-tool': 'size' } },
-  { key: 'photo', title: 'Photo search', text: 'Pieces like a photo you have', attrs: { 'data-assistant-photo': '' } },
+  { key: 'colour', title: 'Tìm màu hợp da', text: 'Màu tôn làn da của bạn', attrs: { 'data-assistant-tool': 'colour' } },
+  { key: 'size', title: 'Tính size', text: 'Theo bảng size của shop', attrs: { 'data-assistant-tool': 'size' } },
 ];
 
+/** Listed first: the message check and the hand-over to a person lead the page. */
 const HELP: Entry[] = [
   { key: 'verify', title: 'Kiểm tra tin nhắn lạ', text: 'Có thật từ shop gửi không?', attrs: { 'data-assistant-tool': 'verify' } },
-  { key: 'order', title: 'Track my order', text: 'Status and delivery', attrs: { 'data-assistant-tool': 'order' } },
-  { key: 'request', title: 'Returns & exchanges', text: 'Start a request', attrs: { 'data-assistant-tool': 'request' } },
-  { key: 'shipping', title: 'Shipping', text: 'Delivery times and costs', attrs: { 'data-assistant-ask': 'How long does shipping take?' } },
-  { key: 'contact', title: 'Talk to a person', text: 'Message our team', attrs: { 'data-assistant-tool': 'contact' } },
+  // Live hand-over: the message asks for a person, so a staff member joins this chat (lib/conversations/handoff.ts).
+  { key: 'contact', title: 'Gặp nhân viên', text: 'Nhân viên vào chat ngay', attrs: { 'data-assistant-ask': 'Cho mình gặp nhân viên' } },
+  { key: 'order', title: 'Tra cứu đơn hàng', text: 'Tình trạng và giao hàng', attrs: { 'data-assistant-tool': 'order' } },
+  { key: 'request', title: 'Đổi trả', text: 'Gửi yêu cầu đổi hoặc trả', attrs: { 'data-assistant-tool': 'request' } },
+  { key: 'shipping', title: 'Giao hàng', text: 'Thời gian và phí ship', attrs: { 'data-assistant-ask': 'Giao hàng mất mấy ngày, phí ship bao nhiêu?' } },
 ];
 
 function ToolList({ entries }: { entries: Entry[] }) {
@@ -119,16 +114,16 @@ export default async function AssistantPage() {
 
   return (
     <div className="assistant-page page-container">
-      <h1 className="visually-hidden">{shop.name} Assistant</h1>
+      <h1 className="visually-hidden">Trợ lý AI {shop.name}</h1>
 
-      <aside className="assistant-page__side" aria-label="Tools and help">
+      <aside className="assistant-page__side" aria-label="Hỗ trợ và công cụ">
         <section className="assistant-page__group">
-          <h2 className="assistant-page__heading">Style tools</h2>
-          <ToolList entries={STYLE_TOOLS} />
+          <h2 className="assistant-page__heading">Hỗ trợ</h2>
+          <ToolList entries={HELP} />
         </section>
         <section className="assistant-page__group">
-          <h2 className="assistant-page__heading">Help</h2>
-          <ToolList entries={HELP} />
+          <h2 className="assistant-page__heading">Công cụ phối đồ</h2>
+          <ToolList entries={STYLE_TOOLS} />
         </section>
       </aside>
 
@@ -136,17 +131,10 @@ export default async function AssistantPage() {
         <ContactBubble embedded />
       </div>
 
-      <aside className="assistant-page__aside" aria-label="Your style profile">
+      <aside className="assistant-page__aside" aria-label="Liên hệ shop và hồ sơ phong cách">
         <section className="assistant-page__group">
-          <h2 className="assistant-page__heading">Your style profile</h2>
-          {/* Filled in by public/assistant-tools.js from localStorage. */}
-          <div className="assistant-page__profile" data-assistant-profile-card="">
-            <p className="assistant-page__note">Nothing saved yet. Results from Colour match and Find my size appear here.</p>
-          </div>
-        </section>
-        <section className="assistant-page__group">
-          <h2 className="assistant-page__heading">Talk to us</h2>
-          <p className="assistant-page__note">Our team replies within one business day.</p>
+          <h2 className="assistant-page__heading">Liên hệ shop</h2>
+          <p className="assistant-page__note">Cần người thật? Nhắn "gặp nhân viên" trong khung chat, hoặc liên hệ:</p>
           <div className="assistant-page__channels">
             {!isBlank(zalo) ? (
               <a className="assistant-link" href={zaloHref} target="_blank" rel="noopener nofollow">
@@ -160,16 +148,23 @@ export default async function AssistantPage() {
             ) : null}
             {!isBlank(hotline) ? (
               <a className="assistant-link" href={`tel:${telDigits(hotline as string)}`}>
-                Call {hotline}
+                Gọi {hotline}
               </a>
             ) : null}
             <a className="assistant-link" href="/pages/contact">
-              Contact page
+              Trang liên hệ
             </a>
           </div>
         </section>
+        <section className="assistant-page__group">
+          <h2 className="assistant-page__heading">Hồ sơ phong cách</h2>
+          {/* Filled in by public/assistant-tools.js from localStorage. */}
+          <div className="assistant-page__profile" data-assistant-profile-card="">
+            <p className="assistant-page__note">Chưa có gì. Kết quả "Tìm màu hợp da" và "Tính size" sẽ được lưu ở đây.</p>
+          </div>
+        </section>
         <p className="assistant-page__privacy">
-          Colour match runs on your device: photos and camera frames are never uploaded or saved. Your profile is kept in this browser only, and you can clear it at any time.
+          Tìm màu hợp da chạy ngay trên máy bạn: ảnh và hình từ camera không bị tải lên hay lưu lại. Hồ sơ chỉ nằm trong trình duyệt này và bạn xóa được bất cứ lúc nào.
         </p>
       </aside>
     </div>

@@ -8,8 +8,8 @@ export default async function NotFound() {
   const shop = await getShop();
   return (
     <>
-      <title>{`Page not found — ${shop.name}`}</title>
-      <FbOpenGraphTags title="Page not found" />
+      <title>{`Không tìm thấy trang — ${shop.name}`}</title>
+      <FbOpenGraphTags title="Không tìm thấy trang" />
       <StructuredData />
       <NotFoundTemplate />
     </>

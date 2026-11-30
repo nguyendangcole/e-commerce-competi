@@ -9,6 +9,7 @@ import { getSettings } from '../data/queries';
 import { OutOfStockError, store } from '../data/store';
 import { formRedirectUrl, isEmail } from '../forms';
 import type { FormBody } from './types';
+import { siteUrl } from '../origin';
 
 /**
  * POST /checkout — the storefront's own checkout (Haravan hosted it, so there
@@ -17,10 +18,10 @@ import type { FormBody } from './types';
  * shopper to /checkout/thank-you/<id>, which a short-lived signed cookie
  * unlocks for guests.
  */
-export const SHIPPING_METHODS: Record<string, string> = { standard: 'Standard shipping' };
+export const SHIPPING_METHODS: Record<string, string> = { standard: 'Giao hàng tiêu chuẩn' };
 export const PAYMENT_METHODS: Record<string, string> = {
-  cod: 'Cash on delivery (COD)',
-  bank_transfer: 'Bank transfer',
+  cod: 'Thanh toán khi nhận hàng (COD)',
+  bank_transfer: 'Chuyển khoản ngân hàng',
 };
 
 /** 30.000₫ in subunits. */
@@ -57,7 +58,7 @@ export async function handleCheckoutForm(req: NextRequest, path: string[], body:
   if (path.length !== 1 || path[0] !== 'checkout') return null;
 
   const cart = await getCart();
-  if (!cart.items.length) return NextResponse.redirect(new URL('/cart', req.nextUrl.origin), 303);
+  if (!cart.items.length) return NextResponse.redirect(siteUrl(req, '/cart'), 303);
 
   const c = body.group('checkout');
   const v = Object.fromEntries(CHECKOUT_FIELDS.map((k) => [k, (c[k] ?? '').trim()])) as Record<(typeof CHECKOUT_FIELDS)[number], string>;
@@ -130,5 +131,5 @@ export async function handleCheckoutForm(req: NextRequest, path: string[], body:
     path: '/checkout',
     maxAge: ORDER_COOKIE_MAX_AGE,
   });
-  return NextResponse.redirect(new URL(`/checkout/thank-you/${order.id}`, req.nextUrl.origin), 303);
+  return NextResponse.redirect(siteUrl(req, `/checkout/thank-you/${order.id}`), 303);
 }

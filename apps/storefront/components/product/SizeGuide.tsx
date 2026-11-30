@@ -13,10 +13,10 @@ export default function SizeGuide({ product, settings }: { product: Product; set
   return (
     <div className="pdp-modal" data-size-guide="" hidden>
       <div className="pdp-modal__overlay" data-size-guide-close=""></div>
-      <div className="pdp-modal__panel" role="dialog" aria-modal="true" aria-label="Size guide">
+      <div className="pdp-modal__panel" role="dialog" aria-modal="true" aria-label="Bảng size">
         <div className="pdp-modal__head">
-          <strong>Size guide</strong>
-          <button type="button" className="tap-target" data-size-guide-close="" aria-label="Close size guide">
+          <strong>Bảng size</strong>
+          <button type="button" className="tap-target" data-size-guide-close="" aria-label="Đóng bảng size">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M6 18 18 6M6 6l12 12" />
             </svg>

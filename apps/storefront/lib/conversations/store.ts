@@ -409,14 +409,24 @@ export class ConversationStore {
    * ticket. Returns null, and logs `reply_dropped`, when they are not.
    */
   commitReply(ticket: ReplyTicket, body: string, meta: Record<string, unknown> = {}): Message | null {
-    const text = cleanBody(body);
+    return this.commitReplies(ticket, [{ body, meta }])?.[0] ?? null;
+  }
+
+  /**
+   * Several messages in a row from one reply (the decoy sends short ones, as
+   * people do): all of them or, when the owner or version changed, none.
+   */
+  commitReplies(ticket: ReplyTicket, parts: { body: string; meta?: Record<string, unknown> }[]): Message[] | null {
+    const texts = parts.map((p) => cleanBody(p.body));
+    if (!texts.length) throw new OwnershipError('invalid', 'The message is empty.');
     return this.#tx(() => {
       const c = this.#require(ticket.conversationId);
       if (c.owner !== ticket.owner || c.version !== ticket.version) {
-        this.#event(c, 'reply_dropped', ticket.owner, null, c.version, { ticket_owner: ticket.owner, ticket_version: ticket.version, chars: text.length });
+        const chars = texts.reduce((n, t) => n + t.length, 0);
+        this.#event(c, 'reply_dropped', ticket.owner, null, c.version, { ticket_owner: ticket.owner, ticket_version: ticket.version, chars, ...(texts.length > 1 ? { messages: texts.length } : {}) });
         return null;
       }
-      return this.#insertMessage(c.id, ticket.owner, text, null, 'all', meta);
+      return texts.map((text, i) => this.#insertMessage(c.id, ticket.owner, text, null, 'all', parts[i].meta ?? {}));
     });
   }
 

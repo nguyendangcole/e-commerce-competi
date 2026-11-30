@@ -289,3 +289,25 @@ test('ownership errors are recognised without instanceof', async () => {
   assert.equal(isOwnershipError(new Error('other')), false);
   assert.equal(isOwnershipError(null), false);
 });
+
+test('a reply of several messages is written all together, or not at all once a person took over', () => {
+  const s = open();
+  const c = s.create({ channel: 'decoy' });
+  s.addInbound(c.id, 'Cô chuyển 35k phí ship giúp con');
+  const saved = s.commitReplies(s.beginReply(c.id), [
+    { body: 'ủa', meta: { part: 1, parts: 2, written: 'ủa' } },
+    { body: 'phi ship gi con', meta: { part: 2, parts: 2, written: 'phí ship gì con' } },
+  ]);
+  assert.deepEqual(saved.map((m) => [m.role, m.body, m.meta.part]), [['decoy', 'ủa', 1], ['decoy', 'phi ship gi con', 2]]);
+  assert.ok(saved[0].id < saved[1].id, 'in order');
+  assert.equal(s.messages(c.id, { audience: 'staff' }).at(-1).meta.written, 'phí ship gì con');
+
+  const late = s.beginReply(c.id);
+  s.takeOver(c.id, 'lan');
+  assert.equal(s.commitReplies(late, [{ body: 'chờ cô xíu' }, { body: 'cô kiếm cái kính' }]), null);
+  assert.equal(s.messages(c.id, { audience: 'staff' }).filter((m) => m.role === 'decoy').length, 2, 'none of the late ones');
+  assert.deepEqual(s.events(c.id).find((e) => e.type === 'reply_dropped').detail, { ticket_owner: 'decoy', ticket_version: 0, chars: 26, messages: 2 });
+
+  assert.equal(code(() => s.commitReplies(s.beginReply(c.id) ?? late, [])), 'invalid', 'nothing to send');
+  assert.equal(code(() => s.commitReplies(late, [{ body: 'ok' }, { body: '  ' }])), 'invalid', 'no empty message');
+});

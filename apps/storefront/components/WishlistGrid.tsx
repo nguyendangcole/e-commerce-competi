@@ -31,11 +31,11 @@ const script = (active: boolean) => `
         }
         var action;
         if (!product.available) {
-          action = '<span class="product-card__quick product-card__quick--soldout">Sold out</span>';
+          action = '<span class="product-card__quick product-card__quick--soldout">Hết hàng</span>';
         } else if (product.variants && product.variants.length === 1 && variant) {
-          action = '<button type="button" class="product-card__quick" data-quick-add="' + variant.id + '">Add to cart</button>';
+          action = '<button type="button" class="product-card__quick" data-quick-add="' + variant.id + '">Thêm vào giỏ</button>';
         } else {
-          action = '<a class="product-card__quick" href="' + url + '">Choose options</a>';
+          action = '<a class="product-card__quick" href="' + url + '">Chọn phân loại</a>';
         }
         return (
           '<article class="product-card" data-product-card>' +
@@ -43,7 +43,7 @@ const script = (active: boolean) => `
               '<a class="product-card__media-link" href="' + url + '" aria-label="' + escapeHtml(product.title) + '" tabindex="-1">' +
                 (image ? '<img class="product-card__img" src="' + image + '" width="600" height="800" alt="' + escapeHtml(product.title) + '" loading="lazy" decoding="async">' : '') +
               '</a>' +
-              '<button type="button" class="product-card__wishlist is-active" data-wishlist-toggle="' + escapeHtml(product.handle) + '" aria-label="Remove from wishlist: ' + escapeHtml(product.title) + '" aria-pressed="true">' +
+              '<button type="button" class="product-card__wishlist is-active" data-wishlist-toggle="' + escapeHtml(product.handle) + '" aria-label="Bỏ khỏi danh sách yêu thích: ' + escapeHtml(product.title) + '" aria-pressed="true">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>' +
               '</button>' +
               action +
@@ -129,7 +129,7 @@ export default async function WishlistGrid({ active }: { active: boolean }) {
   return (
     <>
       <p className="wishlist-page__status" data-wishlist-status="">
-        Loading your wishlist…
+        Đang tải danh sách yêu thích…
       </p>
 
       {/* Filled by the script, possibly before hydration: opaque to React so the extra children cannot fail it. */}
@@ -139,9 +139,9 @@ export default async function WishlistGrid({ active }: { active: boolean }) {
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
         </svg>
-        <p>Your wishlist is empty. Tap the heart on any product to save it here.</p>
+        <p>Danh sách yêu thích của bạn đang trống. Chạm vào biểu tượng trái tim trên sản phẩm bất kỳ để lưu lại tại đây.</p>
         <a className="btn btn--primary" href="/collections/all">
-          Continue shopping
+          Tiếp tục mua sắm
         </a>
       </div>
       <script dangerouslySetInnerHTML={{ __html: script(active) }} />

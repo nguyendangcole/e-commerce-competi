@@ -5,7 +5,8 @@
  */
 import type { Image } from './types';
 
-export const DEFAULT_MONEY_FORMAT = '{{amount}}₫';
+// Vietnamese separators (199.000₫): what the shop's money_format says, for the many money() calls that don't pass it.
+export const DEFAULT_MONEY_FORMAT = '{{amount_no_decimals_with_comma_separator}}₫';
 
 function delimit(n: number, precision: number, thousands: string, decimal: string) {
   const fixed = Math.abs(n).toFixed(precision);
@@ -147,15 +148,16 @@ export function json(value: unknown): string {
 }
 
 /** `| date: format` — the strftime subset the theme uses (%d %m %Y %H %M %b %B). */
-export function date(input: string | Date | null | undefined, format = '%b %d, %Y'): string {
+export function date(input: string | Date | null | undefined, format = '%d/%m/%Y'): string {
   if (!input) return '';
   const d = typeof input === 'string' ? new Date(input) : input;
   if (Number.isNaN(d.getTime())) return '';
   // Store time is Vietnam (UTC+7) regardless of where the server runs.
   const local = new Date(d.getTime() + 7 * 3600 * 1000);
   const pad = (n: number) => String(n).padStart(2, '0');
-  const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  // The storefront is Vietnamese: "%b" is "Th11", "%B" is "tháng 11" ("28 tháng 11, 2026"); the default is 28/11/2026.
+  const monthsShort = Array.from({ length: 12 }, (_, i) => `Th${i + 1}`);
+  const months = Array.from({ length: 12 }, (_, i) => `tháng ${i + 1}`);
   return format.replace(/%([a-zA-Z%])/g, (_, code: string) => {
     switch (code) {
       case 'd': return pad(local.getUTCDate());

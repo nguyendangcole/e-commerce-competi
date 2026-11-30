@@ -52,7 +52,7 @@ export default async function FbOpenGraphTags({
     metaImageAlt = article.title;
     if (isBlank(metaDesc)) metaDesc = plain(article.excerpt || article.content, 200);
   } else if (collection) {
-    metaTitle = collection.handle === 'all' ? 'All products' : collection.title;
+    metaTitle = collection.handle === 'all' ? 'Tất cả sản phẩm' : collection.title;
     metaImage = collection.image ?? (await getCollectionProducts(collection.handle, 1))[0]?.featured_image ?? null;
     metaImageAlt = collection.title;
     if (isBlank(metaDesc)) metaDesc = plain(collection.description, 200);
@@ -63,7 +63,7 @@ export default async function FbOpenGraphTags({
     metaTitle = blog.title;
   }
 
-  if (template.includes('list-collections')) metaTitle = 'Collections';
+  if (template.includes('list-collections')) metaTitle = 'Bộ sưu tập';
   if (isBlank(metaImage)) metaImage = settings.logo || null;
   if (isBlank(metaTitle)) metaTitle = shop.name;
   // The home page has no description of its own; fall back to the footer's About blurb.
@@ -84,7 +84,7 @@ export default async function FbOpenGraphTags({
       <meta property="og:type" content={metaType} />
       <meta property="og:title" content={metaTitle} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content="vi_VN" />
       {hasDesc ? <meta property="og:description" content={metaDesc} /> : null}
       {metaImageUrl ? (
         <>

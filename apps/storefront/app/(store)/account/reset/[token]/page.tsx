@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
  * An expired or unknown token shows as a form error.
  */
 export async function generateMetadata() {
-  return pageMetadata('Reset your password');
+  return pageMetadata('Đặt lại mật khẩu');
 }
 
 export default async function ResetPasswordPage({ params }: { params: Promise<{ token: string }> }) {
@@ -18,34 +18,34 @@ export default async function ResetPasswordPage({ params }: { params: Promise<{ 
 
   return (
     <section className="page-container section-pad account-narrow">
-      <h1 className="section-title">Reset your password</h1>
-      <p className="account-note">{`Enter a new password for ${rec?.email ?? ''}.`}</p>
+      <h1 className="section-title">Đặt lại mật khẩu</h1>
+      <p className="account-note">{rec ? `Nhập mật khẩu mới cho ${rec.email}.` : 'Nhập mật khẩu mới cho tài khoản của bạn.'}</p>
 
       <LiquidForm type="reset_customer_password" id="reset_customer_password">
         <input type="hidden" name="token" value={token} />
         {errors.length ? (
           <div className="form-errors">
-            Please check the fields below.
+            Vui lòng kiểm tra lại thông tin bên dưới.
             <ul>
               {errors.map(([field, message]) => (
-                <li key={field}>{`${field}: ${message}`}</li>
+                <li key={field}>{message}</li>
               ))}
             </ul>
           </div>
         ) : null}
 
         <div className="field">
-          <label htmlFor="ResetPassword">New password</label>
+          <label htmlFor="ResetPassword">Mật khẩu mới</label>
           <input className="input" type="password" name="customer[password]" id="ResetPassword" autoComplete="new-password" required />
         </div>
         <div className="field">
-          <label htmlFor="ResetPasswordConfirm">Confirm password</label>
+          <label htmlFor="ResetPasswordConfirm">Nhập lại mật khẩu</label>
           <input className="input" type="password" name="customer[password_confirmation]" id="ResetPasswordConfirm" autoComplete="new-password" required />
         </div>
 
-        <button type="submit" className="btn btn--primary btn--full">Reset password</button>
+        <button type="submit" className="btn btn--primary btn--full">Đặt lại mật khẩu</button>
         <div className="account-links">
-          <a className="account-link" href="/account/login">Back to sign in</a>
+          <a className="account-link" href="/account/login">Quay lại đăng nhập</a>
         </div>
       </LiquidForm>
     </section>

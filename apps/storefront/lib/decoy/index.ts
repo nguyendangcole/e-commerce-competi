@@ -5,7 +5,7 @@ import { conversationLabel } from '@/lib/conversations/views';
 import { isLlmError, llm } from '@/lib/llm';
 import { checkHandled, shopChannels } from '@/lib/verify';
 import { extractClaims, MAX_MESSAGE_CHARS, ruleClaims } from '@/lib/verify/claims';
-import { DECOY_SCHEMA, decoyMessages, decoyProblem, evidenceFrom, fallbackReply, goalsFrom, PERSONA, trickAttempt, type TranscriptLine } from './persona';
+import { DECOY_SCHEMA, decoyMessages, decoyProblem, evidenceFrom, fallbackReply, goalsFrom, PERSONA, replyParts, stageFrom, trickAttempt, typedReplies, typingSeed, type TranscriptLine } from './persona';
 
 export * from './persona';
 
@@ -17,10 +17,13 @@ export * from './persona';
  *   - reading the scammer's recent messages for evidence (the claim
  *     extraction of "Xác minh", lib/verify/claims.ts: every value must be in
  *     the text), stored as pending evidence for staff to review;
- *   - cô Tư's reply (lib/decoy/persona.ts), checked before it is sent and
- *     replaced by a stalling line when it fails a check or the LLM is down.
- * The reply goes through beginReply/commitReply like the shop assistant's,
- * so nothing reaches the scammer once a person has taken over.
+ *   - cô Tư's reply (lib/decoy/persona.ts): 1 to 3 short messages, checked
+ *     before they are sent and replaced by a stalling turn when they fail a
+ *     check or the LLM is down, then typed the way she types (typedReplies).
+ * The messages go through beginReply/commitReplies like the shop assistant's
+ * reply, all or none, so nothing reaches the scammer once a person has taken
+ * over. Each keeps the text as written (meta.written): the LLM reads that, with
+ * its diacritics, rather than the typed text, so it keeps writing them.
  */
 
 /** Scammer messages per decoy conversation: bounds the LLM cost of one session. */
@@ -91,11 +94,14 @@ export function refreshDecoyStats(store: ConversationStore, id: string, add: Par
   });
 }
 
-/** The conversation as cô Tư's side sees it: a staff member who took over speaks as cô Tư. */
+/** The conversation as cô Tư's side sees it: a staff member who took over speaks as cô Tư; her own messages as written. */
 function transcriptOf(messages: Message[]): TranscriptLine[] {
   return messages
     .filter((m) => m.visibility === 'all' && (m.role === 'scammer' || m.role === 'decoy' || m.role === 'staff'))
-    .map((m) => ({ role: m.role === 'scammer' ? 'scammer' : 'decoy', text: m.body }));
+    .map((m) => ({
+      role: m.role === 'scammer' ? 'scammer' : 'decoy',
+      text: m.role === 'decoy' && typeof m.meta.written === 'string' && m.meta.written.trim() ? m.meta.written : m.body,
+    }));
 }
 
 /** The scammer's latest messages, newest last, within the claim extraction's length limit. */
@@ -114,8 +120,8 @@ function recentScammer(messages: Message[]): { id: number; text: string }[] {
 export interface TurnResult {
   conversation: Conversation;
   scammerMessage: Message;
-  /** cô Tư's reply; null when a person owns the conversation (or took it during the turn). */
-  reply: Message | null;
+  /** cô Tư's messages, in order; none when a person owns the conversation (or took it during the turn). */
+  replies: Message[];
   dropped: boolean;
   evidenceAdded: Evidence[];
 }
@@ -153,11 +159,20 @@ export async function decoyTurn(id: string, text: string, opts: { signal?: Abort
   const writing = ticket ? writeReply(transcriptOf(all), goals, scammerText, turn, opts.signal) : Promise.resolve(null);
 
   const [evidenceAdded, written] = await Promise.all([reading, writing]);
-  let reply: Message | null = null;
+  let replies: Message[] = [];
   let dropped = false;
   if (ticket && written) {
-    reply = store.commitReply(ticket, written.text, { source: written.source, model: written.model, problem: written.problem });
-    dropped = !reply;
+    const typed = typedReplies(written.parts, scammerText, typingSeed(turn, ...written.parts));
+    const n = typed.length;
+    const saved = store.commitReplies(
+      ticket,
+      typed.map((body, i) => ({
+        body,
+        meta: { source: written.source, model: written.model, problem: written.problem, written: written.parts[i], ...(n > 1 ? { part: i + 1, parts: n } : {}) },
+      })),
+    );
+    replies = saved ?? [];
+    dropped = !saved;
   }
   const conversation = refreshDecoyStats(store, id, {
     turns: 1,
@@ -165,34 +180,36 @@ export async function decoyTurn(id: string, text: string, opts: { signal?: Abort
     blocked: written?.problem ? 1 : 0,
     fallbacks: written?.source === 'fallback' && !written.problem ? 1 : 0,
   });
-  return { conversation, scammerMessage, reply, dropped, evidenceAdded };
+  return { conversation, scammerMessage, replies, dropped, evidenceAdded };
 }
 
 async function writeReply(lines: TranscriptLine[], goals: ReturnType<typeof goalsFrom>, scammerText: string, turn: number, signal?: AbortSignal) {
-  const fallback = (problem: string | null) => ({ text: fallbackReply(goals, turn), source: 'fallback' as const, model: null, problem });
+  // Where the scammer's script is: the reply (and the fallback) may not get ahead of it.
+  const stage = stageFrom(lines, goals);
+  const fallback = (problem: string | null) => ({ parts: fallbackReply(goals, turn, stage), source: 'fallback' as const, model: null, problem });
   const model = llm();
   if (!model.configured) return fallback(null);
   try {
-    const r = await model.json<{ reply: string }>({
+    const r = await model.json<{ messages: unknown[] }>({
       messages: decoyMessages(lines, goals),
       schema: DECOY_SCHEMA,
       parse: (value) => {
-        const reply = (value as { reply?: unknown } | null)?.reply;
-        if (typeof reply !== 'string') throw new Error('reply missing');
-        return { reply };
+        const messages = (value as { messages?: unknown } | null)?.messages;
+        if (!Array.isArray(messages)) throw new Error('messages missing');
+        return { messages };
       },
       maxTokens: 300,
       timeoutMs: 8000,
       deadlineMs: 12000,
       signal,
     });
-    const text = r.value.reply.replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
-    const problem = decoyProblem(text, scammerText);
+    const parts = replyParts(r.value.messages);
+    const problem = decoyProblem(parts, scammerText, stage);
     if (problem) {
       console.warn('[decoy] reply rejected:', problem);
       return fallback(problem);
     }
-    return { text, source: 'llm' as const, model: r.model, problem: null };
+    return { parts, source: 'llm' as const, model: r.model, problem: null };
   } catch (err) {
     if (signal?.aborted) throw err;
     console.warn('[decoy] reply from fallback:', isLlmError(err) ? err.kind : String(err).slice(0, 200));
@@ -208,9 +225,9 @@ export async function startDecoy(opts: { sourceId?: string | null; startedBy: st
     sourceId: opts.sourceId ?? null,
     meta: { decoy: { ...statsOf({ meta: {} } as Conversation), startedBy: opts.startedBy } },
   });
-  if (!opts.firstMessage?.trim()) return { conversation: c, reply: null as Message | null };
+  if (!opts.firstMessage?.trim()) return { conversation: c, replies: [] as Message[] };
   const t = await decoyTurn(c.id, opts.firstMessage, { signal: opts.signal });
-  return { conversation: t.conversation, reply: t.reply };
+  return { conversation: t.conversation, replies: t.replies };
 }
 
 /**
@@ -228,12 +245,12 @@ export async function handToDecoy(shopId: string, staff: string, signal?: AbortS
   const message = check && (check.verdict === 'scam' || check.verdict === 'suspicious') ? check.message?.trim() : '';
   if (!message) throw new OwnershipError('invalid', 'Chưa có tin nhắn lừa đảo hay đáng ngờ nào để giao cho mồi nhử.');
 
-  const { conversation, reply } = await startDecoy({ sourceId: shop.id, startedBy: staff, firstMessage: message, signal });
+  const { conversation, replies } = await startDecoy({ sourceId: shop.id, startedBy: staff, firstMessage: message, signal });
   // Handed over is handled: it leaves "Tin đáng ngờ" (lib/verify/view.ts).
   store.updateMeta(shop.id, (m) => ({ ...m, decoyId: conversation.id, check: checkHandled(m.check, staff, new Date().toISOString()) ?? m.check }));
   store.addStaffNote(shop.id, 'system', `${staff} đã giao tin nhắn lừa đảo cho mồi nhử (${conversationLabel(conversation)}). Mồi nhử AI nói chuyện với kẻ gian, không nói gì với khách.`, {
     kind: 'decoy',
     decoyId: conversation.id,
   });
-  return { decoy: conversation, reply, shop: store.get(shop.id)! };
+  return { decoy: conversation, replies, shop: store.get(shop.id)! };
 }

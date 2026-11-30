@@ -12,12 +12,12 @@ export default function LookbookPin({ product, left, top }: { product?: string |
   const handle = typeof product === 'string' ? product : product!.handle;
   return (
     <div className="stl__pin-wrap" style={{ left: `${px}%`, top: `${py}%` }}>
-      <button type="button" className="stl__pin" data-stl-pin="" data-handle={handle} aria-expanded="false" aria-label="View product details">
+      <button type="button" className="stl__pin" data-stl-pin="" data-handle={handle} aria-expanded="false" aria-label="Xem chi tiết sản phẩm">
         <span className="stl__pin-dot"></span>
       </button>
       <div className={`stl__tooltip${px > 55 ? ' stl__tooltip--left' : ''}${py < 30 ? ' stl__tooltip--below' : ''}`} data-stl-tooltip="" hidden>
         <div className="stl__tooltip-body" data-stl-body="">
-          <span className="stl__loading">Loading…</span>
+          <span className="stl__loading">Đang tải…</span>
         </div>
       </div>
     </div>
