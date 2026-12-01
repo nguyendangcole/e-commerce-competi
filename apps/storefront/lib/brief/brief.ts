@@ -54,6 +54,20 @@ const REASONS: Record<string, string> = {
 const MAX_LINES = 20;
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
+/** A finding line of a verify note (lib/verify/view.ts verifyNote) that comes from the shop's order records. */
+const ORDER_FINDING = /^\[[^\]]+\] .*[Đđ]ơn #\d/u;
+
+/**
+ * A staff-only note as the brief sees it: its first line (the verdict) and the
+ * findings read from the order records. Without those the LLM only had the
+ * pasted message's numbers and wrote the scam's "hoàn 450.000đ" as the value
+ * of order #1003 (489.000đ). The rest of the note is in the console already.
+ */
+function noteGist(body: string): string {
+  const [first, ...rest] = body.split('\n');
+  return [first, ...rest.filter((l) => ORDER_FINDING.test(l))].join(' ');
+}
+
 /** The conversation and the system's facts, from what the store has. */
 export function briefInput(meta: Record<string, unknown>, messages: Message[], events: ConversationEvent[]): BriefInput {
   const lines = messages
@@ -62,8 +76,7 @@ export function briefInput(meta: Record<string, unknown>, messages: Message[], e
     .map((m) => ({
       id: m.id,
       who: m.role === 'customer' ? 'Khách' : m.role === 'assistant' ? 'Trợ lý AI' : m.role === 'staff' ? `Nhân viên ${m.author ?? ''}`.trim() : 'Hệ thống (chỉ nhân viên thấy)',
-      // A note's first line is its gist (the verdict); the rest is in the console already.
-      text: cut((m.role === 'system' ? m.body.split('\n')[0] : m.body).replace(/\s+/g, ' ').trim(), 400),
+      text: cut((m.role === 'system' ? noteGist(m.body) : m.body).replace(/\s+/g, ' ').trim(), 400),
     }));
   const facts: string[] = [];
   const check = meta.check as { verdict?: string; label?: string; headline?: string; count?: number } | undefined;
@@ -105,6 +118,7 @@ export function briefMessages(input: BriefInput): LlmMessage[] {
     'Trả về JSON:',
     '- need: khách cần gì, 1 câu dưới 160 ký tự, nói thẳng vào việc.',
     '- facts: tối đa 4 dữ kiện ngắn (mã đơn, số tiền, trợ lý đã trả lời gì, kết quả kiểm tra), mỗi câu dưới 120 ký tự. Chỉ lấy từ hội thoại và dữ kiện hệ thống, không suy đoán.',
+    'Số tiền và lời hứa trong tin nhắn khách dán vào là lời của người gửi tin đó, không phải dữ liệu của shop. Giá trị và tình trạng đơn hàng chỉ lấy từ dòng của Hệ thống (hồ sơ đơn hàng); nếu nhắc số tiền trong tin thì ghi rõ là tin nhắn nói vậy.',
     '- mood: tâm trạng của khách: calm (bình tĩnh), worried (lo lắng, hoảng), upset (bực bội), urgent (cần gấp).',
     '- next: việc nhân viên nên làm trước tiên, 1 câu. Nếu là tin lừa đảo: trấn an khách, dặn không bấm link, không chuyển tiền, không đọc mã OTP.',
     'Không chép lại link, số tài khoản hay số điện thoại lạ. Tiếng Việt, văn bản thường.',
