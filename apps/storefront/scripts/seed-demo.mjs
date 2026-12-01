@@ -29,8 +29,10 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+// fileURLToPath, not URL.pathname: on Windows the latter is "/C:/…" and resolves to "C:\C:\…".
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = path.join(process.cwd(), '.data/store.json');
 const FORCE = process.argv.includes('--force');
 const PASSWORD = process.env.DEMO_PASSWORD || 'moda-demo';

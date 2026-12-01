@@ -24,15 +24,17 @@ const ARGS = ['--hide-scrollbars', '--force-color-profile=srgb', '--font-render-
 /**
  * Chrome whose pages are exactly viewport.width × viewport.height CSS px at `scale`. Headless
  * windows keep some px for browser UI (87 on this Mac), so the window is made that much taller,
- * measured on a first page and corrected once.
+ * measured on a first page and corrected once. On Windows the window frame also takes some
+ * width (18 px), corrected the same way; on the Mac that correction stays 0.
  */
 export async function launchScaled(viewport, scale, headless = true) {
   let extra = 87;
+  let extraW = 0;
   for (let attempt = 0; attempt < 3; attempt++) {
     const browser = await chromium.launch({
       executablePath: CHROME,
       headless,
-      args: [...ARGS, `--force-device-scale-factor=${scale}`, `--window-size=${viewport.width},${viewport.height + extra}`],
+      args: [...ARGS, `--force-device-scale-factor=${scale}`, `--window-size=${viewport.width + extraW},${viewport.height + extra}`],
     });
     const ctx = await browser.newContext({ viewport: null });
     const page = await ctx.newPage();
@@ -41,7 +43,7 @@ export async function launchScaled(viewport, scale, headless = true) {
     if (w === viewport.width && h === viewport.height && Math.abs(dpr - scale) < 0.01) return browser;
     await browser.close();
     extra += viewport.height - h;
-    if (w !== viewport.width) throw new Error(`Chrome window is ${w} px wide, wanted ${viewport.width}`);
+    extraW += viewport.width - w;
   }
   throw new Error(`could not size the Chrome window to ${viewport.width}×${viewport.height}`);
 }
@@ -108,6 +110,11 @@ export class Director {
       ...opts,
     });
     await ctx.addInitScript(CURSOR);
+    // Chrome on Windows draws red spell-check squiggles under the words the director types
+    // ("link", "Bank", names). They are browser chrome, not the product: off for the recording.
+    await ctx.addInitScript(() => {
+      document.addEventListener('focusin', (e) => { if (e.target instanceof HTMLElement) e.target.spellcheck = false; }, true);
+    });
     ctx.__name = name;
     ctx.__scale = scale;
     ctx.__viewport = viewport;
@@ -139,7 +146,7 @@ export class Director {
       const t = (ts - this.startMs) / 1000;
       const file = path.join(this.framesDir, name, `${String(seq++).padStart(6, '0')}.jpg`);
       fs.writeFileSync(file, jpeg);
-      this.frames[name].push({ t: +t.toFixed(4), file: path.relative(this.dir, file) });
+      this.frames[name].push({ t: +t.toFixed(4), file: path.relative(this.dir, file).split(path.sep).join("/") }); // "/" on Windows too: the take must open on the Mac
     });
     page.on('dialog', (d) => {
       // window.confirm (e.g. "Duyệt"): headless draws no dialog; accept and log what it said.
@@ -193,7 +200,7 @@ export class Director {
     const t = this.now();
     const file = path.join(this.framesDir, name, `${String(this.frames[name].length).padStart(6, '0')}.jpg`);
     await entry.page.screenshot({ path: file, type: 'jpeg', quality: 92 });
-    this.frames[name].push({ t: +t.toFixed(4), file: path.relative(this.dir, file) });
+    this.frames[name].push({ t: +t.toFixed(4), file: path.relative(this.dir, file).split(path.sep).join("/") }); // "/" on Windows too: the take must open on the Mac
   }
 
   /** Length of a voice-over clip once sped up by `tempo`. */

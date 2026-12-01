@@ -21,7 +21,11 @@ export const OUT = path.join(HERE, 'out');
 
 export const FFMPEG = process.env.FFMPEG_PATH || require('ffmpeg-static');
 export const FFPROBE = process.env.FFPROBE_PATH || require('@ffprobe-installer/ffprobe').path;
-export const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME =
+  process.env.CHROME_PATH ||
+  (process.platform === 'win32'
+    ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+    : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 
 /** KEY=VALUE lines, as Docker Compose reads them (no shell expansion). */
 export function readEnvFile(file) {

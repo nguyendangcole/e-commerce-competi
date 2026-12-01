@@ -448,7 +448,8 @@ try {
   await dir.close();
   const latest = path.join(WORK, 'take-latest');
   fs.rmSync(latest, { force: true });
-  fs.symlinkSync(path.basename(takeDir), latest);
+  // A junction on Windows (no admin rights needed; it wants an absolute target). The type is ignored elsewhere.
+  fs.symlinkSync(process.platform === 'win32' ? takeDir : path.basename(takeDir), latest, 'junction');
   const frames = Object.values(dir.frames).reduce((n, f) => n + f.length, 0);
   console.log(`\n${frames} frames, ${dir.now().toFixed(1)} s recorded → ${path.relative(process.cwd(), timeline)}`);
   console.log(quality.problems.length ? `Problems:\n  - ${quality.problems.join('\n  - ')}` : 'No problems noticed.');

@@ -19,7 +19,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import config from './config.mjs';
-import { ensureDir, HERE, OUT, WORK } from './lib/env.mjs';
+import { ensureDir, FFMPEG, FFPROBE, HERE, OUT, WORK } from './lib/env.mjs';
 import { ffmpeg, ffprobe } from './lib/media.mjs';
 import { LAYOUT, styleHtml } from './lib/style-template.mjs';
 
@@ -41,17 +41,19 @@ ensureDir(path.join(A, 'sfx'));
 for (const f of fs.readdirSync(path.join(HERE, 'assets/fonts'))) fs.copyFileSync(path.join(HERE, 'assets/fonts', f), path.join(A, 'fonts', f));
 fs.copyFileSync(path.join(HERE, 'node_modules/gsap/dist/gsap.min.js'), path.join(A, 'gsap.min.js'));
 
-const HF = path.join(HERE, 'node_modules', '.bin', 'hyperframes');
+// The CLI's own .mjs entry run by this Node: .bin/hyperframes is a .cmd shim on Windows, which spawnSync can't start.
+const HF = path.join(HERE, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs');
 const ENV = {
   ...process.env,
-  HYPERFRAMES_FFMPEG_PATH: path.join(HERE, 'node_modules/ffmpeg-static/ffmpeg'),
-  HYPERFRAMES_FFPROBE_PATH: path.join(HERE, 'node_modules/@ffprobe-installer/darwin-arm64/ffprobe'),
+  // The same binaries lib/media.mjs uses (ffmpeg-static, @ffprobe-installer for this platform).
+  HYPERFRAMES_FFMPEG_PATH: FFMPEG,
+  HYPERFRAMES_FFPROBE_PATH: FFPROBE,
   HYPERFRAMES_NO_TELEMETRY: '1',
   DO_NOT_TRACK: '1',
   HYPERFRAMES_SKIP_SKILLS: '1',
   HYPERFRAMES_NO_CAPTURE_DOTENV: '1',
 };
-const hf = (cmdArgs) => spawnSync(HF, cmdArgs, { cwd: PROJECT, env: ENV, stdio: 'inherit' });
+const hf = (cmdArgs) => spawnSync(process.execPath, [HF, ...cmdArgs], { cwd: PROJECT, env: ENV, stdio: 'inherit' });
 const fail = (msg) => { throw new Error(`${msg} (take ${edit.take})`); };
 
 // ------------------------------------------------------------------ events of the take (take clock)
@@ -162,7 +164,7 @@ function frameAt(t) {
   }
   return file;
 }
-const pageOf = (file) => /\/(?:frames|build)\/([^/]+)\//.exec(file)?.[1];
+const pageOf = (file) => /[\\/](?:frames|build)[\\/]([^\\/]+)[\\/]/.exec(file)?.[1]; // \ in Windows paths
 async function still(name, t, { page, crop } = {}) {
   const src = frameAt(t);
   if (page && pageOf(src) !== page) fail(`still ${name} at ${t.toFixed(2)} s is on ${pageOf(src)}, not ${page}`);
