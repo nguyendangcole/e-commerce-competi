@@ -162,11 +162,12 @@ Gồm mọi thay đổi sau mốc `tai-san-co-san` (xem bằng `git diff tai-san
 * **Ứng dụng:** Next.js, React, Tailwind CSS (cùng PostCSS, Autoprefixer), qrcode, Supabase JS (tùy chọn, mặc định không dùng), MediaPipe Tasks Vision (phân tích màu ngay trong trình duyệt, thuộc phần nền).
 * **Công cụ build và script:** TypeScript, sharp (chuyển ảnh sang WebP), csv-parse.
 * **Hạ tầng:** Docker, Caddy.
+* **Video demo** (`docs/contest/video/`, không thuộc ứng dụng): playwright-core (quay sản phẩm đang chạy), ffmpeg-static và @ffprobe-installer/ffprobe (FFmpeg), HyperFrames (Apache-2.0, dựng hình), GSAP (giấy phép Standard "no charge"), mô hình đọc giọng VoxCPM2 của OpenBMB (Apache-2.0, chạy trên máy của đội, chỉ để tạo lời dẫn).
 
 Nhóm tuân thủ giấy phép của từng thư viện. LLM là dịch vụ Gemini API của Google, không phải mô hình mã nguồn mở. Bản nộp không chạy mô hình nào trên máy chủ của đội.
 
 ### 4.5 Công cụ AI hỗ trợ phát triển (Điều 28.4)
 
 * **Claude Code** (Anthropic): hỗ trợ viết mã, viết tài liệu và rà soát.
-* **Gemini TTS** (Google): giọng đọc lời dẫn trong video demo. Thẻ cuối của video có ghi.
+* **VoxCPM2** (OpenBMB): giọng đọc lời dẫn trong video demo. Đây là giọng AI do mô hình tạo từ một câu mô tả, không nhân bản giọng người thật. Thẻ cuối của video có ghi. Gemini (Google) được dùng để chép lại lời từng câu và đối chiếu với kịch bản. Các bản nháp trước dùng giọng Gemini TTS.
 * **Công cụ AI tạo ảnh:** ảnh catalogue của cửa hàng MODA, làm khoảng 08/2026, trước cuộc thi (mục 4.1).
