@@ -13,19 +13,21 @@ export default {
   liveUrlPlaceholder: 'Link dùng thử: (điền sau khi deploy)',
 
   /**
-   * Numbers on the end card. Real measurements only (29/11/2026, live LLM: check-demo, the
-   * held-out verify set, eval:decoy, check-handoff; see docs/contest/WORKLOG.md). Modest wording:
+   * Numbers on the end card. Real measurements only, live LLM: check-demo on 30/11/2026 16:01
+   * (35/35 after ec's services fix, image a98546627d52; the 15:17 run on 9b67e690 gave 34/35,
+   * KICH-BAN-DEMO.md §7); the held-out verify set, eval:decoy and check-handoff on 29/11
+   * (docs/contest/WORKLOG.md). Re-measure before changing a number. Modest wording:
    * "trên bộ tin thử của đội", never "độ chính xác 100%". build.mjs re-renders the card from here.
    * Held-out set: quote its first run only (KICH-BAN-DEMO.md §7), because it was used for fixes afterwards.
    */
   numbers: [
-    { value: '29/29', label: 'tin mẫu ra đúng kết luận và bằng chứng', detail: 'theo chiêu lừa có thật 2024–2026 · check-demo 35/35' },
+    { value: '29/29', label: 'tin mẫu ra đúng kết luận và bằng chứng', detail: 'theo chiêu lừa có thật 2024–2026 · check-⁠demo 35/35' }, // U+2060 word joiner after the hyphen keeps check-demo on one line (Be Vietnam Pro has no U+2011)
     { value: '12/12', label: 'tin lừa trong bộ thử riêng được cảnh báo', detail: '15 tin theo cảnh báo thật · lần chạy đầu báo nhầm 1/3 tin thật' },
     { value: '13/13', label: 'kịch bản mồi nhử lấy được tài khoản', detail: 'kèm ngân hàng, tên chủ TK · giữ vai 6/6 lần bị dụ' },
     { value: '0', label: 'tin AI gửi sau khi nhân viên nhận chat', detail: 'check-handoff, cả khi tranh nhau' },
   ],
 
-  numbersNote: 'Số đo trên bộ tin thử của đội, ngày 29/11/2026; chưa phải độ chính xác ngoài thực tế.',
+  numbersNote: 'Số đo trên bộ tin thử của đội, ngày 29–30/11/2026; chưa phải độ chính xác ngoài thực tế.',
 
 
 
@@ -120,7 +122,7 @@ export default {
     credit: process.env.VOICE_CREDIT || 'Giọng đọc AI (Gemini TTS).',
     /** The end card's small print: short enough to read in the card's few seconds. */
     get endNote() {
-      return `Đo trên bộ tin thử của đội, 29/11/2026. ${this.credit} Kẻ gian do đội đóng vai; cô Tư là AI đóng vai.`;
+      return `Đo trên bộ tin thử của đội, 29–30/11/2026. ${this.credit} Kẻ gian do đội đóng vai; cô Tư là AI đóng vai.`;
     },
     title: {
       kicker: 'MoMo Tech Contest 2026 · Trợ lý AI · Chống lừa đảo',
@@ -155,7 +157,8 @@ export default {
      */
     camera: [
       { what: 'bằng chứng của kết luận đầu tiên', at: { line: 'verdict' }, offset: 0.4, until: { line: 'verdict', edge: 'end' }, untilOffset: -0.6, cx: 1100, cy: 500, scale: 1.28 },
-      { what: 'thẻ tóm tắt cho nhân viên', at: { wait: 'brief', edge: 'end' }, offset: 0.5, hold: 4.2, cx: 1650, cy: 700, scale: 1.45 },
+      // Start must be after the brief card settles (the column jumps up ~5.3 s before the brief line ends on take 30/11 08-32-03); re-check per take. Ends with the line, before the "Nhận chat" zoom.
+      { what: 'thẻ tóm tắt cho nhân viên', at: { line: 'brief', edge: 'end' }, offset: -5.3, hold: 3.9, cx: 1650, cy: 620, scale: 1.5 },
       // Fully zoomed in about 0.5 s before the click (the zoom-in takes 0.7 s).
       { what: 'nút "Nhận chat"', at: { click: 'take-over' }, offset: -1.2, fallback: { line: 'takeOver' }, fallbackOffset: -0.4, hold: 1.9, cx: 1720, cy: 160, scale: 1.55 },
       { what: 'nút "Duyệt"', at: { click: 'approve' }, offset: -2.3, fallback: { mark: 'dialog' }, fallbackOffset: -2.3, hold: 2.6, cx: 1660, cy: 800, scale: 1.5 },

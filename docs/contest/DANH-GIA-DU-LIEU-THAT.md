@@ -13,7 +13,17 @@ Tài liệu nội bộ của nhóm. Phần số liệu dùng cho slide nằm ở
 - **Đường LLM** (mục 2.3) có một lỗi nặng: tin **gửi** mã OTP bị LLM hiểu là tin **đòi** OTP, nên bị kết luận lừa đảo.
   - Đã sửa thêm lỗi thứ 8 bằng quy tắc cố định: tin đã chứa sẵn mã thì là tin gửi mã. Bộ luật cuối là `a930371e8bf4`.
   - Lỗi này được tìm thấy trên phần test, nên số của phần test sau lỗi thứ 8 (2/439) **không còn sạch**. Số dùng cho slide vẫn là 4/439.
-  - Chưa đo lại được đường LLM, vì phép đo đã dùng hết quota Gemini miễn phí trong ngày (mục 5).
+  - Đo lại ngày 30/11 lúc 16:05, trên 149 tin LLM đọc được (luật `22c2a2c66647`):
+    - **5/109 tin hợp lệ bị kết luận lừa đảo**, so với 1/109 nếu chỉ dùng luật;
+    - **14/24 tin lừa đảo thật bị kết luận lừa đảo**, so với 10/24 nếu chỉ dùng luật.
+    - Đường LLM bắt nhiều hơn nhưng báo nhầm nặng cũng nhiều hơn (mục 2.3).
+  - Chạy lại ngày 02/12 trên 99 tin của mẫu đó (mục 2.3):
+    - 96/99 tin ra cùng kết luận. Độ bắt giữ nguyên.
+    - Báo nhầm nặng thì không ổn định: 2 trong 3 ca biến mất ở lần chạy lại.
+    - `check-demo` trên bản chạy thật (Railway) đạt 34/35, vì bản sửa ở mục 4b-7 chưa được deploy.
+- **Sau đó, cùng ngày 30/11,** thêm các luật ở mục 4b–4b-7: danh bạ Tín Nhiệm Mạng, tên miền giả ngân hàng, gõ sai một chữ, dẫn sang Zalo hoặc Telegram, thay chữ bằng ký tự giống, tin tính phí của nhà mạng, tên miền giả EVN và dịch vụ công.
+  - Kết quả với luật hiện tại `22c2a2c66647`, chỉ dùng luật, trên phần test: 3/439 tin hợp lệ bị kết luận lừa đảo (2 trong 3 ca nhiều khả năng là nhãn sai), 46/97 tin lừa đảo thật bị kết luận lừa đảo. Con số 46/97 không hoàn toàn sạch.
+  - `check-demo` với LLM thật đạt 35/35.
 - **Điểm yếu phải nói thẳng:**
   - Khi chỉ dùng luật, hệ thống cảnh báo được 43% tin lừa đảo thật, nhưng chỉ kết luận "lừa đảo" cho 8%.
   - 41% tin hợp lệ bị gắn "đáng ngờ", vì mọi link lạ đều bị cảnh báo.
@@ -46,7 +56,15 @@ Không bộ nào nằm trong repo hay file nộp. Script tự tải về `apps/s
    - `npm test`: 181/181 đạt, gồm 8 test mới trong `tests/verify-real-data.test.mjs`.
    - 55 tin demo và tin mẫu, chỉ dùng luật: không tin nào đổi kết luận.
    - `check-demo` qua https://localhost (session d4 chạy): 35/35. Nhưng lúc đó quota Gemini đã hết, nên 23/29 tin đi đường chỉ dùng luật. Lượt này **chỉ xác nhận đường dự phòng**.
-   - `check-demo` và `eval:claims` với LLM thật **chưa chạy lại**. Hẹn chạy sau khi quota reset lúc 15:00 ngày 30/11, và sau khi d4 quay xong bản v3.
+   - **`check-demo` với LLM thật** (d4 chạy lúc 15:17 ngày 30/11 trên image `9b67e690`; 64/64 lần gọi LLM thành công, không lượt nào phải dùng quy tắc hay mẫu): **34/35**, tức 28/29 tin đúng.
+     - Tin giả điện lực `scam-evn-bill` ra "đáng ngờ" thay vì "lừa đảo", lặp lại 4/4 lần.
+     - Nguyên nhân: LLM ghi người gửi là "Điện lực", còn quy tắc chỉ tách được "CSKH". Sau lỗi C ở mục 4, "cài app qua link" chỉ là nguy hiểm khi tin tự nhận là MODA. Theo lỗi A, chữ "CSKH" về thanh toán vẫn được tính là tự nhận, còn "Điện lực" thì không. Vì vậy trên đường LLM, cả "cài app" lẫn link `evn-cskh.top` chỉ còn là cảnh báo.
+     - Các lượt 35/35 trước đó phần lớn đi đường quy tắc, nên không thấy lỗi này. Bài học: mỗi lần sửa luật theo dữ liệu thật phải kiểm tra lại trên **cả hai đường**.
+     - **Sau bản sửa ở mục 4b-7** (luật `22c2a2c66647`, build lại lúc 15:57): `check-demo` với LLM thật lúc 15:58–16:01 đạt **35/35**. Có 65 lần gọi LLM: 63 lần model chính trả lời, 1 lần model chính báo 429 nên model dự phòng trả lời, và 0 lượt phải dùng quy tắc hay câu mẫu. Tin điện lực ra "lừa đảo".
+   - **`eval:claims` với LLM thật** (cùng luật, chạy sau `check-demo`). Chạy `--set=all` liền một mạch thì 6 lần bị 429 (giới hạn theo phút). Vì vậy bộ giữ riêng (`--set=thuc-te`) được chạy lại, mỗi tin cách nhau 4 giây.
+     - Kết quả: cả 15/15 tin đều do LLM đọc.
+     - LLM bắt 11/12 tin lừa đảo, gắn cờ 12/12, báo nhầm 0/3.
+     - Kết quả giống lần chạy sau khi sửa ghi ở KICH-BAN-DEMO §7. Lần chạy đầu (gắn cờ 12/12, báo nhầm 1/3) vẫn là con số trung thực nhất.
 
 **Cách mô phỏng:** người dùng dán tin vào ô "Kiểm tra tin nhắn lạ", chưa đăng nhập, trên cửa hàng MODA. Hai mức báo nhầm:
 - **Báo nhầm nặng:** tin hợp lệ bị kết luận "lừa đảo".
@@ -93,7 +111,7 @@ Bộ dữ liệu đã thay số bằng `[NUMBER]`, nên các luật "số lạ" 
 
 Kết luận: luật hiện tại là **bộ lọc "kiểm tra trước khi làm theo"**. Nó cảnh báo mọi số và link lạ, nên bắt được nhiều nhưng cũng báo nhầm nhiều. Nó chưa phải bộ phân loại lừa đảo. Kết luận "lừa đảo" thì chính xác, nhưng hiếm.
 
-### 2.3 Khi dùng LLM (đường xử lý chính): lần đo dang dở
+### 2.3 Khi dùng LLM (đường xử lý chính)
 
 Lần chạy: mẫu 200 tin của phần test, chia theo tỉ lệ nhãn, luật `4fd97fd00d85` (hành vi giống `5ae7a832aa22`, chỉ khác chú thích), `gemini-3.5-flash-lite`. Kết quả lưu ở `.data/eval/sms-test-llm200.run1-quota-exhausted.json`.
 
@@ -104,7 +122,83 @@ Lần chạy: mẫu 200 tin của phần test, chia theo tỉ lệ nhãn, luật
   - **1 tin nhiều khả năng bị bộ dữ liệu gán nhãn sai:** "VCB Digibank … đăng nhập **vletcombank**.com", tên miền dùng chữ `l` giả chữ `i`. Hệ thống báo đúng.
   - Còn lại: tin kêu gọi ủng hộ bão lũ kèm số tài khoản, tin vay tiêu dùng của MobiFone, một tin thông báo hợp đồng của nhà mạng.
 - **Đã sửa lỗi thứ 8** (mục 4, H), cho cả đường luật lẫn đường LLM: tin đã chứa sẵn mã (`… là 565903`, `verification code is …`) là tin **gửi** mã. Kẻ gian không biết mã của bạn, nên tin đòi mã không bao giờ chứa mã. Nếu tin bảo đọc hay gửi mã đó **cho** ai, vẫn tính là đòi.
-- **Chưa đo lại được**, vì quota Gemini miễn phí trong ngày đã hết (mục 5). Lần đo lại sẽ là khoảng 100 tin, giãn 4 giây một tin. Script giờ tự dừng khi gặp 3 tin liên tiếp bị giới hạn tốc độ, và chỉ tính những tin LLM thực sự đọc.
+- Lần đo này bị dừng giữa chừng vì quota Gemini miễn phí trong ngày đã hết (mục 5). Script giờ giãn 4 giây một tin, tự dừng khi gặp 3 tin liên tiếp bị giới hạn tốc độ, và chỉ tính những tin LLM thực sự đọc.
+
+**Đo lại, 30/11 lúc 16:05–16:20.** Chạy sau khi d4 quay xong bản v3.
+- Luật `22c2a2c66647`, gồm lỗi thứ 8 và mọi luật ở mục 4b–4b-7.
+- Model `gemini-3.5-flash-lite`, tắt model dự phòng, mỗi tin 1 lần gọi.
+- Mẫu 150 tin của phần test, chia theo tỉ lệ nhãn.
+- **149/150 tin do LLM đọc**, 1 tin rơi về luật.
+- Kết quả và lời khẳng định của LLM lưu ở `.data/eval/sms-test-llm150.json`. Lần sau đổi luật có thể chấm lại mà không cần gọi LLM.
+
+| Trên đúng 149 tin LLM đã đọc | LLM tách lời khẳng định → luật | Chỉ dùng luật |
+|---|---|---|
+| Tin hợp lệ bị kết luận **lừa đảo** | **5/109 (4,6%)** | 1/109 (0,9%) |
+| Tin hợp lệ bị gắn "đáng ngờ" | 47/109 (43,1%) | 44/109 (40,4%) |
+| Tin **lừa đảo thật** (nhãn gán lại) bị kết luận lừa đảo | **14/24 (58,3%)** | 10/24 (41,7%) |
+| Tin lừa đảo thật có ít nhất một cảnh báo | **20/24 (83,3%)** | 14/24 (58,3%) |
+| Tin mờ ám có cảnh báo / tin quảng cáo có cảnh báo | 8/10 / 0/4 | 8/10 / 0/4 |
+
+Cách đọc:
+- **Đường LLM bắt được nhiều hơn**, nhưng **báo nhầm nặng cũng nhiều hơn**: 5 so với 1.
+- Mẫu nhỏ (24 tin lừa đảo, 109 tin hợp lệ), nên khoảng tin cậy rộng.
+- Lần đo đầu, với 47 tin hợp lệ, có 14 tin bị kết luận lừa đảo. Lần này tỉ lệ thấp hơn hẳn, nhưng hai mẫu khác nhau nên không so trực tiếp được.
+
+**5 ca báo nhầm nặng của đường LLM** (xem sau khi chạy; chưa sửa):
+1. **Tin "vletcombank.com"** của mục 2.4: bộ dữ liệu gán nhãn sai. Đường chỉ dùng luật cũng ra lừa đảo. Đây là ca duy nhất của đường luật.
+2. **Cảnh báo bảo mật của Techcombank**: "TUYỆT ĐỐI KHÔNG CUNG CẤP mã xác thực… nếu quý khách yêu cầu, vui lòng nhập mã [số] để hoàn tất". LLM đọc thành đòi OTP.
+3. **Mã xác nhận Twitter**: tin bị mất dấu và mất chữ ("M xc nhn Twitter ca bn l …"). LLM đọc thành đòi OTP.
+4. **"Vui lòng nhập mật khẩu [số] để đăng nhập"**: đây là mật khẩu một lần được gửi tới. LLM đọc thành đòi mật khẩu.
+5. **Tin nhà mạng**: "tài khoản không đủ để đăng ký gói…, vui lòng nạp thẻ để khôi phục dịch vụ". LLM đọc "nạp thẻ" là chuyển tiền, chủ đề tài khoản, nên luật "đòi phí trước khi mở khóa tài khoản" bắt.
+
+Ca 2–4 là tin gửi mã mà `deliversCode()` (lỗi thứ 8) chưa nhận ra, kể cả khi trả lại chữ số thật thay cho chỗ bị che. Ca 5 giống lỗi "cước tin nhắn bị đọc là chuyển tiền" ở mục 4b-6.
+
+Các ca này **tìm thấy trên phần test**. Nếu sửa theo chúng thì số của phần test sau đó không còn sạch, nên phải tìm thêm ca tương tự trên phần train trước khi sửa. Mục 6 ghi việc này.
+
+**Đo lại lần 3, 02/12 lúc 02:58–04:55.** Ba phép đo còn nợ của đường LLM, chạy lần lượt, không chạy song song.
+- Luật `22c2a2c66647`, giống lần đo 30/11, nên hai lần có thể so trực tiếp.
+- Model `gemini-3.5-flash-lite`. Key là key của bản demo, và đợt chấm chưa bắt đầu; quota reset lúc 15:00 ngày 02/12.
+- Máy Mac ngủ giữa chừng nên các lần chạy kéo dài hơn bình thường. Kết quả không bị ảnh hưởng, vì mỗi lần gọi LLM đều được ghi lại.
+
+*1. `eval:claims --set=all --delay=4000`* (26 tin: 11 tin bộ gốc và 15 tin bộ giữ riêng; có model dự phòng như app).
+- **26/26 tin do model chính đọc**, 0 lần rơi về luật. Ngày 30/11, chạy liền một mạch thì 6 tin bị 429.
+- Bộ gốc: bắt 7/7 tin lừa đảo, báo nhầm 0/4.
+- Bộ giữ riêng: bắt 11/12, gắn cờ 12/12, báo nhầm 0/3. Giống dòng "sau khi sửa" ở KICH-BAN-DEMO §7. Lần chạy đầu vẫn là con số trung thực nhất.
+- Lời khẳng định của LLM đúng **156/156 trường**. Ngày 30/11 là 154/156, sai 2 trường `requests`.
+- Tin duy nhất không ra "lừa đảo" vẫn là `scam-zalo-double-charge-1007`. Nó ra "đáng ngờ", và đó là cố ý.
+- Log: `.data/eval/eval-claims-all-llm-22c2a2c66647-0212.log`.
+
+*2. `eval:sms --split=test --llm=100`* (tắt model dự phòng, mỗi tin 1 lần gọi, giãn 4 giây; nhãn gán lại như trên).
+- **99/100 tin do LLM đọc.** 1 tin hết thời gian chờ nên rơi về luật.
+- Mẫu chọn theo một thứ tự xáo trộn cố định, nên 100 tin này **nằm trọn trong mẫu 150 tin ngày 30/11**. Vì vậy lần này là **lần chạy lại trên đúng các tin cũ**: nó đo độ ổn định của đường LLM, không thêm tin mới.
+
+| Trên đúng 99 tin cả hai lần LLM đều đọc | LLM 30/11 | LLM 02/12 | Chỉ dùng luật |
+|---|---|---|---|
+| Tin hợp lệ bị kết luận **lừa đảo** | 3/73 | **1/73** | 0/73 |
+| Tin hợp lệ bị gắn "đáng ngờ" | 31/73 | 30/73 | 29/73 |
+| Tin **lừa đảo thật** bị kết luận lừa đảo | 12/17 | **12/17** | 9/17 |
+| Tin lừa đảo thật có ít nhất một cảnh báo | 15/17 | 15/17 | 12/17 |
+
+- **96/99 tin ra cùng kết luận ở cả hai lần.** Cả 3 tin đổi kết luận đều là tin hợp lệ, và cả 3 đều chuyển sang "không cảnh báo":
+  - Mã xác nhận Twitter bị mất dấu (ca 3 ở trên): từ lừa đảo. Lần này LLM không ghi là đòi OTP.
+  - "Vui lòng nạp thẻ để được khôi phục dịch vụ" của nhà mạng (ca 5): từ lừa đảo. Lần này LLM không ghi là đòi chuyển tiền.
+  - Một tin khuyến mãi tính phí "Soạn DK gửi…" có link: từ đáng ngờ.
+- Cảnh báo bảo mật của Techcombank (ca 2) bị kết luận lừa đảo ở cả hai lần. Đây là ca báo nhầm nặng ổn định duy nhất của đường LLM trong 99 tin này.
+- Cách đọc:
+  - **Độ bắt của đường LLM ổn định:** 12/17, so với 9/17 khi chỉ dùng luật.
+  - **Báo nhầm nặng thì không ổn định:** cùng một tin, lần này LLM tách ra "đòi OTP" hay "đòi chuyển tiền", lần sau lại không. Vì vậy con số 5/109 ngày 30/11 có một phần là ngẫu nhiên. Một lần đo trên vài trăm tin không đủ để so hai bản luật trên đường LLM.
+  - Câu "cùng một tin luôn ra cùng một kết luận" chỉ đúng khi lời khẳng định giống nhau. Luật thì cố định, nhưng LLM tách lời khẳng định có thể khác nhau giữa các lần.
+- Kết quả và lời khẳng định của LLM lưu ở `.data/eval/sms-test-llm100-0212.json`, log ở `.data/eval/sms-test-llm100-0212.log`.
+
+*3. `check-demo` trên bản chạy thật* (https://e-commerce-competi-production.up.railway.app, đăng nhập Mai, 04:01–04:55).
+- **34/35, tức 28/29 tin đúng.**
+- Log server: 63 lần gọi LLM, **cả 63 lần model chính trả lời ngay**, 0 lần 429, 0 lượt phải dùng quy tắc hay câu mẫu. Vậy đây là kết quả của LLM thật, không phải của đường dự phòng.
+- Tin sai duy nhất là `scam-evn-bill`: ra "đáng ngờ" thay vì "lừa đảo". Đây là đúng lỗi ở mục 1.2.
+  - Bản trên Railway build từ commit `855bad9`. Bản sửa `services` ở mục 4b-7 lúc đó **chưa được commit**: `rules.ts` trong container giống hệt bản của `HEAD`, và `channels.json` trong container không có `services`.
+  - Vì vậy tin này chỉ có 3 cảnh báo (cài app qua link, đòi thanh toán, link lạ) mà không có dấu hiệu nguy hiểm nào.
+  - Trên máy, với bản sửa, `check-demo` đạt 35/35 với LLM thật (mục 1.2). Bản chạy thật chỉ ra 35/35 khi bản sửa được commit và deploy.
+- Các bước quyền riêng tư đều đạt: Nam không thấy đơn của Mai, và người chưa đăng nhập được mời đăng nhập hoặc nhập email.
+- Log: `.data/eval/check-demo-railway-855bad9-0212.log`.
 
 ### 2.4 Bốn ca báo nhầm nặng ở luật `5ae7a832aa22` (phần test)
 
@@ -330,7 +424,53 @@ Vậy đây là cách nhà mạng bán dịch vụ, không phải dấu hiệu l
 - Phần test (lần chạy đầu): không kết luận nào đổi.
 - 29 tin demo: không tin nào có dạng "soạn … gửi", nên kết luận của cả đường LLM lẫn đường luật không đổi.
 
-Lợi ích trên đường LLM (3/16 tin) **chưa đo lại được**, vì quota Gemini đã hết. Sẽ đo cùng lần đo LLM sau buổi quay v3.
+**Đường LLM, đo lại ngày 30/11 sau buổi quay** (mục 2.3, luật `22c2a2c66647`). Trong 149 tin LLM đọc có 43 tin dạng "soạn … gửi", đều là tin hợp lệ. **Không tin nào bị kết luận lừa đảo**: 16 tin không có cảnh báo, 27 tin "đáng ngờ", tất cả chỉ vì link lạ (26 tin) hoặc link rút gọn (1 tin). Lần đo trước là 3/16 tin. Hai lần dùng hai mẫu khác nhau, nên đây là so sánh thô.
+
+## 4b-7. Tên miền giả EVN và dịch vụ công (30/11, áp dụng sau buổi quay v3)
+
+**Vấn đề:** xem dòng `check-demo` với LLM thật ở mục 1.2. Tin giả điện lực chỉ ra "lừa đảo" khi người gửi được đọc là "CSKH". Đây cũng là kiểu lỗi của 2 tin giả cơ quan thuế ở mục 2.1: tin giả một cơ quan, bảo cài app qua link, nhưng không tự nhận là MODA, nên chỉ còn cảnh báo.
+
+**Hướng sửa:** dấu hiệu chắc nhất của tin này là tên miền `evn-cskh.top`. Tên miền có chữ "evn" nhưng không phải của EVN, tức tên miền giả. Kiểu tên miền này không phụ thuộc việc ai đọc tin là người gửi. Cách làm giống mục 4b-2 (ngân hàng), áp dụng cho các dịch vụ công hay bị giả:
+
+| Dịch vụ | Chữ bị bắt | Tên miền thật |
+|---|---|---|
+| EVN | `evn` (đứng riêng hoặc kèm số), `evnhanoi`, `evnhcmc`, `evnspc`, `evnnpc`, `dienluc` | `evn.com.vn`, `evnhanoi.vn`, `evnhcmc.vn`, `evnspc.vn`, `npc.com.vn`, `cpc.vn` |
+| Cổng Dịch vụ công | `dichvucong` | `dichvucong.gov.vn` và mọi tên miền `.gov.vn` |
+| VNeID (Bộ Công an) | `vneid`, `dancuquocgia` | `vneid.gov.vn`, `dancuquocgia.gov.vn` và mọi tên miền `.gov.vn` |
+| BHXH (VssID) | `vssid` | `baohiemxahoi.gov.vn` và mọi tên miền `.gov.vn` |
+
+- `.gov.vn` chỉ cấp cho cơ quan nhà nước, nên `dichvucong.bocongan.gov.vn` hay `dichvucong.cantho.gov.vn` không bị coi là giả.
+- **Bỏ chữ `bhxh` và `baohiemxahoi`:** hai chữ này có trong dịch vụ kê khai BHXH thật của doanh nghiệp (`vnpt-bhxh.vn`, `baohiemxahoidientu.vn`, nằm trong các URL hợp lệ của PhishVN).
+- Tên miền của EVNNPC và EVNCPC lấy từ cảnh báo lừa đảo của chính EVNNPC (`npc.com.vn`; EVNNPC cho biết các trang kiểu "evnnpc" không phải của họ) và trang CSKH `cskh.cpc.vn`.
+
+**Đo sơ bộ** (chưa phải đánh giá; chỉ đọc dữ liệu, chưa chạy bộ luật):
+- **PhishVN:** các chữ trên có trong 18 tên miền lừa đảo đã xác minh và 8 tên miền lừa đảo mức bronze, ví dụ `dichvucong.bcavngov.com`, `evn.brvgov.com`, `vssid.svgov.cc`, `vneid.vieegovn.cc`, `evnspcs.com`. Chúng có trong **0/16.410** tên miền hợp lệ, sau khi đã bỏ `bhxh` và `baohiemxahoi`.
+- **Phần train SMS:** link có các chữ này đều nằm trong tin lừa đảo (`dichvucong-vn.com`, `govvn-dichvucong.com`, `evn.io.vn`, `vneid.gov-xacthuc.cc`, `evnspc.gachno-dienluc.top`…). Tin hợp lệ nhắc VNeID hay EVN thì dẫn tới tên miền thật (`vneid.gov.vn`) hoặc không có link.
+- **29 tin demo, đường quy tắc:** có 2 thẻ đổi. `scam-evn-bill` và `scam-police-vneid` có thêm "tên miền giả mạo", kết luận không đổi. 5 tin dùng trong video không đổi.
+- **Tin điện lực đọc như LLM** (người gửi "Điện lực", chủ đề thanh toán): từ "đáng ngờ" thành "lừa đảo".
+
+**Áp dụng lúc 15:55 ngày 30/11**, sau khi d4 quay xong và đồng ý. Luật `22c2a2c66647`: `rules.ts` thêm danh sách `services` và dùng chung luật tên miền giả với ngân hàng; `channels.json` thêm 4 dịch vụ. `npm test` 191/191 (thêm 1 test), `tsc` sạch.
+
+**Kết quả, chỉ dùng luật** (trước: luật `7b3ef821ac98`):
+
+| Phép đo | Trước → Sau |
+|---|---|
+| SMS phần train: tin hợp lệ bị kết luận lừa đảo | 15/1.754 → 15/1.754 |
+| SMS phần train: tin rác hoặc lừa đảo bị kết luận lừa đảo | 131/640 → **149/640** (18 tin, đều nhờ "tên miền giả mạo") |
+| PhishVN, URL lừa đảo đã xác minh bị gọi là tên miền giả | 352/2.587 → **371/2.587** |
+| PhishVN, URL lừa đảo mức bronze bị gọi là tên miền giả | 1.038 → 1.053 |
+| PhishVN, URL hợp lệ (Tranco) bị gọi là tên miền giả | 5/8.505 → 5/8.505 (không thêm ca nào) |
+| PhishVN, URL hợp lệ (Tranco) bị cảnh báo | 7.177 → 7.170 (EVN, VNeID thật giờ là website đã biết) |
+| SMS phần test (chạy một lần): tin hợp lệ bị kết luận lừa đảo | 3/439 → 3/439 |
+| SMS phần test: tin **lừa đảo thật** bị kết luận lừa đảo | 43/97 → **46/97 (47,4%)** |
+| Tên miền giả MoMo, GHN, GHTK (35/35) và ngân hàng (314/315) | không đổi |
+
+- Các chữ được chọn từ PhishVN và phần train. Không xem tin nào của phần test khi làm bản sửa này. Tuy vậy, phần test từng được xem trong lần phân tích lỗi ở mục 2.2, nên con số 46/97 **không hoàn toàn sạch**.
+- Số PhishVN là lạc quan, vì các chữ được chọn khi nhìn chính bộ này.
+
+**Với LLM thật** (moda-local build lại lúc 15:57, image `a98546627d52`):
+- `check-demo` đạt 35/35, và tin điện lực ra "lừa đảo". Chi tiết ở mục 1.2.
+- Hai thẻ có thêm dòng "tên miền giả mạo": `scam-evn-bill` và `scam-police-vneid`.
 
 ## 4c. Rà nhãn bởi admin và nhân viên được ủy quyền
 
@@ -357,7 +497,7 @@ Nhãn chi tiết của 158 tin (lừa đảo, mờ ám, quảng cáo) do một a
   - Lỗi trả về là `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, giới hạn 500 lượt mỗi ngày cho mỗi model, reset khoảng 15:00 giờ Việt Nam.
   - Từ lúc đó tới khi reset, bản demo chạy ở chế độ dự phòng. `gemini-3.8-flash` và `3.6-flash` báo quá tải (503), các model `2.5-*` đã ngừng.
   - **Bài học cho đợt chấm 03–11/12:** không chạy đánh giá trên cùng API key với bản demo, hoặc chuyển sang gói trả phí. Đây là phương án dự phòng đã bàn từ trước: nạp trước 5 USD, giữ nguyên key.
-- Mục 2.1 đo **đường dự phòng chỉ dùng luật**. Đường LLM mới đo được dang dở, xem mục 2.3.
+- Mục 2.1 đo **đường dự phòng chỉ dùng luật**. Đường LLM được đo trên mẫu nhỏ hơn (150 tin, rồi chạy lại 100 tin trong số đó), xem mục 2.3. Kết quả của đường LLM đổi giữa các lần chạy.
 - Bộ SMS che số, nên độ bắt thật của các luật về số bị đánh giá thấp. Mục 2.2 có phân tích độ nhạy.
 - Nhãn chi tiết (lừa đảo, mờ ám, quảng cáo) do một agent AI gán, chưa có người rà.
 - Nhãn gốc của bộ SMS có lỗi (mục 2.4). PhishVN tự báo tỉ lệ nhãn sai khoảng 12% ở phần lừa đảo.
@@ -369,7 +509,10 @@ Nhãn chi tiết của 158 tin (lừa đảo, mờ ám, quảng cáo) do một a
 1. ~~Dùng danh bạ Tín Nhiệm Mạng~~: **đã làm**, xem mục 4b. Chưa làm phần "cài app từ link không được chứng nhận thì xem là nặng", vì trên phần train nhiều tin nhà mạng mời tải app có link không nằm trong danh bạ (`km.vtmoney.vn`, `my.vnpt.com.vn`), nên sẽ tăng báo nhầm nặng.
 2. ~~Nhận diện tên miền giả ngân hàng~~, ~~tên miền gõ sai một chữ~~ và ~~thay chữ nhiều hơn một ký tự~~: **đã làm**, xem mục 4b-2, 4b-3 và 4b-5.
 3. ~~Tin không có link dẫn sang Zalo hoặc Telegram~~: **đã làm**, xem mục 4b-4. Còn lại là tin chỉ có số điện thoại hoặc số tài khoản bị che (37 trong 55 tin bị bỏ sót ở mục 2.2). Muốn đưa phần kiểm tra "theo mồi nhử" vào câu lệnh gửi LLM thì phải làm sau buổi quay v3.
-4. **Đo lại đường LLM** sau khi quota reset và sau khi d4 quay xong bản v3: `--llm=100`. Sau đó chạy `check-demo` và `eval:claims --set=all` với LLM thật.
+4. ~~Đo lại đường LLM~~: **đã làm** ngày 30/11 sau buổi quay v3, xem mục 2.3 (`--llm=150`), mục 1.2 (`check-demo` 35/35) và `eval:claims`. Việc còn lại là **giảm báo nhầm nặng của đường LLM** (5/109 so với 1/109 của đường luật):
+   - tin gửi mã mà `deliversCode()` chưa nhận ra: cảnh báo "đừng cung cấp mã", mật khẩu một lần, tin mất dấu;
+   - "nạp thẻ để khôi phục dịch vụ" của nhà mạng.
+   Các ca này tìm thấy trên phần test, nên phải tìm thêm ca tương tự trên phần train rồi mới sửa. Đo lại thì dùng claims đã lưu, không cần gọi LLM.
 5. ~~Khuyến mãi tính phí của nhà mạng~~: **đã quyết và đã làm**, xem mục 4b-6. Còn lại một lỗi khác của LLM chưa sửa: LLM đọc "đồng ý chia sẻ thông tin cá nhân" (quảng cáo vay) là đòi mật khẩu. Để sau buổi quay.
 6. Mỗi lần sửa thì làm trên phần train, phần test chạy một lần, báo cả số trước và sau.
 

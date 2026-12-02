@@ -7,6 +7,7 @@
  *   npm run eval:claims              (reads .env.local; one LLM call per sample)
  *   npm run eval:claims -- --verbose (also prints every extraction)
  *   npm run eval:claims -- --set=thuc-te   (held-out samples written from real-world warnings; --set=all for both)
+ *   npm run eval:claims -- --delay=4000     (wait between samples, so the free tier does not answer 429)
  *
  * Add held-out samples written by someone who has not read the rules: the
  * rules were written with these samples in view, so their score here is
@@ -33,6 +34,8 @@ const VERBOSE = process.argv.includes('--verbose');
 /** Also write the explanation (step 3) for each sample, to read by eye; one more LLM call each. */
 const EXPLAIN = process.argv.includes('--explain');
 const explained = { llm: 0, template: 0, reasons: [] };
+/** Wait between samples (--delay=<ms>): back to back, the free tier answers 429 after about 20 calls (30/11). */
+const DELAY = Number((process.argv.find((a) => a.startsWith('--delay=')) ?? '--delay=0').slice(8)) || 0;
 // goc: the samples the rules were written with (optimistic); thuc-te: held-out, from police and press warnings.
 const SETS = { goc: 'claim-samples.json', 'thuc-te': 'claim-samples-thuc-te.json' };
 const SET = (process.argv.find((a) => a.startsWith('--set=')) ?? '--set=goc').slice(6);
@@ -91,6 +94,7 @@ for (const s of samples) {
     if (why) explained.reasons.push(`${s.id}: ${why}`);
     console.log(`    [${e.source}${why ? `: ${why}` : ''}, ${Date.now() - t1} ms] ${e.text}`);
   }
+  if (DELAY && s !== samples.at(-1)) await new Promise((res) => setTimeout(res, DELAY));
 }
 
 const n = samples.length;

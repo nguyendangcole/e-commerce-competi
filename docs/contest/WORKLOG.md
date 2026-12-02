@@ -498,6 +498,27 @@
     - **Script sao lưu** `infra/deploy/backup.sh`: dùng `VACUUM INTO`, kiểm tra bản sao trước khi giữ, giữ 14 ngày, có lệnh cron. `backups/` được git bỏ qua. README deploy §7 có thêm cách khôi phục. Đã chạy thử trên moda-local: 47 hội thoại, `integrity_check` ok.
     - **Nội dung slide** "Từ demo đến thực tế": [TU-DEMO-DEN-THUC-TE.md](TU-DEMO-DEN-THUC-TE.md), 6 slide, có nguồn.
     - Đã đặt lịch tự kiểm tra mỗi giờ từ 16:07 tới 23:07 ngày 30/11. Khi d4 báo quay xong, sẽ chạy đo đường LLM (`eval:sms --llm=100`, `eval:claims --set=all`) và ghi kết quả vào DANH-GIA §2.3.
+  - **`check-demo` với LLM thật: 34/35** (d4 chạy lúc 15:17, image `9b67e690`, 64/64 lần gọi LLM thành công).
+    - Tin giả điện lực `scam-evn-bill` ra "đáng ngờ": LLM đọc người gửi là "Điện lực", không phải "CSKH", nên sau lỗi C nó không còn bị coi là tự nhận MODA. d4 đã sửa KICH-BAN-DEMO và thẻ cuối video thành 28/29.
+    - **Bản sửa của ec:** danh sách `services` (EVN, Cổng Dịch vụ công, VNeID, VssID), dùng chung luật tên miền giả với ngân hàng. Chuẩn bị trong lúc đóng băng, **áp dụng lúc 15:55** sau khi d4 báo quay xong và đồng ý. Luật `22c2a2c66647`.
+      - `rules.ts`, `channels.json`, 1 test mới. `npm test` 191/191, `tsc` sạch.
+    - **Chỉ dùng luật, trước → sau:**
+      - Train: tin lừa đảo bị kết luận lừa đảo 131 → 149/640; tin hợp lệ bị kết luận lừa đảo giữ 15/1.754.
+      - Test (chạy một lần): tin lừa đảo thật bị kết luận lừa đảo 43 → 46/97; tin hợp lệ giữ 3/439.
+      - PhishVN: tên miền giả đã xác minh 352 → 371; tên miền hợp lệ bị gọi là giả giữ 5/8.505.
+      - Trên 29 tin demo chỉ 2 thẻ đổi, kết luận không đổi. 5 tin dùng trong video không đổi.
+    - moda-local build lại lúc 15:57 (image `a98546627d52`, mất 1,5 phút). Đã kiểm tra `rules.ts` và `channels.json` trong image giống hệt cây mã. Container `moda-video-storefront` của d4 không bị đụng tới.
+    - **`check-demo` với LLM thật lúc 15:58–16:01: 35/35.** 65 dòng [llm]: 63 ok, 1 lần 429 do model dự phòng trả lời, 0 lượt dùng quy tắc hay câu mẫu.
+    - **`eval:claims` với LLM thật:**
+      - `--set=all` chạy liền một mạch thì 6 lần bị 429 (giới hạn theo phút).
+      - Nên đã thêm `--delay=<ms>` vào `scripts/eval-claims.mjs` và chạy lại `--set=thuc-te --delay=4000`: 15/15 tin do LLM đọc. Bắt 11/12, gắn cờ 12/12, báo nhầm 0/3, giống dòng "sau khi sửa" ở KICH-BAN §7.
+    - **`eval:sms --llm=150` trên phần test** (16:05–16:20, tắt model dự phòng, mỗi tin 1 lần gọi): 149/150 tin do LLM đọc.
+      - Đường LLM: tin hợp lệ bị kết luận lừa đảo 5/109, tin lừa đảo thật bị kết luận lừa đảo 14/24, có cảnh báo 20/24.
+      - Chỉ dùng luật trên cùng các tin đó: 1/109, 10/24, 14/24.
+      - 4 ca báo nhầm chỉ có ở đường LLM (3 tin gửi mã mà `deliversCode()` chưa nhận ra, 1 tin "nạp thẻ" của nhà mạng) ghi ở DANH-GIA §2.3. Chưa sửa, vì các ca này tìm thấy trên phần test.
+      - Tin tính phí "soạn … gửi": 0/43 bị kết luận lừa đảo trên đường LLM.
+    - ec dùng khoảng 260 lần gọi Gemini, dưới mức 300 đã hẹn với d4. Lịch tự kiểm tra hằng giờ đã được xóa.
+    - Ghi ở DANH-GIA (tóm tắt, §1.2, §2.3, §4b-6, §4b-7, §6). **Chưa commit.**
   - **Đề xuất chưa làm:**
     - đưa phần kiểm tra mồi nhử vào câu lệnh gửi LLM (sau buổi quay v3, phải hỏi d4 vì video quay đúng code nộp);
     - LLM đọc "đồng ý chia sẻ thông tin cá nhân" (quảng cáo vay) là đòi mật khẩu (sau buổi quay v3).
@@ -567,3 +588,39 @@
 - **Chuyển video v3 sang máy Mac (session 81, 01/12):** `out/` và `work/` bị git-ignore, nên video và take được nén thành `C:\Users\GCU2HC\Downloads\moda-video-v3-windows-2026-12-01.zip`, chép sang Mac bằng USB hoặc Drive. File nén có `out/` (bản cuối), `work/take-2026-11-30T08-41-15/` (không kèm `build/`), `work/voice/` (13 WAV VoxCPM2), `work/tts/` (kèm kết quả kiểm tra giọng đã lưu) và `work/narration.json`.
   - **Take mở được trên Mac:** `lib/director.mjs` giờ ghi đường dẫn frame trong `timeline.json` bằng dấu `/` trên mọi máy. Take 3 đã được đổi sang dấu `/` (8735 đường dẫn), và `build.mjs --prepare` trên Windows vẫn ra 158,3 giây, 30 dòng phụ đề. `narration.json` và `build/edit.json` chứa đường dẫn tuyệt đối `C:\…`, nên trên Mac phải tạo lại hai file này.
   - **Render lại trên Mac khi đã có link:** giải nén vào `docs/contest/video/`, rồi chạy trong thư mục đó: `VOICE_LABEL=VoxCPM2 node tts.mjs` (ghi lại `narration.json` với đường dẫn Mac; kết quả kiểm tra giọng có sẵn nên không gọi Gemini), `node build.mjs --prepare --take=work/take-2026-11-30T08-41-15`, `VOICE_CREDIT='Giọng đọc AI (VoxCPM2).' LIVE_URL=https://… node compose-style.mjs --final --take=work/take-2026-11-30T08-41-15`. Chạy dưới `caffeinate -ims` để máy không ngủ giữa chừng. Nếu chưa có link mà vẫn cần nộp, xóa dòng "Link dùng thử" ở thẻ cuối rồi render lại.
+- **Take dự phòng trên giao diện cuối và `check-demo` với LLM thật (session d4, 15:07–16:00 ngày 30/11):**
+  - **`check-demo` qua https://localhost lúc 15:17 (image `9b67e690`):** 64/64 lần gọi LLM thành công, không lượt nào dùng quy tắc hay câu mẫu. Kết quả **34/35**, tức 28/29 tin. Tin `scam-evn-bill` ra "Đáng ngờ" (lặp 4/4 lần). Nguyên nhân và bản sửa của ec: KICH-BAN-DEMO §7, DANH-GIA §1.2. Thẻ cuối video đổi thành **28/29**, ghi chú ngày "29–30/11/2026". Nếu bản sửa của ec đạt 35/35 với LLM thật thì đổi lại 29/29 cho v3.
+  - **Take mới:** `docs/contest/video/work/take-2026-11-30T08-32-03`, quay 15:32–15:35, tải máy khoảng 6,5. Kết quả:
+    - 21/21 lần gọi LLM thành công.
+    - Cả 6 thẻ kết luận đều do LLM tách lời và LLM giải thích. Thẻ tóm tắt cho nhân viên do LLM viết.
+    - Cô Tư trả lời 8 câu, không câu dự phòng, không câu bị chặn.
+    - Khoảng cách khung hình giống take 29/11.
+    - Cột trái không còn "Tìm bằng ảnh".
+  - **Bản dựng dự phòng, giọng Gemini (7b dựng ở chế độ mặc định):** `work/style-preview/out/MODA-demo-style.mp4`, kèm `-clean.mp4` và `.srt`.
+    - Dài 2:35,9. `check.mjs` đạt: H.264 1920×1080 30 fps, AAC, −14,5 LUFS.
+    - Cảnh phóng to "Tóm tắt cho nhân viên" được chỉnh giờ để hiện cả ô "Nên làm" đúng lúc lời dẫn nói "việc nên làm trước". Phải kiểm tra lại cảnh này với mỗi take mới.
+    - Bản 01:28 được giữ ở `*-30-11-scope.*`.
+  - **Còn lại:**
+    - 13 file giọng VoxCPM2 từ máy Windows, sau đó `compose-style.mjs --final` để ra `out/MODA-demo-v3.mp4`.
+    - LIVE_URL.
+    - Slide trang "Số đo" còn ghi 29/29.
+    - Trang "Xác minh" của slide viết "cùng một tin luôn ra cùng một kết luận". Câu này chỉ đúng với cùng một bộ lời khẳng định: tin điện lực ra kết luận khác nhau giữa đường LLM và đường chỉ dùng quy tắc.
+- **Thẻ cuối video trở lại 29/29 (session d4, khoảng 16:10 ngày 30/11):** ec áp dụng bản sửa `services` và build lại moda-local (image `a98546627d52`, 15:57). `check-demo` với LLM thật lúc 15:58–16:01 đạt **35/35**. d4 đã đọc log: model chính trả lời 63/64 lần, 1 lần còn lại do model dự phòng trả lời, 0 lượt dùng quy tắc hay câu mẫu. Đã sửa KICH-BAN-DEMO §3.3/§7 và `config.numbers`. 7b dựng lại bản dự phòng, cùng take 08-32-03. Bản 28/29 được giữ ở `*-30-11-take2-28of29.*`. Image của take được gắn tag `moda-local-storefront:v3-take-9b67e690`.
+- **Chạy thử bản Railway và đo nốt đường LLM (session 0d, 02:50–05:00 ngày 02/12):** người dùng nhờ chạy thử trên link thật "từ một máy khác", chạy các script e2e với tài khoản nhân viên và đo phần LLM còn nợ.
+  - **Bản đang chạy:** deployment `d44cc79d`, commit `855bad9`. **Bản sửa `services` (DANH-GIA §4b-7) chưa có trên Railway**, vì `rules.ts`, `channels.json` và test của nó vẫn chưa commit. `rules.ts` trong container giống hệt bản của `HEAD`, còn `channels.json` thì không có `services`. Railway và máy local dùng chung một key Gemini.
+  - **Truy cập từ ngoài:** đã tải `/`, `/staff`, `/mo-phong` qua công cụ tải web của Anthropic (mạng khác, máy khác). Cả 3 trang trả 200, không lỗi TLS, không còn chữ `localhost` trong trang.
+    - Chrome headless dùng profile mới và kiểm tra TLS, chạy ở hai cỡ màn hình 1149×717 và 390×844, đạt mọi bước: `/`, `/assistant`, `/mo-phong` không bị cuộn ngang; **`giamkhao` đăng nhập được `/staff`** và mở được hội thoại; Mai đăng nhập được.
+    - Script nằm ở thư mục nháp của session, không commit.
+  - **`X-Forwarded-For`:** Railway không dùng giá trị client tự gửi. Gửi 31 lần với một IP giả thì lần thứ 31 bị 429, và đổi sang IP giả khác vẫn bị 429. Vậy không ai lách được giới hạn tần suất.
+    - Đổi lại, IP ngẫu nhiên trong các script check không còn tác dụng trên Railway.
+    - Giám khảo ngồi chung một mạng văn phòng cũng dùng chung hạn mức: 10 lần kiểm tra mỗi phút cho `/api/verify`, 10 lần đăng nhập nhân viên mỗi 15 phút.
+  - **E2e trên Railway (nhân viên `lan`):** cả 4 script đạt: `check-verify-chat` 18/18, `check-handoff` 16/16, `check-decoy` 24/24, `check-brief` 12/12.
+    - Log server có 38 lần gọi LLM: 32 lần model chính trả lời ngay, 5 lần bị 429 theo phút (4 lần model dự phòng trả lời), 1 lời giải thích phải dùng câu mẫu, 0 lượt tách lời khẳng định bằng quy tắc.
+  - **Đo LLM (ghi ở DANH-GIA §2.3, "Đo lại lần 3"):**
+    - `eval:claims --set=all --delay=4000`: 26/26 tin do model chính đọc. Bắt 18/19, gắn cờ 19/19, báo nhầm 0/7, đúng 156/156 trường.
+    - `eval:sms --llm=100`: 99/100 tin do LLM đọc. Mẫu này nằm trọn trong mẫu 150 tin ngày 30/11, nên đây là lần chạy lại: 96/99 tin ra cùng kết luận. Báo nhầm nặng 3 → 1/73; tin lừa đảo thật bị kết luận lừa đảo giữ 12/17.
+    - `check-demo` trên Railway: **34/35**, 63/63 lần gọi LLM do model chính trả lời ngay. Tin `scam-evn-bill` ra "đáng ngờ", vì bản sửa `services` chưa được deploy.
+  - **Dữ liệu thử còn lại trên DB thật:** các lượt e2e (của session này và các lần trước) để lại hội thoại thử. `/staff` lúc 03:00 có: Khách cần người 2, Tin đáng ngờ 1, Mồi nhử đang chạy 5 (có bằng chứng chờ duyệt), Trợ lý AI 10. Giám khảo sẽ thấy các hội thoại này. Chưa xóa, chờ người dùng quyết.
+  - **Máy Mac tự ngủ** trong lúc chạy (`pmset` ghi "Sleep Service Back to Sleep"), nên `eval:sms` mất 34 phút và `check-demo` mất 54 phút. Lần sau chạy dưới `caffeinate -ims`.
+  - Lượt gọi Gemini của session này: khoảng 230 (38 + 26 + 100 + 63, cộng vài lần thử lại). Quota reset lúc 15:00 ngày 02/12, trước đợt chấm.
+  - **Chưa commit.** Chưa deploy lại.
