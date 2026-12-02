@@ -69,6 +69,10 @@ Các phần còn lại của cửa hàng trong `apps/storefront/` (trang, compon
 
 ## 3. Hướng dẫn chạy
 
+### Bản chạy trực tuyến
+
+https://e-commerce-competi-production.up.railway.app (Railway, đã nạp dữ liệu demo). Bàn làm việc của nhân viên ở `/staff`, kênh kẻ gian mô phỏng ở `/mo-phong`. Tài khoản dùng thử nằm trong tờ hướng dẫn sử dụng nộp kèm bài.
+
 ### Chạy trên máy (Node 24)
 
 ```bash

@@ -15,11 +15,11 @@
 
 | Thứ cần có | Ở đâu |
 |---|---|
-| Link sản phẩm | `https://localhost` khi chạy máy local (`infra/deploy`, compose `moda-local`), sau này là domain thật |
+| Link sản phẩm | https://e-commerce-competi-production.up.railway.app (Railway, từ 02/12; build nhánh `feature/ban-lam-viec-xac-minh-moi-nhu`, root `/apps/storefront`). Chạy máy local: `https://localhost` (`infra/deploy`, compose `moda-local`) |
 | Khách demo | `mai.demo@example.com` / `moda-demo`, có các đơn #1003, #1007, #1009, #1012, #1015, #1016, #1017 |
 | Khách thứ hai (thử quyền riêng tư) | `nam.demo@example.com` / `moda-demo` |
-| Nhân viên | `lan`, mật khẩu đặt trong `STAFF_USERS` (`infra/deploy/.env`) |
-| Nạp lại dữ liệu demo | `docker compose -p moda-local exec storefront node scripts/seed-demo.mjs` |
+| Nhân viên | `lan`, mật khẩu đặt trong `STAFF_USERS` (`infra/deploy/.env`). Trên Railway có thêm `giamkhao` cho Ban giám khảo: mật khẩu chỉ in trong tờ hướng dẫn (`docs/contest/huong-dan/`, build ra `out/HUONG-DAN-SU-DUNG.pdf`) |
+| Nạp lại dữ liệu demo | Local: `docker compose -p moda-local exec storefront node scripts/seed-demo.mjs`. Railway: `railway ssh -i ~/.ssh/railway_moda -- sh -c 'cd /app && node scripts/seed-demo.mjs'` |
 | Tin mẫu | Thẻ **Kiểm tra tin nhắn lạ** → ô **Hoặc thử với tin mẫu**: 29 tin chia 5 nhóm (`public/demo/tin-nhan-mau.json`). Dán thẳng vào ô chat cũng được: cả 29 tin đều được nhận ra và kiểm tra |
 | Kênh mồi nhử | `/mo-phong`: 10 kịch bản mở đầu cho người đóng vai kẻ gian |
 
@@ -89,7 +89,7 @@ Kết quả dưới đây là khi đăng nhập Mai. `scripts/check-demo.mjs` ki
 | Giả MoMo hoàn tiền mua sắm, đòi đọc OTP | Mạo danh ví điện tử | Lừa đảo | Đòi OTP |
 | "Nhân viên MoMo chạy KPI" mở Ví Trả Sau, xin OTP | Chiêu MoMo tự cảnh báo: mời mở gói tài chính, trích hoa hồng | Lừa đảo | Đòi OTP |
 | Giả công an: cài VNeID qua link, đưa mã xác thực | Mạo danh công an, "cập nhật định danh" | Lừa đảo | Đòi cài ứng dụng qua link, đòi mã xác thực |
-| Giả điện lực báo nợ tiền điện, cài app qua link | Dọa cắt điện, quét QR hoặc cài app "CSKH điện lực" | Lừa đảo | Đòi cài ứng dụng, link lạ, hối thúc |
+| Giả điện lực báo nợ tiền điện, cài app qua link | Dọa cắt điện, quét QR hoặc cài app "CSKH điện lực" | Lừa đảo (trước bản sửa ngày 30/11 thì ra Đáng ngờ với LLM thật, xem §7) | Tên miền giả mạo EVN (`evn-cskh.top`), đòi cài ứng dụng qua link, đòi thanh toán, hối thúc |
 
 ### 3.4 Chiêu lừa khác (1 tin)
 
@@ -200,7 +200,7 @@ Lưu ý: số thiệt hại lệch nhau giữa các nguồn (có nguồn nêu 12
 | Phép đo | Kết quả |
 |---|---|
 | `npm test` | 173/173, tsc sạch |
-| `check-demo` qua https://localhost (đăng nhập Mai) | **35/35**: cả 29 tin ra đúng kết luận và dấu hiệu, kèm quyền riêng tư (Nam không thấy đơn của Mai; chưa đăng nhập thì được mời đăng nhập hoặc nhập email). Chạy lại lúc 00:45 ngày 30/11 trên bản đã sửa luật theo dữ liệu thật (xem `DANH-GIA-DU-LIEU-THAT.md`): vẫn 35/35. Nhưng lúc đó Gemini đã hết hạn mức ngày, chỉ 12 lần gọi LLM thành công, 23 lượt tách lời khẳng định phải dùng quy tắc. Vậy lần này chỉ cho thấy demo vẫn ra đúng khi LLM không trả lời; cần chạy lại với LLM sau 15:00 |
+| `check-demo` qua https://localhost (đăng nhập Mai) | **35/35**: cả 29 tin ra đúng kết luận và dấu hiệu, kèm quyền riêng tư (Nam không thấy đơn của Mai; chưa đăng nhập thì được mời đăng nhập hoặc nhập email). Chạy lại lúc 00:45 ngày 30/11 trên bản đã sửa luật theo dữ liệu thật (xem `DANH-GIA-DU-LIEU-THAT.md`): vẫn 35/35. Nhưng lúc đó Gemini đã hết hạn mức ngày, chỉ 12 lần gọi LLM thành công, 23 lượt tách lời khẳng định phải dùng quy tắc. Vậy lần này chỉ cho thấy demo vẫn ra đúng khi LLM không trả lời; cần chạy lại với LLM sau 15:00. **Chạy lại với LLM thật lúc 15:17 ngày 30/11** (bản dựng 04:26, image `9b67e690`): 64/64 lần gọi LLM thành công, không lượt nào phải dùng quy tắc hay mẫu. Kết quả **34/35**, tức 28/29 tin đúng. Tin giả điện lực (`scam-evn-bill`) ra **Đáng ngờ** thay vì Lừa đảo, lặp lại 4/4 lần. Lý do: LLM ghi người gửi là "Điện lực", còn quy tắc tự tách chỉ được "CSKH". Luật coi tin ký "CSKH" nói về thanh toán là tin tự nhận là shop, nên "cài app qua link" và "link lạ" là dấu hiệu nguy hiểm; tin ký "Điện lực" thì không, nên hai dấu hiệu đó chỉ là cảnh báo. Cả 5 tin dùng trong video (`scam-refund-1003` và 4 tin ở lưới) đều ra đúng. **Sau bản sửa `services` của ec** (EVN, Cổng Dịch vụ công, VNeID, VssID được coi là tên bị giả mạo, giống ngân hàng; image `a98546627d52`, build 15:57): chạy lại với LLM thật lúc 15:58–16:01, kết quả **35/35**. Model chính trả lời 63/64 lần; lần còn lại bị 429 và model dự phòng trả lời. Không lượt nào dùng quy tắc hay câu mẫu. Tin giả điện lực ra Lừa đảo nhờ dấu hiệu tên miền giả `evn-cskh.top`, dù LLM đọc người gửi thế nào. Video quay trên image `9b67e690`, trước bản sửa; theo ec, thẻ của 5 tin dùng trong video không đổi. |
 | `eval:claims` bộ gốc (11 tin, quy tắc được viết khi nhìn bộ này) | Bắt 7/7 tin lừa đảo, báo nhầm 0/4 tin thật, đúng 66/66 trường |
 | `eval:claims --set=thuc-te`, **lần chạy đầu** (15 tin soạn theo cảnh báo thật) | LLM bắt 11/12 (12/12 ra lừa đảo hoặc đáng ngờ), báo nhầm 1/3; chỉ dùng quy tắc bắt 9/12, báo nhầm 0/3 |
 | `eval:claims --set=thuc-te`, sau khi sửa 3 lỗi mà lần chạy đầu tìm ra | LLM bắt 11/12 (12/12 gắn cờ), báo nhầm 0/3, đúng 90/90 trường; chỉ dùng quy tắc bắt 10/12, báo nhầm 0/3 |
@@ -208,5 +208,5 @@ Lưu ý: số thiệt hại lệch nhau giữa các nguồn (có nguồn nêu 12
 
 **Đọc cho đúng:**
 - Lần chạy đầu trên bộ giữ riêng là con số trung thực nhất. Sau đó bộ này đã được dùng để sửa lỗi, nên số sau khi sửa lạc quan hơn.
-- Tin duy nhất không ra "lừa đảo" là tin "trừ tiền 2 lần, kết bạn Zalo": hệ thống ra **đáng ngờ**. Đó là cố ý, vì tin chưa đòi OTP, tiền hay cài app.
+- Tin "trừ tiền 2 lần, kết bạn Zalo" ra **đáng ngờ** là cố ý, vì tin chưa đòi OTP, tiền hay cài app. Tin giả điện lực từng ra **đáng ngờ** với LLM thật vì luật còn thiếu; đã sửa ngày 30/11 (xem dòng `check-demo`).
 - Gemini gói miễn phí hay báo `rate_limited`. Lúc đó hệ thống tự chuyển sang model dự phòng hoặc chỉ dùng quy tắc, nên kết quả vẫn ra nhưng chậm hơn (tối đa khoảng 12 giây một tin).
