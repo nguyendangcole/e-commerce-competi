@@ -275,3 +275,22 @@ test("a carrier's paid-SMS offer is a note on its cost, not a scam; with a real 
   // Posing as the shop: a warning.
   assert.equal(check('MODA tri ân khách hàng đơn #1003: soạn QUA gửi 8188 để nhận quà.', { certified }).findings.find((f) => f.rule === 'paid_sms')?.level, 'warning');
 });
+
+test('a host with the name of EVN or a public service is a look-alike, whoever the message says it is from', () => {
+  const linkFindings = (text) => check(text, { certified }).findings;
+  const evn = 'Điện lực thông báo: Quý khách còn nợ tiền điện kỳ 10/2026 là 1.245.000đ. Cài app CSKH điện lực tại evn-cskh.top để tránh bị cắt điện.';
+  // As the live LLM reads it (check-demo, 30/11): the sender is "Điện lực", so the message does not pose as the shop.
+  const llmRead = { ...ruleClaims(evn, { shopName: 'MODA' }), claimedSender: 'Điện lực', topic: 'payment' };
+  const v = checkClaims(llmRead, { channels, certified, text: evn });
+  assert.equal(v.verdict, 'scam');
+  assert.match(v.findings.find((f) => f.rule === 'lookalike_link').text, /có chữ "evn" nhưng không phải website của Tập đoàn Điện lực Việt Nam \(EVN\)/);
+  // Real phishing hosts (SMS train split, PhishVN).
+  for (const host of ['evn.io.vn', 'evn129.top', 'evnspcs.com', 'evnnpcs.com', 'dienlucevn.com', 'dichvucong-vn.com', 'govvn-dichvucong.com', 'dichvucong.zcagov.vn', 'vneid.gov-xacthuc.cc', 'vssid.svgov.cc']) {
+    const f = linkFindings(`Thông báo: xem chi tiết tại https://${host}/a`).find((x) => x.rule === 'lookalike_link');
+    assert.equal(f?.level, 'danger', host);
+  }
+  // Their real sites, a state agency's .gov.vn and names that only contain the letters are not.
+  for (const host of ['evn.com.vn', 'cskh.evnhcmc.vn', 'cskh.npc.com.vn', 'cskh.cpc.vn', 'dichvucong.gov.vn', 'dichvucong.bocongan.gov.vn', 'dichvucong-binhthanh.hochiminhcity.gov.vn', 'vneid.gov.vn', 'baohiemxahoi.gov.vn', 'evnfc.vn', 'edgevnpay.vn', 'lottevn888.com', 'vnpt-bhxh.vn', 'baohiemxahoidientu.vn']) {
+    assert.equal(linkFindings(`Thông báo: xem chi tiết tại https://${host}/a`).some((x) => x.rule === 'lookalike_link'), false, host);
+  }
+});

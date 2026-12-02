@@ -1,5 +1,5 @@
 {
-  "about": "Official channels for 'Xác minh với chính chủ' (lib/verify/rules.ts), on top of the shop settings (name, phone, email) and the deployed site's domain (NEXT_PUBLIC_SITE_URL), which are added automatically. These come from the policy handbook data/knowledge/so_tay_chinh_sach_moda_store.md (header and §11). A link, phone or account that is not listed here or in the settings is reported as not the shop's. bankAccounts: the accounts the shop takes payment into; empty means the shop publishes none, so any account in a message is a stranger's. The account below is the demo shop's company account shown at checkout (checkout_bank_details in data/seed/tables.json); it is fictional (a 0000… number) and should also go into the handbook. partners: the companies the shop works with, whose own sites and hotlines are not strangers: the carriers it ships with (the handbook says 'đơn vị vận chuyển đối tác'; the demo names GHN and GHTK) and MoMo, which the handbook lists as a payment method. Their domains and hotlines are the public ones (GHN 1900 636677 and ghn.vn per ghn.vn/blogs; GHTK 1900 6092 and ghtk.vn per ghtk.vn; MoMo 1900 5454 41 and momo.vn per momo.vn), checked 29/11/2026. brands: a host using one of these words is a look-alike, as a whole part (ghtk-giaolai.com) or run together (ghtk247.com, momoshopvip.com); a 3-letter word only whole or with digits (ghn888.com). giaohangtietkiem.vn is GHTK's site in the Tín Nhiệm Mạng registry of certified organisations (read from PhishVN, CC BY 4.0, 30/11/2026). See docs/contest/DANH-GIA-DU-LIEU-THAT.md. banks: the Vietnamese banks, for spotting look-alikes of them (\"techcombank.huy-the-visa-vn.com\", \"acb-vip.com\"): a host using one of their brand words is a look-alike unless it is one of any bank's real domains, which count as known sites instead. Names and most domains come from the Tín Nhiệm Mạng registry (data/verify/tin-nhiem-mang.json); the other domains are the banks' own sites among PhishVN's legitimate rows (Tranco): bidv.vn, bidvmetlife.com.vn, vietinbankamc.vn, acb.vn, vpbanks.com.vn, isacombank.com.vn, hdbank.vn, lpbank.com.vn, ncb-bank.vn, scb.co.th; techcombank.com is the site of Techcombank's own fraud warning (docs/contest/KICH-BAN-DEMO.md §6.1). Built 30/11/2026, see docs/contest/DANH-GIA-DU-LIEU-THAT.md.",
+  "about": "Official channels for 'Xác minh với chính chủ' (lib/verify/rules.ts), on top of the shop settings (name, phone, email) and the deployed site's domain (NEXT_PUBLIC_SITE_URL), which are added automatically. These come from the policy handbook data/knowledge/so_tay_chinh_sach_moda_store.md (header and §11). A link, phone or account that is not listed here or in the settings is reported as not the shop's. bankAccounts: the accounts the shop takes payment into; empty means the shop publishes none, so any account in a message is a stranger's. The account below is the demo shop's company account shown at checkout (checkout_bank_details in data/seed/tables.json); it is fictional (a 0000… number) and should also go into the handbook. partners: the companies the shop works with, whose own sites and hotlines are not strangers: the carriers it ships with (the handbook says 'đơn vị vận chuyển đối tác'; the demo names GHN and GHTK) and MoMo, which the handbook lists as a payment method. Their domains and hotlines are the public ones (GHN 1900 636677 and ghn.vn per ghn.vn/blogs; GHTK 1900 6092 and ghtk.vn per ghtk.vn; MoMo 1900 5454 41 and momo.vn per momo.vn), checked 29/11/2026. brands: a host using one of these words is a look-alike, as a whole part (ghtk-giaolai.com) or run together (ghtk247.com, momoshopvip.com); a 3-letter word only whole or with digits (ghn888.com). giaohangtietkiem.vn is GHTK's site in the Tín Nhiệm Mạng registry of certified organisations (read from PhishVN, CC BY 4.0, 30/11/2026). See docs/contest/DANH-GIA-DU-LIEU-THAT.md. banks: the Vietnamese banks, for spotting look-alikes of them (\"techcombank.huy-the-visa-vn.com\", \"acb-vip.com\"): a host using one of their brand words is a look-alike unless it is one of any bank's real domains, which count as known sites instead. Names and most domains come from the Tín Nhiệm Mạng registry (data/verify/tin-nhiem-mang.json); the other domains are the banks' own sites among PhishVN's legitimate rows (Tranco): bidv.vn, bidvmetlife.com.vn, vietinbankamc.vn, acb.vn, vpbanks.com.vn, isacombank.com.vn, hdbank.vn, lpbank.com.vn, ncb-bank.vn, scb.co.th; techcombank.com is the site of Techcombank's own fraud warning (docs/contest/KICH-BAN-DEMO.md §6.1). Built 30/11/2026, see docs/contest/DANH-GIA-DU-LIEU-THAT.md. services: the public services scams pose as, for spotting look-alikes of them (\"evn-cskh.top\", \"dichvucong-vn.com\", \"vneid.gov-xacthuc.cc\"): a host using one of their brand words is a look-alike unless it is one of their real domains or, for a state agency (gov: true), any .gov.vn host, since .gov.vn is only assigned to state agencies. EVN's domains: evn.com.vn (Tín Nhiệm Mạng registry), evnhanoi.vn, evnhcmc.vn and evnspc.vn (PhishVN legitimate rows, Tranco), npc.com.vn and cpc.vn (EVNNPC's own fraud warning and EVNCPC's cskh.cpc.vn); \"evnnpc\" is a look-alike word because EVNNPC warns that such sites are not its own. \"bhxh\" and \"baohiemxahoi\" are left out: they appear in real third-party BHXH filing services (vnpt-bhxh.vn, baohiemxahoidientu.vn, PhishVN legitimate rows). Built 30/11/2026 on the SMS train split and PhishVN, see docs/contest/DANH-GIA-DU-LIEU-THAT.md.",
   "domains": [
     "modastore.vn"
   ],
@@ -400,6 +400,60 @@
       "brands": [
         "cbbank"
       ]
+    }
+  ],
+  "services": [
+    {
+      "name": "Tập đoàn Điện lực Việt Nam (EVN)",
+      "domains": [
+        "evn.com.vn",
+        "evnhanoi.vn",
+        "evnhcmc.vn",
+        "evnspc.vn",
+        "npc.com.vn",
+        "cpc.vn"
+      ],
+      "brands": [
+        "evn",
+        "evnhanoi",
+        "evnhcmc",
+        "evnspc",
+        "evnnpc",
+        "dienluc"
+      ],
+      "gov": false
+    },
+    {
+      "name": "Cổng Dịch vụ công quốc gia",
+      "domains": [
+        "dichvucong.gov.vn"
+      ],
+      "brands": [
+        "dichvucong"
+      ],
+      "gov": true
+    },
+    {
+      "name": "VNeID (Bộ Công an)",
+      "domains": [
+        "vneid.gov.vn",
+        "dancuquocgia.gov.vn"
+      ],
+      "brands": [
+        "vneid",
+        "dancuquocgia"
+      ],
+      "gov": true
+    },
+    {
+      "name": "Bảo hiểm xã hội Việt Nam (ứng dụng VssID)",
+      "domains": [
+        "baohiemxahoi.gov.vn"
+      ],
+      "brands": [
+        "vssid"
+      ],
+      "gov": true
     }
   ]
 }

@@ -43,6 +43,8 @@ export interface OfficialChannels {
   partners: PartnerChannel[];
   /** Vietnamese banks and their real domains (data/verify/channels.json `banks`). */
   banks: BankChannel[];
+  /** Public services scams pose as, and their real domains (data/verify/channels.json `services`). */
+  services: ServiceChannel[];
 }
 
 export interface PartnerChannel {
@@ -66,6 +68,15 @@ export interface BankChannel {
   domains: string[];
   /** Words that make a host a look-alike of it unless the host is a real bank domain. */
   brands: string[];
+}
+
+/**
+ * A public service scams pose as ("evn-cskh.top", "dichvucong-vn.com", "vneid.gov-xacthuc.cc"): EVN, the
+ * public-service portal, VNeID, VssID. Like a bank, not a partner of the shop.
+ */
+export interface ServiceChannel extends BankChannel {
+  /** A state agency: any .gov.vn host is a real site of the state, never a copy of this one. */
+  gov: boolean;
 }
 
 export interface ChannelSources {
@@ -116,6 +127,14 @@ export function officialChannels(src: ChannelSources): OfficialChannels {
         brands: [...new Set((b?.brands ?? []).map((w) => String(w).trim().toLowerCase()).filter((w) => w.length >= 3))],
       }))
       .filter((b) => b.name && b.domains.length),
+    services: (extra.services ?? [])
+      .map((s) => ({
+        name: String(s?.name ?? '').trim(),
+        domains: [...new Set((s?.domains ?? []).map(hostOf).filter((d): d is string => !!d && d.includes('.')))],
+        brands: [...new Set((s?.brands ?? []).map((w) => String(w).trim().toLowerCase()).filter((w) => w.length >= 3))],
+        gov: s?.gov === true,
+      }))
+      .filter((s) => s.name && (s.domains.length || s.gov) && s.brands.length),
   };
 }
 
@@ -206,6 +225,7 @@ export const BASIS = {
   shippers: 'Shipper thường gọi từ số di động riêng: dấu hiệu lừa đảo là đòi chuyển khoản, không phải số lạ',
   tinNhiemMang: 'Danh bạ website và tổ chức được Tín Nhiệm Mạng (NCSC) chứng nhận, bản chụp 07/2026 (bộ dữ liệu PhishVN, CC BY 4.0)',
   banks: 'Tên miền chính thức của các ngân hàng: danh bạ Tín Nhiệm Mạng (NCSC) và website hợp lệ trong bộ dữ liệu PhishVN (CC BY 4.0)',
+  services: 'Tên miền thật của EVN và các dịch vụ công hay bị giả (Cổng Dịch vụ công, VNeID, VssID): danh bạ Tín Nhiệm Mạng (NCSC), website hợp lệ trong bộ dữ liệu PhishVN (CC BY 4.0) và tên miền .gov.vn chỉ cấp cho cơ quan nhà nước',
   paidSms: 'Cách nhà mạng bán dịch vụ tính phí: dạng "soạn … gửi đầu số" có trong 653 tin hợp lệ và 1 tin rác của bộ dữ liệu SMS (docs/contest/DANH-GIA-DU-LIEU-THAT.md)',
   spoofedSender: 'Tên thương hiệu viết bằng ký tự giả: gặp ở tin lừa đảo thật trong bộ dữ liệu SMS, chưa gặp ở tin hợp lệ nào',
   privateChat: 'Chiêu kéo người nhận sang Zalo hay Telegram riêng, theo cảnh báo của công an và báo chí (docs/contest/KICH-BAN-DEMO.md §6.1) và tin lừa đảo thật trong bộ dữ liệu SMS',
@@ -538,14 +558,26 @@ export function checkClaims(claims: Claims, ctx: CheckContext): Verdict {
   const brands = brandWords(ch);
   const partnerOf = (host: string) => ch.partners.find((p) => p.domains.some((d) => host === d || host.endsWith(`.${d}`)));
   const fromBank = BANK_SENDER.test(claims.claimedSender ?? '');
-  const bankOf = (host: string) => ch.banks.find((b) => b.domains.some((d) => host === d || host.endsWith(`.${d}`)));
+  // The banks and the public services scams pose as: whose real domain a host is, whose name a copy carries.
+  const orgs = [
+    ...ch.banks.map((b) => ({ ...b, gov: false, basis: BASIS.banks as string })),
+    ...(ch.services ?? []).map((s) => ({ ...s, basis: BASIS.services as string })),
+  ];
+  type Org = (typeof orgs)[number];
+  const orgOf = (host: string) => orgs.find((o) => o.domains.some((d) => host === d || host.endsWith(`.${d}`)));
+  // "(evn.com.vn, evnhanoi.vn)", "(vneid.gov.vn, dancuquocgia.gov.vn hay một website .gov.vn khác)".
+  const realSites = (o: Org) => {
+    const known = o.domains.slice(0, 2).join(', ');
+    const state = o.gov ? (known ? ' hay một website .gov.vn khác' : 'các website .gov.vn') : '';
+    return known || state ? ` (${known}${state})` : '';
+  };
   // Longest word first: "acbbank.xyz" copies ACB, not CBBank; "baovietbank-vay.com" BAOVIET Bank, not Vietbank.
-  const bankWords = ch.banks.flatMap((bank) => bank.brands.map((word) => ({ word, bank }))).sort((a, b) => b.word.length - a.word.length);
-  // Every long name a host could misspell, with whose it is: the shop's, its partners', the banks'.
+  const orgWords = orgs.flatMap((org) => org.brands.map((word) => ({ word, org }))).sort((a, b) => b.word.length - a.word.length);
+  // Every long name a host could misspell, with whose it is: the shop's, its partners', the banks', the services'.
   const named = [
-    ...brands.map((word) => ({ word, name: shop, domains: ch.domains.filter((d) => d !== 'localhost'), basis: BASIS.channels as string })),
-    ...ch.partners.flatMap((p) => p.brands.map((word) => ({ word, name: p.name, domains: p.domains, basis: BASIS.partners as string }))),
-    ...bankWords.map(({ word, bank }) => ({ word, name: bank.name, domains: bank.domains, basis: BASIS.banks as string })),
+    ...brands.map((word) => ({ word, name: shop, domains: ch.domains.filter((d) => d !== 'localhost'), basis: BASIS.channels as string, gov: false })),
+    ...ch.partners.flatMap((p) => p.brands.map((word) => ({ word, name: p.name, domains: p.domains, basis: BASIS.partners as string, gov: false }))),
+    ...orgWords.map(({ word, org }) => ({ word, name: org.name, domains: org.domains, basis: org.basis, gov: org.gov })),
   ];
   const spellable = named.filter((x) => x.word.length >= 8);
   // Names faked with stand-in characters: from 4 letters ("m0m0"), since a stand-in is itself the oddity.
@@ -568,18 +600,18 @@ export function checkClaims(claims: Claims, ctx: CheckContext): Verdict {
     // links at all (BASIS.bankLinks), so those two keep their rules. It comes before the look-alike
     // check: a certified "momo…" site is a real organisation, not a copy. A bank's real domain that the
     // registry lacks (bidv.vn, techcombank.com) is the same kind of note.
-    const realBank = bankOf(host);
+    const realOrg = orgOf(host);
     const site = asShop || fromBank ? null : (ctx.certified?.find(host) ?? null);
-    if (site || (realBank && !asShop && !fromBank)) {
+    if (site || (realOrg && !asShop && !fromBank)) {
       const mayBeFake = 'Mình chỉ kiểm tra được tên miền, không biết tin nhắn có đúng do họ gửi hay không: nếu cần, hãy tự mở ứng dụng hoặc gõ địa chỉ thay vì bấm link.';
       add(
         'certified_link',
         'info',
         site
           ? `${host} là website ${site.org ? `của ${site.org}, ` : ''}đã được Tín Nhiệm Mạng (NCSC) chứng nhận. ${mayBeFake}`
-          : `${host} là website chính thức của ${realBank?.name}. ${mayBeFake}`,
+          : `${host} là website chính thức của ${realOrg?.name}. ${mayBeFake}`,
         link.text,
-        site ? BASIS.tinNhiemMang : BASIS.banks,
+        site ? BASIS.tinNhiemMang : (realOrg?.basis ?? BASIS.banks),
       );
       continue;
     }
@@ -596,14 +628,19 @@ export function checkClaims(claims: Claims, ctx: CheckContext): Verdict {
     const copied = brand ? null : ch.partners.find((p) => p.brands.some(usesBrand));
     // A bank's name on a host that is not a real bank domain: "techcombank.huy-the-visa-vn.com",
     // "acb-vip.com", "vcb-baomat.top", "vietcombank247.com.vn" (PhishVN, docs/contest/DANH-GIA-DU-LIEU-THAT.md).
-    const fakeBank = brand || copied || realBank ? null : bankWords.find(({ word }) => usesBrand(word));
+    // A state agency's own site is not a copy of another ("dichvucong.bocongan.gov.vn", "dichvucong.cantho.gov.vn").
+    const stateSite = /(?:^|\.)gov\.vn$/.test(host);
+    const mayCopy = (o: { gov: boolean }) => !(stateSite && o.gov);
+    // Also a public service's name: "evn-cskh.top", "dichvucong-vn.com", "vneid.gov-xacthuc.cc" (SMS train split, PhishVN).
+    const fakeOrg = brand || copied || realOrg ? null : orgWords.find(({ word, org }) => mayCopy(org) && usesBrand(word));
     // Misspelt by one letter ("vletcombank", "giaohangtletkiem"), when no name is there exactly. A host
     // written with non-Latin letters is read for stand-ins first, below, and shown as written, not as xn--.
     const written = link.text.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#:@]/)[0].toLowerCase();
     const foreign = /[^\x00-\x7f]/.test(written);
     let typo: { piece: string; word: string; name: string; domains: string[]; basis: string; glyph?: boolean } | null = null;
-    if (!brand && !copied && !realBank && !fakeBank && !foreign) {
+    if (!brand && !copied && !realOrg && !fakeOrg && !foreign) {
       for (const s of spellable) {
+        if (!mayCopy(s)) continue;
         const piece = misspelt(labels, s.word);
         if (piece) {
           typo = { piece, ...s };
@@ -614,10 +651,10 @@ export function checkClaims(claims: Claims, ctx: CheckContext): Verdict {
     // Then letters faked by other characters: "vietcornbank" (rn for m), "v1etc0mbank", a Cyrillic "і" (read
     // from the host as written, before the URL parser turns it into xn--). Only as a last check: it found no
     // extra case in PhishVN, so it is a guard for what the data does not show yet.
-    if (!brand && !copied && !realBank && !fakeBank && !typo) {
+    if (!brand && !copied && !realOrg && !fakeOrg && !typo) {
       outer: for (const piece of written.split(/[.-]/)) {
         for (const read of readings(piece)) {
-          const s = readable.find((x) => read.includes(x.word) || (x.word.length >= 8 && misspelt([read], x.word)));
+          const s = readable.find((x) => mayCopy(x) && (read.includes(x.word) || (x.word.length >= 8 && misspelt([read], x.word))));
           if (s) {
             typo = { piece, ...s, glyph: true };
             break outer;
@@ -636,14 +673,14 @@ export function checkClaims(claims: Claims, ctx: CheckContext): Verdict {
     } else if (fromBank) {
       // Signed by a bank: the banks' rule stays the finding (any link is already enough), and says so
       // when the host is also a look-alike of a bank.
-      const copy = fakeBank
-        ? ` Tên miền này có chữ "${fakeBank.word}" nhưng không phải website của ${fakeBank.bank.name} (${fakeBank.bank.domains.slice(0, 2).join(', ')}).`
+      const copy = fakeOrg
+        ? ` Tên miền này có chữ "${fakeOrg.word}" nhưng không phải website của ${fakeOrg.org.name}${realSites(fakeOrg.org)}.`
         : typo
           ? ` Tên miền này ${typoText}`
           : '';
       add('bank_link', 'danger', `Tin tự nhận là ${claims.claimedSender} nhưng có đường link ${host}. Từ 01/01/2025 ngân hàng không gửi tin nhắn hay email có link, trừ khi bạn tự yêu cầu.${copy}`, link.text, BASIS.bankLinks);
-    } else if (fakeBank) {
-      add('lookalike_link', 'danger', `Tên miền giả mạo: ${host} có chữ "${fakeBank.word}" nhưng không phải website của ${fakeBank.bank.name} (${fakeBank.bank.domains.slice(0, 2).join(', ')}).`, link.text, BASIS.banks);
+    } else if (fakeOrg) {
+      add('lookalike_link', 'danger', `Tên miền giả mạo: ${host} có chữ "${fakeOrg.word}" nhưng không phải website của ${fakeOrg.org.name}${realSites(fakeOrg.org)}.`, link.text, fakeOrg.org.basis);
     } else if (typo) {
       add('lookalike_link', 'danger', `Tên miền giả mạo: ${foreign ? written : host} ${typoText}`, link.text, typo.basis);
     } else if (SHORTENERS.has(host)) add('short_link', asShop ? 'danger' : 'warning', `Link rút gọn ${host} che giấu địa chỉ thật.${onlyOn}`, link.text, BASIS.channels);
