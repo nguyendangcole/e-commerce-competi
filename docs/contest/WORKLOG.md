@@ -624,3 +624,15 @@
   - **Máy Mac tự ngủ** trong lúc chạy (`pmset` ghi "Sleep Service Back to Sleep"), nên `eval:sms` mất 34 phút và `check-demo` mất 54 phút. Lần sau chạy dưới `caffeinate -ims`.
   - Lượt gọi Gemini của session này: khoảng 230 (38 + 26 + 100 + 63, cộng vài lần thử lại). Quota reset lúc 15:00 ngày 02/12, trước đợt chấm.
   - **Chưa commit.** Chưa deploy lại.
+- **Deploy bản sửa `services` và dọn DB thật (session 27, 23:15–23:35 ngày 02/12):** người dùng đồng ý cả hai việc.
+  - **Commit và push** lên `feature/ban-lam-viec-xac-minh-moi-nhu`. Trước đó `npm test` 192/192, `tsc` sạch, và đã kiểm tra không file nào chứa mật khẩu nhân viên. Ba commit:
+    - `a40d0b9` bản sửa `services` (`rules.ts`, `channels.json`, test);
+    - `4687765` link Railway và tờ hướng dẫn 1 trang (`docs/contest/huong-dan/`, `out/` bị git bỏ qua);
+    - `0c9f60b` kết quả đo LLM, `eval-claims --delay`, thẻ cuối video.
+  - **Deploy:** `railway service source connect --repo nguyendangcole/e-commerce-competi --branch feature/ban-lam-viec-xac-minh-moi-nhu --service e-commerce-competi` tạo deployment `48e796ae` (commit `0c9f60b`). Build xong trong khoảng 80 giây, lúc 23:19. `rules.ts` và `channels.json` trong container giống hệt cây mã. Dữ liệu trên volume vẫn còn.
+  - **`check-demo` trên link thật: 35/35**, 63/63 lần gọi LLM do model chính trả lời ngay. Đã ghi ở DANH-GIA §2.3.
+  - **Dọn DB thật:** có 18 hội thoại, đều tạo lúc 02:17–02:56 ngày 02/12 khi các session chạy kiểm tra. Ngoài ra có 156 tin nhắn, 42 sự kiện và 6 bằng chứng đang chờ duyệt (không bằng chứng nào đã duyệt).
+    - Trước khi xóa đã sao lưu bằng `VACUUM INTO` vào `/app/.data/backup-truoc-khi-don-2026-12-02T16-26-44-810Z.db`, bản sao đạt `integrity_check`.
+    - Sau đó xóa hết trong một transaction. Giờ là 0/0/0/0. `store.json` (2 khách, 17 đơn demo) không đụng tới.
+    - `giamkhao` đăng nhập thấy `/staff` trống, không lỗi console. Số tài khoản thử của `check-decoy` không còn bị báo.
+  - **Lưu ý:** mỗi lần chạy script e2e trên link thật lại để hội thoại thử trong DB. Nếu chạy trong đợt chấm thì dọn lại theo cùng cách trên.

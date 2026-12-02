@@ -20,7 +20,7 @@ Tài liệu nội bộ của nhóm. Phần số liệu dùng cho slide nằm ở
   - Chạy lại ngày 02/12 trên 99 tin của mẫu đó (mục 2.3):
     - 96/99 tin ra cùng kết luận. Độ bắt giữ nguyên.
     - Báo nhầm nặng thì không ổn định: 2 trong 3 ca biến mất ở lần chạy lại.
-    - `check-demo` trên bản chạy thật (Railway) đạt 34/35, vì bản sửa ở mục 4b-7 chưa được deploy.
+    - `check-demo` trên bản chạy thật (Railway) đạt 34/35, vì bản sửa ở mục 4b-7 chưa được deploy. Sau khi deploy (commit `0c9f60b`, 23:19 ngày 02/12) thì đạt 35/35 với LLM thật.
 - **Sau đó, cùng ngày 30/11,** thêm các luật ở mục 4b–4b-7: danh bạ Tín Nhiệm Mạng, tên miền giả ngân hàng, gõ sai một chữ, dẫn sang Zalo hoặc Telegram, thay chữ bằng ký tự giống, tin tính phí của nhà mạng, tên miền giả EVN và dịch vụ công.
   - Kết quả với luật hiện tại `22c2a2c66647`, chỉ dùng luật, trên phần test: 3/439 tin hợp lệ bị kết luận lừa đảo (2 trong 3 ca nhiều khả năng là nhãn sai), 46/97 tin lừa đảo thật bị kết luận lừa đảo. Con số 46/97 không hoàn toàn sạch.
   - `check-demo` với LLM thật đạt 35/35.
@@ -199,6 +199,11 @@ Các ca này **tìm thấy trên phần test**. Nếu sửa theo chúng thì s�
   - Trên máy, với bản sửa, `check-demo` đạt 35/35 với LLM thật (mục 1.2). Bản chạy thật chỉ ra 35/35 khi bản sửa được commit và deploy.
 - Các bước quyền riêng tư đều đạt: Nam không thấy đơn của Mai, và người chưa đăng nhập được mời đăng nhập hoặc nhập email.
 - Log: `.data/eval/check-demo-railway-855bad9-0212.log`.
+- **Sau khi deploy bản sửa** (commit `0c9f60b`, deployment `48e796ae`, 23:19 ngày 02/12; `rules.ts` và `channels.json` trong container giống hệt cây mã):
+  - `check-demo` trên link thật lúc 23:20–23:26 đạt **35/35**.
+  - Log server: 63 lần gọi LLM, cả 63 lần model chính trả lời ngay, 0 lần 429, 0 lượt dùng quy tắc hay câu mẫu.
+  - Tin giả điện lực ra "lừa đảo".
+  - Log: `.data/eval/check-demo-railway-0c9f60b-0212.log`.
 
 ### 2.4 Bốn ca báo nhầm nặng ở luật `5ae7a832aa22` (phần test)
 
