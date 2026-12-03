@@ -636,3 +636,5 @@
     - Sau đó xóa hết trong một transaction. Giờ là 0/0/0/0. `store.json` (2 khách, 17 đơn demo) không đụng tới.
     - `giamkhao` đăng nhập thấy `/staff` trống, không lỗi console. Số tài khoản thử của `check-decoy` không còn bị báo.
   - **Lưu ý:** mỗi lần chạy script e2e trên link thật lại để hội thoại thử trong DB. Nếu chạy trong đợt chấm thì dọn lại theo cùng cách trên.
+- **Đưa 13 file giọng VoxCPM2 vào git (session 22, 23:20 ngày 03/12, máy Windows):** người dùng muốn commit các file voice lên repo. `docs/contest/video/.gitignore` đổi `work/` thành `work/*` + `!work/voice/`, nên chỉ `work/voice/` (13 WAV, khoảng 11 MB) được theo dõi; take, `tts/` và `out/` vẫn bị bỏ qua. Lời dẫn trong `config.mjs` không đổi kể từ khi thu, nên các file vẫn khớp.
+  - **Push lên nhánh riêng `video-giong-v3`, không push lên `feature/ban-lam-viec-xac-minh-moi-nhu`:** Railway tự deploy nhánh đó mỗi lần có push, mà luật cấm cập nhật sản phẩm sau 23:59:59 ngày 03/12 (Điều 10.4, 31.4). Chỉ gộp vào nhánh deploy sau ngày 11/12, hoặc sau khi tắt auto-deploy trên Railway.

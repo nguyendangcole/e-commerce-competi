@@ -67,6 +67,8 @@ python make_voices.py lines 1 receive --seed 21
 
 Chép 13 file `title.wav`, `receive.wav`, …, `end.wav` (không cần các file `ref-*.wav`) vào `docs/contest/video/work/voice/` trên máy Mac, bằng USB hoặc Google Drive. Sau đó báo Claude.
 
+Từ ngày 03/12, 13 file giọng của bản v3 đã có trong git ở `docs/contest/video/work/voice/`, nên máy Mac chỉ cần `git pull`. Nếu làm lại giọng, chép file mới đè vào thư mục đó rồi commit.
+
 Trên máy Mac, Claude sẽ tự kiểm tra từng câu bằng cách chép lại lời và so với kịch bản, rồi chạy lại theo thứ tự `tts.mjs`, quay lại các cảnh, `build.mjs --prepare`, `compose-style.mjs --final` để ra bản v3 (`out/MODA-demo-v3.mp4`, theo phong cách mới đã chọn).
 
 Giọng do AI tạo: video đã ghi rõ ở thẻ kết. Không clone giọng người thật khi chưa có sự đồng ý của người đó.

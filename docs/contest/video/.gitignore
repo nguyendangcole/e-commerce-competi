@@ -1,4 +1,6 @@
 node_modules/
 out/
-work/
+work/*
+# The 13 VoxCPM2 narration clips of v3 (about 11 MB) are kept in git so any machine can re-render.
+!work/voice/
 voxcpm-windows/voices/
